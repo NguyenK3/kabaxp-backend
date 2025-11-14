@@ -1,87 +1,346 @@
-import { Body, Controller, Get, HttpCode, Ip, Post, Query, Req, Res } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  HttpCode,
+  Ip,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { AuthService } from './auth.service.js';
-import { EmailDto, LoginDto, OAuthCallbackDto, OTPRequestDto, OTPVerifyDto, RefreshDto, RegisterDto, ResetPasswordDto, TokenDto, TwoFAVerifyDto } from './dto.js';
 import { MailService } from '../mail/mail.service.js';
-import { PrismaService } from '../prisma/prisma.service.js';
-import type { Request, Response } from 'express';
+import type { Request } from 'express';
+import { z } from 'zod';
+import type { PublicUser, TokenPair } from './auth.types.js';
+import { PrismaService } from '../../prisma/prisma.service';
+import {
+  EmailInput,
+  LoginInput,
+  OAuthCallbackInput,
+  OTPRequestInput,
+  OTPVerifyInput,
+  RefreshInput,
+  RegisterInput,
+  ResetPasswordInput,
+  TokenInput,
+  TwoFAVerifyInput,
+} from './schema/auth.schema';
+import {
+  EmailDto,
+  LoginDto,
+  OAuthCallbackDto,
+  OTPRequestDto,
+  OTPVerifyDto,
+  RefreshDto,
+  RegisterDto,
+  ResetPasswordDto,
+  TokenDto,
+  TwoFAVerifyDto,
+} from '../shared/zod';
+import { JwtAccessGuard } from './guards/jwt.guard';
+
+interface AuthUser {
+  id: number;
+  email: string;
+}
+
+type Provider = 'google' | 'linkedin';
+
+interface AuthenticatedRequest extends Request {
+  user?: AuthUser;
+  params: { provider?: Provider };
+  headers: Request['headers'] & {
+    'x-device-fingerprint'?: string | string[];
+    'user-agent'?: string | string[];
+  };
+}
+
+/** Header helpers */
+function headerToString(
+  v: string | string[] | undefined,
+  fallback = '',
+): string {
+  if (Array.isArray(v)) return v[0] ?? fallback;
+  return v ?? fallback;
+}
+function fingerprintFrom(req: AuthenticatedRequest): string {
+  const v = req.headers['x-device-fingerprint'];
+  const fp = Array.isArray(v) ? v[0] : v;
+  return fp && true && fp.length > 0 ? fp : 'web';
+}
+
+/** Zod schema để parse dữ liệu trả về từ service (tránh any) */
+const PublicUserLike = z.object({
+  id: z.number(),
+  email: z.string(),
+  firstName: z.string().nullable().optional(),
+  lastName: z.string().nullable().optional(),
+  emailVerifiedAt: z.date().nullable().optional(),
+  lastLoginAt: z.date().nullable().optional(),
+});
+type PublicUserLike = z.infer<typeof PublicUserLike>;
+
+const TokenPairLike = z.object({
+  accessToken: z.string(),
+  refreshToken: z.string(),
+});
+type TokenPairLike = z.infer<typeof TokenPairLike>;
+
+/** Chuẩn hóa null -> undefined để khớp PublicUser xuất ra API */
+function normalizeUser(u: PublicUserLike): PublicUser {
+  return {
+    id: u.id,
+    email: u.email,
+    firstName: u.firstName ?? undefined,
+    lastName: u.lastName ?? undefined,
+    emailVerifiedAt: u.emailVerifiedAt ?? undefined,
+    lastLoginAt: u.lastLoginAt ?? undefined,
+  };
+}
+function toTokenPair(t: TokenPairLike): TokenPair {
+  return { accessToken: t.accessToken, refreshToken: t.refreshToken };
+}
 
 @Controller('auth')
 export class AuthController {
-  constructor(private auth: AuthService, private mail: MailService, private prisma: PrismaService) {}
+  constructor(
+    private readonly auth: AuthService,
+    private readonly mail: MailService,
+    private readonly prisma: PrismaService,
+  ) {}
 
   @Post('register')
-  async register(@Body() body: any, @Ip() ip: string, @Req() req: Request) {
-    const parsed = RegisterDto.parse(body);
-    const user = await this.auth.register(parsed as any);
-    const { link } = await this.auth.sendVerifyEmail((user as any).id, (user as any).email);
-    await this.mail.send((user as any).email, 'Verify your email', `<p>Click to verify: <a href="${link}">Verify</a></p>`);
-    return user;
+  async register(
+    @Body() body: unknown,
+    @Ip() _ip: string | undefined,
+    @Req() _req: AuthenticatedRequest,
+  ): Promise<PublicUser> {
+    const parsed: RegisterInput = RegisterDto.parse(body);
+    const raw = await this.auth.register(parsed);
+    const user = PublicUserLike.parse(raw);
+    const { id, email } = user;
+    const { link } = await this.auth.sendVerifyEmail(id, email);
+    await this.mail.send(
+      email,
+      'Verify your email',
+      `<p>Click to verify: <a href="${link}">Verify</a></p>`,
+    );
+    return normalizeUser(user);
   }
 
   @Post('login')
   @HttpCode(200)
-  async login(@Body() body: any, @Req() req: Request, @Ip() ip: string) {
-    const parsed = LoginDto.parse(body);
-    const fingerprint = (req.headers['x-device-fingerprint'] as string) || 'web';
-    const { accessToken, refreshToken } = await this.auth.login({ ...(parsed as any), fingerprint, ip, ua: req.headers['user-agent'] as string });
-    return { accessToken, refreshToken };
+  async login(
+    @Body() body: unknown,
+    @Req() req: AuthenticatedRequest,
+    @Ip() ip: string | undefined,
+  ): Promise<TokenPair> {
+    const parsed: LoginInput = LoginDto.parse(body);
+    const fingerprint = fingerprintFrom(req);
+    const ua = headerToString(req.headers['user-agent'], '');
+    const raw = await this.auth.login({ ...parsed, fingerprint, ip, ua });
+    const tokens = TokenPairLike.parse(raw);
+    return toTokenPair(tokens);
   }
 
   @Post('refresh')
   @HttpCode(200)
-  async refresh(@Body() body: any, @Req() req: Request, @Ip() ip: string) {
-    const parsed = RefreshDto.parse(body);
-    return this.auth.refresh({ ...(parsed as any), ip, ua: req.headers['user-agent'] as string });
+  async refresh(
+    @Body() body: unknown,
+    @Req() req: AuthenticatedRequest,
+    @Ip() ip: string | undefined,
+  ): Promise<TokenPair> {
+    // đọc UA
+    const ua = headerToString(req.headers['user-agent'], '');
+    // đọc fingerprint từ header
+    const fpHeader = fingerprintFrom(req);
+
+    // trích refreshToken từ body một cách an toàn, không dùng any
+    const BaseRefresh = z.object({ refreshToken: z.string().min(20) });
+    const base = BaseRefresh.parse(body ?? {});
+
+    // Nếu body có fingerprint hợp lệ (>=16) thì lấy, ngược lại fallback về header
+    const BodyFp = z.object({ fingerprint: z.string().min(16) });
+    let fp: string | undefined;
+    const safeBody =
+      body && typeof body === 'object'
+        ? (body as Record<string, unknown>)
+        : undefined;
+
+    if (
+      safeBody &&
+      Object.prototype.hasOwnProperty.call(safeBody, 'fingerprint')
+    ) {
+      const val = safeBody['fingerprint'];
+      if (typeof val === 'string' && val.length >= 16) {
+        fp = val;
+      }
+    }
+    // fallback nếu body không đạt chuẩn
+    const fingerprint = fp ?? fpHeader;
+
+    // bây giờ parse bằng DTO chính thức (đã có fingerprint chuẩn)
+    const parsed: RefreshInput = RefreshDto.parse({
+      refreshToken: base.refreshToken,
+      fingerprint,
+      ip,
+      ua,
+    });
+
+    const tokens = await this.auth.refresh(parsed);
+    // nếu bạn đang dùng TokenPairLike.parse(...) thì giữ nguyên,
+    // còn không thì trả thẳng tokens (đã là TokenPair)
+    return {
+      accessToken: tokens.accessToken,
+      refreshToken: tokens.refreshToken,
+    };
   }
 
   @Post('logout')
-  async logout(@Req() req: Request) {
-    const userId = Number((req as any).user?.id ?? 0);
-    if (!userId) return { success: true };
+  @UseGuards(JwtAccessGuard)
+  async logout(@Req() req: AuthenticatedRequest): Promise<{ success: true }> {
+    const userId: number | undefined = req.user?.id;
+    if (!userId) return { success: true as const };
     return this.auth.logout(userId);
   }
 
+  // auth.controller.ts
   @Post('send-verify-email')
-  async sendVerify(@Body() body: any) {
-    const parsed = EmailDto.parse(body);
-    const user = await this.prisma.user.findUnique({ where: { email: parsed.email } });
-    if (!user) return { success: true };
-    const { link } = await this.auth.sendVerifyEmail(user.id, user.email);
-    await this.mail.send(user.email, 'Verify your email', `<a href="${link}">Verify</a>`);
-    return { success: true };
+  async sendVerify(
+    @Body()
+    dto: {
+      email: string;
+      redirectUrl?: string;
+      mode?: 'verify' | 'magic';
+      next?: string;
+    },
+  ) {
+    const user = await this.prisma.user.upsert({
+      where: { email: dto.email },
+      update: {},
+      create: { email: dto.email, credentials: { create: {} } },
+    });
+
+    const { link } = await this.auth.sendVerifyEmail(user.id, user.email, {
+      redirectUrl: dto.redirectUrl,
+      mode: dto.mode ?? 'magic',
+      next: dto.next ?? '/',
+    });
+
+    // ✅ Gọi đúng chữ ký: to, subject, html
+    await this.mail.send(
+      user.email,
+      'Đăng nhập bằng email link',
+      `<p>Nhấn để tiếp tục: <a href="${link}">${link}</a></p>`,
+    );
+
+    return { ok: true, link }; // tạm thời trả về link để bạn check console
   }
 
   @Post('verify-email')
-  async verifyEmail(@Body() body: any) {
-    const parsed = TokenDto.parse(body);
+  async verifyEmail(@Body() body: unknown): Promise<{ success: true }> {
+    const parsed: TokenInput = TokenDto.parse(body);
     return this.auth.verifyEmail(parsed.token);
   }
 
   @Post('forgot-password')
-  async forgot(@Body() body: any) {
-    const parsed = EmailDto.parse(body);
+  async forgot(@Body() body: unknown): Promise<{ success: true }> {
+    const parsed: EmailInput = EmailDto.parse(body);
     const { link } = await this.auth.requestPasswordReset(parsed.email);
-    await this.mail.send(parsed.email, 'Reset password', `<a href="${link}">Reset password</a>`);
-    return { success: true };
+    await this.mail.send(
+      parsed.email,
+      'Reset password',
+      `<a href="${link}">Reset password</a>`,
+    );
+    return { success: true as const };
   }
 
   @Post('reset-password')
-  async reset(@Body() body: any) {
-    const parsed = ResetPasswordDto.parse(body);
+  async reset(@Body() body: unknown): Promise<{ success: true }> {
+    const parsed: ResetPasswordInput = ResetPasswordDto.parse(body);
     return this.auth.resetPassword(parsed.token, parsed.newPassword);
   }
 
-  @Post('2fa/setup') async setup2FA(@Req() req: Request) { return this.auth.twoFASetup(Number((req as any).user?.id)); }
-  @Post('2fa/verify') async verify2FA(@Req() req: Request, @Body() body: any) { const parsed = TwoFAVerifyDto.parse(body); return this.auth.twoFAVerify(Number((req as any).user?.id), parsed.code); }
+  @Post('2fa/setup')
+  @UseGuards(JwtAccessGuard)
+  async setup2FA(
+    @Req() req: AuthenticatedRequest,
+  ): Promise<
+    | { secret: string; uri: string; qr: string }
+    | { success: false; message: 'Unauthorized' }
+  > {
+    const userId = req.user?.id;
+    if (!userId)
+      return { success: false as const, message: 'Unauthorized' as const };
+    return this.auth.twoFASetup(userId);
+  }
 
-  @Post('otp/request') async otpRequest(@Body() body: any) { const parsed = OTPRequestDto.parse(body); const { code } = await this.auth.otpRequest(parsed.email); await this.mail.send(parsed.email, 'Your login code', `<p>Your code: <b>${code}</b> (valid 10 minutes)</p>`); return { success: true }; }
-  @Post('otp/verify') async otpVerify(@Body() body: any, @Req() req: Request) { const parsed = OTPVerifyDto.parse(body); const fingerprint = (req.headers['x-device-fingerprint'] as string) || 'web'; return this.auth.otpVerify(parsed.email, parsed.code, fingerprint); }
+  @Post('2fa/verify')
+  @UseGuards(JwtAccessGuard)
+  async verify2FA(
+    @Req() req: AuthenticatedRequest,
+    @Body() body: unknown,
+  ): Promise<{ success: true } | { success: false; message: 'Unauthorized' }> {
+    const userId = req.user?.id;
+    if (!userId)
+      return { success: false as const, message: 'Unauthorized' as const };
+    const parsed: TwoFAVerifyInput = TwoFAVerifyDto.parse(body);
+    return this.auth.twoFAVerify(userId, parsed.code);
+  }
 
-  @Post('oauth/:provider/callback') async oauth(@Req() req: Request, @Res() res: Response, @Ip() ip: string, @Body() body: any) {
-    const parsed = OAuthCallbackDto.parse(body);
-    const provider = (req.params as any).provider as 'google' | 'linkedin';
-    const fingerprint = (req.headers['x-device-fingerprint'] as string) || 'web';
-    const tokens = await this.auth.oauthLogin(provider, parsed.code, parsed.redirectUri, fingerprint, ip, req.headers['user-agent'] as string);
-    return tokens;
+  @Post('otp/request')
+  async otpRequest(@Body() body: unknown): Promise<{ success: true }> {
+    const parsed: OTPRequestInput = OTPRequestDto.parse(body);
+    const { code } = await this.auth.otpRequest(parsed.email);
+    await this.mail.send(
+      parsed.email,
+      'Your login code',
+      `<p>Your code: <b>${code}</b> (valid 10 minutes)</p>`,
+    );
+    return { success: true as const };
+  }
+
+  @Post('otp/verify')
+  async otpVerify(
+    @Body() body: unknown,
+    @Req() req: AuthenticatedRequest,
+  ): Promise<TokenPair> {
+    const parsed: OTPVerifyInput = OTPVerifyDto.parse(body);
+    const fingerprint = fingerprintFrom(req);
+    const raw = await this.auth.otpVerify(
+      parsed.email,
+      parsed.code,
+      fingerprint,
+    );
+    const tokens = TokenPairLike.parse(raw);
+    return toTokenPair(tokens);
+  }
+
+  @Post('oauth/:provider/callback')
+  async oauth(
+    @Req() req: AuthenticatedRequest,
+    @Ip() ip: string | undefined,
+    @Body() body: unknown,
+  ): Promise<TokenPair | { success: false; message: 'Unsupported provider' }> {
+    const parsed: OAuthCallbackInput = OAuthCallbackDto.parse(body);
+    const provider = req.params.provider;
+    if (provider !== 'google' && provider !== 'linkedin') {
+      return {
+        success: false as const,
+        message: 'Unsupported provider' as const,
+      };
+    }
+    const fingerprint = fingerprintFrom(req);
+    const ua = headerToString(req.headers['user-agent'], '');
+    const raw = await this.auth.oauthLogin(
+      provider,
+      parsed.code,
+      parsed.redirectUri,
+      fingerprint,
+      ip,
+      ua,
+    );
+    const tokens = TokenPairLike.parse(raw);
+    return toTokenPair(tokens);
   }
 }

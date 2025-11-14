@@ -1,0 +1,1262 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                           Int                       @id @default(autoincrement())
+  // ... keep existing fields ...
+  lastLoginAt                  DateTime?
+  emailVerifiedAt              DateTime?
+  // relations
+  credentials                  UserCredential?           @relation("User_UserCredential")
+  oauthAccounts                OAuthAccount[]            @relation("User_OAuthAccount")
+  refreshTokens                RefreshToken[]            @relation("User_RefreshToken")
+  emailTokens                  EmailVerificationToken[]  @relation("User_EmailVerificationToken")
+  resetTokens                  PasswordResetToken[]      @relation("User_PasswordResetToken")
+  loginAttempts                LoginAttempt[]
+  firstName                    String?
+  lastName                     String?
+  displayName                  String?
+  email                        String                    @unique
+  phoneNumber                  String?
+  imagePersonal                Json?                     @db.JsonB // lưu JSON array
+  descriptionPersonal          String?
+  summaryPersonal              String?                   @db.VarChar(50)
+  addedDate                    DateTime                  @default(now())
+  updatedDate                  DateTime                  @updatedAt
+  deletedDate                  DateTime?
+  CompanyReview                CompanyReview[]
+  EmployeeCompany              EmployeeCompany[]
+  JobDescription               JobDescription[]
+  JobPost                      JobPost[]
+  // Back-relations KHỚP tên @relation bên JobPost:
+  jobPostsAsRecruiter          JobPost[]                 @relation("JobPostRecruiter")
+  jobPostsAsHiringManager      JobPost[]                 @relation("JobPostHiringManager")
+  JDReview                     JDReview[]
+  ResumePersonal               ResumePersonal[]
+  UserRole                     UserRole[]
+  AuditLog                     AuditLog[]
+  Interview                    Interview[]
+  InterviewFeedback            InterviewFeedback[]
+  AICount                      AICount[]
+  CVTemplate                   CVTemplate[]
+  GeneratedCV                  GeneratedCV[]
+  ResumeParsing                ResumeParsing[]
+  JobRecommendation            JobRecommendation[]
+  GeneratedRecommendation      GeneratedRecommendation[]
+  CandidateStage               CandidateStage[]
+  CandidateSource              CandidateSource[]
+  // ✅ Thêm 2 back-relations khớp với ApprovalStage.*
+  approvalStagesAsCandidate    ApprovalStage[]           @relation("ApprovalStageCandidate")
+  approvalStagesAsApprover     ApprovalStage[]           @relation("ApprovalStageApprover")
+  EEOData                      EEOData[]
+  BackgroundCheck              BackgroundCheck[]
+  JobOffer                     JobOffer[]
+  AssessmentTest               AssessmentTest[]
+  CandidateTestResult          CandidateTestResult[]
+  // ✅ Thêm 2 back-relations KHỚP tên @relation ở EmployeeReferral
+  employeeReferralsAsReferrer  EmployeeReferral[]        @relation("ReferralReferrer")
+  employeeReferralsAsCandidate EmployeeReferral[]        @relation("ReferralCandidate")
+  LearningResource             LearningResource[]
+  UserCredential               UserCredential?           @relation(fields: [userCredentialId], references: [id])
+  userCredentialId             Int?
+  OAuthAccount                 OAuthAccount[]
+  RefreshToken                 RefreshToken[]
+  EmailVerificationToken       EmailVerificationToken[]
+  PasswordResetToken           PasswordResetToken[]
+  CompanySubscription          CompanySubscription[]
+
+  @@map("Users") // map tới bảng gốc "Users"
+}
+
+/// ——— AUTH EXTENSIONS ———
+model UserCredential {
+  id              Int       @id @default(autoincrement())
+  userId          Int       @unique
+  passwordHash    String?
+  passwordUpdated DateTime?
+  twoFAEnabled    Boolean   @default(false)
+  twoFASecret     String?
+
+  user User   @relation("User_UserCredential", fields: [userId], references: [id])
+  User User[]
+
+  @@map("UserCredentials")
+}
+
+model OAuthAccount {
+  id                Int       @id @default(autoincrement())
+  userId            Int
+  provider          String // e.g. "google" | "linkedin"
+  providerAccountId String
+  accessToken       String?
+  refreshToken      String?
+  expiresAt         DateTime?
+  profile           Json?
+
+  user User @relation("User_OAuthAccount", fields: [userId], references: [id], map: "fk_oauthaccounts_userid_user")
+  User User @relation(fields: [userId], references: [id])
+
+  @@unique([provider, providerAccountId], map: "uq_oauth_provider_providerAccountId")
+  @@index([userId])
+  @@map("OAuthAccounts")
+}
+
+model RefreshToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  token     String    @unique
+  userAgent String?
+  ip        String?
+  createdAt DateTime  @default(now())
+  revokedAt DateTime?
+  expiresAt DateTime
+
+  user User @relation("User_RefreshToken", fields: [userId], references: [id], map: "fk_refreshtokens_userid_user")
+  User User @relation(fields: [userId], references: [id])
+
+  @@index([userId], map: "idx_refresh_userid")
+  @@map("RefreshTokens")
+}
+
+model EmailVerificationToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  token     String    @unique
+  createdAt DateTime  @default(now())
+  usedAt    DateTime?
+  expiresAt DateTime
+
+  user User @relation("User_EmailVerificationToken", fields: [userId], references: [id], map: "fk_emailverify_userid_user")
+  User User @relation(fields: [userId], references: [id])
+
+  @@index([userId], map: "idx_emailverify_userid")
+  @@map("EmailVerificationTokens")
+}
+
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  token     String    @unique
+  createdAt DateTime  @default(now())
+  usedAt    DateTime?
+  expiresAt DateTime
+
+  user User @relation("User_PasswordResetToken", fields: [userId], references: [id], map: "fk_pwdreset_userid_user")
+  User User @relation(fields: [userId], references: [id])
+
+  @@index([userId], map: "idx_pwdreset_userid")
+  @@map("PasswordResetTokens")
+}
+
+model LoginAttempt {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  email     String?
+  ip        String?
+  userAgent String?
+  success   Boolean
+  createdAt DateTime @default(now())
+  reason    String?
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([email])
+  @@index([userId])
+  @@map("LoginAttempts")
+}
+
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  CANCELED
+}
+
+// schema.prisma — bổ sung
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model Plan {
+  id            Int      @id @default(autoincrement())
+  code          String   @unique
+  name          String
+  planType      String
+  priceCents    Int
+  currency      String   @default("VND")
+  durationDays  Int // thời hạn gói
+  jobPostQuota  Int // số lượt đăng bài đi kèm
+  stripePriceId String?
+  features      Json?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  CompanySubscriptions CompanySubscription[]
+}
+
+model CompanySubscription {
+  id                Int                @id @default(autoincrement())
+  userId            Int
+  companyId         Int
+  planId            Int
+  startsAt          DateTime           @default(now())
+  endsAt            DateTime
+  status            SubscriptionStatus @default(ACTIVE)
+  jobPostsRemaining Int
+  autoRenew         Boolean            @default(false)
+  paymentRef        String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  company  Company   @relation(fields: [companyId], references: [id])
+  plan     Plan      @relation(fields: [planId], references: [id])
+  user     User      @relation(fields: [userId], references: [id])
+  payments Payment[]
+
+  @@index([companyId, status, endsAt])
+}
+
+model Payment {
+  id                    Int           @id @default(autoincrement())
+  companySubscriptionId Int?
+  provider              String // 'stripe' | 'payos' | ...
+  providerPaymentId     String
+  amount                Int
+  currency              String
+  status                PaymentStatus
+  paidAt                DateTime?
+  raw                   Json?
+  createdAt             DateTime      @default(now())
+
+  CompanySubscription CompanySubscription? @relation(fields: [companySubscriptionId], references: [id])
+
+  @@index([provider, providerPaymentId], map: "payment_provider_lookup")
+}
+
+model Company {
+  id                  Int                   @id @default(autoincrement())
+  name                String?
+  logoCompany         Json?                 @db.JsonB // lưu JSON array
+  bannerCompany       Json?                 @db.JsonB
+  emailCompany        String?
+  typeCompany         String?
+  industryCompany     String?
+  sizeCompany         Int?
+  location            Json?                 @db.JsonB // giữ JSON
+  foundedYear         Int?
+  overviewCompany     String?
+  imageCompany        Json?                 @db.JsonB
+  descriptionCompany  String?
+  summaryCompany      String?               @db.Text()
+  link                String?               @db.VarChar(200)
+  addedDate           DateTime              @default(now())
+  updatedDate         DateTime              @updatedAt
+  deletedDate         DateTime?
+  CompanyReview       CompanyReview[]
+  EmployeeCompany     EmployeeCompany[]
+  JobPost             JobPost[]
+  CompanyPartner      CompanyPartner[]
+  CompanySubscription CompanySubscription[]
+
+  @@map("Companies") // map tới bảng gốc "Companies"
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model CompanyReview {
+  id          Int           @id @default(autoincrement())
+  companyId   Int
+  reviewerId  Int
+  rating      Int?          @db.SmallInt // 1–5 (ràng buộc logic ở app/DB)
+  title       String?
+  content     String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedDate DateTime?
+  status      ReviewStatus?
+
+  // Quan hệ
+  company  Company @relation(fields: [companyId], references: [id])
+  reviewer User    @relation(fields: [reviewerId], references: [id])
+
+  @@index([companyId])
+  @@index([reviewerId])
+  @@map("CompanyReviews") // map tới bảng gốc
+}
+
+model EmployeeCompany {
+  userId        Int
+  companyId     Int
+  roleInCompany String? // ví dụ: 'hr','recruiter','manager'
+
+  // Quan hệ
+  user    User    @relation(fields: [userId], references: [id])
+  company Company @relation(fields: [companyId], references: [id])
+
+  @@id([userId, companyId]) // PK tổng hợp
+  @@map("EmployeeCompany") // map tới bảng gốc
+}
+
+// ---------- Enums ----------
+enum PartnershipType {
+  STRATEGIC // đối tác chiến lược
+  TECHNOLOGY // công nghệ
+  CHANNEL // kênh/PP
+  SUPPLIER // nhà cung cấp
+  CUSTOMER // khách hàng tiêu biểu
+  OTHER
+}
+
+// ---------- Models ----------
+model Partner {
+  id          Int       @id @default(autoincrement())
+  name        String
+  logoUrl     String?   @db.VarChar(500) // hoặc dùng JsonB nếu bạn cần nhiều kích thước ảnh
+  website     String?   @db.VarChar(500)
+  description String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedDate DateTime?
+
+  companies CompanyPartner[] // quan hệ ngược qua bảng nối
+
+  @@index([name], map: "idx_partners_name")
+  @@map("Partners")
+}
+
+model CompanyPartner {
+  companyId   Int
+  partnerId   Int
+  partnership PartnershipType? // loại quan hệ
+  startedOn   DateTime?
+  endedOn     DateTime?
+  isActive    Boolean          @default(true)
+  isFeatured  Boolean          @default(false)
+  sortOrder   Int? // sắp xếp trên UI
+  notes       String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], map: "fk_cop_companyid_company")
+  partner Partner @relation(fields: [partnerId], references: [id], map: "fk_cop_partnerid_partner")
+
+  @@id([companyId, partnerId]) // 1 đối tác chỉ 1 dòng/1 công ty
+  @@index([partnerId], map: "idx_cop_partnerid")
+  @@index([companyId], map: "idx_cop_companyid")
+  @@map("CompanyPartners")
+}
+
+model Job {
+  id                 Int              @id @default(autoincrement())
+  nameJob            String?
+  typeJob            String?
+  schedule           Json?            @db.JsonB // day/time hoặc working hours
+  skills             Json?            @db.JsonB // JSON array kỹ năng
+  domain             String?
+  major              String?
+  // BỔ SUNG (nếu chưa có):
+  experienceYearsMin Int? // kinh nghiệm tối thiểu (năm)
+  experienceYearsMax Int? // kinh nghiệm tối đa (năm)
+  salaryFrom         Int? // lương từ (VND)
+  salaryTo           Int? // lương đến (VND)
+  currency           String? // "VND"/"USD"...
+  summaryJob         String?          @db.Text()
+  shiftHours         String? // e.g., "9am-6pm", "flexible"
+  shiftDates         Json?            @db.JsonB // ngày làm việc
+  numberOfHires      Int? // số lượng tuyển
+  startedDate        DateTime?
+  expiredDate        DateTime?
+  addedDate          DateTime         @default(now())
+  updatedDate        DateTime         @updatedAt
+  deletedDate        DateTime?
+  JobDescription     JobDescription[]
+  JobBenefit         JobBenefit[]
+
+  @@map("Jobs") // map tới bảng gốc "Jobs"
+}
+
+// Nhóm/phần phúc lợi (ví dụ "Tài chính")
+model BenefitGroup {
+  id              Int       @id @default(autoincrement())
+  code            String    @unique
+  titleBenefits   String // ví dụ: Tài chính
+  icon            String? // tuỳ chọn: tên icon (frontend tự map) (người dùng tùy chọn)
+  subtitleBenefit Json      @db.JsonB // ví dụ: Lương cơ bản: 20.000.000 – 38.000.000, Thưởng hiệu suất/KPI theo quý & năm, Phụ cấp: ăn ca, gửi xe, điện thoại
+  benefits        Benefit[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Benefit {
+  id      Int           @id @default(autoincrement())
+  groupId Int?
+  group   BenefitGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+
+  jobBenefits JobBenefit[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model JobBenefit {
+  jobId            Int
+  benefitId        Int
+  jobDescriptionId Int?
+
+  job            Job             @relation(fields: [jobId], references: [id])
+  benefit        Benefit         @relation(fields: [benefitId], references: [id])
+  jobDescription JobDescription? @relation(fields: [jobDescriptionId], references: [id])
+
+  @@id([jobId, benefitId])
+}
+
+model JobDescription {
+  id                   Int     @id @default(autoincrement())
+  jobsId               Int
+  createdBy            Int
+  describeJob          String? @db.Text
+  requirementMandatory String? @db.Text
+  primitiveSkills      String? @db.Text
+
+  createdAt DateTime @default(now())
+
+  // Quan hệ
+  job         Job           @relation(fields: [jobsId], references: [id])
+  author      User          @relation(fields: [createdBy], references: [id])
+  JobPost     JobPost[]
+  JobBenefit  JobBenefit[]
+  JDReview    JDReview[]
+  GeneratedCV GeneratedCV[]
+
+  @@index([jobsId])
+  @@index([createdBy])
+  @@map("JobDescriptions")
+}
+
+model JobPost {
+  id               Int       @id @default(autoincrement())
+  jobDescriptionId Int
+  companyId        Int
+  recruiterId      Int
+  hiringManagerId  Int
+  postedDate       DateTime  @default(now())
+  validUntil       DateTime?
+  status           String? // giữ kiểu varchar
+
+  // Quan hệ
+  jobDescription      JobDescription        @relation(fields: [jobDescriptionId], references: [id])
+  company             Company               @relation(fields: [companyId], references: [id])
+  recruiter           User                  @relation("JobPostRecruiter", fields: [recruiterId], references: [id])
+  hiringManager       User                  @relation("JobPostHiringManager", fields: [hiringManagerId], references: [id])
+  User                User?                 @relation(fields: [userId], references: [id])
+  userId              Int?
+  ResumePersonal      ResumePersonal[]
+  Interview           Interview[]
+  JobRecommendation   JobRecommendation[]
+  CandidateStage      CandidateStage[]
+  CandidateSource     CandidateSource[]
+  ApprovalStage       ApprovalStage[]
+  EEOData             EEOData[]
+  BackgroundCheck     BackgroundCheck[]
+  JobOffer            JobOffer[]
+  CandidateTestResult CandidateTestResult[]
+  EmployeeReferral    EmployeeReferral[]
+
+  @@index([companyId])
+  @@index([recruiterId])
+  @@index([hiringManagerId])
+  @@index([status])
+  @@map("JobPosts")
+}
+
+enum JDReviewType {
+  DIVERSITY
+  LEGAL
+  BRANDING
+}
+
+enum JDReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model JDReview {
+  jobDescriptionId Int
+  reviewerId       Int
+  reviewType       JDReviewType?
+  status           JDReviewStatus?
+  comments         String?         @db.Text
+  reviewedAt       DateTime?
+
+  // Quan hệ
+  jobDescription JobDescription @relation(fields: [jobDescriptionId], references: [id])
+  reviewer       User           @relation(fields: [reviewerId], references: [id])
+
+  @@id([jobDescriptionId, reviewerId]) // PK tổng hợp
+  @@index([status])
+  @@map("JDReviews")
+}
+
+model ResumePersonal {
+  id          Int       @id @default(autoincrement())
+  jobPostId   Int
+  userId      Int
+  linkCV      String? // URL/đường dẫn CV
+  note        String?   @db.Text()
+  addedDate   DateTime  @default(now())
+  deletedDate DateTime?
+
+  // Quan hệ
+  jobPost JobPost @relation(fields: [jobPostId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@index([jobPostId])
+  @@index([userId])
+  @@map("ResumePersonal")
+}
+
+model Role {
+  id   Int     @id @default(autoincrement())
+  name String? @unique @db.VarChar(50)
+
+  // Back-relations khớp tên @relation ở RoleHierarchy
+  asParent       RoleHierarchy[]  @relation("RoleHierarchy_Parent") // các cạnh mà role này là parent
+  asChild        RoleHierarchy[]  @relation("RoleHierarchy_Child") // các cạnh mà role này là child
+  UserRole       UserRole[]
+  RolePermission RolePermission[]
+
+  @@map("Roles")
+}
+
+model RoleHierarchy {
+  parentRoleId Int
+  childRoleId  Int
+
+  parentRole Role @relation("RoleHierarchy_Parent", fields: [parentRoleId], references: [id])
+  childRole  Role @relation("RoleHierarchy_Child", fields: [childRoleId], references: [id])
+
+  @@id([parentRoleId, childRoleId]) // PK tổng hợp
+  @@index([childRoleId])
+  @@index([parentRoleId]) // (không bắt buộc, nhưng có lợi cho truy vấn)
+  @@map("RoleHierarchy")
+}
+
+model UserRole {
+  userId  Int
+  roleId  Int
+  context Json? @db.JsonB // bối cảnh: companyId, department, project,...
+
+  // Quan hệ
+  user User @relation(fields: [userId], references: [id])
+  role Role @relation(fields: [roleId], references: [id])
+
+  @@id([userId, roleId]) // PK tổng hợp
+  @@map("UserRoles") // map tới bảng gốc
+}
+
+model Permission {
+  id             Int              @id @default(autoincrement())
+  name           String?          @unique @db.VarChar(100)
+  description    String?          @db.Text
+  RolePermission RolePermission[]
+
+  @@map("Permissions") // map tới bảng gốc
+}
+
+enum AccessLevel {
+  READ
+  WRITE
+  DELETE
+}
+
+model RolePermission {
+  roleId       Int
+  permissionId Int
+  objectType   String // tên bảng/đối tượng
+  objectId     Int // id cụ thể của object
+  accessLevel  AccessLevel? // mức truy cập
+
+  // Quan hệ
+  role       Role       @relation(fields: [roleId], references: [id])
+  permission Permission @relation(fields: [permissionId], references: [id])
+
+  @@id([roleId, permissionId, objectType, objectId]) // PK tổng hợp
+  @@index([permissionId])
+  @@index([objectType, objectId])
+  @@map("RolePermissions")
+}
+
+model AccessPolicy {
+  id          Int    @id @default(autoincrement())
+  subjectType String // 'user' | 'role'
+  subjectId   Int
+  objectType  String // tên bảng/đối tượng
+  objectId    Int
+  action      String // 'view','edit','delete',...
+  condition   Json?  @db.JsonB // rule condition (attribute-based)
+
+  @@index([subjectType, subjectId])
+  @@index([objectType, objectId])
+  @@index([action])
+  @@map("AccessPolicies")
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  entity    String?
+  entityId  Int?
+  userId    Int
+  action    String?
+  timestamp DateTime @default(now())
+  details   Json?    @db.JsonB // lưu dữ liệu trước/sau
+
+  // Quan hệ
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([entity, entityId])
+  @@index([userId])
+  @@index([action])
+  @@map("AuditLog")
+}
+
+/// ================== INTERVIEW MODULE (ADD-ONLY) ==================
+enum InterviewStageType {
+  SCREENING
+  TECH
+  HR
+  MANAGER
+  LOOP
+  BAR_RAISING
+}
+
+enum InterviewStatus {
+  PLANNING
+  SCHEDULED
+  COMPLETED
+  NO_SHOW
+  CANCELLED
+  RESCHEDULED
+}
+
+enum InterviewLocationType {
+  ONSITE
+  REMOTE
+}
+
+enum MeetingProvider {
+  GOOGLE_MEET
+  TEAMS
+  ZOOM
+  OTHER
+}
+
+enum PanelRole {
+  LEAD
+  SCRIBE
+  OBSERVER
+}
+
+enum FeedbackDecision {
+  STRONG_YES
+  YES
+  LEANING_NO
+  NO
+  STRONG_NO
+}
+
+enum NoteVisibility {
+  INTERNAL
+  TEAM
+}
+
+enum ReminderType {
+  BEFORE_START
+  FEEDBACK_DUE
+}
+
+model Interview {
+  id               Int                   @id @default(autoincrement())
+  applicationId    Int
+  jobPostId        Int?
+  stageType        InterviewStageType
+  roundIndex       Int                   @default(1)
+  status           InterviewStatus
+  scheduledStart   DateTime?
+  scheduledEnd     DateTime?
+  timezone         String?
+  locationType     InterviewLocationType
+  locationAddress  String?
+  meetingProvider  MeetingProvider?
+  meetingLink      String?               @db.VarChar(2048)
+  calendarEventId  String?               @db.VarChar(512)
+  kitSnapshotJson  Json?
+  consentRecording Boolean               @default(false)
+  createdById      Int
+  updatedById      Int?
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  assignments           InterviewerAssignment[]
+  feedbacks             InterviewFeedback[]
+  notes                 InterviewNote[]
+  questions             InterviewQuestionUsage[]
+  JobPost               JobPost?                 @relation(fields: [jobPostId], references: [id])
+  InterviewRecording    InterviewRecording[]
+  ProctorLog            ProctorLog[]
+  SchedulerNotification SchedulerNotification[]
+  User                  User?                    @relation(fields: [userId], references: [id])
+  userId                Int?
+
+  @@index([applicationId, roundIndex])
+  @@index([status])
+  @@index([jobPostId, stageType])
+}
+
+model InterviewerAssignment {
+  interviewId   Int
+  interviewerId Int
+  role          PanelRole
+  required      Boolean   @default(true)
+
+  interview Interview @relation(fields: [interviewId], references: [id])
+
+  @@id([interviewId, interviewerId])
+}
+
+model InterviewFeedback {
+  id             Int               @id @default(autoincrement())
+  interviewId    Int
+  interviewerId  Int
+  submittedAt    DateTime?
+  lockVisible    Boolean           @default(false)
+  overall        Int?
+  ratingsJson    Json?
+  reasons        String?           @db.Text
+  recommendation FeedbackDecision?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  interview Interview @relation(fields: [interviewId], references: [id])
+  User      User?     @relation(fields: [userId], references: [id])
+  userId    Int?
+
+  @@index([interviewId, interviewerId], map: "idx_feedback_unique")
+}
+
+model InterviewNote {
+  id          Int            @id @default(autoincrement())
+  interviewId Int
+  authorId    Int
+  content     String         @db.Text
+  atSecond    Int?
+  visibility  NoteVisibility @default(INTERNAL)
+  createdAt   DateTime       @default(now())
+
+  interview Interview @relation(fields: [interviewId], references: [id])
+}
+
+model QuestionBank {
+  id                   Int                    @id @default(autoincrement())
+  title                String
+  roleTag              String?
+  language             String?
+  isActive             Boolean                @default(true)
+  createdById          Int
+  createdAt            DateTime               @default(now())
+  questions            Question[]
+  QuestionBankQuestion QuestionBankQuestion[]
+}
+
+model Question {
+  id            Int      @id @default(autoincrement())
+  bankId        Int
+  text          String   @db.Text
+  competencyKey String?
+  difficulty    Int?
+  sampleAnswer  String?  @db.Text
+  tags          String[] @db.Text
+  language      String?
+
+  bank                   QuestionBank             @relation(fields: [bankId], references: [id])
+  InterviewQuestionUsage InterviewQuestionUsage[]
+  QuestionBankQuestion   QuestionBankQuestion[]
+}
+
+model QuestionBankQuestion {
+  id             Int          @id @default(autoincrement())
+  questionBankId Int
+  questionId     Int
+  orderIndex     Int          @default(1)
+  questionBank   QuestionBank @relation(fields: [questionBankId], references: [id])
+  question       Question     @relation(fields: [questionId], references: [id])
+
+  @@unique([questionBankId, questionId])
+}
+
+model RubricTemplate {
+  id       Int                       @id @default(autoincrement())
+  title    String
+  scaleMax Int                       @default(4)
+  language String?
+  criteria RubricCriterionTemplate[]
+}
+
+model RubricCriterionTemplate {
+  id          Int     @id @default(autoincrement())
+  rubricId    Int
+  key         String
+  label       String
+  description String? @db.Text
+  examples    String? @db.Text
+
+  rubric RubricTemplate @relation(fields: [rubricId], references: [id])
+}
+
+model InterviewTemplate {
+  id           Int             @id @default(autoincrement())
+  name         String
+  jobPostId    Int?
+  roleTag      String?
+  timeSLAHours Int?
+  stages       StageTemplate[]
+}
+
+model StageTemplate {
+  id                  Int                @id @default(autoincrement())
+  interviewTemplateId Int
+  stageType           InterviewStageType
+  name                String
+  durationMin         Int                @default(60)
+  rubricId            Int?
+  questionBankId      Int?
+  interviewerCount    Int?
+  anonymize           Boolean            @default(true)
+
+  template InterviewTemplate @relation(fields: [interviewTemplateId], references: [id])
+}
+
+model InterviewQuestionUsage {
+  id          Int @id @default(autoincrement())
+  interviewId Int
+  questionId  Int
+  orderIndex  Int @default(0)
+
+  interview Interview @relation(fields: [interviewId], references: [id])
+  question  Question  @relation(fields: [questionId], references: [id])
+}
+
+model CandidatePortalToken {
+  token         String   @id
+  applicationId Int
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+}
+
+model InterviewRecording {
+  id                 Int             @id @default(autoincrement())
+  interviewId        Int
+  provider           MeetingProvider
+  fileUrl            String          @db.VarChar(2048)
+  transcriptUrl      String?         @db.VarChar(2048)
+  speakerDiarization Boolean         @default(false)
+  createdAt          DateTime        @default(now())
+
+  interview Interview @relation(fields: [interviewId], references: [id])
+}
+
+model InterviewReminder {
+  id          Int          @id @default(autoincrement())
+  interviewId Int
+  type        ReminderType
+  scheduledAt DateTime
+  sentAt      DateTime?
+}
+
+model AICount {
+  userId    Int
+  usageType String // ví dụ: 'mockInterview','cvBuilder'
+  usageDate DateTime
+  details   Json?    @db.JsonB // input jobId, role, templateId, feedback summary,...
+
+  // Quan hệ
+  user User @relation(fields: [userId], references: [id])
+
+  @@id([userId, usageType, usageDate]) // PK tổng hợp
+  @@index([userId, usageDate])
+  @@map("AICounts")
+}
+
+model CVTemplate {
+  id           Int       @id @default(autoincrement())
+  name         String?
+  templateFile String?   @db.Text // hoặc chuyển sang Json? @db.JsonB nếu lưu layout dạng JSON
+  createdBy    Int
+  createdAt    DateTime  @default(now())
+  deletedAt    DateTime?
+
+  // Quan hệ
+  author      User          @relation(fields: [createdBy], references: [id])
+  GeneratedCV GeneratedCV[]
+
+  @@index([createdBy])
+  @@map("CVTemplates")
+}
+
+model GeneratedCV {
+  id               Int      @id @default(autoincrement())
+  templateId       Int
+  generatedBy      Int
+  jobDescriptionId Int
+  content          Json?    @db.JsonB
+  createdAt        DateTime @default(now())
+
+  // Quan hệ
+  template       CVTemplate     @relation(fields: [templateId], references: [id])
+  author         User           @relation(fields: [generatedBy], references: [id])
+  jobDescription JobDescription @relation(fields: [jobDescriptionId], references: [id])
+
+  @@index([templateId])
+  @@index([generatedBy])
+  @@index([jobDescriptionId])
+  @@index([createdAt])
+  @@map("GeneratedCVs")
+}
+
+model ResumeParsing {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  parsedData Json?    @db.JsonB // kỹ năng, experience, education
+  parsedAt   DateTime @default(now())
+
+  // Quan hệ
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("ResumeParsing")
+}
+
+model JobRecommendation {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  jobPostId   Int? // có thể null nếu là gợi ý không gắn job post
+  score       Decimal? @db.Decimal(10, 4)
+  explanation String?  @db.Text
+  createdAt   DateTime @default(now())
+
+  // Quan hệ
+  user                    User                      @relation(fields: [userId], references: [id])
+  jobPost                 JobPost?                  @relation(fields: [jobPostId], references: [id])
+  GeneratedRecommendation GeneratedRecommendation[]
+  RecommendationFeedback  RecommendationFeedback[]
+
+  @@index([userId])
+  @@index([jobPostId])
+  @@index([createdAt])
+  @@map("JobRecommendations")
+}
+
+model GeneratedRecommendation {
+  id               Int      @id @default(autoincrement())
+  recommendationId Int
+  content          String?  @db.Text // JD/gợi ý do AI tạo
+  createdBy        Int
+  createdAt        DateTime @default(now())
+
+  // Quan hệ
+  recommendation JobRecommendation @relation(fields: [recommendationId], references: [id])
+  creator        User              @relation(fields: [createdBy], references: [id])
+
+  @@index([recommendationId])
+  @@index([createdBy])
+  @@map("GeneratedRecommendations")
+}
+
+enum UserRecommendationFeedback {
+  LIKE
+  DISLIKE
+  IGNORED
+  APPLIED
+}
+
+model RecommendationFeedback {
+  recommendationId Int
+  userFeedback     UserRecommendationFeedback
+  feedbackAt       DateTime                   @default(now())
+
+  // Quan hệ
+  recommendation JobRecommendation @relation(fields: [recommendationId], references: [id])
+
+  @@id([recommendationId, userFeedback, feedbackAt]) // PK tổng hợp
+  @@index([recommendationId, userFeedback]) // theo indexes của bảng gốc
+  @@map("RecommendationFeedback")
+}
+
+model CandidateStage {
+  userId    Int
+  jobPostId Int
+  stage     String // tên stage (e.g., applied, screen, interview,...)
+  enteredAt DateTime  @default(now())
+  exitedAt  DateTime?
+  updatedAt DateTime  @updatedAt
+  sequence  Int // thứ tự chronologic khi stage lặp lại
+
+  // Quan hệ
+  user    User    @relation(fields: [userId], references: [id])
+  jobPost JobPost @relation(fields: [jobPostId], references: [id])
+
+  @@id([userId, jobPostId, stage, sequence]) // PK tổng hợp
+  @@index([userId, jobPostId])
+  @@index([stage])
+  @@index([enteredAt])
+  @@map("CandidateStage")
+}
+
+model CandidateSource {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  jobPostId  Int
+  sourceType String? // e.g. 'referral','jobBoard','agency'
+  addedAt    DateTime @default(now())
+
+  // Quan hệ
+  user    User    @relation(fields: [userId], references: [id])
+  jobPost JobPost @relation(fields: [jobPostId], references: [id])
+
+  @@index([userId])
+  @@index([jobPostId])
+  @@index([sourceType])
+  @@index([addedAt])
+  @@map("CandidateSources")
+}
+
+enum ApprovalType {
+  OFFER
+  SALARY
+  BACKGROUND_CHECK
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model ApprovalStage {
+  id           Int             @id @default(autoincrement())
+  candidateId  Int
+  jobPostId    Int
+  approvalType ApprovalType?
+  approvedBy   Int
+  status       ApprovalStatus?
+  decidedAt    DateTime?
+
+  // Quan hệ
+  candidate User    @relation("ApprovalStageCandidate", fields: [candidateId], references: [id])
+  jobPost   JobPost @relation(fields: [jobPostId], references: [id])
+  approver  User    @relation("ApprovalStageApprover", fields: [approvedBy], references: [id])
+
+  @@index([candidateId])
+  @@index([jobPostId])
+  @@index([approvedBy])
+  @@index([status])
+  @@map("ApprovalStages")
+}
+
+model EEOData {
+  userId           Int
+  jobPostId        Int
+  gender           String?
+  raceEthnicity    String?
+  veteranStatus    String?
+  disabilityStatus String?
+  collectedAt      DateTime @default(now())
+
+  // Quan hệ
+  user    User    @relation(fields: [userId], references: [id])
+  jobPost JobPost @relation(fields: [jobPostId], references: [id])
+
+  @@id([userId, jobPostId, collectedAt]) // PK tổng hợp
+  @@index([userId])
+  @@index([jobPostId])
+  @@map("EEOData")
+}
+
+enum BackgroundCheckStatus {
+  PENDING
+  CLEAR
+  FLAGGED
+}
+
+model BackgroundCheck {
+  id          Int                    @id @default(autoincrement())
+  userId      Int
+  jobPostId   Int
+  status      BackgroundCheckStatus?
+  reportLink  String?
+  completedAt DateTime?
+
+  // Quan hệ
+  user    User    @relation(fields: [userId], references: [id])
+  jobPost JobPost @relation(fields: [jobPostId], references: [id])
+
+  @@index([userId])
+  @@index([jobPostId])
+  @@index([status])
+  @@map("BackgroundChecks")
+}
+
+enum JobOfferStatus {
+  OFFERED
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+model JobOffer {
+  id         Int             @id @default(autoincrement())
+  userId     Int
+  jobPostId  Int
+  offeredAt  DateTime        @default(now())
+  status     JobOfferStatus?
+  acceptedAt DateTime?
+
+  // Quan hệ
+  user    User    @relation(fields: [userId], references: [id])
+  jobPost JobPost @relation(fields: [jobPostId], references: [id])
+
+  @@index([userId])
+  @@index([jobPostId])
+  @@index([status])
+  @@map("JobOffers")
+}
+
+model AssessmentTest {
+  id          Int      @id @default(autoincrement())
+  name        String?
+  description String?  @db.Text
+  createdBy   Int
+  createdAt   DateTime @default(now())
+
+  // Quan hệ
+  creator             User                  @relation(fields: [createdBy], references: [id])
+  CandidateTestResult CandidateTestResult[]
+
+  @@index([createdBy])
+  @@index([createdAt])
+  @@map("AssessmentTests")
+}
+
+model CandidateTestResult {
+  testId      Int
+  candidateId Int
+  jobPostId   Int
+  score       Decimal?  @db.Decimal(10, 2) // numeric
+  resultData  Json?     @db.JsonB
+  completedAt DateTime?
+
+  // Quan hệ
+  test      AssessmentTest @relation(fields: [testId], references: [id])
+  candidate User           @relation(fields: [candidateId], references: [id])
+  jobPost   JobPost        @relation(fields: [jobPostId], references: [id])
+
+  @@id([testId, candidateId, jobPostId]) // PK tổng hợp
+  @@index([completedAt])
+  @@map("CandidateTestResults")
+}
+
+model ProctorLog {
+  scheduleId Int
+  eventType  String // ví dụ: 'tab-switch','second-person','low-id-score'
+  eventTime  DateTime @default(now())
+  details    Json?    @db.JsonB
+
+  // Quan hệ
+  schedule Interview @relation(fields: [scheduleId], references: [id])
+
+  @@id([scheduleId, eventTime, eventType]) // PK tổng hợp
+  @@index([scheduleId, eventTime]) // theo indexes của bảng gốc
+  @@map("ProctorLogs")
+}
+
+model SchedulerNotification {
+  scheduleId Int
+  sendAt     DateTime
+  channel    String? // e.g. 'email','sms','push'
+  status     String? // 'pending','sent','failed'
+  details    Json?    @db.JsonB // payload hoặc failure info
+  createdAt  DateTime @default(now())
+
+  // Quan hệ
+  schedule Interview @relation(fields: [scheduleId], references: [id])
+
+  @@id([scheduleId, sendAt]) // PK tổng hợp
+  @@index([scheduleId, sendAt]) // giữ index như bảng gốc
+  @@map("SchedulerNotifications")
+}
+
+enum ReferralStatus {
+  PENDING
+  HIRED
+  REJECTED
+}
+
+model EmployeeReferral {
+  id           Int             @id @default(autoincrement())
+  referrerId   Int
+  candidateId  Int
+  jobPostId    Int
+  referralLink String?
+  createdAt    DateTime        @default(now())
+  status       ReferralStatus?
+  rewardPaid   Boolean         @default(false)
+
+  // Quan hệ
+  referrer  User    @relation("ReferralReferrer", fields: [referrerId], references: [id])
+  candidate User    @relation("ReferralCandidate", fields: [candidateId], references: [id])
+  jobPost   JobPost @relation(fields: [jobPostId], references: [id])
+
+  @@index([referrerId])
+  @@index([candidateId])
+  @@index([jobPostId])
+  @@index([status])
+  @@map("EmployeeReferrals")
+}
+
+model LearningResource {
+  id        Int      @id @default(autoincrement())
+  title     String?
+  url       String?
+  type      String? // video, article, course, etc.
+  createdBy Int
+  createdAt DateTime @default(now())
+
+  // Quan hệ
+  creator User @relation(fields: [createdBy], references: [id])
+
+  @@index([createdBy])
+  @@index([type])
+  @@index([createdAt])
+  @@map("LearningResources")
+}

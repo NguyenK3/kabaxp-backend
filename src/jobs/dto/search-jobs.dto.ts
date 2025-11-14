@@ -1,4 +1,4 @@
-import { z } from 'zod/index';
-import { SearchJobsSchema } from '../schemas/job.schema';
+import { z } from 'zod';
+import { SearchJobsSchema } from '../../shared/zod';
 
 export type SearchJobsDto = z.infer<typeof SearchJobsSchema>;

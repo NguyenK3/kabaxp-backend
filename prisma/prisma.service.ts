@@ -1,3 +1,4 @@
+// prisma.service.ts
 import {
   INestApplication,
   Injectable,
@@ -14,12 +15,18 @@ export class PrismaService
   async onModuleInit(): Promise<void> {
     await this.$connect();
   }
+
   async onModuleDestroy(): Promise<void> {
     await this.$disconnect();
   }
-  async enableShutdownHooks(app: INestApplication): Promise<void> {
-    process.on('beforeExit', async () => {
-      await app.close();
+
+  // ⬇️ Không còn async, không trả Promise
+  enableShutdownHooks(app: INestApplication): void {
+    // ⬇️ Listener trả void; dùng void để không "return Promise"
+    process.on('beforeExit', () => {
+      void app.close();
+      // hoặc:
+      // app.close().catch(err => /* log err */);
     });
   }
 }

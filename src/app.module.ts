@@ -1,0 +1,55 @@
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { JobsModule } from './jobs/jobs.module';
+import { PrismaService } from '../prisma/prisma.service';
+import { SuggestModule } from './suggest/suggest.module';
+import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth.module';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { APP_GUARD } from '@nestjs/core';
+import { MailModule } from './mail/mail.module';
+import { HttpModule } from '@nestjs/axios';
+import { ConfigModule } from './config/env';
+import { ApplicationsModule } from './applications/applications.module';
+import { FilesModule } from './files/files.module';
+import { RolesModule } from './roles/roles.module';
+import { CompanyModule } from './company/company.module';
+import { SubscriptionsModule } from './subscriptions/subscriptions.module';
+import { PlanModule } from './plan/plan.module';
+import { InterviewModule } from './interview/interview.module';
+import { QuestionsModule } from './questions/questions.module';
+import { QuestionBanksModule } from './question-banks/question-banks.module';
+import { RubricsModule } from './rubrics/rubrics.module';
+
+@Module({
+  imports: [
+    ConfigModule,
+    JobsModule,
+    SuggestModule,
+    UsersModule,
+    AuthModule,
+    MailModule,
+    HttpModule,
+    ThrottlerModule.forRoot([
+      { ttl: 60, limit: 30 }, // global: 100 req/minute per IP
+    ]),
+    ApplicationsModule,
+    FilesModule,
+    RolesModule,
+    CompanyModule,
+    SubscriptionsModule,
+    PlanModule,
+    InterviewModule,
+    QuestionsModule,
+    QuestionBanksModule,
+    RubricsModule,
+  ],
+  controllers: [AppController],
+  providers: [
+    AppService,
+    PrismaService,
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+  ],
+})
+export class AppModule {}
