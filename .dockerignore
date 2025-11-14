@@ -1,0 +1,7 @@
+next.config.ts
+.git
+.gitignore
+node_modules
+.devcontainer/Dockerfile
+.env
+.idea

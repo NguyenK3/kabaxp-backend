@@ -1,0 +1,14 @@
+# Ignore artifacts
+.next/
+.turbo/
+_next/
+build
+coverage
+.prettierignore
+.stylelintignore
+.eslintignore
+node_modules
+public
+
+# Ignore generated files
+*.generated.*
