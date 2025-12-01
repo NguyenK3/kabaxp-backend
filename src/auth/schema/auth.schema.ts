@@ -1,7 +1,9 @@
 import { z } from 'zod';
 import {
   EmailDto,
+  FullUserSchema,
   LoginDto,
+  MeSchema,
   OAuthCallbackDto,
   OTPRequestDto,
   OTPVerifyDto,
@@ -10,6 +12,7 @@ import {
   ResetPasswordDto,
   TokenDto,
   TwoFAVerifyDto,
+  UpdateMeDto,
 } from '../../shared/zod';
 
 export type RegisterInput = z.infer<typeof RegisterDto>;
@@ -22,3 +25,6 @@ export type TwoFAVerifyInput = z.infer<typeof TwoFAVerifyDto>;
 export type OTPRequestInput = z.infer<typeof OTPRequestDto>;
 export type OTPVerifyInput = z.infer<typeof OTPVerifyDto>;
 export type OAuthCallbackInput = z.infer<typeof OAuthCallbackDto>;
+export type UpdateMeInput = z.infer<typeof UpdateMeDto>;
+export type FullUser = z.infer<typeof FullUserSchema>;
+export type MeOutput = z.infer<typeof MeSchema>;

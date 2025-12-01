@@ -21,6 +21,10 @@ import { InterviewModule } from './interview/interview.module';
 import { QuestionsModule } from './questions/questions.module';
 import { QuestionBanksModule } from './question-banks/question-banks.module';
 import { RubricsModule } from './rubrics/rubrics.module';
+import { RecommendationAiModule } from './recommendation-ai/recommendation-ai.module';
+import { HomeModule } from './home/home.module';
+import { AppCacheModule } from './cache/cache.module';
+import { AiCvModule } from './ai-cv/ai-cv.module';
 
 @Module({
   imports: [
@@ -44,6 +48,10 @@ import { RubricsModule } from './rubrics/rubrics.module';
     QuestionsModule,
     QuestionBanksModule,
     RubricsModule,
+    RecommendationAiModule,
+    HomeModule,
+    AppCacheModule,
+    AiCvModule,
   ],
   controllers: [AppController],
   providers: [

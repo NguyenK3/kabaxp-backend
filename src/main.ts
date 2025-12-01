@@ -23,6 +23,10 @@ async function bootstrap() {
     exposedHeaders: ['Content-Disposition', 'Content-Length', 'Accept-Ranges'],
     optionsSuccessStatus: 204, // preflight OK
   });
+  app.use(
+    '/subscriptions/webhook/stripe',
+    express.raw({ type: 'application/json', limit: '2mb' }),
+  );
 
   app.use((req: Request, res: Response, next: NextFunction) => {
     const origin = req.headers.origin;
@@ -91,12 +95,7 @@ async function bootstrap() {
     jsonDocumentUrl: 'swagger/json',
   });
 
-  app.use(
-    '/subscriptions/webhook/stripe',
-    express.raw({ type: 'application/json' }),
-  );
-
-  app.use(express.json());
+  app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: true }));
   await app.listen(process.env.PORT ?? 8080);
 }

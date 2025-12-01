@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Inject,
   Injectable,
+  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { HashService } from '../common/crypto/hash.service.js';
@@ -11,6 +12,9 @@ import * as OTPAuth from 'otpauth';
 import * as QRCode from 'qrcode';
 import { OAuthService } from './oauth.service.js';
 import { PrismaService } from '../../prisma/prisma.service';
+import { RolesService } from '../roles/roles.service';
+import { UpdateMeInput } from './schema/auth.schema';
+import { FullUserSchema } from '../shared/zod';
 
 type Nullable<T> = T | null | undefined;
 
@@ -50,6 +54,7 @@ export class AuthService {
     private readonly hash: HashService,
     private readonly tokens: TokenService,
     private readonly oauth: OAuthService,
+    private readonly roles: RolesService,
     @Inject('ENV') private readonly env: env.Env,
   ) {}
 
@@ -141,26 +146,47 @@ export class AuthService {
 
     const passwordHash = await this.hash.hashPassword(input.password);
 
-    const user = await this.prisma.user.create({
-      data: {
-        email: input.email,
-        firstName: input.firstName,
-        lastName: input.lastName,
-        displayName: input.displayName,
-        phoneNumber: input.phoneNumber ?? null,
-        credentials: { create: { passwordHash } },
-      },
-      select: {
-        id: true,
-        email: true,
-        firstName: true,
-        lastName: true,
-        displayName: true,
-        emailVerifiedAt: true,
-        lastLoginAt: true,
-      },
+    // ✅ Transaction để bảo đảm atomic
+    const user = await this.prisma.$transaction(async (tx) => {
+      const createdUser = await tx.user.create({
+        data: {
+          email: input.email,
+          firstName: input.firstName,
+          lastName: input.lastName,
+          displayName: input.displayName,
+          phoneNumber: input.phoneNumber ?? null,
+          credentials: { create: { passwordHash } },
+        },
+        select: {
+          id: true,
+          email: true,
+          firstName: true,
+          lastName: true,
+          displayName: true,
+          emailVerifiedAt: true,
+          lastLoginAt: true,
+        },
+      });
+
+      // ✅ Nếu role 'user' chưa có thì tự tạo
+      const userRole = await tx.role.upsert({
+        where: { name: 'user' },
+        update: {}, // đã có thì thôi
+        create: { name: 'user' },
+      });
+
+      // ✅ Gán role idempotent (tránh lỗi nếu composite unique)
+      await tx.userRole
+        .create({
+          data: { userId: createdUser.id, roleId: userRole.id },
+        })
+        .catch(() => {
+          // ignore nếu đã tồn tại (phòng trường hợp retry)
+        });
+
+      return createdUser;
     });
-    // gửi email verify ở controller: service chỉ trả link
+
     return this.projectUser(user);
   }
 
@@ -617,6 +643,14 @@ export class AuthService {
           credentials: { create: {} }, // để có slot 2FA/đổi mật khẩu sau này
         },
       });
+      const userRole = await this.prisma.role.findUnique({
+        where: { name: 'user' },
+      });
+      if (userRole) {
+        await this.prisma.userRole.create({
+          data: { userId: user.id, roleId: userRole.id },
+        });
+      }
     } else {
       // upsert liên kết OAuth
       await this.prisma.oAuthAccount.upsert({
@@ -653,5 +687,106 @@ export class AuthService {
     });
 
     return { accessToken, refreshToken };
+  }
+
+  async updateMe(userId: number, input: UpdateMeInput) {
+    const current = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        displayName: true,
+        phoneNumber: true,
+        imagePersonal: true,
+        descriptionPersonal: true,
+        summaryPersonal: true,
+        emailVerifiedAt: true,
+        lastLoginAt: true,
+      },
+    });
+
+    if (!current) throw new NotFoundException('User not found');
+
+    // merge đảm bảo "đủ field DB"
+    const merged = { ...current, ...input };
+
+    // validate full object sau merge
+    FullUserSchema.parse(merged);
+
+    const data: Partial<UpdateMeInput> = {
+      ...(input.firstName !== undefined && { firstName: input.firstName }),
+      ...(input.lastName !== undefined && { lastName: input.lastName }),
+      ...(input.displayName !== undefined && {
+        displayName: input.displayName,
+      }),
+      ...(input.phoneNumber !== undefined && {
+        phoneNumber: input.phoneNumber,
+      }),
+
+      ...(input.imagePersonal !== undefined && {
+        imagePersonal: input.imagePersonal,
+      }),
+      ...(input.descriptionPersonal !== undefined && {
+        descriptionPersonal: input.descriptionPersonal,
+      }),
+      ...(input.summaryPersonal !== undefined && {
+        summaryPersonal: input.summaryPersonal,
+      }),
+    };
+
+    const updated = await this.prisma.user.update({
+      where: { id: userId },
+      data,
+      select: {
+        id: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        displayName: true,
+        phoneNumber: true,
+        imagePersonal: true,
+        descriptionPersonal: true,
+        summaryPersonal: true,
+        emailVerifiedAt: true,
+        lastLoginAt: true,
+      },
+    });
+
+    // optional: check lại lần cuối
+    return FullUserSchema.parse(updated);
+  }
+
+  // auth.service.ts
+  async getMe(userId: number) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        email: true,
+
+        firstName: true,
+        lastName: true,
+        displayName: true,
+        phoneNumber: true,
+
+        imagePersonal: true,
+        descriptionPersonal: true,
+        summaryPersonal: true,
+
+        emailVerifiedAt: true,
+        lastLoginAt: true,
+      },
+    });
+
+    if (!user) throw new NotFoundException('User not found');
+
+    const { effective } = await this.roles.listUserRoles(userId);
+    const roles = effective.map((r) => r.name); // ['user', 'company', 'admin', ...]
+    return {
+      ...user,
+      roles,
+    };
   }
 }

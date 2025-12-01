@@ -1,123 +1,26 @@
 import {
   BadRequestException,
+  Inject,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma, ReviewStatus, PartnershipType } from '@prisma/client';
+import { PartnershipType, Prisma, ReviewStatus } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { ChatMessage, OpenRouterClient } from '../common-ai/openrouter.client';
+import { aiCompanyDashboardOutputSchema } from '../shared/zod';
+import { AiCompanyDashboardOutput } from './schema/company.schema';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import type { Cache } from 'cache-manager';
 
 type IncludeFlags = Array<'reviews' | 'employees' | 'partners' | 'jobPosts'>;
 @Injectable()
 export class CompanyService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly openRouterClient: OpenRouterClient,
+    @Inject(CACHE_MANAGER) private readonly cache: Cache,
+  ) {}
 
-  // async list(q: TCompaniesQuery) {
-  //   // Xây mảng điều kiện thay vì nhét {} trống vào AND
-  //   const and: Prisma.CompanyWhereInput[] = [];
-  //
-  //   if (q.q) {
-  //     and.push({
-  //       OR: [
-  //         { name: { contains: q.q, mode: 'insensitive' } },
-  //         { descriptionCompany: { contains: q.q, mode: 'insensitive' } },
-  //         { overviewCompany: { contains: q.q, mode: 'insensitive' } },
-  //         { emailCompany: { contains: q.q, mode: 'insensitive' } },
-  //         { industryCompany: { contains: q.q, mode: 'insensitive' } },
-  //         { summaryCompany: { contains: q.q, mode: 'insensitive' } },
-  //       ],
-  //     });
-  //   }
-  //
-  //   if (!q.includeDeleted) {
-  //     and.push({ deletedDate: null });
-  //   }
-  //
-  //   // where có thể để undefined nếu không có filter
-  //   const where: Prisma.CompanyWhereInput | undefined =
-  //     and.length > 0 ? { AND: and } : undefined;
-  //
-  //   // Map sortBy=createdAt -> addedDate trong DB
-  //   const orderBy: Prisma.CompanyOrderByWithRelationInput =
-  //     q.sortBy === 'name'
-  //       ? { name: q.sortOrder }
-  //       : q.sortBy === 'foundedYear'
-  //         ? { foundedYear: q.sortOrder }
-  //         : ({
-  //             addedDate: q.sortOrder,
-  //           } as Prisma.CompanyOrderByWithRelationInput);
-  //
-  //   const [items, total] = await this.prisma.$transaction([
-  //     this.prisma.company.findMany({
-  //       where,
-  //       orderBy,
-  //       skip: (q.page - 1) * q.pageSize,
-  //       take: q.pageSize,
-  //       select: {
-  //         id: true,
-  //         name: true,
-  //         emailCompany: true,
-  //         typeCompany: true,
-  //         industryCompany: true,
-  //         sizeCompany: true,
-  //         foundedYear: true,
-  //         link: true,
-  //         addedDate: true,
-  //         updatedDate: true,
-  //         deletedDate: true,
-  //       },
-  //     }),
-  //     this.prisma.company.count({ where }),
-  //   ]);
-  //
-  //   return {
-  //     page: q.page,
-  //     pageSize: q.pageSize,
-  //     total,
-  //     items,
-  //   };
-  // }
-  //
-  // async getById(id: number) {
-  //   const company = await this.prisma.company.findUnique({ where: { id } });
-  //   if (!company) throw new NotFoundException('Company not found');
-  //   return company;
-  // }
-  //
-  // async create(data: TCompanyCreate) {
-  //   return this.prisma.company.create({ data });
-  // }
-  //
-  // async update(id: number, data: TCompanyUpdate) {
-  //   return this.prisma.company.update({ where: { id }, data });
-  // }
-  //
-  // // Soft delete dùng deletedDate (không có isActive/deletedAt trong schema)
-  // async softDelete(id: number) {
-  //   return this.prisma.company.update({
-  //     where: { id },
-  //     data: { deletedDate: new Date() },
-  //   });
-  // }
-  //
-  // async restore(id: number) {
-  //   return this.prisma.company.update({
-  //     where: { id },
-  //     data: { deletedDate: null },
-  //   });
-  // }
-  //
-  // async suggest(q: { q: string; limit: number }) {
-  //   const items = await this.prisma.company.findMany({
-  //     where: {
-  //       deletedDate: null,
-  //       name: { contains: q.q, mode: 'insensitive' },
-  //     },
-  //     orderBy: { name: 'asc' },
-  //     take: q.limit,
-  //     select: { id: true, name: true },
-  //   });
-  //   return { companies: items };
-  // }
   private buildInclude(
     include?: IncludeFlags,
   ): Prisma.CompanyInclude | undefined {
@@ -466,4 +369,984 @@ export class CompanyService {
     });
     if (!ok) throw new NotFoundException('Company không tồn tại');
   }
+
+  async buildCompanyDashboardSnapshot(
+    companyId: number,
+  ): Promise<CompanyDashboardSnapshot> {
+    const company = await this.prisma.company.findUnique({
+      where: { id: companyId },
+      select: {
+        id: true,
+        name: true,
+        logoCompany: true,
+        bannerCompany: true,
+        emailCompany: true,
+        industryCompany: true,
+        typeCompany: true,
+        sizeCompany: true,
+        foundedYear: true,
+        location: true,
+        summaryCompany: true,
+        descriptionCompany: true,
+        addedDate: true,
+      },
+    });
+
+    if (!company) {
+      throw new NotFoundException('Company not found');
+    }
+
+    const jobPosts = await this.prisma.jobPost.findMany({
+      where: { companyId },
+      select: {
+        id: true,
+        status: true,
+        postedDate: true,
+        validUntil: true,
+        jobDescription: {
+          select: {
+            job: {
+              select: {
+                salaryFrom: true,
+                salaryTo: true,
+                currency: true,
+                // các trường khác có thể đã select: không sao
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const reviews = await this.prisma.companyReview.findMany({
+      where: { companyId },
+      select: {
+        id: true,
+        rating: true,
+        status: true,
+        title: true,
+        content: true,
+        createdAt: true,
+      },
+    });
+
+    const employees = await this.prisma.employeeCompany.findMany({
+      where: { companyId },
+      select: {
+        userId: true,
+        roleInCompany: true,
+      },
+    });
+
+    const partners = await this.prisma.companyPartner.findMany({
+      where: { companyId },
+      select: {
+        partnerId: true,
+        partnership: true,
+        isActive: true,
+      },
+    });
+
+    return {
+      company: company as CompanySnapshotCompany,
+      jobPosts: jobPosts as JobPostSnapshot[],
+      reviews: reviews as ReviewSnapshot[],
+      employees,
+      partners,
+    };
+  }
+
+  // Tổng view/save/apply cho toàn bộ job của 1 company
+  // Tổng view / save / apply + số lượng ứng viên unique cho toàn bộ job của 1 company
+  private async computeCompanyEngagementStats(companyId: number): Promise<{
+    totalViews: number;
+    totalSaves: number;
+    totalApplies: number; // tổng lượt apply (số record ResumePersonal)
+    totalApplicants: number; // số người đã từng apply (userId distinct)
+  }> {
+    // 1) Lấy tất cả jobPost thuộc company
+    const jobPosts = await this.prisma.jobPost.findMany({
+      where: { companyId },
+      select: { id: true },
+    });
+
+    if (jobPosts.length === 0) {
+      return {
+        totalViews: 0,
+        totalSaves: 0,
+        totalApplies: 0,
+        totalApplicants: 0,
+      };
+    }
+
+    const jobPostIds = jobPosts.map((jp) => jp.id);
+
+    // 2) Đếm view / save / applies + lấy danh sách ứng viên
+    const [totalViews, totalSaves, applications] = await Promise.all([
+      // model JobPostView { jobPostId Int ... }
+      this.prisma.jobPostView.count({
+        where: { jobPostId: { in: jobPostIds } },
+      }),
+
+      // model JobPostSave { jobPostId Int ... }
+      this.prisma.jobPostSave.count({
+        where: { jobPostId: { in: jobPostIds } },
+      }),
+
+      // model ResumePersonal { jobPostId Int, userId Int, ... }
+      // → mỗi record = 1 lượt ứng tuyển vào 1 jobPost
+      this.prisma.resumePersonal.findMany({
+        where: { jobPostId: { in: jobPostIds } },
+        select: { userId: true },
+      }),
+    ]);
+
+    const totalApplies = applications.length;
+    const totalApplicants = new Set(applications.map((a) => a.userId)).size;
+
+    return {
+      totalViews,
+      totalSaves,
+      totalApplies,
+      totalApplicants,
+    };
+  }
+
+  // Thêm trong class CompanyService (trước getAiDashboardForCompany):
+
+  private computeCompanyDashboardStats(
+    snapshot: CompanyDashboardSnapshot,
+    engagementExtra?: {
+      totalViews?: number;
+      totalSaves?: number;
+      totalApplies?: number;
+      totalApplicants?: number;
+    },
+  ): {
+    jobPosts: {
+      total: number;
+      open: number;
+      closed: number;
+      avgSalaryFrom: number | null;
+      avgSalaryTo: number | null;
+      currencyHint: string | null;
+    };
+    reviews: {
+      avgRating: number | null;
+      count: number;
+    };
+    engagement: {
+      totalViews: number | null;
+      totalSaves: number | null;
+      totalApplies: number | null;
+      totalApplicants: number | null;
+    };
+    scores: {
+      hiringHealthScore: number | null;
+      employerBrandScore: number | null;
+    };
+  } {
+    const jobPosts = snapshot.jobPosts ?? [];
+    const now = new Date();
+
+    const isOpen = (p: JobPostSnapshot): boolean => {
+      const status = (p.status ?? '').toString().toUpperCase();
+      const validUntil = p.validUntil != null ? new Date(p.validUntil) : null;
+
+      const dateOk = !validUntil || validUntil >= now;
+
+      if (
+        status.includes('CLOSED') ||
+        status.includes('FILLED') ||
+        status.includes('ARCHIVED')
+      ) {
+        return false;
+      }
+
+      if (
+        status.includes('OPEN') ||
+        status.includes('ACTIVE') ||
+        status.includes('PUBLISH')
+      ) {
+        return dateOk;
+      }
+
+      return dateOk;
+    };
+
+    const total = jobPosts.length;
+    const open = jobPosts.filter(isOpen).length;
+    const closed = total - open;
+
+    const salariesFrom: number[] = [];
+    const salariesTo: number[] = [];
+    const currencyCounts: Record<string, number> = {};
+
+    for (const p of jobPosts) {
+      const job = p.jobDescription?.job;
+      if (!job) continue;
+
+      if (typeof job.salaryFrom === 'number') {
+        salariesFrom.push(job.salaryFrom);
+      }
+      if (typeof job.salaryTo === 'number') {
+        salariesTo.push(job.salaryTo);
+      }
+
+      if (job.currency) {
+        const cur = String(job.currency).toUpperCase();
+        currencyCounts[cur] = (currencyCounts[cur] ?? 0) + 1;
+      }
+    }
+
+    const avg = (arr: number[]): number | null =>
+      arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+
+    let currencyHint: string | null = null;
+    let maxCount = 0;
+    for (const [cur, cnt] of Object.entries(currencyCounts)) {
+      if (cnt > maxCount) {
+        maxCount = cnt;
+        currencyHint = cur;
+      }
+    }
+
+    // ---- reviews ----
+    const reviews = snapshot.reviews ?? [];
+    const ratingValues: number[] = [];
+
+    for (const r of reviews) {
+      if (r.rating == null) continue;
+      if (r.status && r.status !== ReviewStatus.APPROVED) continue;
+      ratingValues.push(r.rating);
+    }
+
+    const avgRating = avg(ratingValues);
+    const count = ratingValues.length;
+
+    // ---- engagement (hiện tại chỉ có totalApplies từ extra, views/saves để null) ----
+    const engagement = {
+      totalViews: engagementExtra?.totalViews ?? null,
+      totalSaves: engagementExtra?.totalSaves ?? null,
+      totalApplies: engagementExtra?.totalApplies ?? null,
+      totalApplicants: engagementExtra?.totalApplicants ?? null,
+    };
+
+    // ---- scores (tính rất đơn giản từ rating + tỉ lệ job open/closed) ----
+    let hiringHealthScore: number | null = null;
+    let employerBrandScore: number | null = null;
+
+    if (total > 0) {
+      const fillRate = closed / total; // 0–1
+      const openRatio = open / total; // 0–1
+
+      // ví dụ: 60% trọng số từ fillRate, 40% từ số job còn mở (ít quá hoặc nhiều quá đều không tốt)
+      const health = 60 * fillRate + 40 * (1 - Math.abs(openRatio - 0.5) * 2); // openRatio ~0.5 là “cân bằng”
+      hiringHealthScore = Math.round(Math.max(0, Math.min(100, health)));
+    }
+
+    if (avgRating != null) {
+      // map rating 0–5 → 40–100, cộng thêm bonus nhẹ theo số review
+      const base = (avgRating / 5) * 60; // 0–60
+      const bonus = count > 0 ? Math.min(40, Math.log10(count + 1) * 20) : 0; // 0–~40
+      employerBrandScore = Math.round(Math.max(0, Math.min(100, base + bonus)));
+    }
+
+    return {
+      jobPosts: {
+        total,
+        open,
+        closed,
+        avgSalaryFrom: avg(salariesFrom),
+        avgSalaryTo: avg(salariesTo),
+        currencyHint,
+      },
+      reviews: {
+        avgRating,
+        count,
+      },
+      engagement,
+      scores: {
+        hiringHealthScore,
+        employerBrandScore,
+      },
+    };
+  }
+
+  // --- Helper xử lý JSON từ AI, tái sử dụng logic giống RecommendationAiService ---
+  private extractFirstJsonObject(raw: string): string {
+    const s = raw.replace(/```json|```/g, '').trim();
+
+    // tìm vị trí bắt đầu của { hoặc [
+    const firstBrace = s.indexOf('{');
+    const firstBracket = s.indexOf('[');
+
+    const start =
+      firstBrace === -1
+        ? firstBracket
+        : firstBracket === -1
+          ? firstBrace
+          : Math.min(firstBrace, firstBracket);
+
+    if (start === -1) {
+      // không tìm thấy { hoặc [, trả lại nguyên chuỗi
+      return s;
+    }
+
+    // tìm vị trí kết thúc gần cuối (} hoặc ])
+    const endBrace = s.lastIndexOf('}');
+    const endBracket = s.lastIndexOf(']');
+    const end = Math.max(endBrace, endBracket);
+
+    if (end === -1 || end <= start) {
+      return s.slice(start);
+    }
+
+    return s.slice(start, end + 1);
+  }
+
+  private repairCommonJsonIssues(raw: string): string {
+    let s = raw.trim();
+
+    // 1) Bỏ dấu phẩy thừa trước } hoặc ]
+    //    ví dụ:  "items": [1, 2, 3, ] -> "items": [1, 2, 3]
+    s = s.replace(/,\s*([}\]])/g, '$1');
+
+    // 2) Cân bằng dấu ngoặc nhọn {}
+    const openCurly = (s.match(/{/g) ?? []).length;
+    const closeCurly = (s.match(/}/g) ?? []).length;
+    if (closeCurly < openCurly) {
+      s += '}'.repeat(openCurly - closeCurly);
+    }
+
+    // 3) Cân bằng dấu ngoặc vuông []
+    const openSquare = (s.match(/\[/g) ?? []).length;
+    const closeSquare = (s.match(/]/g) ?? []).length;
+    if (closeSquare < openSquare) {
+      s += ']'.repeat(openSquare - closeSquare);
+    }
+
+    return s;
+  }
+
+  private isDashboardWrapped(
+    value: unknown,
+  ): value is { dashboard: Record<string, unknown> } {
+    if (
+      typeof value !== 'object' ||
+      value === null ||
+      !('dashboard' in value)
+    ) {
+      return false;
+    }
+
+    const v = (value as { dashboard: unknown }).dashboard;
+    return typeof v === 'object' && v !== null;
+  }
+
+  private isDataWrapped(
+    value: unknown,
+  ): value is { data: Record<string, unknown> } {
+    if (typeof value !== 'object' || value === null || !('data' in value)) {
+      return false;
+    }
+
+    const v = (value as { data: unknown }).data;
+    return typeof v === 'object' && v !== null;
+  }
+
+  private unwrapAiDashboardRoot(parsed: unknown): unknown {
+    if (this.isDashboardWrapped(parsed)) {
+      return parsed.dashboard;
+    }
+
+    if (this.isDataWrapped(parsed)) {
+      return parsed.data;
+    }
+
+    return parsed;
+  }
+  private finalizeDashboardResult(
+    companyId: number,
+    snapshotDate: string,
+    snapshot: CompanyDashboardSnapshot,
+    stats: ReturnType<CompanyService['computeCompanyDashboardStats']>,
+    aiResult: AiCompanyDashboardOutput,
+  ): AiCompanyDashboardOutput {
+    const company = snapshot.company ?? ({} as CompanySnapshotCompany);
+
+    // ===== 1. Metadata =====
+    const baseMeta = aiResult.metadata ?? {};
+    const metadata = {
+      ...baseMeta,
+      companyId,
+      snapshotDate,
+      companyName: baseMeta.companyName ?? company.name ?? 'N/A',
+      logo: baseMeta.logo ?? company.logoCompany ?? null,
+      banner: baseMeta.banner ?? company.bannerCompany ?? null,
+      email:
+        baseMeta.email ??
+        (company.emailCompany as string | null | undefined) ??
+        null,
+    };
+
+    // ===== 2. Overview =====
+    const baseOverview = aiResult.overview ?? {};
+
+    const locationsFromCompany = Array.isArray(company.location)
+      ? company.location
+      : company.location
+        ? [String(company.location)]
+        : undefined;
+
+    const locations =
+      locationsFromCompany ??
+      (Array.isArray(baseOverview.locations)
+        ? baseOverview.locations
+        : undefined);
+
+    const overview = {
+      ...baseOverview,
+
+      name: company.name ?? baseOverview.name ?? 'N/A',
+      industry: company.industryCompany ?? baseOverview.industry ?? null,
+      typeCompany: company.typeCompany ?? baseOverview.typeCompany ?? null,
+      sizeCompany: company.sizeCompany ?? baseOverview.sizeCompany ?? null,
+      locations,
+
+      // nếu DB đã có summary/description thì giữ nguyên; AI chỉ fill khi DB trống
+      summaryCompany:
+        company.summaryCompany ?? baseOverview.summaryCompany ?? null,
+      descriptionCompany:
+        company.descriptionCompany ?? baseOverview.descriptionCompany ?? null,
+      foundedYear: company.foundedYear ?? baseOverview.foundedYear ?? null,
+    };
+
+    // ===== 3. Metrics (kpis tổng) =====
+    const baseMetrics = aiResult.metrics ?? {};
+
+    const metrics = {
+      // cho phép AI thêm field lặt vặt khác, nhưng
+      // tất cả field numeric quan trọng đều bị override bằng DB/stats
+      ...baseMetrics,
+
+      // 🔢 Job & lương – chỉ từ DB
+      totalJobPosts: stats.jobPosts.total,
+      openJobPosts: stats.jobPosts.open,
+      closedJobPosts: stats.jobPosts.closed,
+      avgSalaryFrom: stats.jobPosts.avgSalaryFrom,
+      avgSalaryTo: stats.jobPosts.avgSalaryTo,
+      currencyHint: stats.jobPosts.currencyHint,
+
+      // ⭐ Review – chỉ từ DB
+      avgRating: stats.reviews.avgRating,
+      reviewCount: stats.reviews.count,
+
+      // 📈 Engagement – chỉ từ DB (hiện tại có thể là null nếu chưa implement)
+      totalViews: stats.engagement.totalViews,
+      totalSaves: stats.engagement.totalSaves,
+      totalApplies: stats.engagement.totalApplies,
+      totalApplicants: stats.engagement.totalApplicants,
+
+      // 🎯 Score – tính bằng thuật toán backend từ stats, không dùng số AI
+      hiringHealthScore: stats.scores.hiringHealthScore,
+      employerBrandScore: stats.scores.employerBrandScore,
+    };
+
+    // ===== 4. Insights & Recommendations =====
+    const jobInsights = aiResult.jobInsights ?? {
+      topJobsByEngagement: [],
+      jobsNeedingAttention: [],
+    };
+
+    // Clone recommendations từ AI (nếu có)
+    const baseRec = aiResult.recommendations ?? {
+      quickWins: [],
+      strategicMoves: [],
+      risksToWatch: [],
+    };
+
+    const quickWins: string[] = [...(baseRec.quickWins ?? [])];
+    const strategicMoves: string[] = [...(baseRec.strategicMoves ?? [])];
+    const risksToWatch: string[] = [...(baseRec.risksToWatch ?? [])];
+
+    // --- Fallback rule-based recommendations khi AI không gửi gì ---
+    const totalJobPosts = stats.jobPosts.total;
+    const openJobPosts = stats.jobPosts.open;
+    const closedJobPosts = stats.jobPosts.closed;
+    const rating = stats.reviews.avgRating;
+    const reviewCount = stats.reviews.count;
+
+    const snapshotJobPosts = snapshot.jobPosts ?? [];
+    const now = new Date();
+
+    // Quick wins
+    if (quickWins.length === 0) {
+      if (totalJobPosts === 0) {
+        quickWins.push(
+          'Hiện công ty chưa có tin tuyển dụng nào trên hệ thống – hãy đăng ít nhất 1 job để AI có dữ liệu phân tích.',
+        );
+      } else {
+        // 1) Job thiếu dải lương
+        const withSalary = snapshotJobPosts.filter((p) => {
+          const job = p.jobDescription?.job;
+          return (
+            job &&
+            typeof job.salaryFrom === 'number' &&
+            typeof job.salaryTo === 'number'
+          );
+        }).length;
+
+        if (withSalary < totalJobPosts) {
+          quickWins.push(
+            `Bổ sung dải lương rõ ràng cho ${
+              totalJobPosts - withSalary
+            }/${totalJobPosts} job để tăng tỷ lệ ứng tuyển.`,
+          );
+        }
+
+        // 2) Job sắp hết hạn trong 7 ngày
+        const expiringSoon = snapshotJobPosts.filter((p) => {
+          if (!p.validUntil) return false;
+
+          const d =
+            p.validUntil instanceof Date
+              ? p.validUntil
+              : new Date(p.validUntil as Date | string);
+
+          if (Number.isNaN(d.getTime())) return false;
+
+          const diffDays =
+            (d.getTime() - now.getTime()) / (1000 * 60 * 60 * 24);
+          return diffDays >= 0 && diffDays <= 7;
+        }).length;
+
+        if (expiringSoon > 0) {
+          quickWins.push(
+            `${expiringSoon} job sẽ hết hạn trong 7 ngày tới – xem xét gia hạn hoặc boost lại các job này.`,
+          );
+        }
+      }
+    }
+
+    // Strategic moves
+    if (strategicMoves.length === 0) {
+      if (!reviewCount || reviewCount < 5) {
+        strategicMoves.push(
+          'Xây chương trình khuyến khích nhân viên và ứng viên để lại review, nhằm cải thiện độ tin cậy của hồ sơ công ty.',
+        );
+      }
+
+      if (openJobPosts > 5) {
+        strategicMoves.push(
+          'Ưu tiên hoá các job quan trọng nhất (key roles) và thiết lập ngân sách quảng bá riêng cho nhóm này.',
+        );
+      }
+    }
+
+    // Risks to watch
+    if (risksToWatch.length === 0) {
+      if (rating != null && rating < 3.5) {
+        risksToWatch.push(
+          'Điểm đánh giá công ty đang ở mức khá thấp – cần rà soát lại trải nghiệm phỏng vấn và môi trường làm việc.',
+        );
+      }
+
+      if (openJobPosts > 0 && closedJobPosts === 0) {
+        risksToWatch.push(
+          'Chưa có job nào được đánh dấu là đã tuyển xong – kiểm tra lại quy trình cập nhật trạng thái job để dữ liệu tuyển dụng phản ánh đúng thực tế.',
+        );
+      }
+    }
+
+    const recommendations = {
+      quickWins,
+      strategicMoves,
+      risksToWatch,
+    };
+
+    // ===== 5. JobPostsList (luôn có, kể cả [] ) =====
+    const jobPostsList = (snapshot.jobPosts ?? []).map((p) => {
+      const job = p.jobDescription?.job ?? {};
+
+      const toIso = (value: unknown, fallbackIso: string): string => {
+        if (!value) return fallbackIso;
+
+        let input: string | number | Date;
+        if (value instanceof Date) {
+          input = value;
+        } else if (typeof value === 'string' || typeof value === 'number') {
+          input = value;
+        } else {
+          return fallbackIso;
+        }
+
+        const d = new Date(input);
+        if (Number.isNaN(d.getTime())) return fallbackIso;
+        return d.toISOString();
+      };
+
+      return {
+        id: p.id,
+        status: p.status ?? 'OPEN',
+        postedDate: toIso(p.postedDate, snapshotDate),
+        validUntil: toIso(p.validUntil, snapshotDate),
+        salaryFrom: typeof job.salaryFrom === 'number' ? job.salaryFrom : null,
+        salaryTo: typeof job.salaryTo === 'number' ? job.salaryTo : null,
+      };
+    });
+
+    // ===== 6. Charts =====
+
+    // 6.1 Job status (open / closed) – dùng lại stats để đồng bộ
+    const jobStatus = {
+      open: stats.jobPosts.open,
+      closed: stats.jobPosts.closed,
+    };
+
+    // 6.2 Posting timeline: { "YYYY-MM-DD": count }
+    const postingTimeline: Record<string, number> = {};
+    for (const p of snapshot.jobPosts ?? []) {
+      const rawDate = p.postedDate;
+      if (!rawDate) continue;
+
+      let d: Date;
+      if (rawDate instanceof Date) {
+        d = rawDate;
+      } else {
+        {
+          const parsed = new Date(rawDate);
+          {
+            if (Number.isNaN(parsed.getTime())) continue;
+            d = parsed;
+          }
+        }
+      }
+
+      const key = d.toISOString().slice(0, 10); // YYYY-MM-DD
+      postingTimeline[key] = (postingTimeline[key] ?? 0) + 1;
+    }
+
+    // 6.3 Salary distributions
+    type SnapshotJob = {
+      salaryFrom?: number | null;
+      salaryTo?: number | null;
+      currency?: string | null;
+      [key: string]: unknown;
+    };
+
+    const collectSalaries = (
+      selector: (job: SnapshotJob) => number | null | undefined,
+    ): number[] => {
+      const values: number[] = [];
+      for (const p of snapshot.jobPosts ?? []) {
+        const job = p.jobDescription?.job as SnapshotJob | null | undefined;
+        if (!job) continue;
+        const v = selector(job);
+        if (typeof v === 'number' && Number.isFinite(v)) {
+          values.push(v);
+        }
+      }
+      return values;
+    };
+
+    const salaryFromValues = collectSalaries((job) => job.salaryFrom ?? null);
+    const salaryToValues = collectSalaries((job) => job.salaryTo ?? null);
+
+    type SalaryBucket = {
+      bucket: string;
+      count: number;
+      avg: number;
+    };
+
+    const buildSalaryBuckets = (values: number[]): SalaryBucket[] => {
+      if (!values.length) return [];
+
+      const currency = stats.jobPosts.currencyHint ?? null;
+      const label = (raw: string): string =>
+        currency ? `${raw} ${currency}` : raw;
+
+      // giống sample: <1000, 1000–2000, 2000+
+      const defs = [
+        {
+          label: label('<1000'),
+          min: Number.NEGATIVE_INFINITY,
+          max: 1000,
+        },
+        {
+          label: label('1000-2000'),
+          min: 1000,
+          max: 2000,
+        },
+        {
+          label: label('2000+'),
+          min: 2000,
+          max: Number.POSITIVE_INFINITY,
+        },
+      ];
+
+      const acc = defs.map((d) => ({
+        label: d.label,
+        min: d.min,
+        max: d.max,
+        sum: 0,
+        count: 0,
+      }));
+
+      for (const v of values) {
+        for (const bucket of acc) {
+          if (v >= bucket.min && v < bucket.max) {
+            bucket.sum += v;
+            bucket.count += 1;
+            break;
+          }
+        }
+      }
+
+      return acc
+        .filter((b) => b.count > 0)
+        .map((b) => ({
+          bucket: b.label,
+          count: b.count,
+          avg: b.sum / b.count,
+        }));
+    };
+
+    const salaryDistributionFrom = buildSalaryBuckets(salaryFromValues);
+    const salaryDistributionTo = buildSalaryBuckets(salaryToValues);
+
+    const charts = {
+      jobStatus,
+      salaryDistributionFrom,
+      salaryDistributionTo,
+      postingTimeline,
+    };
+
+    // ===== 7. Kết quả cuối cùng trả về FE =====
+    return {
+      ...aiResult,
+      companyId,
+      snapshotDate,
+      overview,
+      metrics,
+      jobInsights,
+      recommendations,
+      metadata,
+      jobPostsList,
+      charts,
+    };
+  }
+
+  async getAiDashboardForCompany(
+    companyId: number,
+  ): Promise<AiCompanyDashboardOutput> {
+    const cacheKey = `company:ai-dashboard:v1:${companyId}`;
+
+    // 0) Thử lấy từ cache trước
+    const cached = await this.cache.get<AiCompanyDashboardOutput>(cacheKey);
+
+    if (cached) {
+      return cached;
+    }
+
+    // 1) Lấy snapshot dữ liệu thô của company
+    const [snapshot, engagement] = await Promise.all([
+      this.buildCompanyDashboardSnapshot(companyId),
+      this.computeCompanyEngagementStats(companyId),
+    ]);
+    const snapshotDate = new Date().toISOString();
+    const stats = this.computeCompanyDashboardStats(snapshot, engagement);
+
+    // 2) Chuẩn bị prompt cho OpenRouter (system + user)
+    const systemMessage: ChatMessage = {
+      role: 'system',
+      content: [
+        'You are a senior HR-analytics and business-intelligence assistant for a recruitment platform.',
+        'Your job: given data for ONE company, produce a rich, well-structured AI company dashboard JSON with insights and recommendations **only** based on that data.',
+        '',
+        'Input (user message) is a JSON object with this shape:',
+        '{',
+        '  companyId: number,',
+        '  snapshotDate: string (ISO),',
+        '  snapshot: {',
+        '    company: {...},',
+        '    jobPosts: JobPostSnapshot[],',
+        '    reviews: ReviewSnapshot[],',
+        '    employees: EmployeeSnapshot[],',
+        '    partners: PartnerSnapshot[],',
+        '  },',
+        '  precomputedStats: {',
+        '    jobPosts: {...},',
+        '    reviews: {...},',
+        '    engagement: {...},',
+        '    scores: {...}',
+        '  }',
+        '}',
+        '',
+        'DATA RULES (CRITICAL):',
+        '- Treat `snapshot` and `precomputedStats` as the ONLY source of truth.',
+        '- Do NOT invent, guess, or estimate any numeric values (counts, salaries, ratings, views, saves, applies, scores, etc.).',
+        '- Whenever you need a numeric metric, read it directly from `snapshot` or `precomputedStats`.',
+        '- If a numeric value is not present in the input, set the field to null or omit the field instead of guessing.',
+        '- You may freely generate explanatory TEXT (insights, explanations, recommendations) as long as it is logically consistent with the input data.',
+        '',
+        'OUTPUT JSON RULES:',
+        '- Return exactly ONE JSON object. No markdown, no ```json``` fences.',
+        '- The root object must conform to `aiCompanyDashboardOutputSchema` (keys like `overview`, `metrics`, `jobInsights`, `recommendations`, `metadata`, `charts`, etc.).',
+        '- Do NOT wrap the result inside extra keys such as `"data"` or `"dashboard"`.',
+        '- Do NOT include comments.',
+        '- Do NOT leave trailing commas.',
+        '- All string values must be single line; use \\n for line breaks.',
+        '',
+        'CONTENT GUIDELINES:',
+        '- Use `precomputedStats.jobPosts` to summarise total jobs, open vs closed roles, and salary bands.',
+        '- Use `precomputedStats.reviews` and `snapshot.reviews` to talk about employer reputation, but never change numeric ratings or review counts.',
+        '- Use `precomputedStats.engagement` and `precomputedStats.scores` only as-is; do not modify the numbers, only interpret them.',
+        '- Use `snapshot.jobPosts` to highlight interesting jobs (e.g. very high/low salaries, roles close to expiry, jobs missing salary ranges).',
+        '- Put high-level narrative and explanations into `jobInsights` (for example, clusters of roles, hiring trends, issues).',
+        '- Put concrete next-step suggestions into `recommendations.quickWins`, `recommendations.strategicMoves`, and `recommendations.risksToWatch` as short, action-oriented strings.',
+        '- Prefer concise, data-linked insights over generic HR advice.',
+        '',
+        'If a metric is missing in the input, leave it null or omit it, but still provide detailed, data-grounded insights and recommendations.',
+      ].join('\n'),
+    };
+
+    const userPayload = {
+      companyId,
+      snapshotDate,
+      snapshot,
+      precomputedStats: stats,
+    };
+
+    const userMessage: ChatMessage = {
+      role: 'user',
+      content: JSON.stringify(userPayload, null, 2),
+    };
+
+    // 3) Gọi OpenRouter
+    const raw = await this.openRouterClient.chat([systemMessage, userMessage]);
+
+    // 4) Chuẩn hoá & "repair" JSON từ AI
+    const extracted = this.extractFirstJsonObject(raw);
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(extracted);
+    } catch (err1) {
+      const repaired = this.repairCommonJsonIssues(extracted);
+
+      try {
+        parsed = JSON.parse(repaired);
+      } catch (err2) {
+        // Fallback root: không dùng output AI, chỉ giữ meta cơ bản
+        const fallbackRoot = {
+          companyId,
+          snapshotDate,
+          overview: {},
+          metrics: {},
+          jobInsights: {},
+          recommendations: {
+            quickWins: [],
+            strategicMoves: [],
+            risksToWatch: [],
+          },
+          metadata: {},
+        };
+
+        const aiResult = aiCompanyDashboardOutputSchema.parse(fallbackRoot);
+        const result = this.finalizeDashboardResult(
+          companyId,
+          snapshotDate,
+          snapshot,
+          stats,
+          aiResult,
+        );
+
+        await this.cache.set<AiCompanyDashboardOutput>(cacheKey, result);
+        return result;
+      }
+    }
+
+    // 5) Normalize shape từ AI
+    const unwrapped = this.unwrapAiDashboardRoot(parsed);
+
+    const rootWithMeta =
+      typeof unwrapped === 'object' && unwrapped !== null
+        ? {
+            ...(unwrapped as Record<string, unknown>),
+            companyId,
+            snapshotDate,
+          }
+        : {
+            companyId,
+            snapshotDate,
+          };
+
+    const aiResult = aiCompanyDashboardOutputSchema.parse(rootWithMeta);
+
+    const result = this.finalizeDashboardResult(
+      companyId,
+      snapshotDate,
+      snapshot,
+      stats,
+      aiResult,
+    );
+
+    await this.cache.set<AiCompanyDashboardOutput>(cacheKey, result);
+    return result;
+  }
 }
+
+// ==== SNAPSHOT TYPES DÙNG CHO AI DASHBOARD ====
+
+// JobPost chỉ cần các field có dùng trong computeCompanyDashboardStats & AI prompt
+type JobPostSnapshot = {
+  id: number;
+  postedDate: Date | string | null;
+  validUntil: Date | string | null;
+  status: string | null;
+
+  jobDescription: {
+    job: {
+      salaryFrom?: number | null;
+      salaryTo?: number | null;
+      currency?: string | null;
+      // các field khác không dùng cho thống kê → để unknown
+      [key: string]: unknown;
+    } | null;
+  } | null;
+};
+
+// Review chỉ cần rating + status
+type ReviewSnapshot = {
+  id: number;
+  rating: number | null;
+  status: ReviewStatus | null;
+  // các field khác (title, content, ...) ta không dùng ở đây
+  [key: string]: unknown;
+};
+
+// Company: chỉ giữ những field sẽ dùng để patch lại output của AI
+type CompanySnapshotCompany = {
+  id: number;
+  name: string;
+  logoCompany?: string | null;
+  bannerCompany?: string | null;
+  industryCompany?: string | null;
+  typeCompany?: string | null;
+  sizeCompany?: number | null;
+  location?: string | string[] | null;
+  summaryCompany?: string | null;
+  descriptionCompany?: string | null;
+  foundedYear?: number | null;
+  // các field khác (logoCompany, bannerCompany, ...) không cần type chi tiết
+  [key: string]: unknown;
+};
+
+type CompanyDashboardSnapshot = {
+  company: CompanySnapshotCompany | null;
+  jobPosts: JobPostSnapshot[];
+  reviews: ReviewSnapshot[];
+  employees: unknown[];
+  partners: unknown[];
+};

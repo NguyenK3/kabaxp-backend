@@ -76,6 +76,8 @@ model User {
   EmailVerificationToken       EmailVerificationToken[]
   PasswordResetToken           PasswordResetToken[]
   CompanySubscription          CompanySubscription[]
+  JobPostView                  JobPostView[]
+  JobPostSave                  JobPostSave[]
 
   @@map("Users") // map tới bảng gốc "Users"
 }
@@ -273,6 +275,7 @@ model Company {
   JobPost             JobPost[]
   CompanyPartner      CompanyPartner[]
   CompanySubscription CompanySubscription[]
+  CompanyRatingAgg    CompanyRatingAgg[]
 
   @@map("Companies") // map tới bảng gốc "Companies"
 }
@@ -482,12 +485,52 @@ model JobPost {
   JobOffer            JobOffer[]
   CandidateTestResult CandidateTestResult[]
   EmployeeReferral    EmployeeReferral[]
+  ApplicationTest     ApplicationTest[]
+  JobPostView         JobPostView[]
+  JobPostSave         JobPostSave[]
 
   @@index([companyId])
   @@index([recruiterId])
   @@index([hiringManagerId])
   @@index([status])
   @@map("JobPosts")
+}
+
+model JobPostView {
+  id        Int      @id @default(autoincrement())
+  jobPostId Int
+  userId    Int?
+  createdAt DateTime @default(now())
+
+  jobPost JobPost @relation(fields: [jobPostId], references: [id], onDelete: Cascade)
+  user    User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([jobPostId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model JobPostSave {
+  id        Int      @id @default(autoincrement())
+  jobPostId Int
+  userId    Int
+  createdAt DateTime @default(now())
+
+  jobPost JobPost @relation(fields: [jobPostId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([jobPostId, userId]) // tránh save trùng
+  @@index([jobPostId])
+  @@index([userId])
+}
+
+model CompanyRatingAgg {
+  companyId   Int      @id
+  ratingAvg   Float    @default(0)
+  ratingCount Int      @default(0)
+  updatedAt   DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }
 
 enum JDReviewType {
@@ -529,8 +572,9 @@ model ResumePersonal {
   deletedDate DateTime?
 
   // Quan hệ
-  jobPost JobPost @relation(fields: [jobPostId], references: [id])
-  user    User    @relation(fields: [userId], references: [id])
+  jobPost         JobPost          @relation(fields: [jobPostId], references: [id])
+  user            User             @relation(fields: [userId], references: [id])
+  ApplicationTest ApplicationTest?
 
   @@index([jobPostId])
   @@index([userId])
@@ -778,15 +822,15 @@ model InterviewNote {
 }
 
 model QuestionBank {
-  id                   Int                    @id @default(autoincrement())
-  title                String
-  roleTag              String?
-  language             String?
-  isActive             Boolean                @default(true)
-  createdById          Int
-  createdAt            DateTime               @default(now())
-  questions            Question[]
-  QuestionBankQuestion QuestionBankQuestion[]
+  id              Int               @id @default(autoincrement())
+  title           String
+  roleTag         String?
+  language        String?
+  isActive        Boolean           @default(true)
+  createdById     Int
+  createdAt       DateTime          @default(now())
+  questions       Question[]
+  ApplicationTest ApplicationTest[]
 }
 
 model Question {
@@ -801,26 +845,15 @@ model Question {
 
   bank                   QuestionBank             @relation(fields: [bankId], references: [id])
   InterviewQuestionUsage InterviewQuestionUsage[]
-  QuestionBankQuestion   QuestionBankQuestion[]
-}
-
-model QuestionBankQuestion {
-  id             Int          @id @default(autoincrement())
-  questionBankId Int
-  questionId     Int
-  orderIndex     Int          @default(1)
-  questionBank   QuestionBank @relation(fields: [questionBankId], references: [id])
-  question       Question     @relation(fields: [questionId], references: [id])
-
-  @@unique([questionBankId, questionId])
 }
 
 model RubricTemplate {
-  id       Int                       @id @default(autoincrement())
-  title    String
-  scaleMax Int                       @default(4)
-  language String?
-  criteria RubricCriterionTemplate[]
+  id              Int                       @id @default(autoincrement())
+  title           String
+  scaleMax        Int                       @default(4)
+  language        String?
+  criteria        RubricCriterionTemplate[]
+  ApplicationTest ApplicationTest[]
 }
 
 model RubricCriterionTemplate {
@@ -832,6 +865,23 @@ model RubricCriterionTemplate {
   examples    String? @db.Text
 
   rubric RubricTemplate @relation(fields: [rubricId], references: [id])
+}
+
+model ApplicationTest {
+  id               Int      @id @default(autoincrement())
+  applicationId    Int
+  jobPostId        Int
+  questionBankId   Int
+  rubricTemplateId Int
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  application    ResumePersonal @relation(fields: [applicationId], references: [id])
+  jobPost        JobPost        @relation(fields: [jobPostId], references: [id])
+  questionBank   QuestionBank   @relation(fields: [questionBankId], references: [id])
+  rubricTemplate RubricTemplate @relation(fields: [rubricTemplateId], references: [id])
+
+  @@unique([applicationId]) // mỗi CV chỉ có 1 test
 }
 
 model InterviewTemplate {

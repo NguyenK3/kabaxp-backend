@@ -383,6 +383,36 @@ CREATE TABLE "public"."JobPosts" (
 );
 
 -- CreateTable
+CREATE TABLE "public"."JobPostView" (
+    "id" SERIAL NOT NULL,
+    "jobPostId" INTEGER NOT NULL,
+    "userId" INTEGER,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "JobPostView_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "public"."JobPostSave" (
+    "id" SERIAL NOT NULL,
+    "jobPostId" INTEGER NOT NULL,
+    "userId" INTEGER NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "JobPostSave_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "public"."CompanyRatingAgg" (
+    "companyId" INTEGER NOT NULL,
+    "ratingAvg" DOUBLE PRECISION NOT NULL DEFAULT 0,
+    "ratingCount" INTEGER NOT NULL DEFAULT 0,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "CompanyRatingAgg_pkey" PRIMARY KEY ("companyId")
+);
+
+-- CreateTable
 CREATE TABLE "public"."JDReviews" (
     "jobDescriptionId" INTEGER NOT NULL,
     "reviewerId" INTEGER NOT NULL,
@@ -574,16 +604,6 @@ CREATE TABLE "public"."Question" (
 );
 
 -- CreateTable
-CREATE TABLE "public"."QuestionBankQuestion" (
-    "id" SERIAL NOT NULL,
-    "questionBankId" INTEGER NOT NULL,
-    "questionId" INTEGER NOT NULL,
-    "orderIndex" INTEGER NOT NULL DEFAULT 1,
-
-    CONSTRAINT "QuestionBankQuestion_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
 CREATE TABLE "public"."RubricTemplate" (
     "id" SERIAL NOT NULL,
     "title" TEXT NOT NULL,
@@ -603,6 +623,19 @@ CREATE TABLE "public"."RubricCriterionTemplate" (
     "examples" TEXT,
 
     CONSTRAINT "RubricCriterionTemplate_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "public"."ApplicationTest" (
+    "id" SERIAL NOT NULL,
+    "applicationId" INTEGER NOT NULL,
+    "jobPostId" INTEGER NOT NULL,
+    "questionBankId" INTEGER NOT NULL,
+    "rubricTemplateId" INTEGER NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "ApplicationTest_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -978,6 +1011,24 @@ CREATE INDEX "JobPosts_hiringManagerId_idx" ON "public"."JobPosts"("hiringManage
 CREATE INDEX "JobPosts_status_idx" ON "public"."JobPosts"("status");
 
 -- CreateIndex
+CREATE INDEX "JobPostView_jobPostId_idx" ON "public"."JobPostView"("jobPostId");
+
+-- CreateIndex
+CREATE INDEX "JobPostView_userId_idx" ON "public"."JobPostView"("userId");
+
+-- CreateIndex
+CREATE INDEX "JobPostView_createdAt_idx" ON "public"."JobPostView"("createdAt");
+
+-- CreateIndex
+CREATE INDEX "JobPostSave_jobPostId_idx" ON "public"."JobPostSave"("jobPostId");
+
+-- CreateIndex
+CREATE INDEX "JobPostSave_userId_idx" ON "public"."JobPostSave"("userId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "JobPostSave_jobPostId_userId_key" ON "public"."JobPostSave"("jobPostId", "userId");
+
+-- CreateIndex
 CREATE INDEX "JDReviews_status_idx" ON "public"."JDReviews"("status");
 
 -- CreateIndex
@@ -1035,7 +1086,7 @@ CREATE INDEX "Interview_jobPostId_stageType_idx" ON "public"."Interview"("jobPos
 CREATE INDEX "idx_feedback_unique" ON "public"."InterviewFeedback"("interviewId", "interviewerId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "QuestionBankQuestion_questionBankId_questionId_key" ON "public"."QuestionBankQuestion"("questionBankId", "questionId");
+CREATE UNIQUE INDEX "ApplicationTest_applicationId_key" ON "public"."ApplicationTest"("applicationId");
 
 -- CreateIndex
 CREATE INDEX "AICounts_userId_usageDate_idx" ON "public"."AICounts"("userId", "usageDate");
@@ -1266,6 +1317,21 @@ ALTER TABLE "public"."JobPosts" ADD CONSTRAINT "JobPosts_hiringManagerId_fkey" F
 ALTER TABLE "public"."JobPosts" ADD CONSTRAINT "JobPosts_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."Users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "public"."JobPostView" ADD CONSTRAINT "JobPostView_jobPostId_fkey" FOREIGN KEY ("jobPostId") REFERENCES "public"."JobPosts"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."JobPostView" ADD CONSTRAINT "JobPostView_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."Users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."JobPostSave" ADD CONSTRAINT "JobPostSave_jobPostId_fkey" FOREIGN KEY ("jobPostId") REFERENCES "public"."JobPosts"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."JobPostSave" ADD CONSTRAINT "JobPostSave_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."Users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."CompanyRatingAgg" ADD CONSTRAINT "CompanyRatingAgg_companyId_fkey" FOREIGN KEY ("companyId") REFERENCES "public"."Companies"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "public"."JDReviews" ADD CONSTRAINT "JDReviews_jobDescriptionId_fkey" FOREIGN KEY ("jobDescriptionId") REFERENCES "public"."JobDescriptions"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -1320,13 +1386,19 @@ ALTER TABLE "public"."InterviewNote" ADD CONSTRAINT "InterviewNote_interviewId_f
 ALTER TABLE "public"."Question" ADD CONSTRAINT "Question_bankId_fkey" FOREIGN KEY ("bankId") REFERENCES "public"."QuestionBank"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "public"."QuestionBankQuestion" ADD CONSTRAINT "QuestionBankQuestion_questionBankId_fkey" FOREIGN KEY ("questionBankId") REFERENCES "public"."QuestionBank"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "public"."QuestionBankQuestion" ADD CONSTRAINT "QuestionBankQuestion_questionId_fkey" FOREIGN KEY ("questionId") REFERENCES "public"."Question"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE "public"."RubricCriterionTemplate" ADD CONSTRAINT "RubricCriterionTemplate_rubricId_fkey" FOREIGN KEY ("rubricId") REFERENCES "public"."RubricTemplate"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."ApplicationTest" ADD CONSTRAINT "ApplicationTest_applicationId_fkey" FOREIGN KEY ("applicationId") REFERENCES "public"."ResumePersonal"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."ApplicationTest" ADD CONSTRAINT "ApplicationTest_jobPostId_fkey" FOREIGN KEY ("jobPostId") REFERENCES "public"."JobPosts"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."ApplicationTest" ADD CONSTRAINT "ApplicationTest_questionBankId_fkey" FOREIGN KEY ("questionBankId") REFERENCES "public"."QuestionBank"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."ApplicationTest" ADD CONSTRAINT "ApplicationTest_rubricTemplateId_fkey" FOREIGN KEY ("rubricTemplateId") REFERENCES "public"."RubricTemplate"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "public"."StageTemplate" ADD CONSTRAINT "StageTemplate_interviewTemplateId_fkey" FOREIGN KEY ("interviewTemplateId") REFERENCES "public"."InterviewTemplate"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

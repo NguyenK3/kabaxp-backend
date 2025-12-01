@@ -340,6 +340,64 @@ export const LoginDto = z.object({
   twoFACode: z.string().optional(),
 });
 
+// shared/zod.ts
+export const UpdateMeDto = z
+  .object({
+    firstName: z.string().trim().max(64).optional().nullable(),
+    lastName: z.string().trim().max(64).optional().nullable(),
+    displayName: z.string().trim().max(64).optional().nullable(),
+    phoneNumber: z.string().trim().min(6).max(32).optional().nullable(),
+
+    imagePersonal: JsonInputNullable.optional(),
+    descriptionPersonal: z.string().trim().max(10_000).optional().nullable(),
+    summaryPersonal: z.string().trim().max(1_000).optional().nullable(),
+  })
+  .strict()
+  .refine((d) => Object.keys(d).length > 0, {
+    message: 'No changes provided',
+  });
+// src/users/schema/user.schema.ts (tiếp)
+export const FullUserSchema = z
+  .object({
+    id: z.number().int().positive(),
+    email: z.string().email(),
+
+    // các field profile / register
+    firstName: z.string().max(64).nullable().optional(),
+    lastName: z.string().max(64).nullable().optional(),
+    displayName: z.string().max(64).nullable().optional(),
+    phoneNumber: z.string().max(32).nullable().optional(),
+
+    imagePersonal: z.any().nullable().optional(),
+    descriptionPersonal: z.string().max(10_000).nullable().optional(),
+    summaryPersonal: z.string().max(1_000).nullable().optional(),
+
+    emailVerifiedAt: z.date().nullable().optional(),
+    lastLoginAt: z.date().nullable().optional(),
+  })
+  .strict();
+
+// shared/zod.ts (thêm cuối file)
+export const MeSchema = z
+  .object({
+    id: z.number().int().positive(),
+    email: z.string().email(),
+
+    firstName: z.string().nullable().optional(),
+    lastName: z.string().nullable().optional(),
+    displayName: z.string().nullable().optional(),
+    phoneNumber: z.string().nullable().optional(),
+
+    imagePersonal: z.any().nullable().optional(),
+    descriptionPersonal: z.string().nullable().optional(),
+    summaryPersonal: z.string().nullable().optional(),
+
+    emailVerifiedAt: z.date().nullable().optional(),
+    lastLoginAt: z.date().nullable().optional(),
+    roles: z.array(z.string()).default([]),
+  })
+  .strict();
+
 export const RefreshDto = z.object({
   refreshToken: z.string().min(20),
   fingerprint: z.string().min(16),
@@ -367,6 +425,29 @@ export const OTPVerifyDto = z.object({
   email: z.string().email(),
   code: z.string().length(6),
 });
+
+// ===== Home categories =====
+export const HomeCategoriesSchema = z
+  .object({
+    categories: z.array(z.string()).default([]),
+  })
+  .strict();
+
+// ===== Home stats =====
+export const HomeStatsSchema = z
+  .object({
+    jobsTotal: z.number().int().nonnegative(),
+    jobsToday: z.number().int().nonnegative(),
+  })
+  .strict();
+
+// ... các schema hiện có
+
+export const HomeTagsSchema = z
+  .object({
+    tags: z.array(z.string()).default([]),
+  })
+  .strict();
 
 // Helpers
 const csvToSet = z
@@ -786,7 +867,7 @@ export const BillingMode = z
 export const checkoutBodySchema = z.object({
   planCode: z.string().min(1),
   userId: z.number().int().positive(),
-  companyId: z.number().int().positive().optional(),
+  companyId: z.number().int().positive(),
   successUrl: z.string().url(),
   cancelUrl: z.string().url(),
   billing: BillingMode.optional(), // ⬅️ NEW
@@ -1030,7 +1111,7 @@ export const CreateQuestionBankDto = z
   .object({
     title: z.string().min(2).max(200),
     isActive: z.boolean().default(true),
-    createdById: z.coerce.number().int().positive(),
+    // createdById: z.coerce.number().int().positive(),
   })
   .strict();
 
@@ -1073,3 +1154,773 @@ export const UpdateRubricTemplateDto = CreateRubricTemplateDto.partial().refine(
   (d) => Object.keys(d).length > 0,
   { message: 'No changes' },
 );
+
+// ===== Assessment Test DTO =====
+//
+// export const CreateAssessmentTestDto = z
+//   .object({
+//     questionBankId: z.number().int().positive().optional(),
+//     questionBank: z
+//       .object({
+//         name: z.string().min(1).max(255),
+//         description: z.string().max(2000).optional(),
+//         questions: z
+//           .array(
+//             CreateQuestionDto, // đã định nghĩa ở dưới rồi
+//           )
+//           .min(1),
+//       })
+//       .strict(),
+//     rubric: z
+//       .object({
+//         name: z.string().min(1).max(255).optional(),
+//         scaleMax: z.number().int().min(3).max(10).default(5),
+//       })
+//       .strict(),
+//   })
+//   .strict();
+
+export const CreateAssessmentTestDto = z
+  .object({
+    // ✅ FE gửi bank có sẵn
+    questionBankId: z.number().int().positive().optional(),
+
+    // ✅ Flow cũ: FE gửi full questionBank để backend tự tạo bank mới
+    questionBank: z
+      .object({
+        name: z.string().min(1).optional(),
+        questions: z
+          .array(
+            z.object({
+              text: z.string().min(1),
+              competencyKey: z.string().nullable().optional(),
+              roleTag: z.string().nullable().optional(),
+            }),
+          )
+          .optional(),
+      })
+      .optional(),
+
+    // Rubric vẫn giữ như cũ
+    rubric: z.object({
+      name: z.string().min(1),
+      scaleMax: z.number().int().min(1).max(10).optional(),
+    }),
+  })
+  .refine((val) => !!val.questionBankId || !!val.questionBank, {
+    // Nếu cả 2 đều không có → báo lỗi dễ hiểu
+    message:
+      'Bạn phải truyền questionBankId (bank có sẵn) hoặc questionBank (tạo bank mới).',
+    path: ['questionBank'],
+  });
+
+// ===== Assessment Test DTO ===== (đã có CreateAssessmentTestDto phía trên)
+
+// Body khi candidate submit bài test
+export const SubmitAssessmentResultDto = z
+  .object({
+    // Toàn bộ câu trả lời, tuỳ FE cấu trúc: { answers: [...], meta: {...} }...
+    // Miễn là hợp JsonSchema là được
+    answers: JsonSchema, // đã định nghĩa ở trên
+
+    // Nếu bạn muốn gửi điểm tạm tính từ FE (tuỳ chọn)
+    score: z.number().min(0).max(100).optional(),
+
+    // Thời điểm hoàn thành test (ISO string). Nếu không gửi, backend dùng now()
+    completedAt: z.string().datetime({ offset: true }).optional(),
+  })
+  .strict();
+
+// Sau SubmitAssessmentResultDto
+
+// Admin review / chấm điểm bài test
+export const ReviewAssessmentResultDto = z
+  .object({
+    // Điểm cuối cùng admin chấm (0–100, bạn có thể đổi range nếu muốn)
+    score: z.number().int().min(0).max(100),
+
+    // Nhận xét chi tiết
+    comment: z.string().max(8000).optional(),
+  })
+  .strict();
+
+export const aiJobRecommendationOutputSchema = z.object({
+  recommendations: z
+    .array(
+      z.object({
+        jobPostId: z.number().int().positive(),
+        score: z.number().min(0).max(1),
+        reasons: z.array(z.string().min(1)).min(1),
+        matchedSignals: z.array(z.string().min(1)).min(1),
+      }),
+    )
+    .min(1),
+});
+
+export const aiRecommendQuerySchema = z.object({
+  limit: z.coerce.number().int().min(1).max(20).default(10),
+});
+
+// ===== Best Jobs (global) =====
+export const bestJobsQuerySchema = z.object({
+  limit: z.coerce.number().int().min(1).max(20).default(10),
+  candidateLimit: z.coerce.number().int().min(20).max(400).default(200),
+});
+
+// ===== AI Top Companies Output =====
+export const aiTopCompaniesOutputSchema = z.object({
+  recommendations: z
+    .array(
+      z.object({
+        companyId: z.number().int().positive(),
+        score: z.number().min(0).max(1),
+        reasons: z.array(z.string().min(1)).min(1),
+        matchedSignals: z.array(z.string().min(1)).min(1),
+      }),
+    )
+    .min(1),
+});
+
+export const topCompaniesQuerySchema = z.object({
+  limit: z.coerce.number().int().min(1).max(20).default(10),
+  candidateLimit: z.coerce.number().int().min(20).max(500).default(200),
+});
+
+// shared/zod.ts (thêm mới)
+
+// Snapshot FE / AI đọc
+// shared/zod.ts
+
+export const marketDailySnapshotSchema = z
+  .object({
+    date: z.string().datetime(),
+
+    /** ========= SUPPLY: cung việc ========= */
+    supply: z.object({
+      jobsOpen: z.number().int().nonnegative(),
+      jobsNewToday: z.number().int().nonnegative(),
+      jobsNew7d: z.number().int().nonnegative(),
+      jobsNew30d: z.number().int().nonnegative(),
+
+      jobsExpiringSoon3d: z.number().int().nonnegative(),
+      jobsExpiredToday: z.number().int().nonnegative(),
+
+      // phân khúc
+      byIndustry: z
+        .array(
+          z.object({
+            industry: z.string(),
+            jobsOpen: z.number().int().nonnegative(),
+            growth7d: z.number(), // %
+            growth30d: z.number(),
+          }),
+        )
+        .default([]),
+
+      byDomain: z
+        .array(
+          z.object({
+            domain: z.string(),
+            jobsOpen: z.number().int().nonnegative(),
+            growth7d: z.number(),
+            growth30d: z.number(),
+          }),
+        )
+        .default([]),
+
+      byMajor: z
+        .array(
+          z.object({
+            major: z.string(),
+            jobsOpen: z.number().int().nonnegative(),
+            growth7d: z.number(),
+            growth30d: z.number(),
+          }),
+        )
+        .default([]),
+
+      byTypeJob: z
+        .array(
+          z.object({
+            typeJob: z.string(),
+            jobsOpen: z.number().int().nonnegative(),
+            growth7d: z.number(),
+            growth30d: z.number(),
+          }),
+        )
+        .default([]),
+
+      byLocation: z
+        .array(
+          z.object({
+            locationKey: z.string(), // normalize từ Company.location
+            jobsOpen: z.number().int().nonnegative(),
+            growth7d: z.number(),
+          }),
+        )
+        .default([]),
+    }),
+
+    /** ========= DEMAND: cầu ứng viên ========= */
+    demand: z.object({
+      activeCandidates: z.number().int().nonnegative(),
+      newCandidatesToday: z.number().int().nonnegative(),
+      newCandidates7d: z.number().int().nonnegative(),
+
+      appliesToday: z.number().int().nonnegative(),
+      applies7d: z.number().int().nonnegative(),
+      applies30d: z.number().int().nonnegative(),
+
+      appliesPerJob: z.number().nonnegative(), // cạnh tranh
+      candidatesPerJob: z.number().nonnegative(),
+
+      // funnel ứng tuyển
+      funnel: z.object({
+        viewed: z.number().int().nonnegative(),
+        saved: z.number().int().nonnegative(),
+        applied: z.number().int().nonnegative(),
+        viewToApplyRate: z.number().min(0).max(1),
+        saveToApplyRate: z.number().min(0).max(1),
+      }),
+    }),
+
+    /** ========= ENGAGEMENT/HEAT ========= */
+    // heat: z.object({
+    //   hotJobs24h: z
+    //     .array(
+    //       z.object({
+    //         jobPostId: z.number().int().positive(),
+    //         hotness24h: z.number().nonnegative(), // views+saves+applies(24h)
+    //         deltaVsYesterday: z.number(),
+    //       }),
+    //     )
+    //     .default([]),
+    //
+    //   hotCompanies24h: z
+    //     .array(
+    //       z.object({
+    //         companyId: z.number().int().positive(),
+    //         hotness24h: z.number().nonnegative(),
+    //         deltaVsYesterday: z.number(),
+    //       }),
+    //     )
+    //     .default([]),
+    //
+    //   engagementTotals24h: z.object({
+    //     views: z.number().int().nonnegative(),
+    //     saves: z.number().int().nonnegative(),
+    //     applies: z.number().int().nonnegative(),
+    //   }),
+    // }),
+
+    heat: z.object({
+      hotJobs24h: z.array(
+        z.object({
+          jobPostId: z.number(),
+          hotness24h: z.number(),
+          deltaVsYesterday: z.number(),
+          job: z
+            .object({
+              id: z.number(),
+              title: z.string(),
+              domain: z.string().nullable(),
+              major: z.string().nullable(),
+              typeJob: z.string().nullable(),
+              salaryFrom: z.number().nullable(),
+              salaryTo: z.number().nullable(),
+              currency: z.string().nullable(),
+              skills: z.array(z.string()),
+              postedDate: z.date().nullable(),
+              validUntil: z.date().nullable(),
+              company: z.object({
+                id: z.number(),
+                name: z.string(),
+                logo: z.string().nullable(),
+                industry: z.string().nullable(),
+                locationKey: z.string().nullable(),
+                featured: z.boolean(),
+              }),
+            })
+            .nullable(),
+        }),
+      ),
+      hotCompanies24h: z.array(
+        z.object({
+          companyId: z.number(),
+          hotness24h: z.number(),
+          deltaVsYesterday: z.number(),
+          company: z
+            .object({
+              id: z.number(),
+              name: z.string(),
+              logo: z.string().nullable(),
+              industry: z.string().nullable(),
+              locationKey: z.string().nullable(),
+              featured: z.boolean(),
+            })
+            .nullable(),
+        }),
+      ),
+      engagementTotals24h: z.object({
+        views: z.number(),
+        saves: z.number(),
+        applies: z.number(),
+      }),
+    }),
+
+    /** ========= SKILLS & SALARY ========= */
+    skillsAndSalary: z.object({
+      topSkills: z
+        .array(
+          z.object({
+            skill: z.string(),
+            jobsMentioned: z.number().int().nonnegative(),
+            growth7d: z.number(),
+          }),
+        )
+        .default([]),
+
+      salaryBands: z
+        .array(
+          z.object({
+            band: z.string(), // e.g. "<10m", "10-20m", ...
+            jobsCount: z.number().int().nonnegative(),
+          }),
+        )
+        .default([]),
+
+      salaryMediansByIndustry: z
+        .array(
+          z.object({
+            industry: z.string(),
+            medianSalary: z.number().nonnegative(),
+            currency: z.string().default('VND'),
+          }),
+        )
+        .default([]),
+
+      salaryMediansByDomain: z
+        .array(
+          z.object({
+            domain: z.string(),
+            medianSalary: z.number().nonnegative(),
+            currency: z.string().default('VND'),
+          }),
+        )
+        .default([]),
+    }),
+
+    /** ========= QUALITY & TRUST ========= */
+    quality: z.object({
+      // chất lượng dữ liệu job
+      pctJobsWithSalary: z.number().min(0).max(1),
+      pctJobsWithSkills: z.number().min(0).max(1),
+      pctJobsWithSummary: z.number().min(0).max(1),
+
+      // chất lượng công ty
+      pctCompaniesCompleteHigh: z.number().min(0).max(1), // completenessScore>=0.7
+      avgCompanyRating: z.number().min(0).max(5).nullable(),
+      reputableCompaniesCount: z.number().int().nonnegative(),
+      featuredCompaniesCount: z.number().int().nonnegative(),
+    }),
+
+    /** ========= ANOMALIES RAW (để AI bắt ngữ cảnh) ========= */
+    anomalies: z
+      .object({
+        spikeIndustries7d: z.array(z.string()).default([]),
+        dropIndustries7d: z.array(z.string()).default([]),
+        skillsSpike7d: z.array(z.string()).default([]),
+      })
+      .default(() => ({
+        spikeIndustries7d: [],
+        dropIndustries7d: [],
+        skillsSpike7d: [],
+      })),
+  })
+  .strict();
+
+// AI output cuối cùng
+export const aiMarketDailyOutputSchema = z
+  .object({
+    marketScore: z.number().min(0).max(1),
+    marketSummary: z.array(z.string().min(1)).min(3),
+    alerts: z
+      .array(
+        z.object({
+          type: z.enum([
+            'spike',
+            'drop',
+            'imbalance',
+            'quality_issue',
+            'fraud_risk',
+          ]),
+          message: z.string().min(1),
+          severity: z.enum(['low', 'medium', 'high']),
+          relatedIds: z.array(z.number().int().positive()).default([]),
+        }),
+      )
+      .default([]),
+
+    recommendations: z
+      .array(
+        z.object({
+          audience: z.enum(['admin', 'recruiter', 'candidate']),
+          action: z.string().min(1),
+          reason: z.string().min(1),
+        }),
+      )
+      .min(1),
+  })
+  .strict();
+
+// ===================== AI: COMPANY DASHBOARD =====================
+
+// export const aiCompanyDashboardOutputSchema = z
+//   .object({
+//     companyId: z.number().int().positive(),
+//     snapshotDate: z.string(), // ISO
+//
+//     overview: z
+//       .object({
+//         name: z.string().optional(),
+//         industry: z.string().nullable().optional(),
+//         typeCompany: z.string().nullable().optional(),
+//         sizeCompany: z.number().int().nullable().optional(),
+//         locations: z.array(z.string()).optional(),
+//         summaryCompany: z.string().nullable().optional(),
+//         descriptionCompany: z.string().nullable().optional(),
+//         foundedYear: z.number().int().nullable().optional(),
+//       })
+//       .default({}),
+//
+//     metrics: z
+//       .object({
+//         totalJobPosts: z.number().int().optional(),
+//         openJobPosts: z.number().int().optional(),
+//         closedJobPosts: z.number().int().optional(),
+//
+//         avgSalaryFrom: z.number().nullable().optional(),
+//         avgSalaryTo: z.number().nullable().optional(),
+//         currencyHint: z.string().nullable().optional(),
+//
+//         totalViews: z.number().int().nullable().optional(),
+//         totalSaves: z.number().int().nullable().optional(),
+//         totalApplies: z.number().int().nullable().optional(),
+//         totalApplicants: z.number().int().nullable().optional(),
+//
+//         avgRating: z.number().nullable().optional(),
+//         reviewCount: z.number().int().nullable().optional(),
+//
+//         hiringHealthScore: z.number().min(0).max(100).nullable().optional(),
+//         employerBrandScore: z.number().min(0).max(100).nullable().optional(),
+//       })
+//       .default({}),
+//
+//     jobInsights: z
+//       .object({
+//         topJobsByEngagement: z
+//           .array(
+//             z.object({
+//               jobPostId: z.number().int(),
+//               title: z.string().optional(),
+//               views: z.number().int().nullable().optional(),
+//               saves: z.number().int().nullable().optional(),
+//               applies: z.number().int().nullable().optional(),
+//               notes: z.array(z.string()).optional(),
+//             }),
+//           )
+//           .optional(),
+//         jobsNeedingAttention: z
+//           .array(
+//             z.object({
+//               jobPostId: z.number().int(),
+//               title: z.string().optional(),
+//               reasons: z.array(z.string()),
+//             }),
+//           )
+//           .optional(),
+//       })
+//       .default({}),
+//
+//     candidateInsights: z
+//       .object({
+//         typicalProfiles: z.array(z.string()).optional(),
+//         skillsTrends: z.array(z.string()).optional(),
+//         pipelineNotes: z.array(z.string()).optional(),
+//       })
+//       .optional(),
+//
+//     recommendations: z
+//       .object({
+//         quickWins: z.array(z.string()).optional().default([]),
+//         strategicMoves: z.array(z.string()).optional().default([]),
+//         risksToWatch: z.array(z.string()).optional().default([]),
+//       })
+//       .default({ quickWins: [], strategicMoves: [], risksToWatch: [] }),
+//
+//     // ✅ THÊM PHẦN NÀY
+//     metadata: z
+//       .object({
+//         companyId: z.number().int().positive().optional(),
+//         snapshotDate: z.string().optional(),
+//         companyName: z.string().optional(),
+//         logo: z.string().nullable().optional(),
+//         banner: z.string().nullable().optional(),
+//         email: z.string().nullable().optional(), // không cần .email() để đỡ kén output AI
+//       })
+//       .default({}),
+//   })
+//   .passthrough();
+// ===================== AI: COMPANY DASHBOARD =====================
+
+export const aiCompanyDashboardOutputSchema = z
+  .object({
+    companyId: z.number().int().positive(),
+    snapshotDate: z.string(), // ISO
+
+    overview: z
+      .object({
+        name: z.string().optional(),
+        industry: z.string().nullable().optional(),
+        typeCompany: z.string().nullable().optional(),
+        sizeCompany: z.number().int().nullable().optional(),
+        locations: z.array(z.string()).optional(),
+        summaryCompany: z.string().nullable().optional(),
+        descriptionCompany: z.string().nullable().optional(),
+        foundedYear: z.number().int().nullable().optional(),
+      })
+      .default({}),
+
+    metrics: z
+      .object({
+        totalJobPosts: z.number().int().optional(),
+        openJobPosts: z.number().int().optional(),
+        closedJobPosts: z.number().int().optional(),
+
+        avgSalaryFrom: z.number().nullable().optional(),
+        avgSalaryTo: z.number().nullable().optional(),
+        currencyHint: z.string().nullable().optional(),
+
+        totalViews: z.number().int().nullable().optional(),
+        totalSaves: z.number().int().nullable().optional(),
+        totalApplies: z.number().int().nullable().optional(),
+        totalApplicants: z.number().int().nullable().optional(),
+
+        avgRating: z.number().nullable().optional(),
+        reviewCount: z.number().int().nullable().optional(),
+
+        hiringHealthScore: z.number().min(0).max(100).nullable().optional(),
+        employerBrandScore: z.number().min(0).max(100).nullable().optional(),
+      })
+      .default({}),
+
+    // 🔧 FIX: làm mềm jobInsights – nếu AI trả string/null thì convert thành {}
+    jobInsights: z.preprocess(
+      (val) => {
+        if (val == null) return {}; // undefined / null -> {}
+        if (typeof val === 'string') {
+          // nếu lỡ AI trả chuỗi mô tả, mình bỏ qua và dùng {}
+          // (nếu sau này bạn muốn parse JSON từ string thì có thể thêm JSON.parse ở đây)
+          return {};
+        }
+        return val; // object thì giữ nguyên
+      },
+      z
+        .object({
+          topJobsByEngagement: z
+            .array(
+              z.object({
+                jobPostId: z.number().int(),
+                title: z.string().optional(),
+                views: z.number().int().nullable().optional(),
+                saves: z.number().int().nullable().optional(),
+                applies: z.number().int().nullable().optional(),
+                notes: z.array(z.string()).optional(),
+              }),
+            )
+            .optional(),
+          jobsNeedingAttention: z
+            .array(
+              z.object({
+                jobPostId: z.number().int(),
+                title: z.string().optional(),
+                reasons: z.array(z.string()),
+              }),
+            )
+            .optional(),
+        })
+        .default({}),
+    ),
+
+    candidateInsights: z
+      .object({
+        typicalProfiles: z.array(z.string()).optional(),
+        skillsTrends: z.array(z.string()).optional(),
+        pipelineNotes: z.array(z.string()).optional(),
+      })
+      .optional(),
+
+    recommendations: z
+      .object({
+        quickWins: z.array(z.string()).optional().default([]),
+        strategicMoves: z.array(z.string()).optional().default([]),
+        risksToWatch: z.array(z.string()).optional().default([]),
+      })
+      .default({ quickWins: [], strategicMoves: [], risksToWatch: [] }),
+
+    metadata: z
+      .object({
+        companyId: z.number().int().positive().optional(),
+        snapshotDate: z.string().optional(),
+        companyName: z.string().optional(),
+        logo: z.string().nullable().optional(),
+        banner: z.string().nullable().optional(),
+        email: z.string().nullable().optional(),
+      })
+      .default({}),
+  })
+  .passthrough();
+
+// Các key section đang dùng trong TemplateStandard.tsx
+const LeftSectionKey = z.enum([
+  'contact',
+  'education',
+  'skills',
+  'interests',
+  'reference',
+]);
+const RightSectionKey = z.enum([
+  'objective',
+  'experiences',
+  'awards',
+  'projects',
+  'certs',
+  'activities',
+]);
+
+// Body FE gửi lên khi nhờ AI design
+export const aiCvDesignBriefSchema = z
+  .object({
+    description: z
+      .string()
+      .min(20, 'Vui lòng mô tả rõ phong cách bạn muốn (tối thiểu 20 ký tự)'),
+    styleHint: z
+      .enum(['minimal', 'creative', 'corporate', 'developer'])
+      .optional(), // gợi ý style
+    language: z.enum(['vi', 'en']).default('vi').optional(),
+  })
+  .strict();
+
+// Output AI trả về: toàn bộ token điều khiển TemplateStandard
+export const aiCvDesignOutputSchema = z.object({
+  themeColor: z
+    .string()
+    .regex(/^#?[0-9a-fA-F]{6}$/, 'themeColor phải là mã hex 6 ký tự'),
+  fontFamily: z.enum([
+    'Be Vietnam Pro',
+    'Inter',
+    'Roboto',
+    'Open Sans',
+    'Merriweather',
+  ]),
+  fontSizePx: z.number().int().min(12).max(20),
+  lineHeight: z.number().min(1.2).max(1.9),
+  bgId: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+
+  leftOrder: z.array(LeftSectionKey).min(1),
+  rightOrder: z.array(RightSectionKey).min(1),
+
+  // optional: label / mô tả template
+  displayName: z.string().optional(),
+  description: z.string().optional(),
+});
+
+const CvLevelSchema = z.enum(['Cơ bản', 'Trung bình', 'Tốt', 'Thành thạo']);
+
+export const aiCvContentOutputSchema = z.object({
+  fullName: z.string().optional(),
+  title: z.string().optional(),
+  objective: z.string().optional(),
+
+  contact: z
+    .object({
+      phone: z.string().optional(),
+      birthday: z.string().optional(),
+      email: z.string().optional(),
+      facebook: z.string().optional(),
+      address: z.string().optional(),
+      extra: z
+        .array(
+          z.object({
+            label: z.string(),
+            value: z.string(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+
+  educations: z
+    .array(
+      z.object({
+        major: z.string(),
+        start: z.string(),
+        end: z.string(),
+        school: z.string(),
+        desc: z.string(),
+      }),
+    )
+    .optional(),
+
+  skills: z
+    .array(
+      z.object({
+        name: z.string(),
+        level: CvLevelSchema,
+      }),
+    )
+    .optional(),
+
+  interests: z.array(z.string()).optional(),
+  references: z.array(z.object({ text: z.string() })).optional(),
+
+  experiences: z
+    .array(
+      z.object({
+        role: z.string(),
+        start: z.string(),
+        end: z.string(),
+        company: z.string(),
+        desc: z.string(),
+      }),
+    )
+    .optional(),
+
+  projects: z
+    .array(
+      z.object({
+        role: z.string(),
+        name: z.string(),
+        start: z.string(),
+        end: z.string(),
+        desc: z.string(),
+      }),
+    )
+    .optional(),
+
+  awards: z.array(z.object({ time: z.string(), title: z.string() })).optional(),
+
+  certs: z.array(z.object({ time: z.string(), name: z.string() })).optional(),
+
+  activities: z
+    .array(
+      z.object({
+        role: z.string(),
+        org: z.string(),
+        start: z.string(),
+        end: z.string(),
+        desc: z.string(),
+      }),
+    )
+    .optional(),
+});

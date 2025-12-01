@@ -32,8 +32,9 @@ import { ApiBody, ApiParam, ApiQuery } from '@nestjs/swagger';
 import { ZodBody, ZodParam, ZodQuery } from '../common/zod-scoped.pipe';
 import { JwtAccessGuard } from '../auth/guards/jwt.guard';
 import * as authUserDecorator from '../auth/auth-user.decorator';
-import { AuthUser } from '../auth/auth-user.decorator';
 import { Prisma } from '@prisma/client';
+import { AiCompanyDashboardOutput } from './schema/company.schema';
+import { z } from 'zod';
 
 @Controller('companies')
 export class CompanyController {
@@ -108,7 +109,7 @@ export class CompanyController {
   )
   create(
     @Body() body: companySchema.TCompanyCreate,
-    @AuthUser() user: authUserDecorator.AuthUserPayload,
+    @authUserDecorator.AuthUser() user: authUserDecorator.AuthUserPayload,
     @Query(new ZodValidationPipe(includeQuerySchema))
     query: companySchema.TIncludeQuery,
   ) {
@@ -273,32 +274,6 @@ export class CompanyController {
     return this.companyService.listPartners(params.id);
   }
 
-  // @Post(':id/partners')
-  // createPartner(
-  //   @Param(new ZodValidationPipe(companyIdParamSchema))
-  //   params: companySchema.TCompanyIdParam,
-  //   @Body(new ZodValidationPipe(createPartnerSchema))
-  //   body: companySchema.TCreatePartner,
-  // ) {
-  //   return this.companyService.createPartner(params.id, body);
-  // }
-  //
-  // @Patch(':id/partners/:partnerId')
-  // @ApiParam({ name: 'id', type: Number })
-  // @ApiParam({ name: 'partnerId', type: Number })
-  // @ApiBody({ type: 'application/json' })
-  // @UsePipes(ZodParam(companyIdParamSchema.merge(partnerParamSchema)))
-  // updatePartner(
-  //   @Param(
-  //     new ZodValidationPipe(companyIdParamSchema.merge(partnerParamSchema)),
-  //   )
-  //   params: companySchema.TCompanyIdParam & companySchema.TPartnerParam,
-  //   @Body(new ZodValidationPipe(createPartnerSchema.partial()))
-  //   body: Partial<companySchema.TCreatePartner>,
-  // ) {
-  //   return this.companyService.updatePartner(params.id, params.partnerId, body);
-  // }
-
   @Post(':id/partners')
   @ApiParam({ name: 'id', type: Number })
   @ApiBody({ type: 'application/json' })
@@ -348,5 +323,16 @@ export class CompanyController {
     params: companySchema.TCompanyIdParam,
   ) {
     return this.companyService.listJobPosts(params.id);
+  }
+
+  @Get(':id/ai-dashboard')
+  @UseGuards(JwtAccessGuard)
+  async getAiDashboard(
+    @Param(new ZodValidationPipe(companyIdParamSchema))
+    params: companySchema.TCompanyIdParam,
+    @authUserDecorator.AuthUser() user: authUserDecorator.AuthUserPayload,
+  ): Promise<AiCompanyDashboardOutput> {
+    // params.id lúc này là number đã được Zod convert & validate
+    return this.companyService.getAiDashboardForCompany(params.id);
   }
 }

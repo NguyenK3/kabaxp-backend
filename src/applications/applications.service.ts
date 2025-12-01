@@ -14,13 +14,14 @@ import {
   Stage,
 } from './schema/application.schema';
 import { UploadedCvFile } from '../files/src/types/uploaded-file';
-import {
-  InterviewLocationType,
-  Prisma,
-  InterviewStageType,
-} from '@prisma/client';
+import { ApplicationTest, Prisma } from '@prisma/client';
 import { InterviewService } from '../interview/interview.service';
 import { InterviewKitService } from '../interview/interviews/kit/interview-kit.service';
+import {
+  CreateAssessmentTestDto,
+  ReviewAssessmentResultDto,
+  SubmitAssessmentResultDto,
+} from '../shared/zod';
 
 // --- THÊM Ở ĐẦU FILE
 const STAGE_ORDER: Record<Stage, number> = {
@@ -35,6 +36,7 @@ const STAGE_ORDER: Record<Stage, number> = {
   rejected: 8,
   withdrawn: 9,
 };
+
 function ensureStage(stage: string): asserts stage is Stage {
   if (!(stage in STAGE_ORDER)) {
     throw new BadRequestException('Invalid stage');
@@ -42,6 +44,13 @@ function ensureStage(stage: string): asserts stage is Stage {
 }
 
 type IvType = 'SCREENING' | 'TECH' | 'MANAGER';
+
+type ReviewShape = {
+  score?: number;
+  adminId?: number;
+  comment?: string | null;
+  reviewedAt?: string;
+};
 type PanelItem = {
   interviewerId: number;
   role: 'LEAD' | 'SCRIBE' | 'OBSERVER';
@@ -61,6 +70,22 @@ function canTransition(from: Stage | null, to: Stage): boolean {
   if (to === 'rejected' || to === 'withdrawn') return true;
   if (!from) return true;
   return STAGE_ORDER[to] >= STAGE_ORDER[from];
+}
+
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return !!v && typeof v === 'object' && !Array.isArray(v);
+}
+
+function getReviewFromResultData(
+  v: Prisma.JsonValue | null | undefined,
+): ReviewShape | undefined {
+  if (!isPlainObject(v)) return undefined;
+
+  const reviewVal = v['review'];
+  if (!isPlainObject(reviewVal)) return undefined;
+
+  // reviewVal có thể chứa các field bạn định nghĩa trong ReviewShape
+  return reviewVal as ReviewShape;
 }
 
 @Injectable()
@@ -778,5 +803,536 @@ export class ApplicationsService {
         : null,
       job,
     };
+  }
+
+  /**
+   * Tạo Assessment Test cho một ứng viên trên 1 jobPost:
+   * - Chỉ cho phép nếu latest stage = 'assessment'
+   * - Tạo QuestionBank + Questions + RubricTemplate
+   * - Tạo ApplicationTest link tới 3 entity trên
+   */
+  async createAssessmentTest(
+    userId: number,
+    jobPostId: number,
+    raw: unknown,
+  ): Promise<{
+    test: ApplicationTest;
+    questionBankId: number;
+    rubricTemplateId: number;
+  }> {
+    const body = CreateAssessmentTestDto.parse(raw);
+    // 1) Đảm bảo application tồn tại
+    await this.ensureApplicationExists(userId, jobPostId);
+
+    // 2) Lấy latest stage
+    const latest = await this.prisma.candidateStage.findFirst({
+      where: { userId, jobPostId },
+      orderBy: [{ enteredAt: 'desc' }, { sequence: 'desc' }],
+      select: { stage: true },
+    });
+
+    if (!latest || latest.stage !== 'assessment') {
+      throw new BadRequestException(
+        'Chỉ tạo Assessment Test khi stage hiện tại là Assessment',
+      );
+    }
+
+    // 3) Lấy "applicationId" (id của ResumePersonal) giống logic tạo Interview
+    const app = await this.prisma.resumePersonal.findFirst({
+      where: { userId, jobPostId, deletedDate: null },
+      select: { id: true },
+    });
+    if (!app) {
+      throw new NotFoundException(
+        'Application (resume) not found for this user & jobPost',
+      );
+    }
+
+    // NEW: nếu đã có result thì KHÔNG cho tạo/start lại
+    const existingResult = await this.prisma.candidateTestResult.findFirst({
+      where: { candidateId: userId, jobPostId },
+      orderBy: { completedAt: 'desc' },
+      select: { score: true, resultData: true },
+    });
+
+    if (existingResult) {
+      const review = getReviewFromResultData(existingResult.resultData);
+      const hasReview = !!review;
+
+      if (hasReview || existingResult.score != null) {
+        throw new ConflictException(
+          'Assessment test đã hoàn thành và/hoặc đã được review, không thể bắt đầu lại.',
+        );
+      }
+
+      // nếu muốn chặn cả trường hợp đã nộp nhưng chưa review:
+      throw new ConflictException(
+        'Assessment test đã được nộp, không thể bắt đầu lại.',
+      );
+    }
+
+    // // 4) Không tạo trùng test cho cùng application
+    // const existing = await this.prisma.applicationTest.findFirst({
+    //   where: { applicationId: app.id },
+    //   select: { id: true },
+    // });
+    // if (existing) {
+    //   // tuỳ bạn: throw hoặc trả lại record cũ
+    //   return existing;
+    // }
+
+    // 5) Transaction: tạo Bank + Questions + Rubric + ApplicationTest
+    // return this.prisma.$transaction(async (tx) => {
+    //   // 5.1 QuestionBank
+    //   // QuestionBank schema: id, title, roleTag?, language?, isActive, createdById,...
+    //   const firstRoleTag = body.questionBank.questions?.[0]?.roleTag ?? null;
+    //
+    //   const bank = await tx.questionBank.create({
+    //     data: {
+    //       // DB dùng title, KHÔNG có name/description/jobPostId
+    //       title:
+    //         body.questionBank.name || `Assessment Test cho JD #${jobPostId}`,
+    //       roleTag: firstRoleTag,
+    //       language: null,
+    //       isActive: true,
+    //       createdById: userId,
+    //     },
+    //   });
+    //
+    //   // 5.2 Questions
+    //   // Question schema: id, bankId, text, competencyKey?, difficulty?, sampleAnswer?, tags, language?
+    //   if (body.questionBank.questions?.length) {
+    //     await tx.question.createMany({
+    //       data: body.questionBank.questions.map((q) => ({
+    //         bankId: bank.id,
+    //         text: q.text,
+    //         competencyKey: q.competencyKey ?? null,
+    //         // map roleTag → tags (String[])
+    //         tags: q.roleTag ? [q.roleTag] : [],
+    //         language: null,
+    //       })),
+    //     });
+    //   }
+    //
+    //   // 5.3 RubricTemplate
+    //   // RubricTemplate schema: id, title, scaleMax, language?, criteria
+    //   const rubric = await tx.rubricTemplate.create({
+    //     data: {
+    //       title: body.rubric.name || `Assessment rubric cho JD #${jobPostId}`,
+    //       scaleMax: body.rubric.scaleMax ?? 4,
+    //       language: null,
+    //       // KHÔNG có isActive trong schema RubricTemplate
+    //     },
+    //   });
+    //
+    //   // 5.4 ApplicationTest
+    //   // LƯU Ý: Trong schema bạn gửi hiện KHÔNG có model `ApplicationTest`,
+    //   // chỉ có `AssessmentTest` + `CandidateTestResult`.
+    //   // Nếu bạn đã tự thêm model ApplicationTest trong schema local của mình
+    //   // thì đoạn dưới sẽ khớp với model đó.
+    //   // Nếu chưa có, bạn cần:
+    //   //  - Hoặc thêm model ApplicationTest vào schema
+    //   //  - Hoặc sửa đoạn này dùng AssessmentTest/CandidateTestResult.
+    //   const test = await tx.applicationTest.create({
+    //     data: {
+    //       applicationId: app.id,
+    //       jobPostId,
+    //       questionBankId: bank.id,
+    //       rubricTemplateId: rubric.id,
+    //     },
+    //   });
+    //
+    //   return {
+    //     test,
+    //     questionBankId: bank.id,
+    //     rubricTemplateId: rubric.id,
+    //   };
+    // });
+    return this.prisma.$transaction(async (tx) => {
+      let questionBankId: number;
+
+      if (body.questionBankId) {
+        // ✅ CASE 1: FE gửi questionBankId -> dùng bank có sẵn
+        const existingBank = await tx.questionBank.findFirst({
+          where: {
+            id: body.questionBankId,
+            createdById: userId,
+          },
+          select: { id: true },
+        });
+
+        if (!existingBank) {
+          throw new NotFoundException(
+            'QuestionBank not found hoặc không thuộc user hiện tại',
+          );
+        }
+
+        questionBankId = existingBank.id;
+      } else {
+        // ✅ CASE 2: flow cũ - tạo bank mới từ questionBank
+        if (!body.questionBank) {
+          throw new BadRequestException(
+            'questionBank phải có dữ liệu khi không truyền questionBankId',
+          );
+        }
+
+        const bankInput = body.questionBank;
+        const questions =
+          bankInput.questions && bankInput.questions.length > 0
+            ? bankInput.questions
+            : [];
+
+        if (questions.length === 0) {
+          throw new BadRequestException(
+            'questionBank.questions phải có ít nhất 1 câu hỏi khi không truyền questionBankId',
+          );
+        }
+
+        const firstRoleTag = questions[0].roleTag ?? null;
+
+        const bank = await tx.questionBank.create({
+          data: {
+            title: bankInput.name || `Assessment Test cho JD #${jobPostId}`,
+            roleTag: firstRoleTag,
+            language: null,
+            isActive: true,
+            createdById: userId,
+          },
+        });
+
+        await tx.question.createMany({
+          data: questions.map((q) => ({
+            bankId: bank.id,
+            text: q.text,
+            competencyKey: q.competencyKey ?? null,
+            tags: q.roleTag ? [q.roleTag] : [],
+            language: null,
+          })),
+        });
+
+        questionBankId = bank.id;
+      }
+
+      // Tạo rubric mới mỗi lần (hoặc bạn có thể tái sử dụng nếu muốn)
+      const rubric = await tx.rubricTemplate.create({
+        data: {
+          title: body.rubric.name || `Assessment rubric cho JD #${jobPostId}`,
+          scaleMax: body.rubric.scaleMax ?? 4,
+          language: null,
+        },
+      });
+
+      // 🔁 Nếu đã có test -> update, nếu chưa có -> create
+      const existingTest = await tx.applicationTest.findFirst({
+        where: { applicationId: app.id },
+        select: { id: true },
+      });
+
+      let test: ApplicationTest;
+      if (existingTest) {
+        test = await tx.applicationTest.update({
+          where: { id: existingTest.id },
+          data: {
+            questionBankId,
+            rubricTemplateId: rubric.id,
+          },
+        });
+      } else {
+        test = await tx.applicationTest.create({
+          data: {
+            applicationId: app.id,
+            jobPostId,
+            questionBankId,
+            rubricTemplateId: rubric.id,
+          },
+        });
+      }
+
+      return {
+        test,
+        questionBankId,
+        rubricTemplateId: rubric.id,
+      };
+    });
+  }
+  async resetAssessmentTestForCandidate(
+    adminId: number,
+    candidateId: number,
+    jobPostId: number,
+  ) {
+    // đảm bảo candidate có application
+    const applicationId = await this.getApplicationId(candidateId, jobPostId);
+
+    // TODO: check RBAC adminId if needed
+
+    return this.prisma.$transaction(async (tx) => {
+      // 1) xóa hết result của candidate trên job này
+      await tx.candidateTestResult.deleteMany({
+        where: { candidateId, jobPostId },
+      });
+
+      // 2) (tuỳ chọn) xóa luôn applicationTest để lần sau tạo lại từ đầu
+      await tx.applicationTest.deleteMany({
+        where: { applicationId, jobPostId },
+      });
+
+      return { ok: true };
+    });
+  }
+
+  async getAssessmentTest(userId: number, jobPostId: number) {
+    await this.ensureApplicationExists(userId, jobPostId);
+
+    const app = await this.prisma.resumePersonal.findFirst({
+      where: { userId, jobPostId, deletedDate: null },
+      select: { id: true },
+    });
+    if (!app) return null;
+
+    return this.prisma.applicationTest.findFirst({
+      where: { applicationId: app.id },
+      select: {
+        id: true,
+        questionBankId: true,
+        rubricTemplateId: true,
+        jobPostId: true,
+        applicationId: true,
+      },
+    });
+  }
+
+  /**
+   * Candidate submit bài Assessment Test:
+   * - Xác thực application thuộc user hiện tại + jobPostId
+   * - Đảm bảo đã có ApplicationTest
+   * - Tạo 1 AssessmentTest (đơn giản) + CandidateTestResult để lưu kết quả
+   */
+  async submitAssessmentTest(userId: number, jobPostId: number, raw: unknown) {
+    const body = SubmitAssessmentResultDto.parse(raw);
+
+    // 1) Lấy applicationId (id của ResumePersonal) – sẽ throw nếu không tồn tại
+    const applicationId = await this.getApplicationId(userId, jobPostId);
+
+    // 2) Kiểm tra đã có ApplicationTest chưa
+    const hasTest = await this.prisma.applicationTest.count({
+      where: {
+        applicationId,
+        jobPostId,
+      },
+    });
+
+    if (!hasTest) {
+      throw new BadRequestException(
+        'Chưa tạo Assessment Test cho application này',
+      );
+    }
+
+    // 3) Chuẩn hoá thời gian hoàn thành
+    const completedAt = body.completedAt
+      ? new Date(body.completedAt)
+      : new Date();
+
+    // 4) Transaction: tạo AssessmentTest + CandidateTestResult
+    return this.prisma.$transaction(async (tx) => {
+      // 4.1 Tạo một AssessmentTest đơn giản để gắn với CandidateTestResult
+      const assessment = await tx.assessmentTest.create({
+        data: {
+          name: `Assessment cho application #${applicationId}`,
+          description: null,
+          createdBy: userId,
+        },
+      });
+
+      // 4.2 Upsert CandidateTestResult (one-shot theo testId + candidateId + jobPostId)
+      const result = await tx.candidateTestResult.upsert({
+        where: {
+          testId_candidateId_jobPostId: {
+            testId: assessment.id,
+            candidateId: userId,
+            jobPostId,
+          },
+        },
+        update: {
+          score: body.score ?? null,
+          resultData: body.answers as Prisma.InputJsonValue,
+          completedAt,
+        },
+        create: {
+          testId: assessment.id,
+          candidateId: userId,
+          jobPostId,
+          score: body.score ?? null,
+          resultData: body.answers as Prisma.InputJsonValue,
+          completedAt,
+        },
+      });
+
+      return {
+        assessmentId: assessment.id,
+        result,
+      };
+    });
+  }
+
+  /**
+   * Lấy kết quả bài Assessment Test (kèm câu trả lời) cho 1 ứng viên trên 1 jobPost.
+   * Dùng cho admin (hoặc candidate xem lại) – caller sẽ quyết định quyền.
+   */
+  async getAssessmentResultForUser(candidateId: number, jobPostId: number) {
+    // Xác thực ứng viên thực sự có application cho job này
+    const applicationId = await this.getApplicationId(candidateId, jobPostId);
+
+    // Lấy bản ghi CandidateTestResult mới nhất (nếu có nhiều lần nộp)
+    const result = await this.prisma.candidateTestResult.findFirst({
+      where: {
+        candidateId,
+        jobPostId,
+      },
+      orderBy: { completedAt: 'desc' },
+    });
+
+    if (!result) {
+      throw new NotFoundException(
+        'Ứng viên chưa có kết quả assessment test cho job này',
+      );
+    }
+
+    // NEW: lấy assessment test + questions
+    const test = await this.prisma.applicationTest.findFirst({
+      where: { applicationId },
+      select: {
+        id: true,
+        questionBankId: true,
+        rubricTemplateId: true,
+        jobPostId: true,
+        applicationId: true,
+      },
+    });
+
+    const questions = test
+      ? await this.prisma.question.findMany({
+          where: { bankId: test.questionBankId },
+          select: { id: true, text: true },
+          orderBy: { id: 'asc' },
+        })
+      : [];
+
+    // Có thể join thêm thông tin job, candidate, rubric nếu cần
+    const [candidate, job] = await this.prisma.$transaction([
+      this.prisma.user.findUnique({
+        where: { id: candidateId },
+        select: { id: true, displayName: true, email: true },
+      }),
+      this.prisma.jobPost.findUnique({
+        where: { id: jobPostId },
+        select: {
+          id: true,
+          company: { select: { id: true, name: true } },
+          jobDescription: {
+            select: {
+              job: { select: { id: true, nameJob: true } },
+            },
+          },
+        },
+      }),
+    ]);
+
+    return {
+      candidate: candidate
+        ? {
+            id: candidate.id,
+            displayName: candidate.displayName,
+            email: candidate.email,
+          }
+        : null,
+      job: job
+        ? {
+            id: job.id,
+            title: job.jobDescription?.job?.nameJob ?? null,
+            company: job.company
+              ? { id: job.company.id, name: job.company.name }
+              : null,
+          }
+        : null,
+      assessmentTest: test ? { ...test, questions } : null,
+      result,
+    };
+  }
+
+  /**
+   * Admin chấm điểm / nhận xét bài Assessment Test.
+   * - candidateId: id ứng viên cần chấm
+   * - jobPostId: job tương ứng
+   * - raw: { score, comment }
+   */
+  /**
+   * Admin chấm điểm / nhận xét bài Assessment Test.
+   * - candidateId: id ứng viên cần chấm
+   * - jobPostId: job tương ứng
+   * - raw: { score, comment }
+   */
+  async reviewAssessmentResult(
+    adminId: number,
+    candidateId: number,
+    jobPostId: number,
+    raw: unknown,
+  ) {
+    const body = ReviewAssessmentResultDto.parse(raw);
+
+    // Đảm bảo ứng viên có application
+    await this.getApplicationId(candidateId, jobPostId);
+
+    // Lấy kết quả mới nhất – chỉ select đúng các field cần
+    const existing = await this.prisma.candidateTestResult.findFirst({
+      where: {
+        candidateId,
+        jobPostId,
+      },
+      orderBy: { completedAt: 'desc' },
+      select: {
+        testId: true,
+        candidateId: true,
+        jobPostId: true,
+        resultData: true,
+        score: true,
+      },
+    });
+
+    if (!existing) {
+      throw new NotFoundException(
+        'Ứng viên chưa có kết quả assessment test để chấm điểm',
+      );
+    }
+
+    // Gộp comment của admin vào resultData.review (JSON)
+    const prev =
+      (existing.resultData as Prisma.JsonObject | null) ??
+      ({} as Prisma.JsonObject);
+
+    const nextData: Prisma.JsonObject = {
+      ...prev,
+      review: {
+        ...(prev['review'] as Prisma.JsonObject | undefined),
+        adminId,
+        score: body.score,
+        comment: body.comment ?? null,
+        reviewedAt: new Date().toISOString(),
+      },
+    };
+
+    // ✅ Update bằng khóa duy nhất tổng hợp testId + candidateId + jobPostId
+    return this.prisma.candidateTestResult.update({
+      where: {
+        testId_candidateId_jobPostId: {
+          testId: existing.testId,
+          candidateId: existing.candidateId,
+          jobPostId: existing.jobPostId,
+        },
+      },
+      data: {
+        score: body.score, // điểm chính thức
+        resultData: nextData,
+      },
+    });
   }
 }

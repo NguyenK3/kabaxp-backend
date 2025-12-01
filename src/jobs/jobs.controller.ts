@@ -83,6 +83,7 @@ import {
   NotFoundException,
   UsePipes,
   ValidationPipe,
+  UseGuards,
 } from '@nestjs/common';
 import { JobsService } from './jobs.service';
 import { CreateJobDto } from './dto/create-job.dto';
@@ -96,6 +97,8 @@ import {
   JobDetailQuerySchema,
   UpdateFullJobSchema,
 } from '../shared/zod';
+import { JwtAccessGuard } from '../auth/guards/jwt.guard';
+import { CurrentUserId } from '../common/current-user.decorator';
 
 @Controller('jobs')
 export class JobsController {
@@ -152,5 +155,60 @@ export class JobsController {
     // ❌ KHÔNG viết kiểu: const { params: { id } } = params;
     // ✅ Viết rõ ràng:
     return this.jobsService.getDetail(params.id, query);
+  }
+
+  // 1) Record view (userId optional => nếu chưa login vẫn track được)
+  @Post(':id/view')
+  @UseGuards(JwtAccessGuard) // nếu bạn muốn allow guest thì bỏ guard và userId thành optional
+  viewJob(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUserId() userId: number,
+  ) {
+    return this.jobsService.recordView(id, userId);
+  }
+
+  // 2) Save job
+  @Post(':id/save')
+  @UseGuards(JwtAccessGuard)
+  saveJob(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUserId() userId: number,
+  ) {
+    return this.jobsService.saveJob(id, userId);
+  }
+
+  // 4) Check save status
+  @Get(':id/save-status')
+  @UseGuards(JwtAccessGuard)
+  getSaveStatus(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUserId() userId: number,
+  ) {
+    // id ở đây cũng là jobPostId (giống với /:id/save và /:id/save (DELETE))
+    return this.jobsService.isJobSaved(id, userId);
+  }
+
+  // 3) Unsave job
+  @Delete(':id/save')
+  @UseGuards(JwtAccessGuard)
+  unsaveJob(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUserId() userId: number,
+  ) {
+    return this.jobsService.unsaveJob(id, userId);
+  }
+
+  @Get(':id/stats')
+  async getJobStats(@Param('id', ParseIntPipe) id: number) {
+    // Ở đây id chính là jobPostId bạn muốn thống kê
+    return this.jobsService.getJobStats(id);
+  }
+
+  // jobs.controller.ts
+
+  @Get('saved')
+  @UseGuards(JwtAccessGuard)
+  getSavedJobs(@CurrentUserId() userId: number) {
+    return this.jobsService.listSavedJobs(userId);
   }
 }

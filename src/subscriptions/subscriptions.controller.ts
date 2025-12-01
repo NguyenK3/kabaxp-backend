@@ -15,16 +15,11 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { SubscriptionsService } from './subscriptions.service';
 import { ZodValidationPipe } from '../common/zod-validation.pipe';
 import * as subscriptionSchema from './schema/subscription.schema';
-import {
-  checkoutBodySchema,
-  renewBodySchema,
-  renewCheckoutBodySchema,
-} from '../shared/zod';
+import { checkoutBodySchema, renewCheckoutBodySchema } from '../shared/zod';
 import { Prisma, PaymentStatus } from '@prisma/client';
 import type { Request as ExpressRequest } from 'express';
 import Stripe from 'stripe';
 import { z } from 'zod';
-import * as stripe from 'stripe';
 
 type StripeWebhookRequest = ExpressRequest & { body: Buffer };
 
@@ -134,6 +129,7 @@ export class SubscriptionsController {
         paymentId: String(payment.id),
         companyId: body.companyId ? String(body.companyId) : '',
         userId: String(body.userId),
+        billing,
       },
       subscriptionMetadata:
         billing === 'subscription'
@@ -143,6 +139,7 @@ export class SubscriptionsController {
               paymentId: String(payment.id),
               companyId: body.companyId ? String(body.companyId) : '',
               userId: String(body.userId),
+              billing,
             }
           : undefined,
     });
@@ -336,7 +333,12 @@ export class SubscriptionsController {
       const session = event.data.object;
 
       const meta = session.metadata ?? {};
+
       const action = meta.action ?? 'purchase';
+      const billing =
+        (meta.billing as 'payment' | 'subscription' | undefined) ??
+        (session.mode === 'subscription' ? 'subscription' : 'payment');
+
       const paymentId = Number(meta.paymentId || 0);
       const companyId = Number(meta.companyId || 0);
       const userId = Number(meta.userId || 0);
@@ -380,6 +382,7 @@ export class SubscriptionsController {
             companyId,
             userId,
             planCode,
+            billing,
           );
           if (Number.isFinite(paymentId) && paymentId > 0) {
             await this.prisma.payment.update({
@@ -393,63 +396,140 @@ export class SubscriptionsController {
             planCode,
             userId,
             paymentId: Number.isFinite(paymentId) ? paymentId : undefined,
+            billing,
           });
         }
       }
     }
 
     /** =============== 2) Gia hạn tự động kỳ sau (Stripe Subscriptions) =============== */
+    // if (event.type === 'invoice.payment_succeeded') {
+    //   // ✅ Cast đúng kiểu để TS không báo TS2339
+    //   const invoice = event.data.object;
+    //
+    //   // Lấy subscription id từ invoice (string | object | null)
+    //   const subId =
+    //     typeof invoice.parent?.subscription_details?.subscription === 'string'
+    //       ? invoice.parent.subscription_details.subscription
+    //       : invoice.parent?.subscription_details?.subscription?.id;
+    //
+    //   if (subId) {
+    //     // Lấy metadata đã gắn ở subscription_data.metadata khi tạo Checkout (recurring)
+    //     const subscription = await this.stripe.retrieveSubscription(subId);
+    //     const m = subscription.metadata ?? {};
+    //     const billing =
+    //       (m.billing as 'payment' | 'subscription' | undefined) ??
+    //       'subscription';
+    //
+    //     const action = m.action ?? 'renew';
+    //     const companyId = Number(m.companyId || 0);
+    //     const userId = Number(m.userId || 0);
+    //     const planCode = m.planCode || '';
+    //     const firstPayment = invoice.payments?.data?.[0]; // Stripe auto tạo 1 bản ghi mặc định
+    //     const piId =
+    //       typeof firstPayment?.payment?.payment_intent === 'string'
+    //         ? firstPayment.payment.payment_intent
+    //         : firstPayment?.payment?.payment_intent?.id;
+    //     // ✅ Đảm bảo string
+    //     const providerPaymentId: string = piId ?? invoice.id;
+    //     // Tạo Payment mới từ invoice
+    //     const createdPayment = await this.prisma.payment.create({
+    //       data: {
+    //         provider: 'stripe',
+    //         // invoice.payment_intent có thể là string | object | null theo type Stripe
+    //         providerPaymentId,
+    //         amount: invoice.amount_paid ?? 0,
+    //         currency: (invoice.currency || 'vnd').toUpperCase(),
+    //         status: PaymentStatus.PAID,
+    //         paidAt: new Date(),
+    //         raw: invoice as unknown as Prisma.InputJsonValue,
+    //       },
+    //     });
+    //
+    //     if (companyId && planCode && userId) {
+    //       const created = await this.subs.renewCompanySubscription(
+    //         companyId,
+    //         userId,
+    //         planCode,
+    //         billing,
+    //       );
+    //       await this.prisma.payment.update({
+    //         where: { id: createdPayment.id },
+    //         data: { companySubscriptionId: created.id },
+    //       });
+    //     }
+    //   }
+    // }
     if (event.type === 'invoice.payment_succeeded') {
-      // ✅ Cast đúng kiểu để TS không báo TS2339
       const invoice = event.data.object;
 
-      // Lấy subscription id từ invoice (string | object | null)
-      const subId =
-        typeof invoice.parent?.subscription_details?.subscription === 'string'
-          ? invoice.parent.subscription_details.subscription
-          : invoice.parent?.subscription_details?.subscription?.id;
-
-      if (subId) {
-        // Lấy metadata đã gắn ở subscription_data.metadata khi tạo Checkout (recurring)
-        const subscription = await this.stripe.retrieveSubscription(subId);
-        const m = subscription.metadata ?? {};
-        const action = m.action ?? 'renew';
-        const companyId = Number(m.companyId || 0);
-        const userId = Number(m.userId || 0);
-        const planCode = m.planCode || '';
-        const firstPayment = invoice.payments?.data?.[0]; // Stripe auto tạo 1 bản ghi mặc định
-        const piId =
-          typeof firstPayment?.payment?.payment_intent === 'string'
-            ? firstPayment.payment.payment_intent
-            : firstPayment?.payment?.payment_intent?.id;
-        // ✅ Đảm bảo string
-        const providerPaymentId: string = piId ?? invoice.id;
-        // Tạo Payment mới từ invoice
-        const createdPayment = await this.prisma.payment.create({
-          data: {
-            provider: 'stripe',
-            // invoice.payment_intent có thể là string | object | null theo type Stripe
-            providerPaymentId,
-            amount: invoice.amount_paid ?? 0,
-            currency: (invoice.currency || 'vnd').toUpperCase(),
-            status: PaymentStatus.PAID,
-            paidAt: new Date(),
-            raw: invoice as unknown as Prisma.InputJsonValue,
-          },
-        });
-
-        if (companyId && planCode && userId) {
-          const created = await this.subs.renewCompanySubscription(
-            companyId,
-            userId,
-            planCode,
-          );
-          await this.prisma.payment.update({
-            where: { id: createdPayment.id },
-            data: { companySubscriptionId: created.id },
-          });
+      // ✅ đọc subscription id an toàn dù type Stripe đang thiếu field
+      const subAny = (
+        invoice as unknown as {
+          subscription?: string | { id: string } | null;
         }
+      ).subscription;
+
+      const subId = typeof subAny === 'string' ? subAny : subAny?.id;
+
+      if (!subId) {
+        return { received: true, type: event.type };
       }
+
+      const subscription = await this.stripe.retrieveSubscription(subId);
+      const m = subscription.metadata ?? {};
+      const billing =
+        (m.billing as 'payment' | 'subscription' | undefined) ?? 'subscription';
+
+      const action = m.action ?? 'renew';
+      const companyId = Number(m.companyId || 0);
+      const userId = Number(m.userId || 0);
+      const planCode = m.planCode || '';
+
+      // ✅ Kỳ đầu purchase đã xử lý ở checkout.session.completed -> bỏ qua renew
+      if (action === 'purchase') {
+        return { received: true, type: event.type };
+      }
+
+      const firstPayment = invoice.payments?.data?.[0];
+      const piId =
+        typeof firstPayment?.payment?.payment_intent === 'string'
+          ? firstPayment.payment.payment_intent
+          : firstPayment?.payment?.payment_intent?.id;
+
+      const providerPaymentId: string = piId ?? invoice.id;
+
+      const createdPayment = await this.prisma.payment.create({
+        data: {
+          provider: 'stripe',
+          providerPaymentId,
+          amount: invoice.amount_paid ?? 0,
+          currency: (invoice.currency || 'vnd').toUpperCase(),
+          status: PaymentStatus.PAID,
+          paidAt: new Date(),
+          raw: invoice as unknown as Prisma.InputJsonValue,
+        },
+      });
+
+      if (companyId && planCode && userId) {
+        const created = await this.subs.renewCompanySubscription(
+          companyId,
+          userId,
+          planCode,
+          billing,
+        );
+        await this.prisma.payment.update({
+          where: { id: createdPayment.id },
+          data: { companySubscriptionId: created.id },
+        });
+      }
+    }
+
+    if (event.type === 'customer.subscription.deleted') {
+      const sub = event.data.object;
+      const m = sub.metadata;
+      await this.subs.expireCompanySubscription(+m.companyId);
+      await this.subs.downgradeUserToUserRole(+m.userId);
     }
 
     return { received: true, type: event.type };

@@ -13,6 +13,7 @@ import { z } from 'zod';
 
 import {
   addEmployeeSchema,
+  aiCompanyDashboardOutputSchema,
   createCompanyPartnerSchema,
   createCompanySchema,
   createReviewSchema,
@@ -41,3 +42,6 @@ export type TCreatePartner = z.infer<typeof createCompanyPartnerSchema>;
 export type TUpsertPartner = z.infer<typeof updateCompanyPartnerSchema>;
 
 export type TCompanyIdParam = { id: number }; // từ companyIdParamSchema
+export type AiCompanyDashboardOutput = z.infer<
+  typeof aiCompanyDashboardOutputSchema
+>;

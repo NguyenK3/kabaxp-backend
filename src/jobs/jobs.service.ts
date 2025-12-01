@@ -484,8 +484,6 @@
 // }
 
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateJobDto } from './dto/create-job.dto';
-import { UpdateJobDto } from './dto/update-job.dto';
 import { PrismaService } from '../../prisma/prisma.service';
 import { Prisma } from '@prisma/client';
 import { expandLocationKeys, isNationwide } from '../common/untils/normalize';
@@ -1358,6 +1356,172 @@ export class JobsService {
       posts: postsWithComputed,
       benefits,
       counts,
+    };
+  }
+
+  async recordView(jobPostId: number, userId?: number) {
+    // đảm bảo post tồn tại
+    const post = await this.prisma.jobPost.findUnique({
+      where: { id: jobPostId },
+      select: { id: true },
+    });
+    if (!post) throw new NotFoundException('JobPost not found');
+
+    await this.prisma.jobPostView.create({
+      data: { jobPostId, userId: userId ?? null },
+    });
+
+    return { ok: true };
+  }
+
+  async saveJob(jobPostId: number, userId: number) {
+    const post = await this.prisma.jobPost.findUnique({
+      where: { id: jobPostId },
+      select: { id: true },
+    });
+    if (!post) throw new NotFoundException('JobPost not found');
+
+    // @@unique([jobPostId,userId]) nên dùng upsert để idempotent
+    await this.prisma.jobPostSave.upsert({
+      where: { jobPostId_userId: { jobPostId, userId } },
+      update: {},
+      create: { jobPostId, userId },
+    });
+
+    return { ok: true, saved: true };
+  }
+
+  async isJobSaved(jobPostId: number, userId: number) {
+    const existing = await this.prisma.jobPostSave.findUnique({
+      where: {
+        jobPostId_userId: {
+          jobPostId,
+          userId,
+        },
+      },
+      select: { jobPostId: true },
+    });
+
+    return { saved: !!existing };
+  }
+
+  async unsaveJob(jobPostId: number, userId: number) {
+    await this.prisma.jobPostSave.deleteMany({
+      where: { jobPostId, userId },
+    });
+    return { ok: true, saved: false };
+  }
+
+  async getJobStats(jobPostId: number) {
+    const [views, applicants, shortlisted] = await this.prisma.$transaction([
+      this.prisma.jobPostView.count({
+        where: {
+          jobPostId,
+          // ❌ model JobPostView không có deletedDate → bỏ đi
+        },
+      }),
+      this.prisma.resumePersonal.count({
+        where: {
+          jobPostId,
+          // Nếu ResumePersonal không có deletedDate thì cũng bỏ dòng này luôn
+          // deletedDate: null,
+        },
+      }),
+      this.prisma.candidateStage.count({
+        where: {
+          jobPostId,
+          stage: 'SHORTLIST',
+        },
+      }),
+    ]);
+
+    return {
+      views,
+      applicants,
+      shortlisted,
+    };
+  }
+
+  // jobs.service.ts
+
+  async listSavedJobs(userId: number) {
+    const saves = await this.prisma.jobPostSave.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' },
+      select: {
+        createdAt: true, // thời điểm user bấm "Lưu"
+        jobPost: {
+          select: {
+            id: true,
+            postedDate: true,
+            validUntil: true,
+            status: true,
+            company: {
+              select: {
+                id: true,
+                name: true,
+                logoCompany: true,
+                industryCompany: true,
+                sizeCompany: true,
+                location: true,
+              },
+            },
+            jobDescription: {
+              select: {
+                id: true,
+                createdAt: true,
+                job: {
+                  select: {
+                    id: true,
+                    nameJob: true,
+                    typeJob: true,
+                    salaryFrom: true,
+                    salaryTo: true,
+                    currency: true,
+                    experienceYearsMin: true,
+                    experienceYearsMax: true,
+                    skills: true,
+                    schedule: true,
+                    domain: true,
+                    major: true,
+                    summaryJob: true,
+                    shiftHours: true,
+                    shiftDates: true,
+                    numberOfHires: true,
+                    JobBenefit: {
+                      select: {
+                        benefit: {
+                          select: {
+                            id: true,
+                            group: {
+                              select: {
+                                code: true,
+                                titleBenefits: true,
+                              },
+                            },
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const items = saves
+      .filter((s) => s.jobPost) // phòng hờ jobPost bị xóa cứng
+      .map((s) => ({
+        ...s.jobPost,
+        savedAt: s.createdAt,
+      }));
+
+    return {
+      total: items.length,
+      items,
     };
   }
 }

@@ -1,8 +1,10 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   Ip,
+  Patch,
   Post,
   Req,
   UseGuards,
@@ -16,6 +18,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import {
   EmailInput,
   LoginInput,
+  MeOutput,
   OAuthCallbackInput,
   OTPRequestInput,
   OTPVerifyInput,
@@ -24,10 +27,12 @@ import {
   ResetPasswordInput,
   TokenInput,
   TwoFAVerifyInput,
+  UpdateMeInput,
 } from './schema/auth.schema';
 import {
   EmailDto,
   LoginDto,
+  MeSchema,
   OAuthCallbackDto,
   OTPRequestDto,
   OTPVerifyDto,
@@ -36,8 +41,11 @@ import {
   ResetPasswordDto,
   TokenDto,
   TwoFAVerifyDto,
+  UpdateMeDto,
 } from '../shared/zod';
 import { JwtAccessGuard } from './guards/jwt.guard';
+import * as authUserDecorator from './auth-user.decorator';
+import { AuthUser, AuthUserPayload } from './auth-user.decorator';
 
 interface AuthUser {
   id: number;
@@ -342,5 +350,26 @@ export class AuthController {
     );
     const tokens = TokenPairLike.parse(raw);
     return toTokenPair(tokens);
+  }
+
+  @Get('me')
+  @UseGuards(JwtAccessGuard)
+  async me(
+    @AuthUser() user: authUserDecorator.AuthUserPayload,
+  ): Promise<MeOutput> {
+    const raw = await this.auth.getMe(user.id);
+
+    // Parse bằng Zod tránh any, đúng style controller hiện tại
+    return MeSchema.parse(raw);
+  }
+
+  @Patch('me')
+  @UseGuards(JwtAccessGuard)
+  async updateMe(
+    @AuthUser() user: authUserDecorator.AuthUserPayload,
+    @Body() body: unknown,
+  ) {
+    const parsed = UpdateMeDto.parse(body); // parsed là output type
+    return this.auth.updateMe(user.id, parsed);
   }
 }

@@ -4,7 +4,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 type CreateBankInput = {
   title: string;
   isActive: boolean;
-  createdById: number;
+  // createdById: number;
 };
 
 @Injectable()
@@ -15,10 +15,27 @@ export class QuestionBanksService {
    * Tạo QuestionBank — Prisma yêu cầu createdById, nên bắt buộc truyền vào.
    * Controller gọi: svc.create({ title, isActive, createdById })
    */
-  create(dto: CreateBankInput) {
-    const { title, isActive, createdById } = dto;
+  create(dto: CreateBankInput, userId: number) {
+    const { title, isActive } = dto;
     return this.prisma.questionBank.create({
-      data: { title, isActive, createdById },
+      data: { title, isActive, createdById: userId },
+    });
+  }
+
+  searchByTitle(title: string, createdById: number) {
+    return this.prisma.questionBank.findFirst({
+      where: {
+        createdById,
+        title: {
+          contains: title,
+          mode: 'insensitive',
+        },
+      },
+      include: {
+        questions: {
+          orderBy: { id: 'asc' },
+        },
+      },
     });
   }
 
@@ -28,12 +45,16 @@ export class QuestionBanksService {
    *  - KHÔNG có orderIndex → sắp theo id cho ổn định.
    *  - KHÔNG include { question: true } (chỉ dùng khi có bảng nối).
    */
-  get(id: number) {
-    return this.prisma.questionBank.findUnique({
-      where: { id },
+  // question-banks.service.ts
+  get(id: number, createdById?: number) {
+    return this.prisma.questionBank.findFirst({
+      where: {
+        id,
+        ...(createdById ? { createdById } : {}),
+      },
       include: {
         questions: {
-          orderBy: { id: 'asc' }, // ⬅️ thay cho orderIndex
+          orderBy: { id: 'asc' },
         },
       },
     });

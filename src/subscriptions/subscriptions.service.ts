@@ -116,11 +116,50 @@ export class SubscriptionsService {
     });
   }
 
+  // async activateCompanySubscription(opts: {
+  //   companyId: number;
+  //   planCode: string;
+  //   userId: number;
+  //   paymentId?: number;
+  // }) {
+  //   const plan = await this.client.plan.findUnique({
+  //     where: { code: opts.planCode },
+  //   });
+  //   if (!plan) throw new NotFoundException('Plan không tồn tại');
+  //
+  //   const now = new Date();
+  //   const created = await this.client.companySubscription.create({
+  //     data: {
+  //       userId: opts.userId,
+  //       companyId: opts.companyId,
+  //       planId: plan.id,
+  //       startsAt: now,
+  //       endsAt: addDays(now, plan.durationDays),
+  //       status: SubscriptionStatus.ACTIVE,
+  //       jobPostsRemaining: plan.jobPostQuota,
+  //       paymentRef:
+  //         typeof opts.paymentId === 'number' ? String(opts.paymentId) : null,
+  //       autoRenew: false,
+  //     },
+  //   });
+  //
+  //   // Link Payment → CompanySubscription nếu có paymentId
+  //   if (typeof opts.paymentId === 'number') {
+  //     await this.client.payment.update({
+  //       where: { id: opts.paymentId },
+  //       data: { companySubscriptionId: created.id },
+  //     });
+  //   }
+  //
+  //   return created;
+  // }
+
   async activateCompanySubscription(opts: {
     companyId: number;
     planCode: string;
     userId: number;
     paymentId?: number;
+    billing?: 'payment' | 'subscription'; // <-- add
   }) {
     const plan = await this.client.plan.findUnique({
       where: { code: opts.planCode },
@@ -128,37 +167,79 @@ export class SubscriptionsService {
     if (!plan) throw new NotFoundException('Plan không tồn tại');
 
     const now = new Date();
-    const created = await this.client.companySubscription.create({
-      data: {
-        userId: opts.userId,
-        companyId: opts.companyId,
-        planId: plan.id,
-        startsAt: now,
-        endsAt: addDays(now, plan.durationDays),
-        status: SubscriptionStatus.ACTIVE,
-        jobPostsRemaining: plan.jobPostQuota,
-        paymentRef:
-          typeof opts.paymentId === 'number' ? String(opts.paymentId) : null,
-        autoRenew: false,
-      },
-    });
 
-    // Link Payment → CompanySubscription nếu có paymentId
-    if (typeof opts.paymentId === 'number') {
-      await this.client.payment.update({
-        where: { id: opts.paymentId },
-        data: { companySubscriptionId: created.id },
+    return this.client.$transaction(async (tx) => {
+      const created = await tx.companySubscription.create({
+        data: {
+          userId: opts.userId,
+          companyId: opts.companyId,
+          planId: plan.id,
+          startsAt: now,
+          endsAt: addDays(now, plan.durationDays),
+          status: SubscriptionStatus.ACTIVE,
+          jobPostsRemaining: plan.jobPostQuota,
+          paymentRef:
+            typeof opts.paymentId === 'number' ? String(opts.paymentId) : null,
+          autoRenew: false,
+        },
       });
-    }
 
-    return created;
+      if (typeof opts.paymentId === 'number') {
+        await tx.payment.update({
+          where: { id: opts.paymentId },
+          data: { companySubscriptionId: created.id },
+        });
+      }
+
+      // ✅ đổi role nếu là subscription
+      if (opts.billing === 'subscription' || opts.billing === 'payment') {
+        await this.upgradeUserToCompanyRole(opts.userId, tx);
+      }
+
+      return created;
+    });
   }
-
   /** GIA HẠN gói: đóng ACTIVE hiện tại, mở ACTIVE mới với userId bắt buộc */
+  // async renewCompanySubscription(
+  //   companyId: number,
+  //   userId: number,
+  //   planCode?: string,
+  // ) {
+  //   const plan = planCode
+  //     ? await this.client.plan.findUnique({ where: { code: planCode } })
+  //     : await this.client.plan.findFirst({
+  //         where: {
+  //           CompanySubscriptions: { some: { companyId, status: 'ACTIVE' } },
+  //         },
+  //         orderBy: { updatedAt: 'desc' },
+  //       });
+  //
+  //   if (!plan) throw new NotFoundException('Không tìm thấy plan để gia hạn');
+  //
+  //   const now = new Date();
+  //   await this.client.companySubscription.updateMany({
+  //     where: { companyId, status: 'ACTIVE' },
+  //     data: { status: SubscriptionStatus.EXPIRED, endsAt: now },
+  //   });
+  //
+  //   return this.client.companySubscription.create({
+  //     data: {
+  //       userId,
+  //       companyId,
+  //       planId: plan.id,
+  //       startsAt: now,
+  //       endsAt: addDays(now, plan.durationDays),
+  //       status: SubscriptionStatus.ACTIVE,
+  //       jobPostsRemaining: plan.jobPostQuota,
+  //     },
+  //   });
+  // }
+
   async renewCompanySubscription(
     companyId: number,
     userId: number,
     planCode?: string,
+    billing?: 'payment' | 'subscription',
   ) {
     const plan = planCode
       ? await this.client.plan.findUnique({ where: { code: planCode } })
@@ -172,21 +253,135 @@ export class SubscriptionsService {
     if (!plan) throw new NotFoundException('Không tìm thấy plan để gia hạn');
 
     const now = new Date();
-    await this.client.companySubscription.updateMany({
-      where: { companyId, status: 'ACTIVE' },
-      data: { status: SubscriptionStatus.EXPIRED, endsAt: now },
+
+    return this.client.$transaction(async (tx) => {
+      await tx.companySubscription.updateMany({
+        where: { companyId, status: 'ACTIVE' },
+        data: { status: SubscriptionStatus.EXPIRED, endsAt: now },
+      });
+
+      const renewed = await tx.companySubscription.create({
+        data: {
+          userId,
+          companyId,
+          planId: plan.id,
+          startsAt: now,
+          endsAt: addDays(now, plan.durationDays),
+          status: SubscriptionStatus.ACTIVE,
+          jobPostsRemaining: plan.jobPostQuota,
+        },
+      });
+
+      if (billing === 'subscription' || billing === 'payment') {
+        await this.upgradeUserToCompanyRole(userId, tx);
+      }
+
+      return renewed;
+    });
+  }
+
+  // subscriptions.service.ts
+  private async upgradeUserToCompanyRole(userId: number, tx?: TxClient) {
+    const db = tx ?? this.client;
+
+    // 1) ensure role company tồn tại
+    const companyRole = await db.role.upsert({
+      where: { name: 'company' },
+      update: {},
+      create: { name: 'company' },
     });
 
-    return this.client.companySubscription.create({
-      data: {
-        userId,
-        companyId,
-        planId: plan.id,
-        startsAt: now,
-        endsAt: addDays(now, plan.durationDays),
-        status: SubscriptionStatus.ACTIVE,
-        jobPostsRemaining: plan.jobPostQuota,
-      },
+    // 2) optional: ensure user role cũng có (nếu cần)
+    const userRole = await db.role.findUnique({ where: { name: 'user' } });
+
+    // 3) gán role company cho user (idempotent)
+    await db.userRole.upsert({
+      where: { userId_roleId: { userId, roleId: companyRole.id } },
+      update: {},
+      create: { userId, roleId: companyRole.id },
+    });
+
+    if (userRole) {
+      await db.userRole.deleteMany({ where: { userId, roleId: userRole.id } });
+    }
+
+    return { ok: true };
+  }
+
+  async downgradeUserToUserRole(userId: number, tx?: TxClient) {
+    const db = tx ?? this.client;
+
+    const userRole = await db.role.upsert({
+      where: { name: 'user' },
+      update: {},
+      create: { name: 'user' },
+    });
+
+    const companyRole = await db.role.findUnique({
+      where: { name: 'company' },
+    });
+
+    // remove company role if exists
+    if (companyRole) {
+      await db.userRole.deleteMany({
+        where: { userId, roleId: companyRole.id },
+      });
+    }
+
+    // ensure user role
+    await db.userRole.upsert({
+      where: { userId_roleId: { userId, roleId: userRole.id } },
+      update: {},
+      create: { userId, roleId: userRole.id },
+    });
+
+    return { ok: true };
+  }
+
+  async expireCompanySubscription(
+    companyId: number,
+    userId?: number, // optional nếu bạn muốn hết hạn theo user cụ thể
+    tx?: any,
+  ) {
+    const db = tx ?? this.client;
+    const now = new Date();
+
+    return db.$transaction(async (trx) => {
+      // 1) tìm subscription đang ACTIVE và đã hết hạn
+      const activeSub = await trx.companySubscription.findFirst({
+        where: {
+          companyId,
+          ...(userId ? { userId } : {}),
+          status: SubscriptionStatus.ACTIVE, // hoặc 'ACTIVE'
+        },
+        orderBy: { endsAt: 'desc' },
+      });
+
+      if (!activeSub) {
+        return { ok: true, reason: 'no_active_subscription' };
+      }
+
+      if (activeSub.endsAt > now) {
+        // chưa hết hạn thì thôi
+        return {
+          ok: true,
+          reason: 'not_expired_yet',
+          endsAt: activeSub.endsAt,
+        };
+      }
+
+      // 2) set status → EXPIRED (hoặc CANCELED tùy enum)
+      const expired = await trx.companySubscription.update({
+        where: { id: activeSub.id },
+        data: {
+          status: SubscriptionStatus.EXPIRED, // hoặc 'EXPIRED'
+        },
+      });
+
+      // 3) downgrade role (nếu bạn muốn auto quay lại user)
+      await this.downgradeUserToUserRole(expired.userId, trx);
+
+      return { ok: true, expired };
     });
   }
 }

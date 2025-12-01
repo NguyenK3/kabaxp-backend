@@ -13,6 +13,9 @@ import {
   Res,
   NotFoundException,
   StreamableFile,
+  Req,
+  BadRequestException,
+  Delete,
 } from '@nestjs/common';
 import express from 'express';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -206,5 +209,109 @@ export class ApplicationsController {
     res.setHeader('Content-Type', type);
     res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
     return new StreamableFile(stream);
+  }
+
+  @Post(':jobPostId/assessment-test')
+  createAssessmentTest(
+    @CurrentUserId() userId: number,
+    @Param(new ZodValidationPipe(StatusParamsSchema))
+    params: applicationSchema.StatusParams,
+    @Body() raw: unknown,
+  ) {
+    return this.applicationsService.createAssessmentTest(
+      userId,
+      params.jobPostId,
+      raw,
+    );
+  }
+
+  // DELETE /applications/:jobPostId/assessment-test/reset?userId=123
+  @Delete(':jobPostId/assessment-test/reset')
+  resetAssessmentTest(
+    @CurrentUserId() adminId: number,
+    @Param(new ZodValidationPipe(StatusParamsSchema))
+    params: applicationSchema.StatusParams,
+    @Query('userId') userIdRaw: string,
+  ) {
+    const candidateId = Number(userIdRaw);
+    if (!candidateId || Number.isNaN(candidateId)) {
+      throw new BadRequestException('Invalid userId');
+    }
+
+    // TODO: check RBAC admin/recruiter here
+
+    return this.applicationsService.resetAssessmentTestForCandidate(
+      adminId,
+      candidateId,
+      params.jobPostId,
+    );
+  }
+
+  @Get(':jobPostId/assessment-test')
+  async getAssessmentTest(
+    @CurrentUserId() userId: number,
+    @Param(new ZodValidationPipe(StatusParamsSchema))
+    params: applicationSchema.StatusParams,
+  ) {
+    return this.applicationsService.getAssessmentTest(userId, params.jobPostId);
+  }
+
+  @Post(':jobPostId/assessment-test/submit')
+  submitAssessmentTest(
+    @CurrentUserId() userId: number,
+    @Param(new ZodValidationPipe(StatusParamsSchema))
+    params: applicationSchema.StatusParams,
+    @Body() raw: unknown,
+  ) {
+    return this.applicationsService.submitAssessmentTest(
+      userId,
+      params.jobPostId,
+      raw,
+    );
+  }
+
+  // ví dụ: /applications/:jobPostId/assessment-test/result
+  @Get(':jobPostId/assessment-test/result')
+  getAssessmentResult(
+    @CurrentUserId() currentUserId: number,
+    @Param(new ZodValidationPipe(StatusParamsSchema))
+    params: applicationSchema.StatusParams,
+    @Query('userId') userIdRaw?: string,
+  ) {
+    // Nếu admin truyền ?userId=... thì xem bài của ứng viên đó,
+    // nếu không thì xem bài của chính mình (candidate).
+    const targetUserId = userIdRaw ? Number(userIdRaw) : currentUserId;
+    if (!targetUserId || Number.isNaN(targetUserId)) {
+      throw new BadRequestException('Invalid userId');
+    }
+
+    return this.applicationsService.getAssessmentResultForUser(
+      targetUserId,
+      params.jobPostId,
+    );
+  }
+
+  // ví dụ: /applications/:jobPostId/assessment-test/review?userId=123
+  @Post(':jobPostId/assessment-test/review')
+  reviewAssessmentResult(
+    @CurrentUserId() adminId: number,
+    @Param(new ZodValidationPipe(StatusParamsSchema))
+    params: applicationSchema.StatusParams,
+    @Query('userId') userIdRaw: string,
+    @Body() raw: unknown,
+  ) {
+    const candidateId = Number(userIdRaw);
+    if (!candidateId || Number.isNaN(candidateId)) {
+      throw new BadRequestException('Invalid userId');
+    }
+
+    // TODO: kiểm tra role admin/recruiter nếu cần
+
+    return this.applicationsService.reviewAssessmentResult(
+      adminId,
+      candidateId,
+      params.jobPostId,
+      raw,
+    );
   }
 }

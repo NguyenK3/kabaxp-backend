@@ -7,6 +7,7 @@ import { AuthService } from './auth.service';
 import { ConfigModule } from '../config/env';
 import { HttpModule } from '@nestjs/axios';
 import { PrismaService } from '../../prisma/prisma.service';
+import { RolesService } from '../roles/roles.service';
 
 @Module({
   imports: [ConfigModule, HttpModule],
@@ -16,6 +17,7 @@ import { PrismaService } from '../../prisma/prisma.service';
     OAuthService,
     AuthService,
     PrismaService,
+    RolesService,
   ],
   controllers: [AuthController],
 })
