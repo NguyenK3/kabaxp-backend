@@ -1,7 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { Interview, MeetingProvider } from '@prisma/client';
 import { GoogleCalendarProvider } from './providers/google-calendar.provider';
 import { MicrosoftCalendarProvider } from './providers/microsoft-calendar.provider';
+import {
+  Interview,
+  MeetingProvider,
+} from '../../../../generated/prisma/client';
 
 type CreateEventArgs = {
   interview: Interview;

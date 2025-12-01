@@ -32,7 +32,7 @@ import { ApiBody, ApiParam, ApiQuery } from '@nestjs/swagger';
 import { ZodBody, ZodParam, ZodQuery } from '../common/zod-scoped.pipe';
 import { JwtAccessGuard } from '../auth/guards/jwt.guard';
 import * as authUserDecorator from '../auth/auth-user.decorator';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '../../generated/prisma/client';
 import { AiCompanyDashboardOutput } from './schema/company.schema';
 import { z } from 'zod';
 

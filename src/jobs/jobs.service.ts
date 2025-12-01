@@ -485,7 +485,6 @@
 
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
-import { Prisma } from '@prisma/client';
 import { expandLocationKeys, isNationwide } from '../common/untils/normalize';
 import { SearchFilterJobsInput } from './dto/search-filter-jobs.dto';
 import {
@@ -494,6 +493,7 @@ import {
   UpdateFullJobInput,
 } from './schemas/job.schema';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
+import { Prisma } from '../../generated/prisma/client';
 
 /** JSON (Prisma.JsonValue) -> string[] an toàn, không vi phạm no-base-to-string */
 function parseStringArrayFromJson(

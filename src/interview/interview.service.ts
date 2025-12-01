@@ -8,7 +8,7 @@ import {
   PanelRole as PPanelRole,
   InterviewLocationType,
   Prisma,
-} from '@prisma/client';
+} from '../../generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CalendarService } from './integrations/calendar/calendar.service';
 import { InterviewQueue } from './interviews/queue/interview.queue';

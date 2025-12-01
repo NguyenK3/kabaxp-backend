@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaClient, Prisma } from '@prisma/client';
 import { anonymizeCandidate, CandidateCV } from '../utils/anonymize-cv';
 import { PrismaService } from '../../../../prisma/prisma.service';
+import { Prisma } from '../../../../generated/prisma/client';
 
 type InterviewWithRelations = Prisma.InterviewGetPayload<{
   include: {

@@ -4,13 +4,14 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PartnershipType, Prisma, ReviewStatus } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { ChatMessage, OpenRouterClient } from '../common-ai/openrouter.client';
 import { aiCompanyDashboardOutputSchema } from '../shared/zod';
 import { AiCompanyDashboardOutput } from './schema/company.schema';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
+import { PartnershipType, ReviewStatus } from '../../generated/prisma/enums';
+import { Prisma } from '../../generated/prisma/client';
 
 type IncludeFlags = Array<'reviews' | 'employees' | 'partners' | 'jobPosts'>;
 @Injectable()

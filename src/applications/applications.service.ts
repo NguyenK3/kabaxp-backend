@@ -14,7 +14,6 @@ import {
   Stage,
 } from './schema/application.schema';
 import { UploadedCvFile } from '../files/src/types/uploaded-file';
-import { ApplicationTest, Prisma } from '@prisma/client';
 import { InterviewService } from '../interview/interview.service';
 import { InterviewKitService } from '../interview/interviews/kit/interview-kit.service';
 import {
@@ -22,6 +21,7 @@ import {
   ReviewAssessmentResultDto,
   SubmitAssessmentResultDto,
 } from '../shared/zod';
+import { ApplicationTest, Prisma } from '../../generated/prisma/client';
 
 // --- THÊM Ở ĐẦU FILE
 const STAGE_ORDER: Record<Stage, number> = {

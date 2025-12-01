@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { Queue, Worker, QueueEvents, JobsOptions } from 'bullmq';
 import IORedis, { RedisOptions } from 'ioredis';
-import type { Interview as InterviewModel } from '@prisma/client';
+import type { Interview as InterviewModel } from '../../../../generated/prisma/client';
 import { NotificationService } from '../integrations/notifications/notification.service';
 
 type ReminderJob = {

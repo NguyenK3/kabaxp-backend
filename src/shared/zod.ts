@@ -1,5 +1,9 @@
 import { z } from 'zod';
-import { PartnershipType, Prisma, ReviewStatus } from '@prisma/client';
+import {
+  PartnershipType,
+  Prisma,
+  ReviewStatus,
+} from '../../generated/prisma/client';
 import { StageEnum } from '../applications/schema/application.schema';
 
 // JSON không có null

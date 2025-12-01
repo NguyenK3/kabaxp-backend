@@ -4,7 +4,6 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma, SubscriptionStatus } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import {
   addDays,
@@ -12,6 +11,8 @@ import {
   formatISO,
   isAfter,
 } from 'date-fns';
+import { SubscriptionStatus } from '../../generated/prisma/enums';
+import { Prisma } from '../../generated/prisma/client';
 
 type TxClient = Prisma.TransactionClient | PrismaService;
 
@@ -338,50 +339,102 @@ export class SubscriptionsService {
     return { ok: true };
   }
 
+  // expireCompanySubscription(
+  //   companyId: number,
+  //   userId?: number, // optional nếu bạn muốn hết hạn theo user cụ thể
+  //   tx?: Prisma.TransactionClient,
+  // ) {
+  //   const db = tx ?? this.client;
+  //   const now = new Date();
+  //
+  //   return db.$transaction(async (trx) => {
+  //     // 1) tìm subscription đang ACTIVE và đã hết hạn
+  //     const activeSub = await trx.companySubscription.findFirst({
+  //       where: {
+  //         companyId,
+  //         ...(userId ? { userId } : {}),
+  //         status: SubscriptionStatus.ACTIVE, // hoặc 'ACTIVE'
+  //       },
+  //       orderBy: { endsAt: 'desc' },
+  //     });
+  //
+  //     if (!activeSub) {
+  //       return { ok: true, reason: 'no_active_subscription' };
+  //     }
+  //
+  //     if (activeSub.endsAt > now) {
+  //       // chưa hết hạn thì thôi
+  //       return {
+  //         ok: true,
+  //         reason: 'not_expired_yet',
+  //         endsAt: activeSub.endsAt,
+  //       };
+  //     }
+  //
+  //     // 2) set status → EXPIRED (hoặc CANCELED tùy enum)
+  //     const expired = await trx.companySubscription.update({
+  //       where: { id: activeSub.id },
+  //       data: {
+  //         status: SubscriptionStatus.EXPIRED, // hoặc 'EXPIRED'
+  //       },
+  //     });
+  //
+  //     // 3) downgrade role (nếu bạn muốn auto quay lại user)
+  //     await this.downgradeUserToUserRole(expired.userId, trx);
+  //
+  //     return { ok: true, expired };
+  //   });
+  // }
   async expireCompanySubscription(
     companyId: number,
     userId?: number, // optional nếu bạn muốn hết hạn theo user cụ thể
-    tx?: any,
+    tx?: Prisma.TransactionClient,
   ) {
-    const db = tx ?? this.client;
     const now = new Date();
 
-    return db.$transaction(async (trx) => {
+    // Logic chính chạy trên 1 transaction client cụ thể
+    const run = async (trx: Prisma.TransactionClient) => {
       // 1) tìm subscription đang ACTIVE và đã hết hạn
       const activeSub = await trx.companySubscription.findFirst({
         where: {
           companyId,
           ...(userId ? { userId } : {}),
-          status: SubscriptionStatus.ACTIVE, // hoặc 'ACTIVE'
+          status: SubscriptionStatus.ACTIVE,
         },
         orderBy: { endsAt: 'desc' },
       });
 
       if (!activeSub) {
-        return { ok: true, reason: 'no_active_subscription' };
+        return { ok: true as const, reason: 'no_active_subscription' as const };
       }
 
       if (activeSub.endsAt > now) {
         // chưa hết hạn thì thôi
         return {
-          ok: true,
-          reason: 'not_expired_yet',
+          ok: true as const,
+          reason: 'not_expired_yet' as const,
           endsAt: activeSub.endsAt,
         };
       }
 
-      // 2) set status → EXPIRED (hoặc CANCELED tùy enum)
+      // 2) set status → EXPIRED
       const expired = await trx.companySubscription.update({
         where: { id: activeSub.id },
-        data: {
-          status: SubscriptionStatus.EXPIRED, // hoặc 'EXPIRED'
-        },
+        data: { status: SubscriptionStatus.EXPIRED },
       });
 
-      // 3) downgrade role (nếu bạn muốn auto quay lại user)
+      // 3) downgrade role (auto quay lại user)
       await this.downgradeUserToUserRole(expired.userId, trx);
 
-      return { ok: true, expired };
-    });
+      return { ok: true as const, expired };
+    };
+
+    // Nếu đã có transaction bên ngoài → dùng luôn
+    if (tx) {
+      return run(tx);
+    }
+
+    // Nếu chưa có → tự mở transaction
+    return this.client.$transaction((trx) => run(trx));
   }
 }

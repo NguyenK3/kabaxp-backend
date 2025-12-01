@@ -16,7 +16,7 @@ import {
   marketDailySnapshotSchema,
 } from '../shared/zod';
 import { z } from 'zod';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '../../generated/prisma/client';
 
 type FeedbackRow = {
   userFeedback: string | null;

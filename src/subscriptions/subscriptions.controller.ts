@@ -16,7 +16,7 @@ import { SubscriptionsService } from './subscriptions.service';
 import { ZodValidationPipe } from '../common/zod-validation.pipe';
 import * as subscriptionSchema from './schema/subscription.schema';
 import { checkoutBodySchema, renewCheckoutBodySchema } from '../shared/zod';
-import { Prisma, PaymentStatus } from '@prisma/client';
+import { Prisma, PaymentStatus } from '../../generated/prisma/client';
 import type { Request as ExpressRequest } from 'express';
 import Stripe from 'stripe';
 import { z } from 'zod';
