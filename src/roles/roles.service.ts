@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
-import { Prisma, AccessLevel } from '../../../generated/prisma/client';
+import { AccessLevel, Prisma } from '../../generated/prisma/client';
 
 @Injectable()
 export class RolesService {
