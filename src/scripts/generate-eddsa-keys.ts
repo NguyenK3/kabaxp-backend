@@ -19,7 +19,9 @@ function main() {
 
   // Export PEM
   const pubPem = publicKey.export({ type: 'spki', format: 'pem' }).toString();
-  const privPem = privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
+  const privPem = privateKey
+    .export({ type: 'pkcs8', format: 'pem' })
+    .toString();
 
   // Always print to console
   console.log('JWT_PUBLIC_KEY=');
