@@ -14,22 +14,50 @@ async function bootstrap() {
   const raw = process.env.FRONTEND_URL ?? 'http://localhost:3000';
   const allowlist = raw.split(',').map((s) => s.trim().replace(/\/$/, ''));
 
+  // const corsOptions: CorsOptions = {
+  //   origin: (origin, cb) => {
+  //     Logger.log(`[CORS] raw env = ${raw}`);
+  //     Logger.log(`[CORS] allowlist = ${allowlist.join(' | ')}`);
+  //     Logger.log(`[CORS] request origin = ${origin ?? 'undefined'}`);
+  //
+  //     // cho SSR/Postman/cron...
+  //     if (!origin) return cb(null, true);
+  //
+  //     const cleaned = origin.replace(/\/$/, '');
+  //     const allowed = allowlist.includes(cleaned);
+  //
+  //     Logger.log(`[CORS] cleaned = ${cleaned} | allowed = ${allowed}`);
+  //
+  //     // ✅ không ném Error nữa
+  //     return cb(null, allowed);
+  //   },
+  //
+  //   credentials: true,
+  //   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  //   allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
+  //   optionsSuccessStatus: 204,
+  // };
+
   const corsOptions: CorsOptions = {
     origin: (origin, cb) => {
-      Logger.log(`[CORS] raw env = ${raw}`);
-      Logger.log(`[CORS] allowlist = ${allowlist.join(' | ')}`);
-      Logger.log(`[CORS] request origin = ${origin ?? 'undefined'}`);
-
-      // cho SSR/Postman/cron...
       if (!origin) return cb(null, true);
 
       const cleaned = origin.replace(/\/$/, '');
-      const allowed = allowlist.includes(cleaned);
 
-      Logger.log(`[CORS] cleaned = ${cleaned} | allowed = ${allowed}`);
+      // ✅ match allowlist tĩnh
+      if (allowlist.includes(cleaned)) return cb(null, true);
 
-      // ✅ không ném Error nữa
-      return cb(null, allowed);
+      // ✅ cho phép mọi preview Vercel của project kabaxp
+      const isKabaxpPreview =
+        /^https:\/\/kabaxp(-git-[a-z0-9-]+)?\.vercel\.app$/.test(cleaned);
+
+      // ✅ cho phép localhost dev
+      const isLocalhost = /^http:\/\/localhost:\d+$/.test(cleaned);
+
+      if (isKabaxpPreview || isLocalhost) return cb(null, true);
+
+      Logger.warn(`[CORS] blocked origin: ${cleaned}`);
+      return cb(null, false);
     },
 
     credentials: true,
@@ -37,6 +65,8 @@ async function bootstrap() {
     allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
     optionsSuccessStatus: 204,
   };
+
+  app.enableCors(corsOptions);
 
   app.enableCors(corsOptions);
   app.use(
