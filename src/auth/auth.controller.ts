@@ -375,6 +375,6 @@ export class AuthController {
 
   @Get('test')
   async testUrl() {
-    return "test thành công";
+    return 'test thành công';
   }
 }
