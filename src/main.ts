@@ -8,40 +8,38 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as express from 'express';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
-    rawBody: true,
-  });
+  const app = await NestFactory.create(AppModule, { rawBody: true });
   // 1) CORS trước helmet để tránh xung đột header
   const raw = process.env.FRONTEND_URL ?? 'http://localhost:3000';
-  // const allowlist = raw.split(',').map((s) => s.trim().replace(/\/$/, '')); // bỏ dấu / cuối
+  const allowlist = raw.split(',').map((s) => s.trim().replace(/\/$/, '')); // bỏ dấu / cuối
 
   // const allowlist = ['http://localhost:3000']; // thêm các FE origins khác nếu có
-
   app.use((req: Request, res: Response, next: NextFunction) => {
-    res.header('Access-Control-Allow-Origin', process.env.FRONTEND_URL);
-    res.header('Vary', 'Origin');
-
+    const origin = req.headers.origin;
+    if (origin === raw) {
+      // các cách HỢP LỆ:
+      res.header('Access-Control-Allow-Origin', origin); // alias của res.set
+      // res.set('Access-Control-Allow-Origin', origin);
+      // res.setHeader('Access-Control-Allow-Origin', origin); // Node core
+      // res.append('Access-Control-Allow-Origin', origin);    // thêm (không thay)
+      res.header('Vary', 'Origin');
+      res.header('Access-Control-Allow-Credentials', 'true');
+    }
     res.header(
       'Access-Control-Allow-Methods',
-      'GET,HEAD,OPTIONS,POST,PUT,PATCH,DELETE',
+      'GET,POST,PUT,PATCH,DELETE,OPTIONS',
     );
     res.header(
       'Access-Control-Allow-Headers',
-      'Content-Type, Authorization, Range, Origin, Accept',
+      'Authorization, Content-Type, Range',
     );
-    res.header('Access-Control-Allow-Credentials', 'true');
 
-    // ✅ Trả lời luôn mọi preflight OPTIONS
-    // if (req.method === 'OPTIONS') {
-    //   return res.sendStatus(204);
-    // }
-
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
     next();
   });
 
   app.enableCors({
-    // origin: allowlist.length > 0 ? allowlist : true,
-    origin: true,
+    origin: allowlist.length > 0 ? allowlist : true,
     credentials: true,
     methods: ['GET', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
@@ -52,30 +50,6 @@ async function bootstrap() {
     '/subscriptions/webhook/stripe',
     express.raw({ type: 'application/json', limit: '2mb' }),
   );
-
-  // app.use((req: Request, res: Response, next: NextFunction) => {
-  //   const origin = req.headers.origin;
-  //   if (origin === raw) {
-  //     // các cách HỢP LỆ:
-  //     res.header('Access-Control-Allow-Origin', origin); // alias của res.set
-  //     // res.set('Access-Control-Allow-Origin', origin);
-  //     // res.setHeader('Access-Control-Allow-Origin', origin); // Node core
-  //     // res.append('Access-Control-Allow-Origin', origin);    // thêm (không thay)
-  //     res.header('Vary', 'Origin');
-  //     res.header('Access-Control-Allow-Credentials', 'true');
-  //   }
-  //   res.header(
-  //     'Access-Control-Allow-Methods',
-  //     'GET,POST,PUT,PATCH,DELETE,OPTIONS',
-  //   );
-  //   res.header(
-  //     'Access-Control-Allow-Headers',
-  //     'Authorization, Content-Type, Range',
-  //   );
-  //
-  //   if (req.method === 'OPTIONS') return res.sendStatus(204);
-  //   next();
-  // });
 
   // 2) Helmet: nới CORP nếu cần tải tài nguyên chéo origin
   app.use(
