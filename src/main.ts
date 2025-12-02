@@ -67,8 +67,6 @@ async function bootstrap() {
   };
 
   app.enableCors(corsOptions);
-
-  app.enableCors(corsOptions);
   app.use(
     '/subscriptions/webhook/stripe',
     express.raw({ type: 'application/json', limit: '2mb' }),
