@@ -1,11 +1,12 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { ValidationPipe } from '@nestjs/common';
+import { Logger, ValidationPipe } from '@nestjs/common';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { NextFunction, Request, Response } from 'express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as express from 'express';
+import { CorsOptions } from '@nestjs/common/interfaces/external/cors-options.interface';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { rawBody: true });
@@ -14,39 +15,60 @@ async function bootstrap() {
   const allowlist = raw.split(',').map((s) => s.trim().replace(/\/$/, '')); // bỏ dấu / cuối
 
   // const allowlist = ['http://localhost:3000']; // thêm các FE origins khác nếu có
-  app.use((req: Request, res: Response, next: NextFunction) => {
-    const origin = req.headers.origin;
-    console.log('origin', origin);
-    if (origin === raw) {
-      // các cách HỢP LỆ:
-      res.header('Access-Control-Allow-Origin', origin); // alias của res.set
-      // res.set('Access-Control-Allow-Origin', origin);
-      // res.setHeader('Access-Control-Allow-Origin', origin); // Node core
-      // res.append('Access-Control-Allow-Origin', origin);    // thêm (không thay)
-      res.header('Vary', 'Origin');
-      res.header('Access-Control-Allow-Credentials', 'true');
-    }
-    res.header(
-      'Access-Control-Allow-Methods',
-      'GET,POST,PUT,PATCH,DELETE,OPTIONS',
-    );
-    res.header(
-      'Access-Control-Allow-Headers',
-      'Authorization, Content-Type, Range',
-    );
+  // app.use((req: Request, res: Response, next: NextFunction) => {
+  //   const origin = req.headers.origin;
+  //   console.log('origin', origin);
+  //   if (origin === raw) {
+  //     // các cách HỢP LỆ:
+  //     res.header('Access-Control-Allow-Origin', origin); // alias của res.set
+  //     // res.set('Access-Control-Allow-Origin', origin);
+  //     // res.setHeader('Access-Control-Allow-Origin', origin); // Node core
+  //     // res.append('Access-Control-Allow-Origin', origin);    // thêm (không thay)
+  //     res.header('Vary', 'Origin');
+  //     res.header('Access-Control-Allow-Credentials', 'true');
+  //   }
+  //   res.header(
+  //     'Access-Control-Allow-Methods',
+  //     'GET,POST,PUT,PATCH,DELETE,OPTIONS',
+  //   );
+  //   res.header(
+  //     'Access-Control-Allow-Headers',
+  //     'Authorization, Content-Type, Range',
+  //   );
+  //
+  //   if (req.method === 'OPTIONS') return res.sendStatus(204);
+  //   next();
+  // });
+  const corsOptions: CorsOptions = {
+    origin: (
+      origin: string | undefined,
+      cb: (err: Error | null, allow?: boolean) => void,
+    ): void => {
+      // ✅ cho phép request không có Origin (SSR, Postman, cron…)
+      if (!origin) {
+        cb(null, true);
+        return;
+      }
 
-    if (req.method === 'OPTIONS') return res.sendStatus(204);
-    next();
-  });
+      Logger.log(`[CORS] origin = ${origin ?? 'undefined'}`);
 
-  app.enableCors({
-    origin: allowlist.length > 0 ? allowlist : true,
+      // guard để ESLint biết origin là string
+      const cleaned = origin.replace(/\/$/, '');
+      if (allowlist.includes(cleaned)) {
+        cb(null, true);
+        return;
+      }
+
+      cb(new Error(`CORS blocked for origin: ${origin}`), false);
+    },
+
     credentials: true,
-    methods: ['GET', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
-    exposedHeaders: ['Content-Disposition', 'Content-Length', 'Accept-Ranges'],
-    optionsSuccessStatus: 204, // preflight OK
-  });
+    optionsSuccessStatus: 204,
+  };
+
+  app.enableCors(corsOptions);
   app.use(
     '/subscriptions/webhook/stripe',
     express.raw({ type: 'application/json', limit: '2mb' }),
@@ -60,17 +82,17 @@ async function bootstrap() {
   );
   app.use(cookieParser());
 
-  // app.use((req: Request, _res: Response, next: NextFunction) => {
-  //   if (req.method === 'OPTIONS') {
-  //     console.log(
-  //       '[PREFLIGHT]',
-  //       req.url,
-  //       req.headers['access-control-request-method'],
-  //       req.headers['access-control-request-headers'],
-  //     );
-  //   }
-  //   next();
-  // });
+  app.use((req: Request, _res: Response, next: NextFunction) => {
+    if (req.method === 'OPTIONS') {
+      console.log(
+        '[PREFLIGHT]',
+        req.url,
+        req.headers['access-control-request-method'],
+        req.headers['access-control-request-headers'],
+      );
+    }
+    next();
+  });
 
   app.useGlobalPipes(
     new ValidationPipe({
