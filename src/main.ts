@@ -8,7 +8,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as express from 'express';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, { rawBody: true });
+  const app = await NestFactory.create(AppModule, { rawBody: true, cors: true });
   // 1) CORS trước helmet để tránh xung đột header
   const raw = process.env.FRONTEND_URL ?? 'http://localhost:3000';
   // const allowlist = raw.split(',').map((s) => s.trim().replace(/\/$/, '')); // bỏ dấu / cuối
