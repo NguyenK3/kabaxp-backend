@@ -38,35 +38,67 @@ async function bootstrap() {
   //   optionsSuccessStatus: 204,
   // };
 
-  const corsOptions: CorsOptions = {
-    origin: (origin, cb) => {
-      if (!origin) return cb(null, true);
+  // const corsOptions: CorsOptions = {
+  //   origin: (origin, cb) => {
+  //     if (!origin) return cb(null, true);
+  //
+  //     const cleaned = origin.replace(/\/$/, '');
+  //
+  //     // ✅ match allowlist tĩnh
+  //     if (allowlist.includes(cleaned)) return cb(null, true);
+  //
+  //     // ✅ cho phép mọi preview Vercel của project kabaxp
+  //     const isKabaxpPreview =
+  //       /^https:\/\/kabaxp(-git-[a-z0-9-]+)?\.vercel\.app$/.test(cleaned);
+  //
+  //     // ✅ cho phép localhost dev
+  //     const isLocalhost = /^http:\/\/localhost:\d+$/.test(cleaned);
+  //
+  //     if (isKabaxpPreview || isLocalhost) return cb(null, true);
+  //
+  //     Logger.warn(`[CORS] blocked origin: ${cleaned}`);
+  //     return cb(null, false);
+  //   },
+  //
+  //   credentials: true,
+  //   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  //   allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
+  //   optionsSuccessStatus: 204,
+  // };
 
-      const cleaned = origin.replace(/\/$/, '');
+  // sau khi có allowlist & corsOptions
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.method !== 'OPTIONS') return next();
 
-      // ✅ match allowlist tĩnh
-      if (allowlist.includes(cleaned)) return cb(null, true);
+    const origin = req.headers.origin;
+    if (!origin) return res.sendStatus(204);
 
-      // ✅ cho phép mọi preview Vercel của project kabaxp
-      const isKabaxpPreview =
-        /^https:\/\/kabaxp(-git-[a-z0-9-]+)?\.vercel\.app$/.test(cleaned);
+    const cleaned = origin.replace(/\/$/, '');
 
-      // ✅ cho phép localhost dev
-      const isLocalhost = /^http:\/\/localhost:\d+$/.test(cleaned);
+    const isAllowed =
+      allowlist.includes(cleaned) ||
+      /^https:\/\/kabaxp(-git-[a-z0-9-]+)?\.vercel\.app$/.test(cleaned) ||
+      /^http:\/\/localhost:\d+$/.test(cleaned);
 
-      if (isKabaxpPreview || isLocalhost) return cb(null, true);
+    if (isAllowed) {
+      res.header('Access-Control-Allow-Origin', origin);
+      res.header('Vary', 'Origin');
+      res.header('Access-Control-Allow-Credentials', 'true');
+      res.header(
+        'Access-Control-Allow-Methods',
+        'GET,POST,PUT,PATCH,DELETE,OPTIONS',
+      );
+      res.header(
+        'Access-Control-Allow-Headers',
+        (req.headers['access-control-request-headers'] as string) ??
+          'Content-Type,Authorization,Range,Origin',
+      );
+    }
 
-      Logger.warn(`[CORS] blocked origin: ${cleaned}`);
-      return cb(null, false);
-    },
+    return res.sendStatus(204);
+  });
 
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
-    optionsSuccessStatus: 204,
-  };
-
-  app.enableCors(corsOptions);
+  // app.enableCors(corsOptions);
   app.use(
     '/subscriptions/webhook/stripe',
     express.raw({ type: 'application/json', limit: '2mb' }),
