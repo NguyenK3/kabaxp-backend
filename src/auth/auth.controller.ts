@@ -372,4 +372,9 @@ export class AuthController {
     const parsed = UpdateMeDto.parse(body); // parsed là output type
     return this.auth.updateMe(user.id, parsed);
   }
+
+  @Get('test')
+  async testUrl() {
+    return "test thành công";
+  }
 }
