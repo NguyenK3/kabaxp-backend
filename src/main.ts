@@ -12,62 +12,24 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, { rawBody: true });
   // 1) CORS trước helmet để tránh xung đột header
   const raw = process.env.FRONTEND_URL ?? 'http://localhost:3000';
-  const allowlist = raw.split(',').map((s) => s.trim().replace(/\/$/, '')); // bỏ dấu / cuối
-  Logger.log('raw', raw);
-  // const allowlist = ['http://localhost:3000']; // thêm các FE origins khác nếu có
-  // app.use((req: Request, res: Response, next: NextFunction) => {
-  //   const origin = req.headers.origin;
-  //   console.log('origin', origin);
-  //   if (origin === raw) {
-  //     // các cách HỢP LỆ:
-  //     res.header('Access-Control-Allow-Origin', origin); // alias của res.set
-  //     // res.set('Access-Control-Allow-Origin', origin);
-  //     // res.setHeader('Access-Control-Allow-Origin', origin); // Node core
-  //     // res.append('Access-Control-Allow-Origin', origin);    // thêm (không thay)
-  //     res.header('Vary', 'Origin');
-  //     res.header('Access-Control-Allow-Credentials', 'true');
-  //   }
-  //   res.header(
-  //     'Access-Control-Allow-Methods',
-  //     'GET,POST,PUT,PATCH,DELETE,OPTIONS',
-  //   );
-  //   res.header(
-  //     'Access-Control-Allow-Headers',
-  //     'Authorization, Content-Type, Range',
-  //   );
-  //
-  //   if (req.method === 'OPTIONS') return res.sendStatus(204);
-  //   next();
-  // });
+  const allowlist = raw.split(',').map((s) => s.trim().replace(/\/$/, ''));
+
   const corsOptions: CorsOptions = {
-    origin: (
-      origin: string | undefined,
-      cb: (err: Error | null, allow?: boolean) => void,
-    ): void => {
-      Logger.log('[CORS] origin raw:', origin);
-      Logger.log('[CORS] origin type:', typeof origin);
-      Logger.log('[CORS] origin length:', origin?.length ?? 0);
-      Logger.log(
-        '[CORS] origin endsWithSlash:',
-        origin?.endsWith('/') ?? false,
-      );
-      Logger.log('[CORS] allowlist:', JSON.stringify(allowlist));
-      // ✅ cho phép request không có Origin (SSR, Postman, cron…)
-      if (!origin) {
-        cb(null, true);
-        return;
-      }
+    origin: (origin, cb) => {
+      Logger.log(`[CORS] raw env = ${raw}`);
+      Logger.log(`[CORS] allowlist = ${allowlist.join(' | ')}`);
+      Logger.log(`[CORS] request origin = ${origin ?? 'undefined'}`);
 
-      Logger.log(`[CORS] origin = ${origin ?? 'undefined'}`);
+      // cho SSR/Postman/cron...
+      if (!origin) return cb(null, true);
 
-      // guard để ESLint biết origin là string
       const cleaned = origin.replace(/\/$/, '');
-      if (allowlist.includes(cleaned)) {
-        cb(null, true);
-        return;
-      }
+      const allowed = allowlist.includes(cleaned);
 
-      cb(new Error(`CORS blocked for origin: ${origin}`), false);
+      Logger.log(`[CORS] cleaned = ${cleaned} | allowed = ${allowed}`);
+
+      // ✅ không ném Error nữa
+      return cb(null, allowed);
     },
 
     credentials: true,
@@ -75,8 +37,6 @@ async function bootstrap() {
     allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
     optionsSuccessStatus: 204,
   };
-
-  Logger.log('cors', corsOptions);
 
   app.enableCors(corsOptions);
   app.use(
