@@ -8,56 +8,40 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as express from 'express';
 import { CorsOptions } from '@nestjs/common/interfaces/external/cors-options.interface';
 
+function buildAllowlist(rawEnv?: string) {
+  const raw = (rawEnv ?? '').trim();
+
+  // Nếu env rỗng hoặc "*" => allow all
+  if (!raw || raw === '*') {
+    return { allowAll: true, allowlist: [] as string[] };
+  }
+
+  const allowlist = raw
+    .split(',')
+    .map((s) => s.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+
+  return { allowAll: false, allowlist };
+}
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { rawBody: true });
-  // 1) CORS trước helmet để tránh xung đột header
-  const raw = process.env.FRONTEND_URL ?? 'http://localhost:3000';
-  const allowlist = raw.split(',').map((s) => s.trim().replace(/\/$/, ''));
 
-  // const corsOptions: CorsOptions = {
-  //   origin: (origin, cb) => {
-  //     Logger.log(`[CORS] raw env = ${raw}`);
-  //     Logger.log(`[CORS] allowlist = ${allowlist.join(' | ')}`);
-  //     Logger.log(`[CORS] request origin = ${origin ?? 'undefined'}`);
-  //
-  //     // cho SSR/Postman/cron...
-  //     if (!origin) return cb(null, true);
-  //
-  //     const cleaned = origin.replace(/\/$/, '');
-  //     const allowed = allowlist.includes(cleaned);
-  //
-  //     Logger.log(`[CORS] cleaned = ${cleaned} | allowed = ${allowed}`);
-  //
-  //     // ✅ không ném Error nữa
-  //     return cb(null, allowed);
-  //   },
-  //
-  //   credentials: true,
-  //   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  //   allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
-  //   optionsSuccessStatus: 204,
-  // };
+  // ====== ONLY ONE ENV: FRONTEND_URL ======
+  const { allowAll, allowlist } = buildAllowlist(process.env.FRONTEND_URL);
 
   const corsOptions: CorsOptions = {
     origin: (origin, cb) => {
+      // Cho SSR/Postman/cron (không có origin)
       if (!origin) return cb(null, true);
 
+      if (allowAll) return cb(null, true);
+
       const cleaned = origin.replace(/\/$/, '');
+      const allowed = allowlist.includes(cleaned);
 
-      // ✅ match allowlist tĩnh
-      if (allowlist.includes(cleaned)) return cb(null, true);
-
-      // ✅ cho phép mọi preview Vercel của project kabaxp
-      const isKabaxpPreview =
-        /^https:\/\/kabaxp(-git-[a-z0-9-]+)?\.vercel\.app$/.test(cleaned);
-
-      // ✅ cho phép localhost dev
-      const isLocalhost = /^http:\/\/localhost:\d+$/.test(cleaned);
-
-      if (isKabaxpPreview || isLocalhost) return cb(null, true);
-
-      Logger.warn(`[CORS] blocked origin: ${cleaned}`);
-      return cb(null, false);
+      if (!allowed) Logger.warn(`[CORS] blocked origin: ${cleaned}`);
+      return cb(null, allowed);
     },
 
     credentials: true,
@@ -66,19 +50,31 @@ async function bootstrap() {
     optionsSuccessStatus: 204,
   };
 
-  // sau khi có allowlist & corsOptions
+  // Preflight handler (OPTIONS) cũng theo đúng allowlist / allowAll
   app.use((req: Request, res: Response, next: NextFunction) => {
     if (req.method !== 'OPTIONS') return next();
 
     const origin = req.headers.origin;
     if (!origin) return res.sendStatus(204);
 
-    const cleaned = origin.replace(/\/$/, '');
+    if (allowAll) {
+      res.header('Access-Control-Allow-Origin', origin);
+      res.header('Vary', 'Origin');
+      res.header('Access-Control-Allow-Credentials', 'true');
+      res.header(
+        'Access-Control-Allow-Methods',
+        'GET,POST,PUT,PATCH,DELETE,OPTIONS',
+      );
+      res.header(
+        'Access-Control-Allow-Headers',
+        (req.headers['access-control-request-headers'] as string) ??
+          'Content-Type,Authorization,Range,Origin',
+      );
+      return res.sendStatus(204);
+    }
 
-    const isAllowed =
-      allowlist.includes(cleaned) ||
-      /^https:\/\/kabaxp(-git-[a-z0-9-]+)?\.vercel\.app$/.test(cleaned) ||
-      /^http:\/\/localhost:\d+$/.test(cleaned);
+    const cleaned = origin.replace(/\/$/, '');
+    const isAllowed = allowlist.includes(cleaned);
 
     if (isAllowed) {
       res.header('Access-Control-Allow-Origin', origin);
@@ -99,30 +95,19 @@ async function bootstrap() {
   });
 
   app.enableCors(corsOptions);
+
+  // webhook raw body giữ nguyên default cứng (không dùng env nữa)
   app.use(
     '/subscriptions/webhook/stripe',
     express.raw({ type: 'application/json', limit: '2mb' }),
   );
 
-  // 2) Helmet: nới CORP nếu cần tải tài nguyên chéo origin
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
     }),
   );
   app.use(cookieParser());
-
-  app.use((req: Request, _res: Response, next: NextFunction) => {
-    if (req.method === 'OPTIONS') {
-      console.log(
-        '[PREFLIGHT]',
-        req.url,
-        req.headers['access-control-request-method'],
-        req.headers['access-control-request-headers'],
-      );
-    }
-    next();
-  });
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -133,6 +118,7 @@ async function bootstrap() {
     }),
   );
 
+  // Swagger giữ default cứng (không dùng env nữa)
   const config = new DocumentBuilder()
     .setTitle('Cats example')
     .setDescription('The cats API description')
@@ -141,14 +127,17 @@ async function bootstrap() {
     .build();
   const documentFactory = () =>
     SwaggerModule.createDocument(app, config, {
-      deepScanRoutes: true, // hữu ích khi module lồng nhau
+      deepScanRoutes: true,
     });
   SwaggerModule.setup('api', app, documentFactory, {
     jsonDocumentUrl: 'swagger/json',
   });
 
+  // body limit giữ default cứng
   app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: true }));
+
   await app.listen(process.env.PORT ?? 8080);
+  Logger.log(`🚀 Server listening on port ${process.env.PORT ?? 8080}`);
 }
 void bootstrap();
