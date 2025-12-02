@@ -13,7 +13,7 @@ async function bootstrap() {
   // 1) CORS trước helmet để tránh xung đột header
   const raw = process.env.FRONTEND_URL ?? 'http://localhost:3000';
   const allowlist = raw.split(',').map((s) => s.trim().replace(/\/$/, '')); // bỏ dấu / cuối
-
+  Logger.log('raw', raw);
   // const allowlist = ['http://localhost:3000']; // thêm các FE origins khác nếu có
   // app.use((req: Request, res: Response, next: NextFunction) => {
   //   const origin = req.headers.origin;
@@ -44,6 +44,14 @@ async function bootstrap() {
       origin: string | undefined,
       cb: (err: Error | null, allow?: boolean) => void,
     ): void => {
+      Logger.log('[CORS] origin raw:', origin);
+      Logger.log('[CORS] origin type:', typeof origin);
+      Logger.log('[CORS] origin length:', origin?.length ?? 0);
+      Logger.log(
+        '[CORS] origin endsWithSlash:',
+        origin?.endsWith('/') ?? false,
+      );
+      Logger.log('[CORS] allowlist:', JSON.stringify(allowlist));
       // ✅ cho phép request không có Origin (SSR, Postman, cron…)
       if (!origin) {
         cb(null, true);
@@ -67,6 +75,8 @@ async function bootstrap() {
     allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
     optionsSuccessStatus: 204,
   };
+
+  Logger.log('cors', corsOptions);
 
   app.enableCors(corsOptions);
   app.use(
