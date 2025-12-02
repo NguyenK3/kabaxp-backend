@@ -61,17 +61,17 @@ async function bootstrap() {
   );
   app.use(cookieParser());
 
-  app.use((req: Request, _res: Response, next: NextFunction) => {
-    if (req.method === 'OPTIONS') {
-      console.log(
-        '[PREFLIGHT]',
-        req.url,
-        req.headers['access-control-request-method'],
-        req.headers['access-control-request-headers'],
-      );
-    }
-    next();
-  });
+  // app.use((req: Request, _res: Response, next: NextFunction) => {
+  //   if (req.method === 'OPTIONS') {
+  //     console.log(
+  //       '[PREFLIGHT]',
+  //       req.url,
+  //       req.headers['access-control-request-method'],
+  //       req.headers['access-control-request-headers'],
+  //     );
+  //   }
+  //   next();
+  // });
 
   app.useGlobalPipes(
     new ValidationPipe({
