@@ -10,7 +10,6 @@ import * as express from 'express';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     rawBody: true,
-    cors: true,
   });
   // 1) CORS trước helmet để tránh xung đột header
   const raw = process.env.FRONTEND_URL ?? 'http://localhost:3000';
@@ -20,7 +19,7 @@ async function bootstrap() {
 
   app.enableCors({
     // origin: allowlist.length > 0 ? allowlist : true,
-    origin: ['https://kabaxp.vercel.app'],
+    origin: true,
     credentials: true,
     methods: ['GET', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
