@@ -15,7 +15,14 @@
         "POST",
         "PUT",
         "DELETE"
-      ]
+      ],
+      "headers": {
+        "Access-Control-Allow-Origin": "https://kabaxp.vercel.app",
+        "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization, Range, Origin, Accept",
+        "Access-Control-Allow-Credentials": "true",
+        "Vary": "Origin"
+      }
     }
   ]
 }
