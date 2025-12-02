@@ -17,6 +17,33 @@ async function bootstrap() {
 
   // const allowlist = ['http://localhost:3000']; // thêm các FE origins khác nếu có
 
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    const origin = req.headers.origin;
+
+    if (origin) {
+      // Echo lại origin để dùng được với credentials: 'include'
+      res.header('Access-Control-Allow-Origin', origin);
+      res.header('Vary', 'Origin');
+    }
+
+    res.header(
+      'Access-Control-Allow-Methods',
+      'GET,HEAD,OPTIONS,POST,PUT,PATCH,DELETE',
+    );
+    res.header(
+      'Access-Control-Allow-Headers',
+      'Content-Type, Authorization, Range, Origin',
+    );
+    res.header('Access-Control-Allow-Credentials', 'true');
+
+    // ✅ Trả lời luôn mọi preflight OPTIONS
+    if (req.method === 'OPTIONS') {
+      return res.sendStatus(204);
+    }
+
+    next();
+  });
+
   app.enableCors({
     // origin: allowlist.length > 0 ? allowlist : true,
     origin: true,
