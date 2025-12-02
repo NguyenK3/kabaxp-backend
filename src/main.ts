@@ -16,6 +16,7 @@ async function bootstrap() {
   // const allowlist = ['http://localhost:3000']; // thêm các FE origins khác nếu có
   app.use((req: Request, res: Response, next: NextFunction) => {
     const origin = req.headers.origin;
+    console.log('origin', origin);
     if (origin === raw) {
       // các cách HỢP LỆ:
       res.header('Access-Control-Allow-Origin', origin); // alias của res.set
