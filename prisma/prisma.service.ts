@@ -31,20 +31,7 @@
 //   }
 // }
 
-// prisma.service.ts
-
-// Nếu bạn đã đổi sang generator mới:
-//
-//  generator client {
-//    provider = "prisma-client"
-//    output   = "../src/generated/prisma"
-//  }
-//
-// thì đổi import thành (ví dụ):
-// import { PrismaClient } from '../generated/prisma/client';
-
 // src/prisma/prisma.service.ts
-import 'dotenv/config';
 import {
   INestApplication,
   Injectable,
@@ -52,15 +39,8 @@ import {
   OnModuleInit,
 } from '@nestjs/common';
 
-// ⚠️ Quan trọng: import từ đường dẫn được cấu hình trong schema.prisma
-// generator client {
-//   provider = "prisma-client"
-//   output   = "../generated/prisma"
-// }
-// => client nằm ở: ../generated/prisma/client (tính từ thư mục prisma/)
-
-import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../generated/prisma/client';
+import { PrismaClient, Prisma } from '../generated/prisma/client';
+import { withAccelerate } from '@prisma/extension-accelerate';
 
 @Injectable()
 export class PrismaService
@@ -68,12 +48,12 @@ export class PrismaService
   implements OnModuleInit, OnModuleDestroy
 {
   constructor() {
-    // Prisma 7: phải truyền adapter hoặc accelerateUrl vào PrismaClient
-    const adapter = new PrismaPg({
-      connectionString: process.env.DATABASE_URL!,
-    });
+    // ✅ cast đúng kiểu options của Prisma
+    super({} as Prisma.PrismaClientOptions);
 
-    super({ adapter });
+    // ✅ $extends trả về client mới -> phải gán lại
+    const accelerated = this.$extends(withAccelerate());
+    Object.assign(this, accelerated);
   }
 
   async onModuleInit(): Promise<void> {
