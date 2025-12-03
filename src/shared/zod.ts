@@ -1928,3 +1928,103 @@ export const aiCvContentOutputSchema = z.object({
     )
     .optional(),
 });
+
+// src/admin-dashboard/admin-dashboard.schema.ts
+// Query cho endpoint GET /admin/dashboard
+export const adminDashboardQuerySchema = z
+  .object({
+    year: z.coerce.number().int().min(2000).max(9999).optional(),
+    withAi: z.coerce.boolean().optional().default(true),
+  })
+  .strict();
+
+// Kiểu nhỏ để tiện tái dùng
+const YearCountSchema = z.object({
+  year: z.number().int(),
+  count: z.number().int().nonnegative(),
+});
+
+const YearAmountSchema = z.object({
+  year: z.number().int(),
+  amount: z.number().nonnegative(),
+});
+
+const PlanDistributionSchema = z.object({
+  planCode: z.string(),
+  activeCount: z.number().int().nonnegative(),
+  totalCount: z.number().int().nonnegative(),
+});
+
+// Toàn bộ thống kê thô cho FE
+export const adminDashboardStatsSchema = z
+  .object({
+    range: z.object({
+      year: z.number().int(),
+      from: z.string().datetime(),
+      to: z.string().datetime(),
+    }),
+
+    companies: z.object({
+      total: z.number().int().nonnegative(),
+      thisYear: z.number().int().nonnegative(),
+      byYear: z.array(YearCountSchema),
+      everSubscribed: z.number().int().nonnegative(),
+      withActiveSubscription: z.number().int().nonnegative(),
+    }),
+
+    users: z.object({
+      total: z.number().int().nonnegative(),
+      thisYear: z.number().int().nonnegative(),
+      byYear: z.array(YearCountSchema),
+      activeLast30d: z.number().int().nonnegative().optional(),
+    }),
+
+    subscriptions: z.object({
+      active: z.number().int().nonnegative(),
+      expired: z.number().int().nonnegative(),
+      byYear: z.array(YearCountSchema),
+      byPlan: z.array(PlanDistributionSchema),
+    }),
+
+    revenue: z.object({
+      currency: z.string().default('VND'),
+      thisYear: z.number().nonnegative(),
+      byYear: z.array(YearAmountSchema),
+      arpuThisYear: z.number().nonnegative().optional(), // average revenue per company this year
+    }),
+  })
+  .strict();
+
+// Output AI cho admin dashboard (qua OpenRouter)
+export const aiAdminDashboardOutputSchema = z
+  .object({
+    // 3–6 bullet tóm tắt chính
+    highlights: z.array(z.string().min(1)).min(3),
+
+    // tăng trưởng, so sánh qua các năm
+    growthInsights: z.array(z.string().min(1)).optional().default([]),
+
+    // cảnh báo / rủi ro
+    risks: z.array(z.string().min(1)).optional().default([]),
+
+    // gợi ý hành động (actionable)
+    recommendations: z.array(z.string().min(1)).optional().default([]),
+
+    // vài tag để FE hiển thị badge
+    tags: z
+      .array(
+        z.enum([
+          'growth',
+          'churn_risk',
+          'high_churn',
+          'stable',
+          'early_stage',
+          'mature',
+          'revenue_up',
+          'revenue_down',
+        ]),
+      )
+      .optional()
+      .default([]),
+  })
+  .strict();
