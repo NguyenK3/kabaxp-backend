@@ -25,7 +25,9 @@ export class FilesService {
   // remove(id: number) {
   //   return `This action removes a #${id} file`;
   // }
-  private readonly base = join(process.cwd(), 'uploads', 'cv');
+  // private readonly base = join(process.cwd(), 'uploads', 'cv');
+  private readonly base =
+    process.env.CV_UPLOAD_DIR || join(process.cwd(), 'uploads', 'cv');
   // streamCv(filename: string) {
   //   const full = join(this.base, filename);
   //   try {

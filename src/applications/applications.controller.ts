@@ -43,6 +43,9 @@ import * as fs from 'node:fs';
 import { FilesService } from '../files/files.service';
 import { lookup as mimeLookup } from 'mime-types';
 import { Stage } from './schema/application.schema';
+
+const uploadBase =
+  process.env.CV_UPLOAD_DIR || pathResolve(process.cwd(), 'uploads', 'cv');
 @UseGuards(JwtAccessGuard)
 @Controller('applications')
 export class ApplicationsController {
@@ -121,12 +124,20 @@ export class ApplicationsController {
         ): void => {
           // Tạo thư mục uploads/cv nếu chưa có (an toàn cho Windows + Linux)
           const dir = pathResolve(process.cwd(), 'uploads', 'cv');
+          //   try {
+          //     fs.mkdirSync(dir, { recursive: true });
+          //   } catch (e) {
+          //     return cb(e as Error, dir);
+          //   }
+          //   cb(null, dir);
+          // },
           try {
-            fs.mkdirSync(dir, { recursive: true });
+            fs.mkdirSync(uploadBase, { recursive: true });
           } catch (e) {
-            return cb(e as Error, dir);
+            // nếu mkdir fail -> báo lỗi rõ ràng
+            return cb(e as Error, uploadBase);
           }
-          cb(null, dir);
+          cb(null, uploadBase);
         },
         filename: (
           req: Request & { user?: { id?: number } },
