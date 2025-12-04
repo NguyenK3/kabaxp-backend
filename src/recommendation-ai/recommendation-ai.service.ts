@@ -6,7 +6,11 @@ import {
 import type { Cache } from 'cache-manager';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 
-import { OpenRouterClient } from '../common-ai/openrouter.client';
+// import { OpenRouterClient } from '../common-ai/openrouter.client';
+import {
+  ChatMessage,
+  HuggingFaceClient,
+} from '../common-ai/huggingface.client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AiJobRecommendationOutput } from './schema/recommendation-ai.schema';
 import {
@@ -97,7 +101,8 @@ type CompanyWithSignals = Record<string, unknown> & {
 export class RecommendationAIService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly openrouter: OpenRouterClient,
+    // private readonly openrouter: OpenRouterClient,
+    private readonly huggingFaceClient: HuggingFaceClient,
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
   ) {}
 
@@ -826,7 +831,7 @@ export class RecommendationAIService {
       ),
     };
 
-    const raw = await this.openrouter.chat([system, userMsg]);
+    const raw = await this.huggingFaceClient.chat([system, userMsg]);
     const validated = this.parseAiOutput(raw);
     const hydrated = await this.hydrateRecommendations(
       validated.recommendations,
@@ -989,7 +994,7 @@ export class RecommendationAIService {
       ),
     };
 
-    const raw = await this.openrouter.chat([system, userMsg]);
+    const raw = await this.huggingFaceClient.chat([system, userMsg]);
     const validated = this.parseAiOutput(raw);
     const hydrated = await this.hydrateRecommendations(
       validated.recommendations,
@@ -1068,7 +1073,7 @@ export class RecommendationAIService {
       ),
     };
 
-    const raw = await this.openrouter.chat([system, userMsg]);
+    const raw = await this.huggingFaceClient.chat([system, userMsg]);
     const validated = this.parseAiCompaniesOutput(raw);
     const hydrated = await this.hydrateCompanies(validated.recommendations);
 
@@ -1141,7 +1146,7 @@ export class RecommendationAIService {
       ),
     };
 
-    const raw = await this.openrouter.chat([system, userMsg]);
+    const raw = await this.huggingFaceClient.chat([system, userMsg]);
     const validated = this.parseAiCompaniesOutput(raw);
     const hydrated = await this.hydrateCompanies(validated.recommendations);
 
@@ -2043,7 +2048,7 @@ export class RecommendationAIService {
       content: JSON.stringify({ snapshot: validated }, null, 2),
     };
 
-    const raw = await this.openrouter.chat([system, userMsg]);
+    const raw = await this.huggingFaceClient.chat([system, userMsg]);
     const ai = this.parseAiMarketDailyOutput(raw);
 
     const payload = { snapshot: validated, ai };

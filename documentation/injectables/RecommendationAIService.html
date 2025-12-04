@@ -1,0 +1,4963 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >RecommendationAIService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/recommendation-ai/recommendation-ai.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>========= Payload type cho candidatePosts (diệt gốc any) =========</p>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#bestJobsGlobal" >bestJobsGlobal</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#buildMarketDailySnapshot" >buildMarketDailySnapshot</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#cacheGet" >cacheGet</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#cacheSet" >cacheSet</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#computeAnomalies7d" >computeAnomalies7d</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#extractFirstJsonObject" >extractFirstJsonObject</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#hydrateCompanies" >hydrateCompanies</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#hydrateRecommendations" >hydrateRecommendations</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#isRecord" >isRecord</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#key" >key</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#loadCompaniesWithSignals" >loadCompaniesWithSignals</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#loadCompaniesWithSignalsCached" >loadCompaniesWithSignalsCached</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#marketDaily" >marketDaily</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#normalizeRecommendationsScores" >normalizeRecommendationsScores</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#normalizeScore" >normalizeScore</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#parseAiCompaniesOutput" >parseAiCompaniesOutput</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#parseAiMarketDailyOutput" >parseAiMarketDailyOutput</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#parseAiOutput" >parseAiOutput</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#recommendJobsForUser" >recommendJobsForUser</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#repairCommonJsonIssues" >repairCommonJsonIssues</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#topCompaniesFeatured" >topCompaniesFeatured</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#topCompaniesReputable" >topCompaniesReputable</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#uniqInOrder" >uniqInOrder</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(prisma: <a href="../injectables/PrismaService.html" target="_self">PrismaService</a>, openrouter: <a href="../injectables/OpenRouterClient.html" target="_self">OpenRouterClient</a>, cache: <a href="../classes/Cache.html" target="_self">Cache</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:97</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>prisma</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PrismaService.html" target="_self" >PrismaService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>openrouter</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/OpenRouterClient.html" target="_self" >OpenRouterClient</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cache</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../classes/Cache.html" target="_self" >Cache</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bestJobsGlobal"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>bestJobsGlobal</b></span>
+                        <a href="#bestJobsGlobal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>bestJobsGlobal(limit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, candidateLimit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="840"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:840</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>limit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>10</code>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>candidateLimit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>200</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildMarketDailySnapshot"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>buildMarketDailySnapshot</b></span>
+                        <a href="#buildMarketDailySnapshot"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildMarketDailySnapshot(candidateLimit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1514"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:1514</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>candidateLimit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cacheGet"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>cacheGet</b></span>
+                        <a href="#cacheGet"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>cacheGet(key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:112</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>key</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;T | null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cacheSet"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>cacheSet</b></span>
+                        <a href="#cacheSet"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>cacheSet(key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, val: T, ttlMs: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:117</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>key</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>val</td>
+                                            <td>
+                                                        <code>T</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>ttlMs</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeAnomalies7d"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>computeAnomalies7d</b></span>
+                        <a href="#computeAnomalies7d"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>computeAnomalies7d(args: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2071"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:2071</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="extractFirstJsonObject"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>extractFirstJsonObject</b></span>
+                        <a href="#extractFirstJsonObject"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>extractFirstJsonObject(raw: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="167"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:167</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Lấy JSON block đầu tiên trong response</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hydrateCompanies"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>hydrateCompanies</b></span>
+                        <a href="#hydrateCompanies"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>hydrateCompanies(recs: <a href="../undefineds/AiTopCompaniesOutput.html" target="_self">AiTopCompaniesOutput</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="341"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:341</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Hydrate full company records</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>recs</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#AiTopCompaniesOutput" target="_self" >AiTopCompaniesOutput</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hydrateRecommendations"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>hydrateRecommendations</b></span>
+                        <a href="#hydrateRecommendations"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>hydrateRecommendations(recs: <a href="../undefineds/AiJobRecommendationOutput.html" target="_self">AiJobRecommendationOutput</a>, selectLocationAndSkills: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="294"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:294</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Hydrate jobPost data for FE</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>recs</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#AiJobRecommendationOutput" target="_self" >AiJobRecommendationOutput</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>selectLocationAndSkills</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>false</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isRecord"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>isRecord</b></span>
+                        <a href="#isRecord"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>isRecord(x: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="134"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:134</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>x</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Record&lt;string | unknown&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="key"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>key</b></span>
+                        <a href="#key"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>key(parts: Array<string | number>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="108"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:108</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>parts</td>
+                                            <td>
+                                                        <code>Array&lt;string | number&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadCompaniesWithSignals"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>loadCompaniesWithSignals</b></span>
+                        <a href="#loadCompaniesWithSignals"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadCompaniesWithSignals(candidateLimit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="385"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:385</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Load companies + compute signals
+FIX: roll-up views/saves/applies qua jobPostId</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>candidateLimit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;CompanyWithSignals[]&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadCompaniesWithSignalsCached"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>loadCompaniesWithSignalsCached</b></span>
+                        <a href="#loadCompaniesWithSignalsCached"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadCompaniesWithSignalsCached(candidateLimit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="368"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:368</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Load companies + compute signals (heavy)
+-&gt; cache snapshot 2 phút để giảm DB</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>candidateLimit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="marketDaily"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>marketDaily</b></span>
+                        <a href="#marketDaily"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>marketDaily(candidateLimit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2013"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:2013</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>candidateLimit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>200</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="normalizeRecommendationsScores"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>normalizeRecommendationsScores</b></span>
+                        <a href="#normalizeRecommendationsScores"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>normalizeRecommendationsScores(input: unknown, scoreKey: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="138"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:138</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>input</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>scoreKey</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>&#x27;score&#x27;</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="normalizeScore"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>normalizeScore</b></span>
+                        <a href="#normalizeScore"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>normalizeScore(x: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="122"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:122</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Normalize score về [0,1]. AI có thể trả 0-10 hoặc 0-100</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>x</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="parseAiCompaniesOutput"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>parseAiCompaniesOutput</b></span>
+                        <a href="#parseAiCompaniesOutput"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>parseAiCompaniesOutput(raw: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="249"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:249</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Parse AI output (Companies)</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#AiTopCompaniesOutput" target="_self" >AiTopCompaniesOutput</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="parseAiMarketDailyOutput"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>parseAiMarketDailyOutput</b></span>
+                        <a href="#parseAiMarketDailyOutput"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>parseAiMarketDailyOutput(raw: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2056"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:2056</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="parseAiOutput"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>parseAiOutput</b></span>
+                        <a href="#parseAiOutput"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>parseAiOutput(raw: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="209"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:209</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Parse AI output (Jobs)</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#AiJobRecommendationOutput" target="_self" >AiJobRecommendationOutput</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="recommendJobsForUser"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>recommendJobsForUser</b></span>
+                        <a href="#recommendJobsForUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>recommendJobsForUser(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, limit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="517"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:517</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>limit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>10</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="repairCommonJsonIssues"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>repairCommonJsonIssues</b></span>
+                        <a href="#repairCommonJsonIssues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>repairCommonJsonIssues(raw: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="190"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:190</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Repair các lỗi JSON phổ biến</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="topCompaniesFeatured"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>topCompaniesFeatured</b></span>
+                        <a href="#topCompaniesFeatured"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>topCompaniesFeatured(limit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, candidateLimit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1007"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:1007</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>limit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>10</code>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>candidateLimit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>200</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="topCompaniesReputable"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>topCompaniesReputable</b></span>
+                        <a href="#topCompaniesReputable"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>topCompaniesReputable(limit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, candidateLimit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1079"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:1079</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>limit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>10</code>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>candidateLimit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>200</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uniqInOrder"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>uniqInOrder</b></span>
+                        <a href="#uniqInOrder"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>uniqInOrder(arr: T[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="281"
+                                    class="link-to-prism">src/recommendation-ai/recommendation-ai.service.ts:281</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Dedupe ids but keep order</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>arr</td>
+                                            <td>
+                                                        <code>T[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>T[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  Inject,
+  Injectable,
+  InternalServerErrorException,
+} from &#x27;@nestjs/common&#x27;;
+import type { Cache } from &#x27;cache-manager&#x27;;
+import { CACHE_MANAGER } from &#x27;@nestjs/cache-manager&#x27;;
+
+import { OpenRouterClient } from &#x27;../common-ai/openrouter.client&#x27;;
+import { PrismaService } from &#x27;../../prisma/prisma.service&#x27;;
+import { AiJobRecommendationOutput } from &#x27;./schema/recommendation-ai.schema&#x27;;
+import {
+  aiJobRecommendationOutputSchema,
+  aiMarketDailyOutputSchema,
+  aiTopCompaniesOutputSchema,
+  marketDailySnapshotSchema,
+} from &#x27;../shared/zod&#x27;;
+import { z } from &#x27;zod&#x27;;
+import { Prisma } from &#x27;../../generated/prisma/client&#x27;;
+
+type FeedbackRow &#x3D; {
+  userFeedback: string | null;
+  recommendation: {
+    jobPostId: number | null;
+    jobPost: {
+      id: number;
+      company: {
+        industryCompany: string | null;
+        typeCompany: string | null;
+        sizeCompany: number | null;
+      };
+      jobDescription: {
+        job: {
+          typeJob: string | null;
+          domain: string | null;
+          major: string | null;
+          skills: unknown;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
+};
+
+type AiTopCompaniesOutput &#x3D; z.infer&lt;typeof aiTopCompaniesOutputSchema&gt;;
+
+type CompanySignals &#x3D; {
+  views: number;
+  saves: number;
+  applies: number;
+  openJobs: number;
+  avgRating: number | null;
+  reviewCount: number;
+  featuredPartner: boolean;
+  completenessScore: number;
+};
+
+// Company prisma object + signals an toàn
+type CompanyWithSignals &#x3D; Record&lt;string, unknown&gt; &amp; {
+  id: number;
+  signals: CompanySignals;
+};
+
+/** &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; Payload type cho candidatePosts (diệt gốc any) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+// type CandidatePost &#x3D; Prisma.JobPostGetPayload&lt;{
+//   select: {
+//     id: true;
+//     postedDate: true;
+//     validUntil: true;
+//     company: {
+//       select: {
+//         id: true;
+//         industryCompany: true;
+//         location: true;
+//         CompanyPartner: { select: { isFeatured: true } };
+//       };
+//     };
+//     jobDescription: {
+//       select: {
+//         job: {
+//           select: {
+//             typeJob: true;
+//             domain: true;
+//             major: true;
+//             skills: true; // JsonB / string[] / string
+//             salaryFrom: true;
+//             salaryTo: true;
+//             currency: true;
+//             summaryJob: true;
+//           };
+//         };
+//       };
+//     };
+//   };
+// }&gt;;
+
+@Injectable()
+export class RecommendationAIService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly openrouter: OpenRouterClient,
+    @Inject(CACHE_MANAGER) private readonly cache: Cache,
+  ) {}
+
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+  // Helpers — JSON robustness + score normalization + cache key
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+  private key(parts: Array&lt;string | number&gt;) {
+    return parts.join(&#x27;:&#x27;);
+  }
+
+  private async cacheGet&lt;T&gt;(key: string): Promise&lt;T | null&gt; {
+    const v &#x3D; await this.cache.get&lt;unknown&gt;(key);
+    return (v as T) ?? null;
+  }
+
+  private async cacheSet&lt;T&gt;(key: string, val: T, ttlMs: number) {
+    await this.cache.set(key, val, ttlMs);
+  }
+
+  /** Normalize score về [0,1]. AI có thể trả 0-10 hoặc 0-100 */
+  private normalizeScore(x: unknown): number {
+    let n &#x3D; typeof x &#x3D;&#x3D;&#x3D; &#x27;number&#x27; ? x : Number(x);
+
+    if (!Number.isFinite(n) || n &lt; 0) return 0;
+
+    if (n &gt; 1 &amp;&amp; n &lt;&#x3D; 100) n &#x3D; n / 100; // percent
+    if (n &gt; 1 &amp;&amp; n &lt;&#x3D; 10) n &#x3D; n / 10; // 0-10 scale
+
+    if (n &gt; 1) n &#x3D; 1;
+    return n;
+  }
+
+  private isRecord(x: unknown): x is Record&lt;string, unknown&gt; {
+    return typeof x &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; x !&#x3D;&#x3D; null;
+  }
+
+  private normalizeRecommendationsScores(
+    input: unknown,
+    scoreKey: string &#x3D; &#x27;score&#x27;,
+  ): unknown {
+    if (!this.isRecord(input)) return input;
+
+    const recsUnknown &#x3D; input[&#x27;recommendations&#x27;];
+    if (!Array.isArray(recsUnknown)) return input;
+
+    const recs &#x3D; recsUnknown as unknown[];
+
+    const normalized: unknown[] &#x3D; recs.map((r) &#x3D;&gt; {
+      if (!this.isRecord(r)) return r;
+
+      const rawScore &#x3D; r[scoreKey];
+      const next: Record&lt;string, unknown&gt; &#x3D; {
+        ...r,
+        [scoreKey]: this.normalizeScore(rawScore),
+      };
+      return next;
+    });
+
+    return {
+      ...input,
+      recommendations: normalized,
+    };
+  }
+
+  /** Lấy JSON block đầu tiên trong response */
+  private extractFirstJsonObject(raw: string): string {
+    const s &#x3D; raw.replace(/&#x60;&#x60;&#x60;json|&#x60;&#x60;&#x60;/g, &#x27;&#x27;).trim();
+
+    const firstBrace &#x3D; s.indexOf(&#x27;{&#x27;);
+    const firstBracket &#x3D; s.indexOf(&#x27;[&#x27;);
+    const start &#x3D;
+      firstBrace &#x3D;&#x3D;&#x3D; -1
+        ? firstBracket
+        : firstBracket &#x3D;&#x3D;&#x3D; -1
+          ? firstBrace
+          : Math.min(firstBrace, firstBracket);
+
+    if (start &#x3D;&#x3D;&#x3D; -1) return s;
+
+    const endBrace &#x3D; s.lastIndexOf(&#x27;}&#x27;);
+    const endBracket &#x3D; s.lastIndexOf(&#x27;]&#x27;);
+    const end &#x3D; Math.max(endBrace, endBracket);
+
+    if (end &#x3D;&#x3D;&#x3D; -1 || end &lt;&#x3D; start) return s.slice(start);
+    return s.slice(start, end + 1);
+  }
+
+  /** Repair các lỗi JSON phổ biến */
+  private repairCommonJsonIssues(raw: string): string {
+    let s &#x3D; raw.trim();
+
+    // remove trailing commas
+    s &#x3D; s.replace(/,\s*([}\]])/g, &#x27;$1&#x27;);
+
+    // add missing } / ]
+    const openCurly &#x3D; (s.match(/{/g) ?? []).length;
+    const closeCurly &#x3D; (s.match(/}/g) ?? []).length;
+    if (closeCurly &lt; openCurly) s +&#x3D; &#x27;}&#x27;.repeat(openCurly - closeCurly);
+
+    const openSquare &#x3D; (s.match(/\[/g) ?? []).length;
+    const closeSquare &#x3D; (s.match(/]/g) ?? []).length;
+    if (closeSquare &lt; openSquare) s +&#x3D; &#x27;]&#x27;.repeat(openSquare - closeSquare);
+
+    return s;
+  }
+
+  /** Parse AI output (Jobs) */
+  private parseAiOutput(raw: string): AiJobRecommendationOutput {
+    let parsedJson: unknown;
+
+    const extracted &#x3D; this.extractFirstJsonObject(raw);
+    const repaired &#x3D; this.repairCommonJsonIssues(extracted);
+
+    try {
+      parsedJson &#x3D; JSON.parse(repaired) as unknown;
+    } catch {
+      throw new InternalServerErrorException(
+        &#x60;AI returned invalid JSON (jobs) even after repair. Head: ${raw.slice(0, 500)}&#x60;,
+      );
+    }
+
+    if (Array.isArray(parsedJson)) {
+      parsedJson &#x3D; { recommendations: parsedJson };
+    } else if (this.isRecord(parsedJson)) {
+      const obj &#x3D; parsedJson;
+      const altKeys &#x3D; [
+        &#x27;results&#x27;,
+        &#x27;items&#x27;,
+        &#x27;data&#x27;,
+        &#x27;recommendation&#x27;,
+        &#x27;recs&#x27;,
+      ] as const;
+
+      for (const k of altKeys) {
+        const v &#x3D; obj[k];
+        if (Array.isArray(v)) {
+          parsedJson &#x3D; { recommendations: v };
+          break;
+        }
+      }
+    }
+
+    parsedJson &#x3D; this.normalizeRecommendationsScores(parsedJson);
+    return aiJobRecommendationOutputSchema.parse(parsedJson);
+  }
+
+  /** Parse AI output (Companies) */
+  private parseAiCompaniesOutput(raw: string): AiTopCompaniesOutput {
+    let parsed: unknown;
+
+    const extracted &#x3D; this.extractFirstJsonObject(raw);
+    const repaired &#x3D; this.repairCommonJsonIssues(extracted);
+
+    try {
+      parsed &#x3D; JSON.parse(repaired) as unknown;
+    } catch {
+      throw new InternalServerErrorException(
+        &#x60;AI returned invalid JSON (companies) even after repair. Head: ${raw.slice(0, 500)}&#x60;,
+      );
+    }
+
+    if (Array.isArray(parsed)) parsed &#x3D; { recommendations: parsed };
+
+    if (this.isRecord(parsed)) {
+      const obj &#x3D; parsed;
+      const altKeys &#x3D; [&#x27;results&#x27;, &#x27;items&#x27;, &#x27;data&#x27;, &#x27;recs&#x27;] as const;
+      for (const k of altKeys) {
+        if (Array.isArray(obj[k])) {
+          parsed &#x3D; { recommendations: obj[k] };
+          break;
+        }
+      }
+    }
+
+    parsed &#x3D; this.normalizeRecommendationsScores(parsed);
+    return aiTopCompaniesOutputSchema.parse(parsed);
+  }
+
+  /** Dedupe ids but keep order */
+  private uniqInOrder&lt;T&gt;(arr: T[]): T[] {
+    const seen &#x3D; new Set&lt;T&gt;();
+    const out: T[] &#x3D; [];
+    for (const x of arr) {
+      if (!seen.has(x)) {
+        seen.add(x);
+        out.push(x);
+      }
+    }
+    return out;
+  }
+
+  /** Hydrate jobPost data for FE */
+  private async hydrateRecommendations(
+    recs: AiJobRecommendationOutput[&#x27;recommendations&#x27;],
+    selectLocationAndSkills &#x3D; false,
+  ) {
+    const topIds &#x3D; this.uniqInOrder(recs.map((r) &#x3D;&gt; r.jobPostId));
+
+    const topPosts &#x3D; await this.prisma.jobPost.findMany({
+      where: { id: { in: topIds } },
+      select: {
+        id: true,
+        postedDate: true,
+        company: {
+          select: {
+            id: true,
+            name: true,
+            logoCompany: true,
+            ...(selectLocationAndSkills ? { location: true } : {}),
+          },
+        },
+        jobDescription: {
+          select: {
+            job: {
+              select: {
+                nameJob: true,
+                summaryJob: true,
+                salaryFrom: true,
+                salaryTo: true,
+                currency: true,
+                ...(selectLocationAndSkills
+                  ? { typeJob: true, skills: true }
+                  : {}),
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const postMap &#x3D; new Map(topPosts.map((p) &#x3D;&gt; [p.id, p]));
+
+    return topIds.map((id) &#x3D;&gt; {
+      const r &#x3D; recs.find((x) &#x3D;&gt; x.jobPostId &#x3D;&#x3D;&#x3D; id)!;
+      return { ...r, jobPost: postMap.get(id) ?? null };
+    });
+  }
+
+  /** Hydrate full company records */
+  private async hydrateCompanies(
+    recs: AiTopCompaniesOutput[&#x27;recommendations&#x27;],
+  ) {
+    const topIds &#x3D; this.uniqInOrder(recs.map((r) &#x3D;&gt; r.companyId));
+
+    const companies &#x3D; await this.prisma.company.findMany({
+      where: { id: { in: topIds } },
+      include: {
+        CompanyReview: true,
+        EmployeeCompany: true,
+        CompanyPartner: true,
+        JobPost: true,
+      },
+    });
+
+    const map &#x3D; new Map(companies.map((c) &#x3D;&gt; [c.id, c]));
+
+    return topIds.map((id) &#x3D;&gt; {
+      const r &#x3D; recs.find((x) &#x3D;&gt; x.companyId &#x3D;&#x3D;&#x3D; id)!;
+      return { ...r, company: map.get(id) ?? null };
+    });
+  }
+
+  /**
+   * Load companies + compute signals (heavy)
+   * -&gt; cache snapshot 2 phút để giảm DB
+   */
+  private async loadCompaniesWithSignalsCached(candidateLimit: number) {
+    const safeCandidateLimit &#x3D; Math.min(candidateLimit, 80);
+    const cacheKey &#x3D; this.key([&#x27;signals&#x27;, &#x27;companies&#x27;, safeCandidateLimit]);
+
+    const cached &#x3D; await this.cacheGet&lt;CompanyWithSignals[]&gt;(cacheKey);
+    if (cached) return cached;
+
+    const val &#x3D; await this.loadCompaniesWithSignals(safeCandidateLimit);
+
+    await this.cacheSet(cacheKey, val, 2 * 60 * 1000);
+    return val;
+  }
+
+  /**
+   * Load companies + compute signals
+   * FIX: roll-up views/saves/applies qua jobPostId
+   */
+  private async loadCompaniesWithSignals(
+    candidateLimit: number,
+  ): Promise&lt;CompanyWithSignals[]&gt; {
+    const now &#x3D; new Date();
+
+    const companies &#x3D; await this.prisma.company.findMany({
+      where: { deletedDate: null },
+      orderBy: { addedDate: &#x27;desc&#x27; },
+      take: candidateLimit,
+      include: {
+        CompanyReview: {
+          where: { deletedDate: null, status: &#x27;APPROVED&#x27; },
+          select: { rating: true },
+        },
+        JobPost: {
+          where: { status: &#x27;OPEN&#x27;, validUntil: { gt: now } },
+          select: { id: true, postedDate: true, companyId: true },
+        },
+        CompanyPartner: { select: { isFeatured: true } },
+      },
+    });
+
+    const companyIds &#x3D; companies.map((c) &#x3D;&gt; c.id);
+
+    const jobPosts &#x3D; await this.prisma.jobPost.findMany({
+      where: {
+        companyId: { in: companyIds },
+        status: &#x27;OPEN&#x27;,
+        validUntil: { gt: now },
+      },
+      select: { id: true, companyId: true },
+    });
+
+    const jobPostIds &#x3D; jobPosts.map((j) &#x3D;&gt; j.id);
+
+    const [viewsAgg, savesAgg, appliesAgg] &#x3D; await Promise.all([
+      this.prisma.jobPostView.groupBy({
+        by: [&#x27;jobPostId&#x27;],
+        where: { jobPostId: { in: jobPostIds } },
+        _count: { _all: true },
+      }),
+      this.prisma.jobPostSave.groupBy({
+        by: [&#x27;jobPostId&#x27;],
+        where: { jobPostId: { in: jobPostIds } },
+        _count: { _all: true },
+      }),
+      this.prisma.resumePersonal.groupBy({
+        by: [&#x27;jobPostId&#x27;],
+        where: { jobPostId: { in: jobPostIds }, deletedDate: null },
+        _count: { _all: true },
+      }),
+    ]);
+
+    const viewByPost &#x3D; new Map(
+      viewsAgg.map((x) &#x3D;&gt; [x.jobPostId, x._count?._all ?? 0]),
+    );
+    const saveByPost &#x3D; new Map(
+      savesAgg.map((x) &#x3D;&gt; [x.jobPostId, x._count?._all ?? 0]),
+    );
+    const applyByPost &#x3D; new Map(
+      appliesAgg.map((x) &#x3D;&gt; [x.jobPostId, x._count?._all ?? 0]),
+    );
+
+    const viewMap &#x3D; new Map&lt;number, number&gt;();
+    const saveMap &#x3D; new Map&lt;number, number&gt;();
+    const applyMap &#x3D; new Map&lt;number, number&gt;();
+
+    for (const jp of jobPosts) {
+      const v &#x3D; viewByPost.get(jp.id) ?? 0;
+      const s &#x3D; saveByPost.get(jp.id) ?? 0;
+      const a &#x3D; applyByPost.get(jp.id) ?? 0;
+
+      viewMap.set(jp.companyId, (viewMap.get(jp.companyId) ?? 0) + v);
+      saveMap.set(jp.companyId, (saveMap.get(jp.companyId) ?? 0) + s);
+      applyMap.set(jp.companyId, (applyMap.get(jp.companyId) ?? 0) + a);
+    }
+
+    return companies.map((c) &#x3D;&gt; {
+      const ratings &#x3D; c.CompanyReview.map((r) &#x3D;&gt; r.rating).filter(
+        (x): x is number &#x3D;&gt; x !&#x3D; null,
+      );
+      const avgRating &#x3D; ratings.length
+        ? ratings.reduce((a, b) &#x3D;&gt; a + b, 0) / ratings.length
+        : null;
+
+      const openJobs &#x3D; c.JobPost.length;
+      const featuredPartner &#x3D; c.CompanyPartner.some((p) &#x3D;&gt; p.isFeatured);
+
+      const importantFields: Array&lt;unknown&gt; &#x3D; [
+        c.name,
+        c.logoCompany,
+        c.bannerCompany,
+        c.summaryCompany,
+        c.overviewCompany,
+        c.descriptionCompany,
+        c.industryCompany,
+        c.typeCompany,
+        c.sizeCompany,
+        c.foundedYear,
+        c.location,
+        c.link,
+        c.emailCompany,
+      ];
+
+      const filledCount &#x3D; importantFields.filter((v) &#x3D;&gt; {
+        if (v &#x3D;&#x3D; null) return false;
+        if (typeof v &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) return v.trim().length &gt; 0;
+        return true;
+      }).length;
+
+      const completenessScore &#x3D; filledCount / importantFields.length;
+
+      return {
+        ...c,
+        signals: {
+          views: viewMap.get(c.id) ?? 0,
+          saves: saveMap.get(c.id) ?? 0,
+          applies: applyMap.get(c.id) ?? 0,
+          openJobs,
+          avgRating,
+          reviewCount: ratings.length,
+          featuredPartner,
+          completenessScore,
+        },
+      } satisfies CompanyWithSignals;
+    });
+  }
+
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+  // Jobs APIs (with cache)
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+  async recommendJobsForUser(userId: number, limit &#x3D; 10) {
+    const safeLimit &#x3D; Math.min(limit, 20);
+    const cacheKey &#x3D; this.key([
+      &#x27;ai&#x27;,
+      &#x27;recommendJobsForUser&#x27;,
+      userId,
+      safeLimit,
+    ]);
+
+    const cached &#x3D; await this.cacheGet&lt;unknown[]&gt;(cacheKey);
+    if (cached) return cached;
+
+    const user &#x3D; await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        displayName: true,
+        email: true,
+        summaryPersonal: true,
+        descriptionPersonal: true,
+      },
+    });
+
+    const profileText &#x3D; [user?.summaryPersonal, user?.descriptionPersonal]
+      .filter(Boolean)
+      .join(&#x27;\n&#x27;);
+
+    const preferencesFromProfile &#x3D; profileText
+      ? {
+          profileSummary: user?.summaryPersonal ?? null,
+          profileDescription: user?.descriptionPersonal ?? null,
+          rawText: profileText,
+        }
+      : null;
+
+    const feedbacks &#x3D; (await this.prisma.recommendationFeedback.findMany({
+      where: { recommendation: { userId } },
+      select: {
+        userFeedback: true,
+        recommendation: {
+          select: {
+            jobPostId: true,
+            jobPost: {
+              select: {
+                id: true,
+                company: {
+                  select: {
+                    industryCompany: true,
+                    typeCompany: true,
+                    sizeCompany: true,
+                  },
+                },
+                jobDescription: {
+                  select: {
+                    job: {
+                      select: {
+                        typeJob: true,
+                        domain: true,
+                        major: true,
+                        skills: true,
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      orderBy: { feedbackAt: &#x27;desc&#x27; },
+      take: 50,
+    })) satisfies FeedbackRow[];
+
+    const feedbackSummary &#x3D; feedbacks.length
+      ? {
+          likes: feedbacks
+            .filter((f) &#x3D;&gt;
+              (f.userFeedback ?? &#x27;&#x27;).toLowerCase().includes(&#x27;like&#x27;),
+            )
+            .slice(0, 10),
+          dislikes: feedbacks
+            .filter((f) &#x3D;&gt;
+              (f.userFeedback ?? &#x27;&#x27;).toLowerCase().includes(&#x27;dislike&#x27;),
+            )
+            .slice(0, 10),
+          recentSignals: feedbacks.slice(0, 10),
+        }
+      : null;
+
+    const candidates &#x3D; await this.prisma.jobPost.findMany({
+      where: {
+        status: &#x27;OPEN&#x27;,
+        validUntil: { gt: new Date() },
+        ResumePersonal: { none: { userId } },
+      },
+      select: {
+        id: true,
+        postedDate: true,
+        validUntil: true,
+        company: {
+          select: {
+            id: true,
+            name: true,
+            typeCompany: true,
+            industryCompany: true,
+            sizeCompany: true,
+            location: true,
+            summaryCompany: true,
+          },
+        },
+        jobDescription: {
+          select: {
+            job: {
+              select: {
+                nameJob: true,
+                typeJob: true,
+                domain: true,
+                major: true,
+                skills: true,
+                experienceYearsMin: true,
+                experienceYearsMax: true,
+                salaryFrom: true,
+                salaryTo: true,
+                currency: true,
+                summaryJob: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: { postedDate: &#x27;desc&#x27; },
+      take: 100,
+    });
+
+    const candidateIds &#x3D; candidates.map((c) &#x3D;&gt; c.id);
+    const companyIds &#x3D; candidates.map((c) &#x3D;&gt; c.company.id);
+
+    const [viewsAgg, savesAgg, appliesAgg] &#x3D; await Promise.all([
+      this.prisma.jobPostView.groupBy({
+        by: [&#x27;jobPostId&#x27;],
+        where: { jobPostId: { in: candidateIds } },
+        _count: { _all: true },
+      }),
+      this.prisma.jobPostSave.groupBy({
+        by: [&#x27;jobPostId&#x27;],
+        where: { jobPostId: { in: candidateIds } },
+        _count: { _all: true },
+      }),
+      this.prisma.resumePersonal.groupBy({
+        by: [&#x27;jobPostId&#x27;],
+        where: { jobPostId: { in: candidateIds }, deletedDate: null },
+        _count: { _all: true },
+      }),
+    ]);
+
+    const viewMap &#x3D; new Map(viewsAgg.map((x) &#x3D;&gt; [x.jobPostId, x._count._all]));
+    const saveMap &#x3D; new Map(savesAgg.map((x) &#x3D;&gt; [x.jobPostId, x._count._all]));
+    const applyMap &#x3D; new Map(
+      appliesAgg.map((x) &#x3D;&gt; [x.jobPostId, x._count._all]),
+    );
+
+    const reviewAgg &#x3D; await this.prisma.companyReview.groupBy({
+      by: [&#x27;companyId&#x27;],
+      where: {
+        companyId: { in: companyIds },
+        deletedDate: null,
+        status: &#x27;APPROVED&#x27;,
+      },
+      _avg: { rating: true },
+      _count: { _all: true },
+    });
+
+    const ratingMap &#x3D; new Map(
+      reviewAgg.map((x) &#x3D;&gt; [
+        x.companyId,
+        { avg: x._avg.rating ?? null, count: x._count._all },
+      ]),
+    );
+
+    const candidatesWithSignals &#x3D; candidates.map((c) &#x3D;&gt; ({
+      ...c,
+      signals: {
+        views: viewMap.get(c.id) ?? 0,
+        saves: saveMap.get(c.id) ?? 0,
+        applies: applyMap.get(c.id) ?? 0,
+        companyAvgRating: ratingMap.get(c.company.id)?.avg ?? null,
+        companyReviewCount: ratingMap.get(c.company.id)?.count ?? 0,
+      },
+    }));
+
+    const scoredCandidates &#x3D; candidatesWithSignals.map((p) &#x3D;&gt; {
+      const j &#x3D; p.jobDescription?.job;
+      const c &#x3D; p.company;
+      const sig &#x3D; p.signals;
+
+      let s &#x3D; 0;
+      if (p.postedDate) {
+        const days &#x3D; (Date.now() - new Date(p.postedDate).getTime()) / 86400000;
+        if (days &lt;&#x3D; 3) s +&#x3D; 2;
+        else if (days &lt;&#x3D; 7) s +&#x3D; 1;
+      }
+      if (j?.salaryFrom !&#x3D; null || j?.salaryTo !&#x3D; null) s +&#x3D; 1;
+      if (j?.skills) s +&#x3D; 1;
+      if (c?.summaryCompany) s +&#x3D; 1;
+      if ((sig.views ?? 0) + (sig.saves ?? 0) + (sig.applies ?? 0) &gt; 0) s +&#x3D; 1;
+
+      return { p, s };
+    });
+
+    const prefiltered &#x3D; scoredCandidates
+      .sort((a, b) &#x3D;&gt; b.s - a.s)
+      .slice(0, 40)
+      .map((x) &#x3D;&gt; x.p);
+
+    // const system &#x3D; {
+    //   role: &#x27;system&#x27; as const,
+    //   content: [
+    //     &#x27;You are a job recommender for a recruiting platform.&#x27;,
+    //     &#x27;Rank given job posts for this user.&#x27;,
+    //     &#x27;&#x27;,
+    //     &#x27;Personalization signals:&#x27;,
+    //     &#x27;- Use preferencesFromFeedback as primary when available.&#x27;,
+    //     &#x27;- If feedback is sparse, infer preferences from preferencesFromProfile.rawText.&#x27;,
+    //     &#x27;- Match domain/major/skills/typeJob/experience/salary to inferred user goals.&#x27;,
+    //     &#x27;&#x27;,
+    //     &#x27;NEW signals available in candidateJobs[i].signals:&#x27;,
+    //     &#x27;- views, saves, applies &#x3D;&gt; hotness&#x27;,
+    //     &#x27;- companyAvgRating, companyReviewCount &#x3D;&gt; social proof&#x27;,
+    //     &#x27;&#x27;,
+    //     &#x27;IMPORTANT: score must be a float between 0 and 1 (inclusive).&#x27;,
+    //     &#x27;Return ONLY valid JSON matching:&#x27;,
+    //     JSON.stringify({
+    //       recommendations: [
+    //         {
+    //           jobPostId: 0,
+    //           score: 0.0,
+    //           reasons: [&#x27;string&#x27;],
+    //           matchedSignals: [&#x27;string&#x27;],
+    //         },
+    //       ],
+    //     }),
+    //   ].join(&#x27;\n&#x27;),
+    // };
+    const system &#x3D; {
+      role: &#x27;system&#x27; as const,
+      content: [
+        &#x27;You are a PERSONALIZED job recommender for a recruiting platform.&#x27;,
+        &#x27;Your task: rank candidate job posts specifically for THIS user.&#x27;,
+        &#x27;&#x27;,
+        &#x27;You MUST use personalization signals in this priority order:&#x27;,
+        &#x27;1) Explicit preferencesFromFeedback (likes/dislikes/recentSignals).&#x27;,
+        &#x27;2) preferencesFromProfile.rawText (infer goals, seniority, domain, skills).&#x27;,
+        &#x27;3) candidateJobs[i].signals (hotness + social proof) as tie-breakers.&#x27;,
+        &#x27;&#x27;,
+        &#x27;Personalization rubric (explain in matchedSignals):&#x27;,
+        &#x27;- Skill match: overlap between user skills/goals and job.skills.&#x27;,
+        &#x27;- Domain/Major match: user preferred domain/major vs job.domain/major.&#x27;,
+        &#x27;- Level &amp; experience fit: inferred seniority vs experienceYearsMin/Max.&#x27;,
+        &#x27;- Salary fit: user expectation inferred from profile or past likes.&#x27;,
+        &#x27;- Negative fit: avoid jobs similar to dislikes or already applied.&#x27;,
+        &#x27;&#x27;,
+        &#x27;Quality tie-breakers:&#x27;,
+        &#x27;- Recency &amp; still open.&#x27;,
+        &#x27;- Clear salary range.&#x27;,
+        &#x27;- Clear job summary.&#x27;,
+        &#x27;- Company trust: rating, reviewCount, completeness.&#x27;,
+        &#x27;&#x27;,
+        &#x27;Output rules:&#x27;,
+        &#x27;- score MUST be a float in [0,1].&#x27;,
+        &#x27;- Return EXACTLY constraints.topK items.&#x27;,
+        &#x27;- reasons: max 3 short bullets per job.&#x27;,
+        &#x27;- matchedSignals: max 4 tags, include at least 2 personalization tags.&#x27;,
+        &#x27;- DO NOT invent jobPostId. Use only from candidateJobs.&#x27;,
+        &#x27;- Return ONLY a single valid JSON object. No markdown, no extra text.&#x27;,
+        &#x27;&#x27;,
+        &#x27;JSON schema:&#x27;,
+        JSON.stringify({
+          recommendations: [
+            {
+              jobPostId: 0,
+              score: 0.0,
+              reasons: [&#x27;string&#x27;],
+              matchedSignals: [&#x27;string&#x27;],
+            },
+          ],
+        }),
+      ].join(&#x27;\n&#x27;),
+    };
+
+    const userMsg &#x3D; {
+      role: &#x27;user&#x27; as const,
+      content: JSON.stringify(
+        {
+          userProfile: user,
+          preferencesFromProfile,
+          preferencesFromFeedback: feedbackSummary,
+          candidateJobs: prefiltered,
+          constraints: {
+            topK: safeLimit,
+            avoidApplied: true,
+            preferRecent: true,
+            maxReasons: 3,
+            maxMatchedSignals: 4,
+          },
+        },
+        null,
+        2,
+      ),
+    };
+
+    const raw &#x3D; await this.openrouter.chat([system, userMsg]);
+    const validated &#x3D; this.parseAiOutput(raw);
+    const hydrated &#x3D; await this.hydrateRecommendations(
+      validated.recommendations,
+      false,
+    );
+
+    await this.cacheSet(cacheKey, hydrated, 45 * 1000);
+    return hydrated;
+  }
+
+  async bestJobsGlobal(limit &#x3D; 10, candidateLimit &#x3D; 200) {
+    const safeLimit &#x3D; Math.min(limit, 20);
+    const safeCandidateLimit &#x3D; Math.min(candidateLimit, 120);
+
+    const cacheKey &#x3D; this.key([
+      &#x27;ai&#x27;,
+      &#x27;bestJobsGlobal&#x27;,
+      safeLimit,
+      safeCandidateLimit,
+    ]);
+
+    const cached &#x3D; await this.cacheGet&lt;unknown[]&gt;(cacheKey);
+    if (cached) return cached;
+
+    const now &#x3D; new Date();
+
+    const candidates &#x3D; await this.prisma.jobPost.findMany({
+      where: {
+        status: &#x27;OPEN&#x27;,
+        validUntil: { gt: now },
+        company: { deletedDate: null },
+        jobDescription: { job: { deletedDate: null } },
+      },
+      select: {
+        id: true,
+        postedDate: true,
+        validUntil: true,
+        company: {
+          select: {
+            id: true,
+            name: true,
+            typeCompany: true,
+            industryCompany: true,
+            sizeCompany: true,
+            location: true,
+            summaryCompany: true,
+            logoCompany: true,
+          },
+        },
+        jobDescription: {
+          select: {
+            job: {
+              select: {
+                nameJob: true,
+                typeJob: true,
+                domain: true,
+                major: true,
+                skills: true,
+                experienceYearsMin: true,
+                experienceYearsMax: true,
+                salaryFrom: true,
+                salaryTo: true,
+                currency: true,
+                summaryJob: true,
+                numberOfHires: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: { postedDate: &#x27;desc&#x27; },
+      take: safeCandidateLimit,
+    });
+
+    // const system &#x3D; {
+    //   role: &#x27;system&#x27; as const,
+    //   content: [
+    //     &#x27;You are ranking the BEST job posts across the entire platform (not personalized).&#x27;,
+    //     &#x27;Use global quality signals only:&#x27;,
+    //     &#x27;- recency, still open&#x27;,
+    //     &#x27;- salary clarity/competitiveness&#x27;,
+    //     &#x27;- clear job summary &amp; skills&#x27;,
+    //     &#x27;- reputable &amp; complete company profile&#x27;,
+    //     &#x27;&#x27;,
+    //     &#x27;IMPORTANT: score must be a float between 0 and 1 (inclusive).&#x27;,
+    //     &#x27;Return ONLY valid JSON matching:&#x27;,
+    //     JSON.stringify({
+    //       recommendations: [
+    //         {
+    //           jobPostId: 0,
+    //           score: 0.0,
+    //           reasons: [&#x27;string&#x27;],
+    //           matchedSignals: [&#x27;string&#x27;],
+    //         },
+    //       ],
+    //     }),
+    //   ].join(&#x27;\n&#x27;),
+    // };
+    const system &#x3D; {
+      role: &#x27;system&#x27; as const,
+      content: [
+        &#x27;You are ranking the BEST job posts across the entire platform.&#x27;,
+        &#x27;This is GLOBAL (NON-PERSONALIZED) ranking.&#x27;,
+        &#x27;Do NOT use any user-specific preferences.&#x27;,
+        &#x27;&#x27;,
+        &#x27;Global scoring pillars (explain in matchedSignals):&#x27;,
+        &#x27;1) Job quality:&#x27;,
+        &#x27;   - clear summaryJob, clear skills, role scope.&#x27;,
+        &#x27;   - salary clarity and competitiveness vs role level.&#x27;,
+        &#x27;2) Company trust:&#x27;,
+        &#x27;   - reputable company profile, high completeness.&#x27;,
+        &#x27;   - strong ratings &amp; enough reviews.&#x27;,
+        &#x27;3) Market demand &amp; engagement:&#x27;,
+        &#x27;   - jobs with higher views/saves/applies are more “validated by market”.&#x27;,
+        &#x27;4) Freshness &amp; availability:&#x27;,
+        &#x27;   - recently posted and still open.&#x27;,
+        &#x27;&#x27;,
+        &#x27;Diversification rule:&#x27;,
+        &#x27;- Prefer a healthy mix of domains/industries if scores are close.&#x27;,
+        &#x27;&#x27;,
+        &#x27;Output rules:&#x27;,
+        &#x27;- score MUST be a float in [0,1].&#x27;,
+        &#x27;- Return EXACTLY constraints.topK items.&#x27;,
+        &#x27;- reasons: max 3 short bullets per job.&#x27;,
+        &#x27;- matchedSignals: max 4 tags, only GLOBAL tags.&#x27;,
+        &#x27;- DO NOT invent jobPostId. Use only from candidateJobs.&#x27;,
+        &#x27;- Return ONLY a single valid JSON object. No markdown, no extra text.&#x27;,
+        &#x27;&#x27;,
+        &#x27;JSON schema:&#x27;,
+        JSON.stringify({
+          recommendations: [
+            {
+              jobPostId: 0,
+              score: 0.0,
+              reasons: [&#x27;string&#x27;],
+              matchedSignals: [&#x27;string&#x27;],
+            },
+          ],
+        }),
+      ].join(&#x27;\n&#x27;),
+    };
+
+    const userMsg &#x3D; {
+      role: &#x27;user&#x27; as const,
+      content: JSON.stringify(
+        {
+          candidateJobs: candidates,
+          constraints: {
+            topK: safeLimit,
+            preferRecent: true,
+            preferClearSalary: true,
+            preferCompleteCompanyProfile: true,
+            maxReasons: 3,
+            maxMatchedSignals: 4,
+            diversifyDomains: true,
+          },
+        },
+        null,
+        2,
+      ),
+    };
+
+    const raw &#x3D; await this.openrouter.chat([system, userMsg]);
+    const validated &#x3D; this.parseAiOutput(raw);
+    const hydrated &#x3D; await this.hydrateRecommendations(
+      validated.recommendations,
+      true,
+    );
+
+    await this.cacheSet(cacheKey, hydrated, 3 * 60 * 1000);
+    return hydrated;
+  }
+
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+  // Companies APIs (with cache)
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+  async topCompaniesFeatured(limit &#x3D; 10, candidateLimit &#x3D; 200) {
+    const safeLimit &#x3D; Math.min(limit, 20);
+    const safeCandidateLimit &#x3D; Math.min(candidateLimit, 80);
+
+    const cacheKey &#x3D; this.key([
+      &#x27;ai&#x27;,
+      &#x27;topCompanies&#x27;,
+      &#x27;featured&#x27;,
+      safeLimit,
+      safeCandidateLimit,
+    ]);
+
+    const cached &#x3D; await this.cacheGet&lt;unknown[]&gt;(cacheKey);
+    if (cached) return cached;
+
+    const companiesWithSignals &#x3D;
+      await this.loadCompaniesWithSignalsCached(safeCandidateLimit);
+
+    const prefiltered &#x3D; companiesWithSignals
+      .slice()
+      .sort((a, b) &#x3D;&gt; {
+        const hotA &#x3D; a.signals.views + a.signals.saves + a.signals.applies;
+        const hotB &#x3D; b.signals.views + b.signals.saves + b.signals.applies;
+        return hotB - hotA;
+      })
+      .slice(0, 50);
+
+    const system &#x3D; {
+      role: &#x27;system&#x27; as const,
+      content: [
+        &#x27;You are ranking FEATURED/HOT companies across the platform.&#x27;,
+        &#x27;Prioritize short-term “nổi bật” signals:&#x27;,
+        &#x27;- high engagement: views, saves, applies&#x27;,
+        &#x27;- many open jobs &amp; recent hiring activity&#x27;,
+        &#x27;- featured partners / marketing flags&#x27;,
+        &#x27;- complete &amp; attractive company profile.&#x27;,
+        &#x27;&#x27;,
+        &#x27;IMPORTANT: score must be a float between 0 and 1 (inclusive).&#x27;,
+        &#x27;Return ONLY valid JSON matching:&#x27;,
+        JSON.stringify({
+          recommendations: [
+            {
+              companyId: 0,
+              score: 0.0,
+              reasons: [&#x27;string&#x27;],
+              matchedSignals: [&#x27;string&#x27;],
+            },
+          ],
+        }),
+      ].join(&#x27;\n&#x27;),
+    };
+
+    const userMsg &#x3D; {
+      role: &#x27;user&#x27; as const,
+      content: JSON.stringify(
+        {
+          candidateCompanies: prefiltered,
+          constraints: { topK: safeLimit },
+        },
+        null,
+        2,
+      ),
+    };
+
+    const raw &#x3D; await this.openrouter.chat([system, userMsg]);
+    const validated &#x3D; this.parseAiCompaniesOutput(raw);
+    const hydrated &#x3D; await this.hydrateCompanies(validated.recommendations);
+
+    await this.cacheSet(cacheKey, hydrated, 5 * 60 * 1000);
+    return hydrated;
+  }
+
+  async topCompaniesReputable(limit &#x3D; 10, candidateLimit &#x3D; 200) {
+    const safeLimit &#x3D; Math.min(limit, 20);
+    const safeCandidateLimit &#x3D; Math.min(candidateLimit, 80);
+
+    const cacheKey &#x3D; this.key([
+      &#x27;ai&#x27;,
+      &#x27;topCompanies&#x27;,
+      &#x27;reputable&#x27;,
+      safeLimit,
+      safeCandidateLimit,
+    ]);
+
+    const cached &#x3D; await this.cacheGet&lt;unknown[]&gt;(cacheKey);
+    if (cached) return cached;
+
+    const companiesWithSignals &#x3D;
+      await this.loadCompaniesWithSignalsCached(safeCandidateLimit);
+
+    const prefiltered &#x3D; companiesWithSignals
+      .slice()
+      .sort((a, b) &#x3D;&gt; {
+        const ra &#x3D; (a.signals.avgRating ?? 0) * 10 + a.signals.reviewCount;
+        const rb &#x3D; (b.signals.avgRating ?? 0) * 10 + b.signals.reviewCount;
+        if (rb !&#x3D;&#x3D; ra) return rb - ra;
+        return b.signals.completenessScore - a.signals.completenessScore;
+      })
+      .slice(0, 50);
+
+    const system &#x3D; {
+      role: &#x27;system&#x27; as const,
+      content: [
+        &#x27;You are ranking REPUTABLE/TRUSTWORTHY companies across the platform.&#x27;,
+        &#x27;Prioritize long-term “uy tín” signals:&#x27;,
+        &#x27;- high average rating &amp; many approved reviews&#x27;,
+        &#x27;- stable profile: foundedYear, size, industry, clear descriptions&#x27;,
+        &#x27;- completenessScore high&#x27;,
+        &#x27;- consistent engagement over time.&#x27;,
+        &#x27;&#x27;,
+        &#x27;IMPORTANT: score must be a float between 0 and 1 (inclusive).&#x27;,
+        &#x27;Return ONLY valid JSON matching:&#x27;,
+        JSON.stringify({
+          recommendations: [
+            {
+              companyId: 0,
+              score: 0.0,
+              reasons: [&#x27;string&#x27;],
+              matchedSignals: [&#x27;string&#x27;],
+            },
+          ],
+        }),
+      ].join(&#x27;\n&#x27;),
+    };
+
+    const userMsg &#x3D; {
+      role: &#x27;user&#x27; as const,
+      content: JSON.stringify(
+        {
+          candidateCompanies: prefiltered,
+          constraints: { topK: safeLimit },
+        },
+        null,
+        2,
+      ),
+    };
+
+    const raw &#x3D; await this.openrouter.chat([system, userMsg]);
+    const validated &#x3D; this.parseAiCompaniesOutput(raw);
+    const hydrated &#x3D; await this.hydrateCompanies(validated.recommendations);
+
+    await this.cacheSet(cacheKey, hydrated, 10 * 60 * 1000);
+    return hydrated;
+  }
+
+  // private async buildMarketDailySnapshot(candidateLimit: number) {
+  //   const now &#x3D; new Date();
+  //
+  //   const startOfToday &#x3D; new Date(now);
+  //   startOfToday.setHours(0, 0, 0, 0);
+  //
+  //   const start7d &#x3D; new Date(now.getTime() - 7 * 86400000);
+  //   const start30d &#x3D; new Date(now.getTime() - 30 * 86400000);
+  //   const in3Days &#x3D; new Date(now.getTime() + 3 * 86400000);
+  //
+  //   /** ---------------- SUPPLY totals ---------------- */
+  //   const [
+  //     jobsOpen,
+  //     jobsNewToday,
+  //     jobsNew7d,
+  //     jobsNew30d,
+  //     jobsExpiringSoon3d,
+  //     jobsExpiredToday,
+  //   ] &#x3D; await Promise.all([
+  //     this.prisma.jobPost.count({
+  //       where: { status: &#x27;OPEN&#x27;, validUntil: { gt: now } },
+  //     }),
+  //     this.prisma.jobPost.count({
+  //       where: { postedDate: { gte: startOfToday } },
+  //     }),
+  //     this.prisma.jobPost.count({
+  //       where: { postedDate: { gte: start7d } },
+  //     }),
+  //     this.prisma.jobPost.count({
+  //       where: { postedDate: { gte: start30d } },
+  //     }),
+  //     this.prisma.jobPost.count({
+  //       where: { status: &#x27;OPEN&#x27;, validUntil: { lte: in3Days, gt: now } },
+  //     }),
+  //     this.prisma.jobPost.count({
+  //       where: { validUntil: { gte: startOfToday, lt: now } },
+  //     }),
+  //   ]);
+  //
+  //   /** ---------------- DEMAND totals ---------------- */
+  //   const [
+  //     activeCandidates,
+  //     newCandidatesToday,
+  //     newCandidates7d,
+  //     appliesToday,
+  //     applies7d,
+  //     applies30d,
+  //   ] &#x3D; await Promise.all([
+  //     this.prisma.user.count({
+  //       where: {
+  //         // TODO: điền đúng theo schema User của bạn
+  //         // ví dụ:
+  //         // role: &quot;CANDIDATE&quot;,
+  //         // deletedDate: null,
+  //         // isActive: true,
+  //       },
+  //     }),
+  //     this.prisma.user.count({
+  //       where: {
+  //         // TODO: field ngày tạo của User (createdAt/addedDate...)
+  //         // createdAt: { gte: startOfToday },
+  //       },
+  //     }),
+  //     this.prisma.user.count({
+  //       where: {
+  //         // TODO: field ngày tạo của User (createdAt/addedDate...)
+  //         // createdAt: { gte: start7d },
+  //       },
+  //     }),
+  //     this.prisma.resumePersonal.count({
+  //       where: { addedDate: { gte: startOfToday }, deletedDate: null },
+  //     }),
+  //     this.prisma.resumePersonal.count({
+  //       where: { addedDate: { gte: start7d }, deletedDate: null },
+  //     }),
+  //     this.prisma.resumePersonal.count({
+  //       where: { addedDate: { gte: start30d }, deletedDate: null },
+  //     }),
+  //   ]);
+  //
+  //   const appliesPerJob &#x3D; jobsOpen &gt; 0 ? appliesToday / jobsOpen : 0;
+  //   const candidatesPerJob &#x3D; jobsOpen &gt; 0 ? activeCandidates / jobsOpen : 0;
+  //
+  //   /** ---------------- candidate jobs pool ---------------- */
+  //   const candidatePosts &#x3D; (await this.prisma.jobPost.findMany({
+  //     where: { status: &#x27;OPEN&#x27;, validUntil: { gt: now } },
+  //     select: {
+  //       id: true,
+  //       postedDate: true,
+  //       validUntil: true,
+  //       company: {
+  //         select: {
+  //           id: true,
+  //           industryCompany: true,
+  //           location: true,
+  //           CompanyPartner: { select: { isFeatured: true } },
+  //         },
+  //       },
+  //       jobDescription: {
+  //         select: {
+  //           job: {
+  //             select: {
+  //               typeJob: true,
+  //               domain: true,
+  //               major: true,
+  //               skills: true,
+  //               salaryFrom: true,
+  //               salaryTo: true,
+  //               currency: true,
+  //               summaryJob: true,
+  //             },
+  //           },
+  //         },
+  //       },
+  //     },
+  //     orderBy: { postedDate: &#x27;desc&#x27; },
+  //     take: candidateLimit,
+  //   })) satisfies CandidatePost[];
+  //
+  //   const postIds &#x3D; candidatePosts.map((p) &#x3D;&gt; p.id);
+  //
+  //   /** ---------------- engagement 24h ---------------- */
+  //   const [views24h, saves24h, applies24h] &#x3D; await Promise.all([
+  //     this.prisma.jobPostView.groupBy({
+  //       by: [&#x27;jobPostId&#x27;],
+  //       where: { jobPostId: { in: postIds }, createdAt: { gte: startOfToday } },
+  //       _count: { _all: true },
+  //     }),
+  //     this.prisma.jobPostSave.groupBy({
+  //       by: [&#x27;jobPostId&#x27;],
+  //       where: { jobPostId: { in: postIds }, createdAt: { gte: startOfToday } },
+  //       _count: { _all: true },
+  //     }),
+  //     this.prisma.resumePersonal.groupBy({
+  //       by: [&#x27;jobPostId&#x27;],
+  //       where: {
+  //         jobPostId: { in: postIds },
+  //         addedDate: { gte: startOfToday },
+  //         deletedDate: null,
+  //       },
+  //       _count: { _all: true },
+  //     }),
+  //   ]);
+  //
+  //   const viewByPost &#x3D; new Map(
+  //     views24h.map((x) &#x3D;&gt; [x.jobPostId, x._count?._all ?? 0]),
+  //   );
+  //   const saveByPost &#x3D; new Map(
+  //     saves24h.map((x) &#x3D;&gt; [x.jobPostId, x._count?._all ?? 0]),
+  //   );
+  //   const applyByPost &#x3D; new Map(
+  //     applies24h.map((x) &#x3D;&gt; [x.jobPostId, x._count?._all ?? 0]),
+  //   );
+  //
+  //   const engagementTotals24h &#x3D; {
+  //     views: [...viewByPost.values()].reduce((a, b) &#x3D;&gt; a + b, 0),
+  //     saves: [...saveByPost.values()].reduce((a, b) &#x3D;&gt; a + b, 0),
+  //     applies: [...applyByPost.values()].reduce((a, b) &#x3D;&gt; a + b, 0),
+  //   };
+  //
+  //   /** ---------------- funnel rates ---------------- */
+  //   const viewed &#x3D; engagementTotals24h.views;
+  //   const saved &#x3D; engagementTotals24h.saves;
+  //   const applied &#x3D; engagementTotals24h.applies;
+  //
+  //   const viewToApplyRate &#x3D; viewed &gt; 0 ? applied / viewed : 0;
+  //   const saveToApplyRate &#x3D; saved &gt; 0 ? applied / saved : 0;
+  //
+  //   /** ---------------- hotJobs24h ---------------- */
+  //   const hotJobs24h &#x3D; candidatePosts
+  //     .map((p) &#x3D;&gt; {
+  //       const hotness24h &#x3D;
+  //         (viewByPost.get(p.id) ?? 0) +
+  //         (saveByPost.get(p.id) ?? 0) +
+  //         (applyByPost.get(p.id) ?? 0);
+  //       return { jobPostId: p.id, hotness24h, deltaVsYesterday: 0 };
+  //     })
+  //     .sort((a, b) &#x3D;&gt; b.hotness24h - a.hotness24h)
+  //     .slice(0, 10);
+  //
+  //   /** ---------------- hotCompanies24h ---------------- */
+  //   const hotnessByCompany &#x3D; new Map&lt;number, number&gt;();
+  //   for (const p of candidatePosts) {
+  //     const hotness &#x3D;
+  //       (viewByPost.get(p.id) ?? 0) +
+  //       (saveByPost.get(p.id) ?? 0) +
+  //       (applyByPost.get(p.id) ?? 0);
+  //     hotnessByCompany.set(
+  //       p.company.id,
+  //       (hotnessByCompany.get(p.company.id) ?? 0) + hotness,
+  //     );
+  //   }
+  //
+  //   const hotCompanies24h &#x3D; [...hotnessByCompany.entries()]
+  //     .map(([companyId, hotness24h]) &#x3D;&gt; ({
+  //       companyId,
+  //       hotness24h,
+  //       deltaVsYesterday: 0,
+  //     }))
+  //     .sort((a, b) &#x3D;&gt; b.hotness24h - a.hotness24h)
+  //     .slice(0, 10);
+  //
+  //   /** ---------------- segmentation counts ---------------- */
+  //   const byIndustry &#x3D; rollupCount(
+  //     candidatePosts,
+  //     (p) &#x3D;&gt; p.company.industryCompany,
+  //     &#x27;industry&#x27;,
+  //   );
+  //
+  //   const byDomain &#x3D; rollupCount(
+  //     candidatePosts,
+  //     (p) &#x3D;&gt; p.jobDescription?.job?.domain,
+  //     &#x27;domain&#x27;,
+  //   );
+  //
+  //   const byMajor &#x3D; rollupCount(
+  //     candidatePosts,
+  //     (p) &#x3D;&gt; p.jobDescription?.job?.major,
+  //     &#x27;major&#x27;,
+  //   );
+  //
+  //   const byTypeJob &#x3D; rollupCount(
+  //     candidatePosts,
+  //     (p) &#x3D;&gt; p.jobDescription?.job?.typeJob,
+  //     &#x27;typeJob&#x27;,
+  //   );
+  //
+  //   const byLocation &#x3D; rollupCount(
+  //     candidatePosts,
+  //     (p) &#x3D;&gt; normalizeLocationKey(p.company.location),
+  //     &#x27;locationKey&#x27;,
+  //   );
+  //
+  //   /** ---------------- skills extraction ---------------- */
+  //   const skillsTokens &#x3D; extractSkills(candidatePosts);
+  //   const topSkills &#x3D; topKWithGrowth(skillsTokens, start7d);
+  //
+  //   /** ---------------- salary stats ---------------- */
+  //   const salaries: number[] &#x3D; candidatePosts.flatMap((p) &#x3D;&gt; {
+  //     const j &#x3D; p.jobDescription?.job;
+  //
+  //     return [j?.salaryFrom, j?.salaryTo].filter(isNumber);
+  //   });
+  //
+  //   const salaryBands &#x3D; makeSalaryBands(salaries);
+  //
+  //   const salaryMediansByIndustry &#x3D; medianBy(
+  //     candidatePosts,
+  //     (p) &#x3D;&gt; p.company.industryCompany,
+  //     &#x27;industry&#x27;,
+  //   );
+  //
+  //   const salaryMediansByDomain &#x3D; medianBy(
+  //     candidatePosts,
+  //     (p) &#x3D;&gt; p.jobDescription?.job?.domain,
+  //     &#x27;domain&#x27;,
+  //   );
+  //
+  //   /** ---------------- quality &amp; trust ---------------- */
+  //   const totalPosts &#x3D; candidatePosts.length;
+  //
+  //   const pctJobsWithSalary &#x3D; totalPosts
+  //     ? candidatePosts.filter((p) &#x3D;&gt; {
+  //         const j &#x3D; p.jobDescription?.job;
+  //         return j?.salaryFrom !&#x3D; null || j?.salaryTo !&#x3D; null;
+  //       }).length / totalPosts
+  //     : 0;
+  //
+  //   const pctJobsWithSkills &#x3D; totalPosts
+  //     ? candidatePosts.filter((p) &#x3D;&gt; !!p.jobDescription?.job?.skills).length /
+  //       totalPosts
+  //     : 0;
+  //
+  //   const pctJobsWithSummary &#x3D; totalPosts
+  //     ? candidatePosts.filter((p) &#x3D;&gt; !!p.jobDescription?.job?.summaryJob)
+  //         .length / totalPosts
+  //     : 0;
+  //
+  //   const companiesWithSignals &#x3D; await this.loadCompaniesWithSignalsCached(80);
+  //
+  //   const pctCompaniesCompleteHigh &#x3D; companiesWithSignals.length
+  //     ? companiesWithSignals.filter((c) &#x3D;&gt; c.signals.completenessScore &gt;&#x3D; 0.7)
+  //         .length / companiesWithSignals.length
+  //     : 0;
+  //
+  //   const reputableCompaniesCount &#x3D; companiesWithSignals.filter(
+  //     (c) &#x3D;&gt; (c.signals.avgRating ?? 0) &gt;&#x3D; 4 &amp;&amp; c.signals.reviewCount &gt;&#x3D; 5,
+  //   ).length;
+  //
+  //   const featuredCompaniesCount &#x3D; companiesWithSignals.filter(
+  //     (c) &#x3D;&gt; c.signals.featuredPartner,
+  //   ).length;
+  //
+  //   const avgCompanyRating &#x3D; (() &#x3D;&gt; {
+  //     const ratings &#x3D; companiesWithSignals
+  //       .map((c) &#x3D;&gt; c.signals.avgRating)
+  //       .filter((x): x is number &#x3D;&gt; x !&#x3D; null);
+  //     return ratings.length
+  //       ? ratings.reduce((a, b) &#x3D;&gt; a + b, 0) / ratings.length
+  //       : null;
+  //   })();
+  //
+  //   return {
+  //     date: now.toISOString(),
+  //     supply: {
+  //       jobsOpen,
+  //       jobsNewToday,
+  //       jobsNew7d,
+  //       jobsNew30d,
+  //       jobsExpiringSoon3d,
+  //       jobsExpiredToday,
+  //       byIndustry,
+  //       byDomain,
+  //       byMajor,
+  //       byTypeJob,
+  //       byLocation,
+  //     },
+  //     demand: {
+  //       activeCandidates,
+  //       newCandidatesToday,
+  //       newCandidates7d,
+  //       appliesToday,
+  //       applies7d,
+  //       applies30d,
+  //       appliesPerJob,
+  //       candidatesPerJob,
+  //       funnel: {
+  //         viewed,
+  //         saved,
+  //         applied,
+  //         viewToApplyRate,
+  //         saveToApplyRate,
+  //       },
+  //     },
+  //     heat: {
+  //       hotJobs24h,
+  //       hotCompanies24h,
+  //       engagementTotals24h,
+  //     },
+  //     skillsAndSalary: {
+  //       topSkills,
+  //       salaryBands,
+  //       salaryMediansByIndustry,
+  //       salaryMediansByDomain,
+  //     },
+  //     quality: {
+  //       pctJobsWithSalary,
+  //       pctJobsWithSkills,
+  //       pctJobsWithSummary,
+  //       pctCompaniesCompleteHigh,
+  //       avgCompanyRating,
+  //       reputableCompaniesCount,
+  //       featuredCompaniesCount,
+  //     },
+  //     anomalies: {
+  //       spikeIndustries7d: [],
+  //       dropIndustries7d: [],
+  //       skillsSpike7d: [],
+  //     },
+  //   };
+  // }
+
+  private async buildMarketDailySnapshot(candidateLimit: number) {
+    const now &#x3D; new Date();
+
+    const startOfToday &#x3D; new Date(now);
+    startOfToday.setHours(0, 0, 0, 0);
+
+    const start7d &#x3D; new Date(now.getTime() - 7 * 86400000);
+    const start14d &#x3D; new Date(now.getTime() - 14 * 86400000);
+    const start30d &#x3D; new Date(now.getTime() - 30 * 86400000);
+    const in3Days &#x3D; new Date(now.getTime() + 3 * 86400000);
+
+    /** ---------------- SUPPLY totals ---------------- */
+    const [
+      jobsOpen,
+      jobsNewToday,
+      jobsNew7d,
+      jobsNew30d,
+      jobsExpiringSoon3d,
+      jobsExpiredToday,
+    ] &#x3D; await Promise.all([
+      this.prisma.jobPost.count({
+        where: { status: &#x27;OPEN&#x27;, validUntil: { gt: now } },
+      }),
+      this.prisma.jobPost.count({
+        where: { postedDate: { gte: startOfToday } },
+      }),
+      this.prisma.jobPost.count({
+        where: { postedDate: { gte: start7d } },
+      }),
+      this.prisma.jobPost.count({
+        where: { postedDate: { gte: start30d } },
+      }),
+      this.prisma.jobPost.count({
+        where: { status: &#x27;OPEN&#x27;, validUntil: { lte: in3Days, gt: now } },
+      }),
+      this.prisma.jobPost.count({
+        where: { validUntil: { gte: startOfToday, lt: now } },
+      }),
+    ]);
+
+    /** ---------------- DEMAND totals ---------------- */
+    const [
+      activeCandidates,
+      newCandidatesToday,
+      newCandidates7d,
+      appliesToday,
+      applies7d,
+      applies30d,
+    ] &#x3D; await Promise.all([
+      this.prisma.user.count({
+        where: {
+          // TODO: fill theo hệ thống của bạn (candidate + active + not deleted)
+        },
+      }),
+      this.prisma.user.count({
+        where: { addedDate: { gte: startOfToday } },
+      }),
+      this.prisma.user.count({
+        where: { addedDate: { gte: start7d } },
+      }),
+      this.prisma.resumePersonal.count({
+        where: { addedDate: { gte: startOfToday }, deletedDate: null },
+      }),
+      this.prisma.resumePersonal.count({
+        where: { addedDate: { gte: start7d }, deletedDate: null },
+      }),
+      this.prisma.resumePersonal.count({
+        where: { addedDate: { gte: start30d }, deletedDate: null },
+      }),
+    ]);
+
+    const appliesPerJob &#x3D; jobsOpen &gt; 0 ? appliesToday / jobsOpen : 0;
+    const candidatesPerJob &#x3D; jobsOpen &gt; 0 ? activeCandidates / jobsOpen : 0;
+
+    /** ---------------- candidate jobs pool ---------------- */
+    const candidatePosts &#x3D; (await this.prisma.jobPost.findMany({
+      where: { status: &#x27;OPEN&#x27;, validUntil: { gt: now } },
+      select: {
+        id: true,
+        postedDate: true,
+        validUntil: true,
+        company: {
+          select: {
+            id: true,
+            name: true,
+            industryCompany: true,
+            location: true,
+            logoCompany: true,
+            CompanyPartner: { select: { isFeatured: true } },
+          },
+        },
+        jobDescription: {
+          select: {
+            job: {
+              select: {
+                typeJob: true,
+                domain: true,
+                major: true,
+                skills: true,
+                salaryFrom: true,
+                salaryTo: true,
+                currency: true,
+                summaryJob: true,
+                nameJob: true, // nếu schema có thì giữ, không có thì xóa
+              },
+            },
+          },
+        },
+      },
+      orderBy: { postedDate: &#x27;desc&#x27; },
+      take: candidateLimit,
+    })) as CandidatePost[];
+
+    const postIds &#x3D; candidatePosts.map((p) &#x3D;&gt; p.id);
+
+    /** ---------------- engagement 24h ---------------- */
+    const [views24h, saves24h, applies24h] &#x3D; await Promise.all([
+      this.prisma.jobPostView.groupBy({
+        by: [&#x27;jobPostId&#x27;],
+        where: { jobPostId: { in: postIds }, createdAt: { gte: startOfToday } },
+        _count: { _all: true },
+      }),
+      this.prisma.jobPostSave.groupBy({
+        by: [&#x27;jobPostId&#x27;],
+        where: { jobPostId: { in: postIds }, createdAt: { gte: startOfToday } },
+        _count: { _all: true },
+      }),
+      this.prisma.resumePersonal.groupBy({
+        by: [&#x27;jobPostId&#x27;],
+        where: {
+          jobPostId: { in: postIds },
+          addedDate: { gte: startOfToday },
+          deletedDate: null,
+        },
+        _count: { _all: true },
+      }),
+    ]);
+
+    const viewByPost &#x3D; new Map(
+      views24h.map((x) &#x3D;&gt; [x.jobPostId, x._count?._all ?? 0]),
+    );
+    const saveByPost &#x3D; new Map(
+      saves24h.map((x) &#x3D;&gt; [x.jobPostId, x._count?._all ?? 0]),
+    );
+    const applyByPost &#x3D; new Map(
+      applies24h.map((x) &#x3D;&gt; [x.jobPostId, x._count?._all ?? 0]),
+    );
+
+    const engagementTotals24h &#x3D; {
+      views: [...viewByPost.values()].reduce((a, b) &#x3D;&gt; a + b, 0),
+      saves: [...saveByPost.values()].reduce((a, b) &#x3D;&gt; a + b, 0),
+      applies: [...applyByPost.values()].reduce((a, b) &#x3D;&gt; a + b, 0),
+    };
+
+    /** ---------------- funnel rates ---------------- */
+    const viewed &#x3D; engagementTotals24h.views;
+    const saved &#x3D; engagementTotals24h.saves;
+    const applied &#x3D; engagementTotals24h.applies;
+
+    const viewToApplyRate &#x3D; viewed &gt; 0 ? applied / viewed : 0;
+    const saveToApplyRate &#x3D; saved &gt; 0 ? applied / saved : 0;
+
+    /** ---------------- hotJobs24h (raw) ---------------- */
+    const hotJobsRaw: HotJobRaw[] &#x3D; candidatePosts
+      .map((p) &#x3D;&gt; {
+        const hotness24h &#x3D;
+          (viewByPost.get(p.id) ?? 0) +
+          (saveByPost.get(p.id) ?? 0) +
+          (applyByPost.get(p.id) ?? 0);
+
+        return { jobPostId: p.id, hotness24h, deltaVsYesterday: 0 };
+      })
+      .sort((a, b) &#x3D;&gt; b.hotness24h - a.hotness24h)
+      .slice(0, 10);
+
+    /** ---------------- hotCompanies24h (raw) ---------------- */
+    const hotnessByCompany &#x3D; new Map&lt;number, number&gt;();
+    for (const p of candidatePosts) {
+      const hotness &#x3D;
+        (viewByPost.get(p.id) ?? 0) +
+        (saveByPost.get(p.id) ?? 0) +
+        (applyByPost.get(p.id) ?? 0);
+
+      hotnessByCompany.set(
+        p.company.id,
+        (hotnessByCompany.get(p.company.id) ?? 0) + hotness,
+      );
+    }
+
+    const hotCompaniesRaw: HotCompanyRaw[] &#x3D; [...hotnessByCompany.entries()]
+      .map(([companyId, hotness24h]) &#x3D;&gt; ({
+        companyId,
+        hotness24h,
+        deltaVsYesterday: 0,
+      }))
+      .sort((a, b) &#x3D;&gt; b.hotness24h - a.hotness24h)
+      .slice(0, 10);
+
+    /** ---------------- ĐỔ INFO HIỂN THỊ CHO HOT JOBS/COMPANIES ---------------- */
+    const hotJobIds &#x3D; hotJobsRaw.map((h) &#x3D;&gt; h.jobPostId);
+    const hotCompanyIds &#x3D; hotCompaniesRaw.map((h) &#x3D;&gt; h.companyId);
+
+    const [hotJobInfos, hotCompanyInfos] &#x3D; await Promise.all([
+      this.prisma.jobPost.findMany({
+        where: { id: { in: hotJobIds } },
+        select: {
+          id: true,
+          postedDate: true,
+          validUntil: true,
+          company: {
+            select: {
+              id: true,
+              name: true,
+              logoCompany: true,
+              industryCompany: true,
+              location: true,
+              CompanyPartner: { select: { isFeatured: true } },
+            },
+          },
+          jobDescription: {
+            select: {
+              job: {
+                select: {
+                  typeJob: true,
+                  domain: true,
+                  major: true,
+                  skills: true,
+                  salaryFrom: true,
+                  salaryTo: true,
+                  currency: true,
+                  summaryJob: true,
+                  nameJob: true,
+                },
+              },
+            },
+          },
+        },
+      }),
+      this.prisma.company.findMany({
+        where: { id: { in: hotCompanyIds } },
+        select: {
+          id: true,
+          name: true,
+          logoCompany: true,
+          industryCompany: true,
+          location: true,
+          CompanyPartner: { select: { isFeatured: true } },
+        },
+      }),
+    ]);
+
+    const hotJobInfoMap &#x3D; new Map(hotJobInfos.map((j) &#x3D;&gt; [j.id, j]));
+    const hotCompanyInfoMap &#x3D; new Map(hotCompanyInfos.map((c) &#x3D;&gt; [c.id, c]));
+
+    const hotJobs24h &#x3D; hotJobsRaw.map((h) &#x3D;&gt; {
+      const info &#x3D; hotJobInfoMap.get(h.jobPostId);
+      const job &#x3D; info?.jobDescription?.job ?? null;
+
+      return {
+        ...h,
+        job: info
+          ? {
+              id: info.id,
+              title: job?.nameJob ?? job?.summaryJob ?? &#x27;Untitled job&#x27;,
+              postedDate: info.postedDate,
+              validUntil: info.validUntil,
+              typeJob: job?.typeJob ?? null,
+              domain: job?.domain ?? null,
+              major: job?.major ?? null,
+              skills: job?.skills ?? null,
+              salaryFrom: job?.salaryFrom ?? null,
+              salaryTo: job?.salaryTo ?? null,
+              currency: job?.currency ?? null,
+              summaryJob: job?.summaryJob ?? null,
+              company: {
+                id: info.company.id,
+                name: info.company.name ?? &#x27;Unknown company&#x27;,
+                logo: pickLogoUrl(info.company.logoCompany),
+                industry: info.company.industryCompany ?? &#x27;Unknown industry&#x27;,
+                locationKey:
+                  normalizeLocationKey(info.company.location) ?? &#x27;Unknown&#x27;,
+                featured: isCompanyFeatured(info.company.CompanyPartner),
+              },
+            }
+          : {
+              // fallback để Zod KHÔNG fail
+              id: h.jobPostId,
+              title: &#x27;Untitled job&#x27;,
+              postedDate: now,
+              validUntil: now,
+              typeJob: null,
+              domain: null,
+              major: null,
+              skills: null,
+              salaryFrom: null,
+              salaryTo: null,
+              currency: null,
+              summaryJob: null,
+              company: {
+                id: 0,
+                name: &#x27;Unknown company&#x27;,
+                logo: null,
+                industry: &#x27;Unknown industry&#x27;,
+                locationKey: &#x27;Unknown&#x27;,
+                featured: false,
+              },
+            },
+      };
+    });
+
+    const hotCompanies24h &#x3D; hotCompaniesRaw.map((h) &#x3D;&gt; {
+      const info &#x3D; hotCompanyInfoMap.get(h.companyId);
+
+      return {
+        ...h,
+        company: info
+          ? {
+              id: info.id,
+              name: info.name ?? &#x27;Unknown company&#x27;,
+              logo: pickLogoUrl(info.logoCompany),
+              industry: info.industryCompany ?? &#x27;Unknown industry&#x27;,
+              locationKey: normalizeLocationKey(info.location) ?? &#x27;Unknown&#x27;,
+              featured: isCompanyFeatured(info.CompanyPartner),
+            }
+          : {
+              id: h.companyId,
+              name: &#x27;Unknown company&#x27;,
+              logo: null,
+              industry: &#x27;Unknown industry&#x27;,
+              locationKey: &#x27;Unknown&#x27;,
+              featured: false,
+            },
+      };
+    });
+
+    /** ---------------- segmentation counts ---------------- */
+    const byIndustry &#x3D; rollupCount(
+      candidatePosts,
+      (p) &#x3D;&gt; p.company.industryCompany,
+      &#x27;industry&#x27;,
+    );
+
+    const byDomain &#x3D; rollupCount(
+      candidatePosts,
+      (p) &#x3D;&gt; p.jobDescription?.job?.domain,
+      &#x27;domain&#x27;,
+    );
+
+    const byMajor &#x3D; rollupCount(
+      candidatePosts,
+      (p) &#x3D;&gt; p.jobDescription?.job?.major,
+      &#x27;major&#x27;,
+    );
+
+    const byTypeJob &#x3D; rollupCount(
+      candidatePosts,
+      (p) &#x3D;&gt; p.jobDescription?.job?.typeJob,
+      &#x27;typeJob&#x27;,
+    );
+
+    const byLocation &#x3D; rollupCount(
+      candidatePosts,
+      (p) &#x3D;&gt; normalizeLocationKey(p.company.location),
+      &#x27;locationKey&#x27;,
+    );
+
+    /** ---------------- skills extraction ---------------- */
+    const skillsTokens &#x3D; extractSkills(candidatePosts);
+    const topSkills &#x3D; topKWithGrowth(skillsTokens, start7d);
+
+    /** ---------------- salary stats ---------------- */
+    const salaries &#x3D; candidatePosts
+      .map((p) &#x3D;&gt; p.jobDescription?.job)
+      .filter(
+        (j): j is NonNullable&lt;CandidatePost[&#x27;jobDescription&#x27;]&gt;[&#x27;job&#x27;] &#x3D;&gt; !!j,
+      )
+      .flatMap((j) &#x3D;&gt; {
+        if (j.salaryFrom !&#x3D; null) return [j.salaryFrom];
+        if (j.salaryTo !&#x3D; null) return [j.salaryTo];
+        return [];
+      });
+    const marketCurrency &#x3D; majorityCurrency(candidatePosts) ?? &#x27;VND&#x27;;
+    const salaryBands &#x3D; makeSalaryBands(salaries, marketCurrency);
+    const salaryMediansByIndustry &#x3D; medianBy(
+      candidatePosts,
+      (p) &#x3D;&gt; p.company.industryCompany,
+    );
+    const salaryMediansByDomain &#x3D; medianBy(
+      candidatePosts,
+      (p) &#x3D;&gt; p.jobDescription?.job?.domain,
+    );
+
+    /** ---------------- quality &amp; trust ---------------- */
+    const totalPosts &#x3D; candidatePosts.length;
+
+    const pctJobsWithSalary &#x3D; totalPosts
+      ? candidatePosts.filter((p) &#x3D;&gt; {
+          const j &#x3D; p.jobDescription?.job;
+          return j?.salaryFrom !&#x3D; null || j?.salaryTo !&#x3D; null;
+        }).length / totalPosts
+      : 0;
+
+    const pctJobsWithSkills &#x3D; totalPosts
+      ? candidatePosts.filter((p) &#x3D;&gt; !!p.jobDescription?.job?.skills).length /
+        totalPosts
+      : 0;
+
+    const pctJobsWithSummary &#x3D; totalPosts
+      ? candidatePosts.filter((p) &#x3D;&gt; !!p.jobDescription?.job?.summaryJob)
+          .length / totalPosts
+      : 0;
+
+    const companiesWithSignals &#x3D; await this.loadCompaniesWithSignalsCached(80);
+
+    const pctCompaniesCompleteHigh &#x3D; companiesWithSignals.length
+      ? companiesWithSignals.filter((c) &#x3D;&gt; c.signals.completenessScore &gt;&#x3D; 0.7)
+          .length / companiesWithSignals.length
+      : 0;
+
+    const reputableCompaniesCount &#x3D; companiesWithSignals.filter(
+      (c) &#x3D;&gt; (c.signals.avgRating ?? 0) &gt;&#x3D; 4 &amp;&amp; c.signals.reviewCount &gt;&#x3D; 5,
+    ).length;
+
+    const featuredCompaniesCount &#x3D; companiesWithSignals.filter(
+      (c) &#x3D;&gt; c.signals.featuredPartner,
+    ).length;
+
+    const avgCompanyRating &#x3D; (() &#x3D;&gt; {
+      const ratings &#x3D; companiesWithSignals
+        .map((c) &#x3D;&gt; c.signals.avgRating)
+        .filter((x): x is number &#x3D;&gt; x !&#x3D; null);
+      return ratings.length
+        ? ratings.reduce((a, b) &#x3D;&gt; a + b, 0) / ratings.length
+        : null;
+    })();
+
+    /** ---------------- anomalies 7d ---------------- */
+    const anomalies &#x3D; await this.computeAnomalies7d({
+      start7d,
+      start14d,
+      now,
+    });
+
+    return {
+      date: now.toISOString(),
+      supply: {
+        jobsOpen,
+        jobsNewToday,
+        jobsNew7d,
+        jobsNew30d,
+        jobsExpiringSoon3d,
+        jobsExpiredToday,
+        byIndustry,
+        byDomain,
+        byMajor,
+        byTypeJob,
+        byLocation,
+      },
+      demand: {
+        activeCandidates,
+        newCandidatesToday,
+        newCandidates7d,
+        appliesToday,
+        applies7d,
+        applies30d,
+        appliesPerJob,
+        candidatesPerJob,
+        funnel: {
+          viewed,
+          saved,
+          applied,
+          viewToApplyRate,
+          saveToApplyRate,
+        },
+      },
+      heat: {
+        hotJobs24h,
+        hotCompanies24h,
+        engagementTotals24h,
+      },
+      skillsAndSalary: {
+        topSkills,
+        salaryBands,
+        salaryMediansByIndustry,
+        salaryMediansByDomain,
+      },
+      quality: {
+        pctJobsWithSalary,
+        pctJobsWithSkills,
+        pctJobsWithSummary,
+        pctCompaniesCompleteHigh,
+        avgCompanyRating,
+        reputableCompaniesCount,
+        featuredCompaniesCount,
+      },
+      anomalies,
+    };
+  }
+
+  async marketDaily(candidateLimit &#x3D; 200) {
+    const safeCandidateLimit &#x3D; Math.min(candidateLimit, 400);
+    const cacheKey &#x3D; this.key([&#x27;ai&#x27;, &#x27;marketDailyV2&#x27;, safeCandidateLimit]);
+
+    const cached &#x3D; await this.cacheGet&lt;unknown&gt;(cacheKey);
+    if (cached) return cached;
+
+    const snapshot &#x3D; await this.buildMarketDailySnapshot(safeCandidateLimit);
+    const validated &#x3D; marketDailySnapshotSchema.parse(snapshot);
+
+    const system &#x3D; {
+      role: &#x27;system&#x27; as const,
+      content: [
+        &#x27;You are a labor market analyst for a recruiting platform.&#x27;,
+        &#x27;Given a rich market snapshot, produce marketScore, summary, alerts, recommendations.&#x27;,
+        &#x27;&#x27;,
+        &#x27;Scoring MUST consider these weighted pillars:&#x27;,
+        &#x27;1) Supply health &amp; growth (30%)&#x27;,
+        &#x27;2) Demand &amp; competition (25%)&#x27;,
+        &#x27;3) Engagement heat &amp; funnel (20%)&#x27;,
+        &#x27;4) Skills/salary trends (15%)&#x27;,
+        &#x27;5) Data quality &amp; trust (10%)&#x27;,
+        &#x27;&#x27;,
+        &#x27;Return ONLY valid JSON matching schema:&#x27;,
+        JSON.stringify(aiMarketDailyOutputSchema.shape, null, 2),
+      ].join(&#x27;\n&#x27;),
+    };
+
+    const userMsg &#x3D; {
+      role: &#x27;user&#x27; as const,
+      content: JSON.stringify({ snapshot: validated }, null, 2),
+    };
+
+    const raw &#x3D; await this.openrouter.chat([system, userMsg]);
+    const ai &#x3D; this.parseAiMarketDailyOutput(raw);
+
+    const payload &#x3D; { snapshot: validated, ai };
+
+    await this.cacheSet(cacheKey, payload, 10 * 60 * 1000);
+    return payload;
+  }
+
+  // parse riêng cho market daily (reuse extract/repair)
+  private parseAiMarketDailyOutput(raw: string) {
+    const extracted &#x3D; this.extractFirstJsonObject(raw);
+    const repaired &#x3D; this.repairCommonJsonIssues(extracted);
+
+    let parsed: unknown;
+    try {
+      parsed &#x3D; JSON.parse(repaired);
+    } catch {
+      throw new InternalServerErrorException(
+        &#x60;AI returned invalid JSON (marketDaily). Head: ${raw.slice(0, 500)}&#x60;,
+      );
+    }
+    return aiMarketDailyOutputSchema.parse(parsed);
+  }
+
+  private async computeAnomalies7d(args: {
+    start7d: Date;
+    start14d: Date;
+    now: Date;
+  }) {
+    const { start7d, start14d, now } &#x3D; args;
+
+    const [currIndustry, prevIndustry] &#x3D; await Promise.all([
+      this.prisma.jobPost.groupBy({
+        by: [&#x27;companyId&#x27;],
+        where: { postedDate: { gte: start7d, lt: now } },
+        _count: { _all: true },
+      }),
+      this.prisma.jobPost.groupBy({
+        by: [&#x27;companyId&#x27;],
+        where: { postedDate: { gte: start14d, lt: start7d } },
+        _count: { _all: true },
+      }),
+    ]);
+
+    const companyIds &#x3D; Array.from(
+      new Set([
+        ...currIndustry.map((x) &#x3D;&gt; x.companyId),
+        ...prevIndustry.map((x) &#x3D;&gt; x.companyId),
+      ]),
+    );
+
+    const companies &#x3D; await this.prisma.company.findMany({
+      where: { id: { in: companyIds } },
+      select: { id: true, industryCompany: true },
+    });
+
+    const industryByCompany &#x3D; new Map&lt;number, string | null&gt;(
+      companies.map((c) &#x3D;&gt; [c.id, safeTrim(c.industryCompany)]),
+    );
+
+    const currIndustryRoll &#x3D; rollupByLabel(currIndustry, industryByCompany);
+    const prevIndustryRoll &#x3D; rollupByLabel(prevIndustry, industryByCompany);
+
+    const { spikes: spikeIndustries7d, drops: dropIndustries7d } &#x3D;
+      detectSpikeDrop(currIndustryRoll, prevIndustryRoll);
+
+    // Skills anomalies
+    const [currSkillsPosts, prevSkillsPosts] &#x3D; await Promise.all([
+      this.prisma.jobPost.findMany({
+        where: { postedDate: { gte: start7d, lt: now } },
+        select: {
+          jobDescription: { select: { job: { select: { skills: true } } } },
+        },
+      }),
+      this.prisma.jobPost.findMany({
+        where: { postedDate: { gte: start14d, lt: start7d } },
+        select: {
+          jobDescription: { select: { job: { select: { skills: true } } } },
+        },
+      }),
+    ]);
+
+    const toCandidatePosts &#x3D; (rows: typeof currSkillsPosts): CandidatePost[] &#x3D;&gt;
+      rows.map((p) &#x3D;&gt; ({
+        id: 0,
+        postedDate: now,
+        validUntil: now,
+        company: {
+          id: 0,
+          name: null,
+          industryCompany: null,
+          location: null,
+          logoCompany: null,
+          CompanyPartner: [],
+        },
+        jobDescription: p.jobDescription as CandidatePost[&#x27;jobDescription&#x27;],
+      }));
+
+    const currSkills &#x3D; extractSkills(toCandidatePosts(currSkillsPosts));
+    const prevSkills &#x3D; extractSkills(toCandidatePosts(prevSkillsPosts));
+
+    const currSkillRoll &#x3D; countTokens(currSkills);
+    const prevSkillRoll &#x3D; countTokens(prevSkills);
+
+    const { spikes: skillsSpike7d } &#x3D; detectSpikeDrop(
+      currSkillRoll,
+      prevSkillRoll,
+      { spikeThreshold: 1.5, dropThreshold: 0.5, minBase: 1 },
+    );
+
+    return {
+      spikeIndustries7d,
+      dropIndustries7d,
+      skillsSpike7d,
+    };
+  }
+}
+
+/** &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; helpers (pure TS, no libs) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+// type RollupKey &#x3D; &#x27;industry&#x27; | &#x27;domain&#x27; | &#x27;major&#x27; | &#x27;typeJob&#x27; | &#x27;locationKey&#x27;;
+//
+// function rollupCount(
+//   arr: CandidatePost[],
+//   keyFn: (x: CandidatePost) &#x3D;&gt; string | null | undefined,
+//   outKey: RollupKey,
+// ) {
+//   const map &#x3D; new Map&lt;string, number&gt;();
+//
+//   for (const x of arr) {
+//     const k &#x3D; keyFn(x)?.trim();
+//     if (!k) continue;
+//     map.set(k, (map.get(k) ?? 0) + 1);
+//   }
+//
+//   return [...map.entries()]
+//     .sort((a, b) &#x3D;&gt; b[1] - a[1])
+//     .slice(0, 12)
+//     .map(([k, jobsOpen]) &#x3D;&gt; ({
+//       [outKey]: k,
+//       jobsOpen,
+//       growth7d: 0,
+//       growth30d: 0,
+//     })) as Array&lt;
+//     { jobsOpen: number; growth7d: number; growth30d: number } &amp; Record&lt;
+//       RollupKey,
+//       string
+//     &gt;
+//   &gt;;
+// }
+//
+// function isRecord(x: unknown): x is Record&lt;string, unknown&gt; {
+//   return typeof x &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; x !&#x3D;&#x3D; null;
+// }
+// function isStringArray(x: unknown): x is string[] {
+//   return Array.isArray(x) &amp;&amp; x.every((v) &#x3D;&gt; typeof v &#x3D;&#x3D;&#x3D; &#x27;string&#x27;);
+// }
+// function isNumber(x: unknown): x is number {
+//   return typeof x &#x3D;&#x3D;&#x3D; &#x27;number&#x27; &amp;&amp; Number.isFinite(x);
+// }
+//
+// type LocationJson &#x3D; {
+//   city?: unknown;
+//   province?: unknown;
+//   country?: unknown;
+// };
+//
+// function normalizeLocationKey(loc: unknown): string | null {
+//   if (!loc) return null;
+//   if (typeof loc &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) return loc.trim() || null;
+//
+//   if (isRecord(loc)) {
+//     const lj &#x3D; loc as LocationJson;
+//     for (const c of [lj.city, lj.province, lj.country]) {
+//       if (typeof c &#x3D;&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; c.trim()) return c.trim();
+//     }
+//   }
+//   return null;
+// }
+//
+// function extractSkills(posts: CandidatePost[]): string[] {
+//   const out: string[] &#x3D; [];
+//
+//   for (const p of posts) {
+//     const skills &#x3D; p.jobDescription?.job?.skills;
+//     if (!skills) continue;
+//
+//     if (isStringArray(skills)) {
+//       for (const s of skills) {
+//         const t &#x3D; s.trim();
+//         if (t) out.push(t);
+//       }
+//       continue;
+//     }
+//
+//     if (typeof skills &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
+//       out.push(
+//         ...skills
+//           .split(&#x27;,&#x27;)
+//           .map((x) &#x3D;&gt; x.trim())
+//           .filter(Boolean),
+//       );
+//       continue;
+//     }
+//
+//     if (isRecord(skills)) {
+//       for (const v of Object.values(skills)) {
+//         if (isStringArray(v)) {
+//           for (const s of v) {
+//             const t &#x3D; s.trim();
+//             if (t) out.push(t);
+//           }
+//         }
+//       }
+//     }
+//   }
+//
+//   return out;
+// }
+//
+// function topKWithGrowth(tokens: string[], _start7d: Date) {
+//   const map &#x3D; new Map&lt;string, number&gt;();
+//   for (const t of tokens) map.set(t, (map.get(t) ?? 0) + 1);
+//
+//   return [...map.entries()]
+//     .sort((a, b) &#x3D;&gt; b[1] - a[1])
+//     .slice(0, 15)
+//     .map(([skill, jobsMentioned]) &#x3D;&gt; ({
+//       skill,
+//       jobsMentioned,
+//       growth7d: 0,
+//     }));
+// }
+//
+// function makeSalaryBands(vals: number[]) {
+//   const bands &#x3D; [
+//     { band: &#x27;&lt;10m&#x27;, min: 0, max: 10_000_000 },
+//     { band: &#x27;10–20m&#x27;, min: 10_000_000, max: 20_000_000 },
+//     { band: &#x27;20–40m&#x27;, min: 20_000_000, max: 40_000_000 },
+//     { band: &#x27;40m+&#x27;, min: 40_000_000, max: Infinity },
+//   ];
+//
+//   const out &#x3D; bands.map((b) &#x3D;&gt; ({ band: b.band, jobsCount: 0 }));
+//
+//   for (const v of vals) {
+//     const i &#x3D; bands.findIndex((b) &#x3D;&gt; v &gt;&#x3D; b.min &amp;&amp; v &lt; b.max);
+//     if (i &gt;&#x3D; 0) out[i].jobsCount++;
+//   }
+//   return out;
+// }
+//
+// function medianBy(
+//   posts: CandidatePost[],
+//   keyFn: (p: CandidatePost) &#x3D;&gt; string | null | undefined,
+//   outKey: &#x27;industry&#x27; | &#x27;domain&#x27;,
+// ) {
+//   const map &#x3D; new Map&lt;string, number[]&gt;();
+//
+//   for (const p of posts) {
+//     const k &#x3D; keyFn(p)?.trim();
+//     if (!k) continue;
+//
+//     const j &#x3D; p.jobDescription?.job;
+//     const sal &#x3D; j?.salaryFrom ?? j?.salaryTo;
+//     if (!isNumber(sal)) continue;
+//
+//     const arr &#x3D; map.get(k) ?? [];
+//     arr.push(sal);
+//     map.set(k, arr);
+//   }
+//
+//   const res: Array&lt;{ key: string; medianSalary: number }&gt; &#x3D; [];
+//   for (const [k, arr] of map.entries()) {
+//     arr.sort((a, b) &#x3D;&gt; a - b);
+//     const mid &#x3D; Math.floor(arr.length / 2);
+//     const median &#x3D; arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+//     res.push({ key: k, medianSalary: median });
+//   }
+//
+//   return res
+//     .sort((a, b) &#x3D;&gt; b.medianSalary - a.medianSalary)
+//     .slice(0, 10)
+//     .map((x) &#x3D;&gt; ({
+//       [outKey]: x.key,
+//       medianSalary: x.medianSalary,
+//       currency: &#x27;VND&#x27; as const,
+//     })) as Array&lt;
+//     Record&lt;&#x27;industry&#x27; | &#x27;domain&#x27;, string&gt; &amp; {
+//       medianSalary: number;
+//       currency: &#x27;VND&#x27;;
+//     }
+//   &gt;;
+// }
+
+type JsonValue &#x3D; Prisma.JsonValue;
+type CompanyPartnerRow &#x3D; { isFeatured: boolean | null };
+
+// thay cho CandidatePost type thủ công hiện tại:
+type CandidatePost &#x3D; Prisma.JobPostGetPayload&lt;{
+  select: {
+    id: true;
+    postedDate: true;
+    validUntil: true;
+    company: {
+      select: {
+        id: true;
+        name: true;
+        industryCompany: true;
+        location: true;
+        logoCompany: true;
+        CompanyPartner: { select: { isFeatured: true } };
+      };
+    };
+    jobDescription: {
+      select: {
+        job: {
+          select: {
+            typeJob: true;
+            domain: true;
+            major: true;
+            skills: true;
+            salaryFrom: true;
+            salaryTo: true;
+            currency: true;
+            summaryJob: true;
+            nameJob: true; // dùng nameJob thay vì title (xem mục 2)
+          };
+        };
+      };
+    };
+  };
+}&gt;;
+
+type HotJobRaw &#x3D; {
+  jobPostId: number;
+  hotness24h: number;
+  deltaVsYesterday: number;
+};
+
+type HotCompanyRaw &#x3D; {
+  companyId: number;
+  hotness24h: number;
+  deltaVsYesterday: number;
+};
+
+type TokenCountMap &#x3D; Map&lt;string, number&gt;;
+
+type HotCompanyInfo &#x3D; Prisma.CompanyGetPayload&lt;{
+  select: {
+    id: true;
+    name: true;
+    logoCompany: true;
+    industryCompany: true;
+    location: true;
+    CompanyPartner: { select: { isFeatured: true } };
+  };
+}&gt;;
+
+/** Row cho groupBy count */
+type GroupByCompanyCountRow &#x3D; { companyId: number; _count: { _all: number } };
+
+/** Row tối giản để extract skills */
+type SkillsPostRow &#x3D; Prisma.JobPostGetPayload&lt;{
+  select: {
+    jobDescription: {
+      select: { job: { select: { skills: true } } };
+    };
+  };
+}&gt;;
+
+type RollupKey &#x3D; &#x27;industry&#x27; | &#x27;domain&#x27; | &#x27;major&#x27; | &#x27;typeJob&#x27; | &#x27;locationKey&#x27;;
+
+function rollupCount&lt;T&gt;(
+  arr: T[],
+  keyFn: (x: T) &#x3D;&gt; string | null | undefined,
+  outKey: RollupKey,
+) {
+  const map &#x3D; new Map&lt;string, number&gt;();
+  for (const x of arr) {
+    const raw &#x3D; keyFn(x);
+    const k &#x3D; typeof raw &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? raw.trim() : &#x27;&#x27;;
+    if (!k) continue;
+    map.set(k, (map.get(k) ?? 0) + 1);
+  }
+
+  return [...map.entries()]
+    .sort((a, b) &#x3D;&gt; b[1] - a[1])
+    .slice(0, 12)
+    .map(([k, jobsOpen]) &#x3D;&gt; ({
+      [outKey]: k,
+      jobsOpen,
+      growth7d: 0,
+      growth30d: 0,
+    })) as Array&lt;
+    { jobsOpen: number; growth7d: number; growth30d: number } &amp; Record&lt;
+      RollupKey,
+      string
+    &gt;
+  &gt;;
+}
+
+function isRecord(x: unknown): x is Record&lt;string, unknown&gt; {
+  return typeof x &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; x !&#x3D;&#x3D; null;
+}
+
+function toTrimmedString(x: unknown): string | null {
+  return typeof x &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? x.trim() || null : null;
+}
+
+const safeTrim &#x3D; (v: unknown): string | null &#x3D;&gt; {
+  if (typeof v !&#x3D;&#x3D; &#x27;string&#x27;) return null;
+  const t &#x3D; v.trim();
+  return t.length ? t : null;
+};
+
+const isCompanyFeatured &#x3D; (partners?: CompanyPartnerRow[] | null): boolean &#x3D;&gt;
+  !!partners?.some((p) &#x3D;&gt; p.isFeatured);
+
+function normalizeLocationKey(loc: unknown): string | null {
+  if (!loc) return null;
+
+  if (typeof loc &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) return safeTrim(loc);
+
+  if (typeof loc &#x3D;&#x3D;&#x3D; &#x27;object&#x27;) {
+    const anyLoc &#x3D; loc as {
+      city?: unknown;
+      province?: unknown;
+      country?: unknown;
+    };
+    return (
+      safeTrim(anyLoc.city) ||
+      safeTrim(anyLoc.province) ||
+      safeTrim(anyLoc.country) ||
+      null
+    );
+  }
+
+  return null;
+}
+
+/** logoCompany là JsonValue -&gt; rút URL string nếu có */
+function pickLogoUrl(logoCompany: JsonValue | null): string | null {
+  if (!logoCompany) return null;
+
+  if (Array.isArray(logoCompany)) {
+    const first &#x3D; logoCompany.find((x) &#x3D;&gt; typeof x &#x3D;&#x3D;&#x3D; &#x27;string&#x27;);
+    return typeof first &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? first : null;
+  }
+
+  if (isRecord(logoCompany)) {
+    const url &#x3D; logoCompany[&#x27;url&#x27;];
+    return typeof url &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? url : null;
+  }
+
+  return null;
+}
+
+function extractSkills(posts: CandidatePost[]): string[] {
+  const out: string[] &#x3D; [];
+
+  for (const p of posts) {
+    const skills &#x3D; p.jobDescription?.job?.skills;
+    if (!skills) continue;
+
+    if (Array.isArray(skills)) {
+      for (const s of skills) if (typeof s &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) out.push(s.trim());
+      continue;
+    }
+
+    if (typeof skills &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
+      out.push(
+        ...skills
+          .split(&#x27;,&#x27;)
+          .map((x) &#x3D;&gt; x.trim())
+          .filter(Boolean),
+      );
+      continue;
+    }
+
+    if (typeof skills &#x3D;&#x3D;&#x3D; &#x27;object&#x27;) {
+      for (const v of Object.values(skills as Record&lt;string, unknown&gt;)) {
+        if (Array.isArray(v)) {
+          for (const s of v) if (typeof s &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) out.push(s.trim());
+        }
+      }
+    }
+  }
+
+  return out;
+}
+
+function topKWithGrowth(tokens: string[], _start7d: Date) {
+  // tokens: list tất cả skills xuất hiện trong 7 ngày gần nhất.
+  // _start7d: chưa dùng tới, nhưng giữ lại để sau này nếu muốn so
+  // 7d vs 7d trước đó thì chỉ cần sửa logic ở đây.
+
+  const freq &#x3D; new Map&lt;string, number&gt;();
+
+  for (const raw of tokens) {
+    const t &#x3D; raw.trim();
+    if (!t) continue;
+    freq.set(t, (freq.get(t) ?? 0) + 1);
+  }
+
+  const entries &#x3D; [...freq.entries()];
+  if (entries.length &#x3D;&#x3D;&#x3D; 0) return [];
+
+  // Tính median làm baseline
+  const counts &#x3D; entries.map(([, c]) &#x3D;&gt; c).sort((a, b) &#x3D;&gt; a - b);
+  const mid &#x3D; Math.floor(counts.length / 2);
+  const median &#x3D;
+    counts.length % 2 &#x3D;&#x3D;&#x3D; 0 ? (counts[mid - 1] + counts[mid]) / 2 : counts[mid];
+
+  const baseline &#x3D; median || 1; // tránh chia cho 0
+
+  return entries
+    .sort((a, b) &#x3D;&gt; b[1] - a[1]) // sort theo jobsMentioned desc
+    .slice(0, 15)
+    .map(([skill, jobsMentioned]) &#x3D;&gt; {
+      const growthRaw &#x3D; jobsMentioned / baseline - 1;
+      // Làm mượt: round 2 decimal
+      const growth7d &#x3D; Math.round(growthRaw * 100) / 100;
+
+      return {
+        skill,
+        jobsMentioned,
+        growth7d,
+      };
+    });
+}
+
+function majorityCurrency(posts: CandidatePost[]): string | null {
+  const counts &#x3D; new Map&lt;string, number&gt;();
+
+  for (const p of posts) {
+    const cur &#x3D; p.jobDescription?.job?.currency;
+    if (typeof cur !&#x3D;&#x3D; &#x27;string&#x27;) continue;
+    const c &#x3D; cur.trim();
+    if (!c) continue;
+    counts.set(c, (counts.get(c) ?? 0) + 1);
+  }
+
+  let best: string | null &#x3D; null;
+  let bestCount &#x3D; 0;
+  for (const [cur, n] of counts.entries()) {
+    if (n &gt; bestCount) {
+      best &#x3D; cur;
+      bestCount &#x3D; n;
+    }
+  }
+  return best;
+}
+
+function makeSalaryBands(vals: number[], currency: string) {
+  // nếu là USD thì dùng ngưỡng USD khác
+  const bands &#x3D;
+    currency &#x3D;&#x3D;&#x3D; &#x27;USD&#x27;
+      ? [
+          { band: &#x27;&lt;1k&#x27;, min: 0, max: 1000 },
+          { band: &#x27;1–2k&#x27;, min: 1000, max: 2000 },
+          { band: &#x27;2–4k&#x27;, min: 2000, max: 4000 },
+          { band: &#x27;4k+&#x27;, min: 4000, max: Infinity },
+        ]
+      : [
+          { band: &#x27;&lt;10m&#x27;, min: 0, max: 10_000_000 },
+          { band: &#x27;10–20m&#x27;, min: 10_000_000, max: 20_000_000 },
+          { band: &#x27;20–40m&#x27;, min: 20_000_000, max: 40_000_000 },
+          { band: &#x27;40m+&#x27;, min: 40_000_000, max: Infinity },
+        ];
+
+  const out &#x3D; bands.map((b) &#x3D;&gt; ({ band: b.band, jobsCount: 0 }));
+  for (const v of vals) {
+    const i &#x3D; bands.findIndex((b) &#x3D;&gt; v &gt;&#x3D; b.min &amp;&amp; v &lt; b.max);
+    if (i &gt;&#x3D; 0) out[i].jobsCount++;
+  }
+  return out;
+}
+
+function medianBy(
+  posts: CandidatePost[],
+  keyFn: (p: CandidatePost) &#x3D;&gt; string | null | undefined,
+) {
+  // groupKey -&gt; currency -&gt; salaries[]
+  const map &#x3D; new Map&lt;string, Map&lt;string, number[]&gt;&gt;();
+
+  for (const p of posts) {
+    const rawKey &#x3D; keyFn(p);
+    const k &#x3D; typeof rawKey &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? rawKey.trim() : &#x27;&#x27;;
+    if (!k) continue;
+
+    const j &#x3D; p.jobDescription?.job;
+    const sal &#x3D; j?.salaryFrom ?? j?.salaryTo;
+    const cur &#x3D; typeof j?.currency &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? j.currency.trim() : null;
+
+    if (typeof sal !&#x3D;&#x3D; &#x27;number&#x27; || !cur) continue;
+
+    let curMap &#x3D; map.get(k);
+    if (!curMap) {
+      curMap &#x3D; new Map&lt;string, number[]&gt;();
+      map.set(k, curMap);
+    }
+
+    const arr &#x3D; curMap.get(cur) ?? [];
+    arr.push(sal);
+    curMap.set(cur, arr);
+  }
+
+  const res: Array&lt;{
+    industry?: string;
+    domain?: string;
+    medianSalary: number;
+    currency: string;
+  }&gt; &#x3D; [];
+
+  for (const [k, curMap] of map.entries()) {
+    // chọn currency nhiều job nhất trong group
+    let bestCur: string | null &#x3D; null;
+    let bestCount &#x3D; -1;
+
+    for (const [cur, arr] of curMap.entries()) {
+      if (arr.length &gt; bestCount) {
+        bestCount &#x3D; arr.length;
+        bestCur &#x3D; cur;
+      }
+    }
+    if (!bestCur) continue;
+
+    const arr &#x3D; curMap.get(bestCur)!;
+    arr.sort((a, b) &#x3D;&gt; a - b);
+    const mid &#x3D; Math.floor(arr.length / 2);
+    const median &#x3D; arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+
+    res.push({
+      industry: k,
+      domain: k,
+      medianSalary: median,
+      currency: bestCur,
+    });
+  }
+
+  return res.sort((a, b) &#x3D;&gt; b.medianSalary - a.medianSalary).slice(0, 10);
+}
+
+// &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; helpers for anomalies &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+function rollupByLabel(
+  rows: GroupByCompanyCountRow[],
+  labelByCompanyId: Map&lt;number, string | null&gt;,
+): TokenCountMap {
+  const map: TokenCountMap &#x3D; new Map();
+  for (const r of rows) {
+    const label &#x3D; labelByCompanyId.get(r.companyId);
+    if (!label) continue;
+    map.set(label, (map.get(label) ?? 0) + r._count._all);
+  }
+  return map;
+}
+
+function countTokens(tokens: string[]): TokenCountMap {
+  const map: TokenCountMap &#x3D; new Map();
+  for (const t of tokens) map.set(t, (map.get(t) ?? 0) + 1);
+  return map;
+}
+
+function detectSpikeDrop(
+  curr: TokenCountMap,
+  prev: TokenCountMap,
+  opts?: { spikeThreshold?: number; dropThreshold?: number; minBase?: number },
+) {
+  const spikeThreshold &#x3D; opts?.spikeThreshold ?? 2;
+  const dropThreshold &#x3D; opts?.dropThreshold ?? 0.5;
+  const minBase &#x3D; opts?.minBase ?? 2;
+
+  const spikes: string[] &#x3D; [];
+  const drops: string[] &#x3D; [];
+
+  const keys &#x3D; new Set([...curr.keys(), ...prev.keys()]);
+  for (const k of keys) {
+    const c &#x3D; curr.get(k) ?? 0;
+    const p &#x3D; prev.get(k) ?? 0;
+
+    if (p &gt;&#x3D; minBase) {
+      const ratio &#x3D; c / p;
+      if (ratio &gt;&#x3D; spikeThreshold) spikes.push(k);
+      if (ratio &lt;&#x3D; dropThreshold) drops.push(k);
+    } else if (p &#x3D;&#x3D;&#x3D; 0 &amp;&amp; c &gt;&#x3D; minBase) {
+      spikes.push(k); // new spike from zero base
+    }
+  }
+
+  return { spikes, drops };
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'RecommendationAIService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

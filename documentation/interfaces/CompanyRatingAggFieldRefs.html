@@ -1,0 +1,1780 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  CompanyRatingAggFieldRefs</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/CompanyRatingAgg.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Fields of the CompanyRatingAgg model</p>
+
+            </p>
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#companyId" 
+>
+                                            companyId
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#ratingAvg" 
+>
+                                            ratingAvg
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#ratingCount" 
+>
+                                            ratingCount
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#updatedAt" 
+>
+                                            updatedAt
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="companyId"></a>
+                                        <span class="name "><b>companyId</b>
+                                            <a href="#companyId">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>companyId:     <code>Prisma.FieldRef&lt;CompanyRatingAgg | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;CompanyRatingAgg | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="ratingAvg"></a>
+                                        <span class="name "><b>ratingAvg</b>
+                                            <a href="#ratingAvg">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>ratingAvg:     <code>Prisma.FieldRef&lt;CompanyRatingAgg | Float&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;CompanyRatingAgg | Float&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="ratingCount"></a>
+                                        <span class="name "><b>ratingCount</b>
+                                            <a href="#ratingCount">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>ratingCount:     <code>Prisma.FieldRef&lt;CompanyRatingAgg | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;CompanyRatingAgg | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="updatedAt"></a>
+                                        <span class="name "><b>updatedAt</b>
+                                            <a href="#updatedAt">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>updatedAt:     <code>Prisma.FieldRef&lt;CompanyRatingAgg | DateTime&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;CompanyRatingAgg | DateTime&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model CompanyRatingAgg
+ * 
+ */
+export type CompanyRatingAggModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$CompanyRatingAggPayload&gt;
+
+export type AggregateCompanyRatingAgg &#x3D; {
+  _count: CompanyRatingAggCountAggregateOutputType | null
+  _avg: CompanyRatingAggAvgAggregateOutputType | null
+  _sum: CompanyRatingAggSumAggregateOutputType | null
+  _min: CompanyRatingAggMinAggregateOutputType | null
+  _max: CompanyRatingAggMaxAggregateOutputType | null
+}
+
+export type CompanyRatingAggAvgAggregateOutputType &#x3D; {
+  companyId: number | null
+  ratingAvg: number | null
+  ratingCount: number | null
+}
+
+export type CompanyRatingAggSumAggregateOutputType &#x3D; {
+  companyId: number | null
+  ratingAvg: number | null
+  ratingCount: number | null
+}
+
+export type CompanyRatingAggMinAggregateOutputType &#x3D; {
+  companyId: number | null
+  ratingAvg: number | null
+  ratingCount: number | null
+  updatedAt: Date | null
+}
+
+export type CompanyRatingAggMaxAggregateOutputType &#x3D; {
+  companyId: number | null
+  ratingAvg: number | null
+  ratingCount: number | null
+  updatedAt: Date | null
+}
+
+export type CompanyRatingAggCountAggregateOutputType &#x3D; {
+  companyId: number
+  ratingAvg: number
+  ratingCount: number
+  updatedAt: number
+  _all: number
+}
+
+
+export type CompanyRatingAggAvgAggregateInputType &#x3D; {
+  companyId?: true
+  ratingAvg?: true
+  ratingCount?: true
+}
+
+export type CompanyRatingAggSumAggregateInputType &#x3D; {
+  companyId?: true
+  ratingAvg?: true
+  ratingCount?: true
+}
+
+export type CompanyRatingAggMinAggregateInputType &#x3D; {
+  companyId?: true
+  ratingAvg?: true
+  ratingCount?: true
+  updatedAt?: true
+}
+
+export type CompanyRatingAggMaxAggregateInputType &#x3D; {
+  companyId?: true
+  ratingAvg?: true
+  ratingCount?: true
+  updatedAt?: true
+}
+
+export type CompanyRatingAggCountAggregateInputType &#x3D; {
+  companyId?: true
+  ratingAvg?: true
+  ratingCount?: true
+  updatedAt?: true
+  _all?: true
+}
+
+export type CompanyRatingAggAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which CompanyRatingAgg to aggregate.
+   */
+  where?: Prisma.CompanyRatingAggWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CompanyRatingAggs to fetch.
+   */
+  orderBy?: Prisma.CompanyRatingAggOrderByWithRelationInput | Prisma.CompanyRatingAggOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.CompanyRatingAggWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CompanyRatingAggs from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CompanyRatingAggs.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned CompanyRatingAggs
+  **/
+  _count?: true | CompanyRatingAggCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: CompanyRatingAggAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CompanyRatingAggSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: CompanyRatingAggMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: CompanyRatingAggMaxAggregateInputType
+}
+
+export type GetCompanyRatingAggAggregateType&lt;T extends CompanyRatingAggAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateCompanyRatingAgg]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateCompanyRatingAgg[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateCompanyRatingAgg[P]&gt;
+}
+
+
+
+
+export type CompanyRatingAggGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CompanyRatingAggWhereInput
+  orderBy?: Prisma.CompanyRatingAggOrderByWithAggregationInput | Prisma.CompanyRatingAggOrderByWithAggregationInput[]
+  by: Prisma.CompanyRatingAggScalarFieldEnum[] | Prisma.CompanyRatingAggScalarFieldEnum
+  having?: Prisma.CompanyRatingAggScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: CompanyRatingAggCountAggregateInputType | true
+  _avg?: CompanyRatingAggAvgAggregateInputType
+  _sum?: CompanyRatingAggSumAggregateInputType
+  _min?: CompanyRatingAggMinAggregateInputType
+  _max?: CompanyRatingAggMaxAggregateInputType
+}
+
+export type CompanyRatingAggGroupByOutputType &#x3D; {
+  companyId: number
+  ratingAvg: number
+  ratingCount: number
+  updatedAt: Date
+  _count: CompanyRatingAggCountAggregateOutputType | null
+  _avg: CompanyRatingAggAvgAggregateOutputType | null
+  _sum: CompanyRatingAggSumAggregateOutputType | null
+  _min: CompanyRatingAggMinAggregateOutputType | null
+  _max: CompanyRatingAggMaxAggregateOutputType | null
+}
+
+type GetCompanyRatingAggGroupByPayload&lt;T extends CompanyRatingAggGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;CompanyRatingAggGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof CompanyRatingAggGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], CompanyRatingAggGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], CompanyRatingAggGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type CompanyRatingAggWhereInput &#x3D; {
+  AND?: Prisma.CompanyRatingAggWhereInput | Prisma.CompanyRatingAggWhereInput[]
+  OR?: Prisma.CompanyRatingAggWhereInput[]
+  NOT?: Prisma.CompanyRatingAggWhereInput | Prisma.CompanyRatingAggWhereInput[]
+  companyId?: Prisma.IntFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  ratingAvg?: Prisma.FloatFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  ratingCount?: Prisma.IntFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | Date | string
+  company?: Prisma.XOR&lt;Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput&gt;
+}
+
+export type CompanyRatingAggOrderByWithRelationInput &#x3D; {
+  companyId?: Prisma.SortOrder
+  ratingAvg?: Prisma.SortOrder
+  ratingCount?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  company?: Prisma.CompanyOrderByWithRelationInput
+}
+
+export type CompanyRatingAggWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  companyId?: number
+  AND?: Prisma.CompanyRatingAggWhereInput | Prisma.CompanyRatingAggWhereInput[]
+  OR?: Prisma.CompanyRatingAggWhereInput[]
+  NOT?: Prisma.CompanyRatingAggWhereInput | Prisma.CompanyRatingAggWhereInput[]
+  ratingAvg?: Prisma.FloatFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  ratingCount?: Prisma.IntFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | Date | string
+  company?: Prisma.XOR&lt;Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput&gt;
+}, &quot;companyId&quot;&gt;
+
+export type CompanyRatingAggOrderByWithAggregationInput &#x3D; {
+  companyId?: Prisma.SortOrder
+  ratingAvg?: Prisma.SortOrder
+  ratingCount?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  _count?: Prisma.CompanyRatingAggCountOrderByAggregateInput
+  _avg?: Prisma.CompanyRatingAggAvgOrderByAggregateInput
+  _max?: Prisma.CompanyRatingAggMaxOrderByAggregateInput
+  _min?: Prisma.CompanyRatingAggMinOrderByAggregateInput
+  _sum?: Prisma.CompanyRatingAggSumOrderByAggregateInput
+}
+
+export type CompanyRatingAggScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.CompanyRatingAggScalarWhereWithAggregatesInput | Prisma.CompanyRatingAggScalarWhereWithAggregatesInput[]
+  OR?: Prisma.CompanyRatingAggScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.CompanyRatingAggScalarWhereWithAggregatesInput | Prisma.CompanyRatingAggScalarWhereWithAggregatesInput[]
+  companyId?: Prisma.IntWithAggregatesFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  ratingAvg?: Prisma.FloatWithAggregatesFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  ratingCount?: Prisma.IntWithAggregatesFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | Date | string
+}
+
+export type CompanyRatingAggCreateInput &#x3D; {
+  ratingAvg?: number
+  ratingCount?: number
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutCompanyRatingAggInput
+}
+
+export type CompanyRatingAggUncheckedCreateInput &#x3D; {
+  companyId: number
+  ratingAvg?: number
+  ratingCount?: number
+  updatedAt?: Date | string
+}
+
+export type CompanyRatingAggUpdateInput &#x3D; {
+  ratingAvg?: Prisma.FloatFieldUpdateOperationsInput | number
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutCompanyRatingAggNestedInput
+}
+
+export type CompanyRatingAggUncheckedUpdateInput &#x3D; {
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  ratingAvg?: Prisma.FloatFieldUpdateOperationsInput | number
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CompanyRatingAggCreateManyInput &#x3D; {
+  companyId: number
+  ratingAvg?: number
+  ratingCount?: number
+  updatedAt?: Date | string
+}
+
+export type CompanyRatingAggUpdateManyMutationInput &#x3D; {
+  ratingAvg?: Prisma.FloatFieldUpdateOperationsInput | number
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CompanyRatingAggUncheckedUpdateManyInput &#x3D; {
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  ratingAvg?: Prisma.FloatFieldUpdateOperationsInput | number
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CompanyRatingAggListRelationFilter &#x3D; {
+  every?: Prisma.CompanyRatingAggWhereInput
+  some?: Prisma.CompanyRatingAggWhereInput
+  none?: Prisma.CompanyRatingAggWhereInput
+}
+
+export type CompanyRatingAggOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type CompanyRatingAggCountOrderByAggregateInput &#x3D; {
+  companyId?: Prisma.SortOrder
+  ratingAvg?: Prisma.SortOrder
+  ratingCount?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type CompanyRatingAggAvgOrderByAggregateInput &#x3D; {
+  companyId?: Prisma.SortOrder
+  ratingAvg?: Prisma.SortOrder
+  ratingCount?: Prisma.SortOrder
+}
+
+export type CompanyRatingAggMaxOrderByAggregateInput &#x3D; {
+  companyId?: Prisma.SortOrder
+  ratingAvg?: Prisma.SortOrder
+  ratingCount?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type CompanyRatingAggMinOrderByAggregateInput &#x3D; {
+  companyId?: Prisma.SortOrder
+  ratingAvg?: Prisma.SortOrder
+  ratingCount?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type CompanyRatingAggSumOrderByAggregateInput &#x3D; {
+  companyId?: Prisma.SortOrder
+  ratingAvg?: Prisma.SortOrder
+  ratingCount?: Prisma.SortOrder
+}
+
+export type CompanyRatingAggCreateNestedManyWithoutCompanyInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyRatingAggCreateWithoutCompanyInput, Prisma.CompanyRatingAggUncheckedCreateWithoutCompanyInput&gt; | Prisma.CompanyRatingAggCreateWithoutCompanyInput[] | Prisma.CompanyRatingAggUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.CompanyRatingAggCreateOrConnectWithoutCompanyInput | Prisma.CompanyRatingAggCreateOrConnectWithoutCompanyInput[]
+  createMany?: Prisma.CompanyRatingAggCreateManyCompanyInputEnvelope
+  connect?: Prisma.CompanyRatingAggWhereUniqueInput | Prisma.CompanyRatingAggWhereUniqueInput[]
+}
+
+export type CompanyRatingAggUncheckedCreateNestedManyWithoutCompanyInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyRatingAggCreateWithoutCompanyInput, Prisma.CompanyRatingAggUncheckedCreateWithoutCompanyInput&gt; | Prisma.CompanyRatingAggCreateWithoutCompanyInput[] | Prisma.CompanyRatingAggUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.CompanyRatingAggCreateOrConnectWithoutCompanyInput | Prisma.CompanyRatingAggCreateOrConnectWithoutCompanyInput[]
+  createMany?: Prisma.CompanyRatingAggCreateManyCompanyInputEnvelope
+  connect?: Prisma.CompanyRatingAggWhereUniqueInput | Prisma.CompanyRatingAggWhereUniqueInput[]
+}
+
+export type CompanyRatingAggUpdateManyWithoutCompanyNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyRatingAggCreateWithoutCompanyInput, Prisma.CompanyRatingAggUncheckedCreateWithoutCompanyInput&gt; | Prisma.CompanyRatingAggCreateWithoutCompanyInput[] | Prisma.CompanyRatingAggUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.CompanyRatingAggCreateOrConnectWithoutCompanyInput | Prisma.CompanyRatingAggCreateOrConnectWithoutCompanyInput[]
+  upsert?: Prisma.CompanyRatingAggUpsertWithWhereUniqueWithoutCompanyInput | Prisma.CompanyRatingAggUpsertWithWhereUniqueWithoutCompanyInput[]
+  createMany?: Prisma.CompanyRatingAggCreateManyCompanyInputEnvelope
+  set?: Prisma.CompanyRatingAggWhereUniqueInput | Prisma.CompanyRatingAggWhereUniqueInput[]
+  disconnect?: Prisma.CompanyRatingAggWhereUniqueInput | Prisma.CompanyRatingAggWhereUniqueInput[]
+  delete?: Prisma.CompanyRatingAggWhereUniqueInput | Prisma.CompanyRatingAggWhereUniqueInput[]
+  connect?: Prisma.CompanyRatingAggWhereUniqueInput | Prisma.CompanyRatingAggWhereUniqueInput[]
+  update?: Prisma.CompanyRatingAggUpdateWithWhereUniqueWithoutCompanyInput | Prisma.CompanyRatingAggUpdateWithWhereUniqueWithoutCompanyInput[]
+  updateMany?: Prisma.CompanyRatingAggUpdateManyWithWhereWithoutCompanyInput | Prisma.CompanyRatingAggUpdateManyWithWhereWithoutCompanyInput[]
+  deleteMany?: Prisma.CompanyRatingAggScalarWhereInput | Prisma.CompanyRatingAggScalarWhereInput[]
+}
+
+export type CompanyRatingAggUncheckedUpdateManyWithoutCompanyNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyRatingAggCreateWithoutCompanyInput, Prisma.CompanyRatingAggUncheckedCreateWithoutCompanyInput&gt; | Prisma.CompanyRatingAggCreateWithoutCompanyInput[] | Prisma.CompanyRatingAggUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.CompanyRatingAggCreateOrConnectWithoutCompanyInput | Prisma.CompanyRatingAggCreateOrConnectWithoutCompanyInput[]
+  upsert?: Prisma.CompanyRatingAggUpsertWithWhereUniqueWithoutCompanyInput | Prisma.CompanyRatingAggUpsertWithWhereUniqueWithoutCompanyInput[]
+  createMany?: Prisma.CompanyRatingAggCreateManyCompanyInputEnvelope
+  set?: Prisma.CompanyRatingAggWhereUniqueInput | Prisma.CompanyRatingAggWhereUniqueInput[]
+  disconnect?: Prisma.CompanyRatingAggWhereUniqueInput | Prisma.CompanyRatingAggWhereUniqueInput[]
+  delete?: Prisma.CompanyRatingAggWhereUniqueInput | Prisma.CompanyRatingAggWhereUniqueInput[]
+  connect?: Prisma.CompanyRatingAggWhereUniqueInput | Prisma.CompanyRatingAggWhereUniqueInput[]
+  update?: Prisma.CompanyRatingAggUpdateWithWhereUniqueWithoutCompanyInput | Prisma.CompanyRatingAggUpdateWithWhereUniqueWithoutCompanyInput[]
+  updateMany?: Prisma.CompanyRatingAggUpdateManyWithWhereWithoutCompanyInput | Prisma.CompanyRatingAggUpdateManyWithWhereWithoutCompanyInput[]
+  deleteMany?: Prisma.CompanyRatingAggScalarWhereInput | Prisma.CompanyRatingAggScalarWhereInput[]
+}
+
+export type FloatFieldUpdateOperationsInput &#x3D; {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type CompanyRatingAggCreateWithoutCompanyInput &#x3D; {
+  ratingAvg?: number
+  ratingCount?: number
+  updatedAt?: Date | string
+}
+
+export type CompanyRatingAggUncheckedCreateWithoutCompanyInput &#x3D; {
+  ratingAvg?: number
+  ratingCount?: number
+  updatedAt?: Date | string
+}
+
+export type CompanyRatingAggCreateOrConnectWithoutCompanyInput &#x3D; {
+  where: Prisma.CompanyRatingAggWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanyRatingAggCreateWithoutCompanyInput, Prisma.CompanyRatingAggUncheckedCreateWithoutCompanyInput&gt;
+}
+
+export type CompanyRatingAggCreateManyCompanyInputEnvelope &#x3D; {
+  data: Prisma.CompanyRatingAggCreateManyCompanyInput | Prisma.CompanyRatingAggCreateManyCompanyInput[]
+  skipDuplicates?: boolean
+}
+
+export type CompanyRatingAggUpsertWithWhereUniqueWithoutCompanyInput &#x3D; {
+  where: Prisma.CompanyRatingAggWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.CompanyRatingAggUpdateWithoutCompanyInput, Prisma.CompanyRatingAggUncheckedUpdateWithoutCompanyInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanyRatingAggCreateWithoutCompanyInput, Prisma.CompanyRatingAggUncheckedCreateWithoutCompanyInput&gt;
+}
+
+export type CompanyRatingAggUpdateWithWhereUniqueWithoutCompanyInput &#x3D; {
+  where: Prisma.CompanyRatingAggWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.CompanyRatingAggUpdateWithoutCompanyInput, Prisma.CompanyRatingAggUncheckedUpdateWithoutCompanyInput&gt;
+}
+
+export type CompanyRatingAggUpdateManyWithWhereWithoutCompanyInput &#x3D; {
+  where: Prisma.CompanyRatingAggScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanyRatingAggUpdateManyMutationInput, Prisma.CompanyRatingAggUncheckedUpdateManyWithoutCompanyInput&gt;
+}
+
+export type CompanyRatingAggScalarWhereInput &#x3D; {
+  AND?: Prisma.CompanyRatingAggScalarWhereInput | Prisma.CompanyRatingAggScalarWhereInput[]
+  OR?: Prisma.CompanyRatingAggScalarWhereInput[]
+  NOT?: Prisma.CompanyRatingAggScalarWhereInput | Prisma.CompanyRatingAggScalarWhereInput[]
+  companyId?: Prisma.IntFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  ratingAvg?: Prisma.FloatFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  ratingCount?: Prisma.IntFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | number
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;CompanyRatingAgg&quot;&gt; | Date | string
+}
+
+export type CompanyRatingAggCreateManyCompanyInput &#x3D; {
+  ratingAvg?: number
+  ratingCount?: number
+  updatedAt?: Date | string
+}
+
+export type CompanyRatingAggUpdateWithoutCompanyInput &#x3D; {
+  ratingAvg?: Prisma.FloatFieldUpdateOperationsInput | number
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CompanyRatingAggUncheckedUpdateWithoutCompanyInput &#x3D; {
+  ratingAvg?: Prisma.FloatFieldUpdateOperationsInput | number
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CompanyRatingAggUncheckedUpdateManyWithoutCompanyInput &#x3D; {
+  ratingAvg?: Prisma.FloatFieldUpdateOperationsInput | number
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+
+export type CompanyRatingAggSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  companyId?: boolean
+  ratingAvg?: boolean
+  ratingCount?: boolean
+  updatedAt?: boolean
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;companyRatingAgg&quot;]&gt;
+
+export type CompanyRatingAggSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  companyId?: boolean
+  ratingAvg?: boolean
+  ratingCount?: boolean
+  updatedAt?: boolean
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;companyRatingAgg&quot;]&gt;
+
+export type CompanyRatingAggSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  companyId?: boolean
+  ratingAvg?: boolean
+  ratingCount?: boolean
+  updatedAt?: boolean
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;companyRatingAgg&quot;]&gt;
+
+export type CompanyRatingAggSelectScalar &#x3D; {
+  companyId?: boolean
+  ratingAvg?: boolean
+  ratingCount?: boolean
+  updatedAt?: boolean
+}
+
+export type CompanyRatingAggOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;companyId&quot; | &quot;ratingAvg&quot; | &quot;ratingCount&quot; | &quot;updatedAt&quot;, ExtArgs[&quot;result&quot;][&quot;companyRatingAgg&quot;]&gt;
+export type CompanyRatingAggInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+}
+export type CompanyRatingAggIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+}
+export type CompanyRatingAggIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $CompanyRatingAggPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;CompanyRatingAgg&quot;
+  objects: {
+    company: Prisma.$CompanyPayload&lt;ExtArgs&gt;
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    companyId: number
+    ratingAvg: number
+    ratingCount: number
+    updatedAt: Date
+  }, ExtArgs[&quot;result&quot;][&quot;companyRatingAgg&quot;]&gt;
+  composites: {}
+}
+
+export type CompanyRatingAggGetPayload&lt;S extends boolean | null | undefined | CompanyRatingAggDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload, S&gt;
+
+export type CompanyRatingAggCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;CompanyRatingAggFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: CompanyRatingAggCountAggregateInputType | true
+  }
+
+export interface CompanyRatingAggDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;CompanyRatingAgg&#x27;], meta: { name: &#x27;CompanyRatingAgg&#x27; } }
+  /**
+   * Find zero or one CompanyRatingAgg that matches the filter.
+   * @param {CompanyRatingAggFindUniqueArgs} args - Arguments to find a CompanyRatingAgg
+   * @example
+   * // Get one CompanyRatingAgg
+   * const companyRatingAgg &#x3D; await prisma.companyRatingAgg.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends CompanyRatingAggFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyRatingAggFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyRatingAggClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one CompanyRatingAgg that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {CompanyRatingAggFindUniqueOrThrowArgs} args - Arguments to find a CompanyRatingAgg
+   * @example
+   * // Get one CompanyRatingAgg
+   * const companyRatingAgg &#x3D; await prisma.companyRatingAgg.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends CompanyRatingAggFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyRatingAggFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyRatingAggClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first CompanyRatingAgg that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyRatingAggFindFirstArgs} args - Arguments to find a CompanyRatingAgg
+   * @example
+   * // Get one CompanyRatingAgg
+   * const companyRatingAgg &#x3D; await prisma.companyRatingAgg.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends CompanyRatingAggFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyRatingAggFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyRatingAggClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first CompanyRatingAgg that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyRatingAggFindFirstOrThrowArgs} args - Arguments to find a CompanyRatingAgg
+   * @example
+   * // Get one CompanyRatingAgg
+   * const companyRatingAgg &#x3D; await prisma.companyRatingAgg.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends CompanyRatingAggFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyRatingAggFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyRatingAggClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more CompanyRatingAggs that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyRatingAggFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all CompanyRatingAggs
+   * const companyRatingAggs &#x3D; await prisma.companyRatingAgg.findMany()
+   * 
+   * // Get first 10 CompanyRatingAggs
+   * const companyRatingAggs &#x3D; await prisma.companyRatingAgg.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;companyId&#x60;
+   * const companyRatingAggWithCompanyIdOnly &#x3D; await prisma.companyRatingAgg.findMany({ select: { companyId: true } })
+   * 
+   */
+  findMany&lt;T extends CompanyRatingAggFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyRatingAggFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a CompanyRatingAgg.
+   * @param {CompanyRatingAggCreateArgs} args - Arguments to create a CompanyRatingAgg.
+   * @example
+   * // Create one CompanyRatingAgg
+   * const CompanyRatingAgg &#x3D; await prisma.companyRatingAgg.create({
+   *   data: {
+   *     // ... data to create a CompanyRatingAgg
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends CompanyRatingAggCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyRatingAggCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyRatingAggClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many CompanyRatingAggs.
+   * @param {CompanyRatingAggCreateManyArgs} args - Arguments to create many CompanyRatingAggs.
+   * @example
+   * // Create many CompanyRatingAggs
+   * const companyRatingAgg &#x3D; await prisma.companyRatingAgg.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends CompanyRatingAggCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyRatingAggCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many CompanyRatingAggs and returns the data saved in the database.
+   * @param {CompanyRatingAggCreateManyAndReturnArgs} args - Arguments to create many CompanyRatingAggs.
+   * @example
+   * // Create many CompanyRatingAggs
+   * const companyRatingAgg &#x3D; await prisma.companyRatingAgg.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many CompanyRatingAggs and only return the &#x60;companyId&#x60;
+   * const companyRatingAggWithCompanyIdOnly &#x3D; await prisma.companyRatingAgg.createManyAndReturn({
+   *   select: { companyId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends CompanyRatingAggCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyRatingAggCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a CompanyRatingAgg.
+   * @param {CompanyRatingAggDeleteArgs} args - Arguments to delete one CompanyRatingAgg.
+   * @example
+   * // Delete one CompanyRatingAgg
+   * const CompanyRatingAgg &#x3D; await prisma.companyRatingAgg.delete({
+   *   where: {
+   *     // ... filter to delete one CompanyRatingAgg
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends CompanyRatingAggDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyRatingAggDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyRatingAggClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one CompanyRatingAgg.
+   * @param {CompanyRatingAggUpdateArgs} args - Arguments to update one CompanyRatingAgg.
+   * @example
+   * // Update one CompanyRatingAgg
+   * const companyRatingAgg &#x3D; await prisma.companyRatingAgg.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends CompanyRatingAggUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyRatingAggUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyRatingAggClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more CompanyRatingAggs.
+   * @param {CompanyRatingAggDeleteManyArgs} args - Arguments to filter CompanyRatingAggs to delete.
+   * @example
+   * // Delete a few CompanyRatingAggs
+   * const { count } &#x3D; await prisma.companyRatingAgg.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends CompanyRatingAggDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyRatingAggDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more CompanyRatingAggs.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyRatingAggUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many CompanyRatingAggs
+   * const companyRatingAgg &#x3D; await prisma.companyRatingAgg.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends CompanyRatingAggUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyRatingAggUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more CompanyRatingAggs and returns the data updated in the database.
+   * @param {CompanyRatingAggUpdateManyAndReturnArgs} args - Arguments to update many CompanyRatingAggs.
+   * @example
+   * // Update many CompanyRatingAggs
+   * const companyRatingAgg &#x3D; await prisma.companyRatingAgg.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more CompanyRatingAggs and only return the &#x60;companyId&#x60;
+   * const companyRatingAggWithCompanyIdOnly &#x3D; await prisma.companyRatingAgg.updateManyAndReturn({
+   *   select: { companyId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends CompanyRatingAggUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyRatingAggUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one CompanyRatingAgg.
+   * @param {CompanyRatingAggUpsertArgs} args - Arguments to update or create a CompanyRatingAgg.
+   * @example
+   * // Update or create a CompanyRatingAgg
+   * const companyRatingAgg &#x3D; await prisma.companyRatingAgg.upsert({
+   *   create: {
+   *     // ... data to create a CompanyRatingAgg
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the CompanyRatingAgg we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends CompanyRatingAggUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyRatingAggUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyRatingAggClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of CompanyRatingAggs.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyRatingAggCountArgs} args - Arguments to filter CompanyRatingAggs to count.
+   * @example
+   * // Count the number of CompanyRatingAggs
+   * const count &#x3D; await prisma.companyRatingAgg.count({
+   *   where: {
+   *     // ... the filter for the CompanyRatingAggs we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends CompanyRatingAggCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, CompanyRatingAggCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], CompanyRatingAggCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a CompanyRatingAgg.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyRatingAggAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends CompanyRatingAggAggregateArgs&gt;(args: Prisma.Subset&lt;T, CompanyRatingAggAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetCompanyRatingAggAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by CompanyRatingAgg.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyRatingAggGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends CompanyRatingAggGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: CompanyRatingAggGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: CompanyRatingAggGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, CompanyRatingAggGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetCompanyRatingAggGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the CompanyRatingAgg model
+ */
+readonly fields: CompanyRatingAggFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for CompanyRatingAgg.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__CompanyRatingAggClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  company&lt;T extends Prisma.CompanyDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the CompanyRatingAgg model
+ */
+export interface CompanyRatingAggFieldRefs {
+  readonly companyId: Prisma.FieldRef&lt;&quot;CompanyRatingAgg&quot;, &#x27;Int&#x27;&gt;
+  readonly ratingAvg: Prisma.FieldRef&lt;&quot;CompanyRatingAgg&quot;, &#x27;Float&#x27;&gt;
+  readonly ratingCount: Prisma.FieldRef&lt;&quot;CompanyRatingAgg&quot;, &#x27;Int&#x27;&gt;
+  readonly updatedAt: Prisma.FieldRef&lt;&quot;CompanyRatingAgg&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * CompanyRatingAgg findUnique
+ */
+export type CompanyRatingAggFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CompanyRatingAgg to fetch.
+   */
+  where: Prisma.CompanyRatingAggWhereUniqueInput
+}
+
+/**
+ * CompanyRatingAgg findUniqueOrThrow
+ */
+export type CompanyRatingAggFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CompanyRatingAgg to fetch.
+   */
+  where: Prisma.CompanyRatingAggWhereUniqueInput
+}
+
+/**
+ * CompanyRatingAgg findFirst
+ */
+export type CompanyRatingAggFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CompanyRatingAgg to fetch.
+   */
+  where?: Prisma.CompanyRatingAggWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CompanyRatingAggs to fetch.
+   */
+  orderBy?: Prisma.CompanyRatingAggOrderByWithRelationInput | Prisma.CompanyRatingAggOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for CompanyRatingAggs.
+   */
+  cursor?: Prisma.CompanyRatingAggWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CompanyRatingAggs from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CompanyRatingAggs.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CompanyRatingAggs.
+   */
+  distinct?: Prisma.CompanyRatingAggScalarFieldEnum | Prisma.CompanyRatingAggScalarFieldEnum[]
+}
+
+/**
+ * CompanyRatingAgg findFirstOrThrow
+ */
+export type CompanyRatingAggFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CompanyRatingAgg to fetch.
+   */
+  where?: Prisma.CompanyRatingAggWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CompanyRatingAggs to fetch.
+   */
+  orderBy?: Prisma.CompanyRatingAggOrderByWithRelationInput | Prisma.CompanyRatingAggOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for CompanyRatingAggs.
+   */
+  cursor?: Prisma.CompanyRatingAggWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CompanyRatingAggs from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CompanyRatingAggs.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CompanyRatingAggs.
+   */
+  distinct?: Prisma.CompanyRatingAggScalarFieldEnum | Prisma.CompanyRatingAggScalarFieldEnum[]
+}
+
+/**
+ * CompanyRatingAgg findMany
+ */
+export type CompanyRatingAggFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CompanyRatingAggs to fetch.
+   */
+  where?: Prisma.CompanyRatingAggWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CompanyRatingAggs to fetch.
+   */
+  orderBy?: Prisma.CompanyRatingAggOrderByWithRelationInput | Prisma.CompanyRatingAggOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing CompanyRatingAggs.
+   */
+  cursor?: Prisma.CompanyRatingAggWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CompanyRatingAggs from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CompanyRatingAggs.
+   */
+  skip?: number
+  distinct?: Prisma.CompanyRatingAggScalarFieldEnum | Prisma.CompanyRatingAggScalarFieldEnum[]
+}
+
+/**
+ * CompanyRatingAgg create
+ */
+export type CompanyRatingAggCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a CompanyRatingAgg.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanyRatingAggCreateInput, Prisma.CompanyRatingAggUncheckedCreateInput&gt;
+}
+
+/**
+ * CompanyRatingAgg createMany
+ */
+export type CompanyRatingAggCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many CompanyRatingAggs.
+   */
+  data: Prisma.CompanyRatingAggCreateManyInput | Prisma.CompanyRatingAggCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * CompanyRatingAgg createManyAndReturn
+ */
+export type CompanyRatingAggCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many CompanyRatingAggs.
+   */
+  data: Prisma.CompanyRatingAggCreateManyInput | Prisma.CompanyRatingAggCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CompanyRatingAgg update
+ */
+export type CompanyRatingAggUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a CompanyRatingAgg.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanyRatingAggUpdateInput, Prisma.CompanyRatingAggUncheckedUpdateInput&gt;
+  /**
+   * Choose, which CompanyRatingAgg to update.
+   */
+  where: Prisma.CompanyRatingAggWhereUniqueInput
+}
+
+/**
+ * CompanyRatingAgg updateMany
+ */
+export type CompanyRatingAggUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update CompanyRatingAggs.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanyRatingAggUpdateManyMutationInput, Prisma.CompanyRatingAggUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which CompanyRatingAggs to update
+   */
+  where?: Prisma.CompanyRatingAggWhereInput
+  /**
+   * Limit how many CompanyRatingAggs to update.
+   */
+  limit?: number
+}
+
+/**
+ * CompanyRatingAgg updateManyAndReturn
+ */
+export type CompanyRatingAggUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update CompanyRatingAggs.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanyRatingAggUpdateManyMutationInput, Prisma.CompanyRatingAggUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which CompanyRatingAggs to update
+   */
+  where?: Prisma.CompanyRatingAggWhereInput
+  /**
+   * Limit how many CompanyRatingAggs to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CompanyRatingAgg upsert
+ */
+export type CompanyRatingAggUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the CompanyRatingAgg to update in case it exists.
+   */
+  where: Prisma.CompanyRatingAggWhereUniqueInput
+  /**
+   * In case the CompanyRatingAgg found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new CompanyRatingAgg with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.CompanyRatingAggCreateInput, Prisma.CompanyRatingAggUncheckedCreateInput&gt;
+  /**
+   * In case the CompanyRatingAgg was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.CompanyRatingAggUpdateInput, Prisma.CompanyRatingAggUncheckedUpdateInput&gt;
+}
+
+/**
+ * CompanyRatingAgg delete
+ */
+export type CompanyRatingAggDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which CompanyRatingAgg to delete.
+   */
+  where: Prisma.CompanyRatingAggWhereUniqueInput
+}
+
+/**
+ * CompanyRatingAgg deleteMany
+ */
+export type CompanyRatingAggDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which CompanyRatingAggs to delete
+   */
+  where?: Prisma.CompanyRatingAggWhereInput
+  /**
+   * Limit how many CompanyRatingAggs to delete.
+   */
+  limit?: number
+}
+
+/**
+ * CompanyRatingAgg without action
+ */
+export type CompanyRatingAggDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'CompanyRatingAggFieldRefs.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

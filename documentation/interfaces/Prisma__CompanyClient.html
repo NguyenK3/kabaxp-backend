@@ -1,0 +1,3721 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__CompanyClient</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/Company.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for Company.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise</a></code>
+            </p>
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#catch" 
+>
+                                        catch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#CompanyPartner" 
+>
+                                        CompanyPartner
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#CompanyRatingAgg" 
+>
+                                        CompanyRatingAgg
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#CompanyReview" 
+>
+                                        CompanyReview
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#CompanySubscription" 
+>
+                                        CompanySubscription
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#EmployeeCompany" 
+>
+                                        EmployeeCompany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#finally" 
+>
+                                        finally
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#JobPost" 
+>
+                                        JobPost
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#then" 
+>
+                                        then
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2083"
+                                    class="link-to-prism">generated/prisma/models/Company.ts:2083</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CompanyPartner"></a>
+                    <span class="name">
+                        <span ><b>CompanyPartner</b></span>
+                        <a href="#CompanyPartner"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>CompanyPartner(args?: Prisma.Subset<T | Prisma.Company$CompanyPartnerArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2068"
+                                    class="link-to-prism">generated/prisma/models/Company.ts:2068</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.Company$CompanyPartnerArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CompanyRatingAgg"></a>
+                    <span class="name">
+                        <span ><b>CompanyRatingAgg</b></span>
+                        <a href="#CompanyRatingAgg"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>CompanyRatingAgg(args?: Prisma.Subset<T | Prisma.Company$CompanyRatingAggArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2070"
+                                    class="link-to-prism">generated/prisma/models/Company.ts:2070</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.Company$CompanyRatingAggArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CompanyReview"></a>
+                    <span class="name">
+                        <span ><b>CompanyReview</b></span>
+                        <a href="#CompanyReview"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>CompanyReview(args?: Prisma.Subset<T | Prisma.Company$CompanyReviewArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2065"
+                                    class="link-to-prism">generated/prisma/models/Company.ts:2065</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.Company$CompanyReviewArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CompanySubscription"></a>
+                    <span class="name">
+                        <span ><b>CompanySubscription</b></span>
+                        <a href="#CompanySubscription"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>CompanySubscription(args?: Prisma.Subset<T | Prisma.Company$CompanySubscriptionArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2069"
+                                    class="link-to-prism">generated/prisma/models/Company.ts:2069</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.Company$CompanySubscriptionArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="EmployeeCompany"></a>
+                    <span class="name">
+                        <span ><b>EmployeeCompany</b></span>
+                        <a href="#EmployeeCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>EmployeeCompany(args?: Prisma.Subset<T | Prisma.Company$EmployeeCompanyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2066"
+                                    class="link-to-prism">generated/prisma/models/Company.ts:2066</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.Company$EmployeeCompanyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2090"
+                                    class="link-to-prism">generated/prisma/models/Company.ts:2090</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="JobPost"></a>
+                    <span class="name">
+                        <span ><b>JobPost</b></span>
+                        <a href="#JobPost"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>JobPost(args?: Prisma.Subset<T | Prisma.Company$JobPostArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2067"
+                                    class="link-to-prism">generated/prisma/models/Company.ts:2067</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.Company$JobPostArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="2077"
+                                    class="link-to-prism">generated/prisma/models/Company.ts:2077</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model Company
+ * 
+ */
+export type CompanyModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$CompanyPayload&gt;
+
+export type AggregateCompany &#x3D; {
+  _count: CompanyCountAggregateOutputType | null
+  _avg: CompanyAvgAggregateOutputType | null
+  _sum: CompanySumAggregateOutputType | null
+  _min: CompanyMinAggregateOutputType | null
+  _max: CompanyMaxAggregateOutputType | null
+}
+
+export type CompanyAvgAggregateOutputType &#x3D; {
+  id: number | null
+  sizeCompany: number | null
+  foundedYear: number | null
+}
+
+export type CompanySumAggregateOutputType &#x3D; {
+  id: number | null
+  sizeCompany: number | null
+  foundedYear: number | null
+}
+
+export type CompanyMinAggregateOutputType &#x3D; {
+  id: number | null
+  name: string | null
+  emailCompany: string | null
+  typeCompany: string | null
+  industryCompany: string | null
+  sizeCompany: number | null
+  foundedYear: number | null
+  overviewCompany: string | null
+  descriptionCompany: string | null
+  summaryCompany: string | null
+  link: string | null
+  addedDate: Date | null
+  updatedDate: Date | null
+  deletedDate: Date | null
+}
+
+export type CompanyMaxAggregateOutputType &#x3D; {
+  id: number | null
+  name: string | null
+  emailCompany: string | null
+  typeCompany: string | null
+  industryCompany: string | null
+  sizeCompany: number | null
+  foundedYear: number | null
+  overviewCompany: string | null
+  descriptionCompany: string | null
+  summaryCompany: string | null
+  link: string | null
+  addedDate: Date | null
+  updatedDate: Date | null
+  deletedDate: Date | null
+}
+
+export type CompanyCountAggregateOutputType &#x3D; {
+  id: number
+  name: number
+  logoCompany: number
+  bannerCompany: number
+  emailCompany: number
+  typeCompany: number
+  industryCompany: number
+  sizeCompany: number
+  location: number
+  foundedYear: number
+  overviewCompany: number
+  imageCompany: number
+  descriptionCompany: number
+  summaryCompany: number
+  link: number
+  addedDate: number
+  updatedDate: number
+  deletedDate: number
+  _all: number
+}
+
+
+export type CompanyAvgAggregateInputType &#x3D; {
+  id?: true
+  sizeCompany?: true
+  foundedYear?: true
+}
+
+export type CompanySumAggregateInputType &#x3D; {
+  id?: true
+  sizeCompany?: true
+  foundedYear?: true
+}
+
+export type CompanyMinAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  emailCompany?: true
+  typeCompany?: true
+  industryCompany?: true
+  sizeCompany?: true
+  foundedYear?: true
+  overviewCompany?: true
+  descriptionCompany?: true
+  summaryCompany?: true
+  link?: true
+  addedDate?: true
+  updatedDate?: true
+  deletedDate?: true
+}
+
+export type CompanyMaxAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  emailCompany?: true
+  typeCompany?: true
+  industryCompany?: true
+  sizeCompany?: true
+  foundedYear?: true
+  overviewCompany?: true
+  descriptionCompany?: true
+  summaryCompany?: true
+  link?: true
+  addedDate?: true
+  updatedDate?: true
+  deletedDate?: true
+}
+
+export type CompanyCountAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  logoCompany?: true
+  bannerCompany?: true
+  emailCompany?: true
+  typeCompany?: true
+  industryCompany?: true
+  sizeCompany?: true
+  location?: true
+  foundedYear?: true
+  overviewCompany?: true
+  imageCompany?: true
+  descriptionCompany?: true
+  summaryCompany?: true
+  link?: true
+  addedDate?: true
+  updatedDate?: true
+  deletedDate?: true
+  _all?: true
+}
+
+export type CompanyAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Company to aggregate.
+   */
+  where?: Prisma.CompanyWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Companies to fetch.
+   */
+  orderBy?: Prisma.CompanyOrderByWithRelationInput | Prisma.CompanyOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.CompanyWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Companies from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Companies.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Companies
+  **/
+  _count?: true | CompanyCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: CompanyAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CompanySumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: CompanyMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: CompanyMaxAggregateInputType
+}
+
+export type GetCompanyAggregateType&lt;T extends CompanyAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateCompany]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateCompany[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateCompany[P]&gt;
+}
+
+
+
+
+export type CompanyGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CompanyWhereInput
+  orderBy?: Prisma.CompanyOrderByWithAggregationInput | Prisma.CompanyOrderByWithAggregationInput[]
+  by: Prisma.CompanyScalarFieldEnum[] | Prisma.CompanyScalarFieldEnum
+  having?: Prisma.CompanyScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: CompanyCountAggregateInputType | true
+  _avg?: CompanyAvgAggregateInputType
+  _sum?: CompanySumAggregateInputType
+  _min?: CompanyMinAggregateInputType
+  _max?: CompanyMaxAggregateInputType
+}
+
+export type CompanyGroupByOutputType &#x3D; {
+  id: number
+  name: string | null
+  logoCompany: runtime.JsonValue | null
+  bannerCompany: runtime.JsonValue | null
+  emailCompany: string | null
+  typeCompany: string | null
+  industryCompany: string | null
+  sizeCompany: number | null
+  location: runtime.JsonValue | null
+  foundedYear: number | null
+  overviewCompany: string | null
+  imageCompany: runtime.JsonValue | null
+  descriptionCompany: string | null
+  summaryCompany: string | null
+  link: string | null
+  addedDate: Date
+  updatedDate: Date
+  deletedDate: Date | null
+  _count: CompanyCountAggregateOutputType | null
+  _avg: CompanyAvgAggregateOutputType | null
+  _sum: CompanySumAggregateOutputType | null
+  _min: CompanyMinAggregateOutputType | null
+  _max: CompanyMaxAggregateOutputType | null
+}
+
+type GetCompanyGroupByPayload&lt;T extends CompanyGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;CompanyGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof CompanyGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], CompanyGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], CompanyGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type CompanyWhereInput &#x3D; {
+  AND?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
+  OR?: Prisma.CompanyWhereInput[]
+  NOT?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;Company&quot;&gt; | number
+  name?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  logoCompany?: Prisma.JsonNullableFilter&lt;&quot;Company&quot;&gt;
+  bannerCompany?: Prisma.JsonNullableFilter&lt;&quot;Company&quot;&gt;
+  emailCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  typeCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  industryCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  sizeCompany?: Prisma.IntNullableFilter&lt;&quot;Company&quot;&gt; | number | null
+  location?: Prisma.JsonNullableFilter&lt;&quot;Company&quot;&gt;
+  foundedYear?: Prisma.IntNullableFilter&lt;&quot;Company&quot;&gt; | number | null
+  overviewCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  imageCompany?: Prisma.JsonNullableFilter&lt;&quot;Company&quot;&gt;
+  descriptionCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  summaryCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  link?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  addedDate?: Prisma.DateTimeFilter&lt;&quot;Company&quot;&gt; | Date | string
+  updatedDate?: Prisma.DateTimeFilter&lt;&quot;Company&quot;&gt; | Date | string
+  deletedDate?: Prisma.DateTimeNullableFilter&lt;&quot;Company&quot;&gt; | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewListRelationFilter
+  EmployeeCompany?: Prisma.EmployeeCompanyListRelationFilter
+  JobPost?: Prisma.JobPostListRelationFilter
+  CompanyPartner?: Prisma.CompanyPartnerListRelationFilter
+  CompanySubscription?: Prisma.CompanySubscriptionListRelationFilter
+  CompanyRatingAgg?: Prisma.CompanyRatingAggListRelationFilter
+}
+
+export type CompanyOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  bannerCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  typeCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  industryCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  sizeCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrderInput | Prisma.SortOrder
+  foundedYear?: Prisma.SortOrderInput | Prisma.SortOrder
+  overviewCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  descriptionCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  summaryCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  link?: Prisma.SortOrderInput | Prisma.SortOrder
+  addedDate?: Prisma.SortOrder
+  updatedDate?: Prisma.SortOrder
+  deletedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  CompanyReview?: Prisma.CompanyReviewOrderByRelationAggregateInput
+  EmployeeCompany?: Prisma.EmployeeCompanyOrderByRelationAggregateInput
+  JobPost?: Prisma.JobPostOrderByRelationAggregateInput
+  CompanyPartner?: Prisma.CompanyPartnerOrderByRelationAggregateInput
+  CompanySubscription?: Prisma.CompanySubscriptionOrderByRelationAggregateInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggOrderByRelationAggregateInput
+}
+
+export type CompanyWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  AND?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
+  OR?: Prisma.CompanyWhereInput[]
+  NOT?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
+  name?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  logoCompany?: Prisma.JsonNullableFilter&lt;&quot;Company&quot;&gt;
+  bannerCompany?: Prisma.JsonNullableFilter&lt;&quot;Company&quot;&gt;
+  emailCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  typeCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  industryCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  sizeCompany?: Prisma.IntNullableFilter&lt;&quot;Company&quot;&gt; | number | null
+  location?: Prisma.JsonNullableFilter&lt;&quot;Company&quot;&gt;
+  foundedYear?: Prisma.IntNullableFilter&lt;&quot;Company&quot;&gt; | number | null
+  overviewCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  imageCompany?: Prisma.JsonNullableFilter&lt;&quot;Company&quot;&gt;
+  descriptionCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  summaryCompany?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  link?: Prisma.StringNullableFilter&lt;&quot;Company&quot;&gt; | string | null
+  addedDate?: Prisma.DateTimeFilter&lt;&quot;Company&quot;&gt; | Date | string
+  updatedDate?: Prisma.DateTimeFilter&lt;&quot;Company&quot;&gt; | Date | string
+  deletedDate?: Prisma.DateTimeNullableFilter&lt;&quot;Company&quot;&gt; | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewListRelationFilter
+  EmployeeCompany?: Prisma.EmployeeCompanyListRelationFilter
+  JobPost?: Prisma.JobPostListRelationFilter
+  CompanyPartner?: Prisma.CompanyPartnerListRelationFilter
+  CompanySubscription?: Prisma.CompanySubscriptionListRelationFilter
+  CompanyRatingAgg?: Prisma.CompanyRatingAggListRelationFilter
+}, &quot;id&quot;&gt;
+
+export type CompanyOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  bannerCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  typeCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  industryCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  sizeCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrderInput | Prisma.SortOrder
+  foundedYear?: Prisma.SortOrderInput | Prisma.SortOrder
+  overviewCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  descriptionCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  summaryCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  link?: Prisma.SortOrderInput | Prisma.SortOrder
+  addedDate?: Prisma.SortOrder
+  updatedDate?: Prisma.SortOrder
+  deletedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  _count?: Prisma.CompanyCountOrderByAggregateInput
+  _avg?: Prisma.CompanyAvgOrderByAggregateInput
+  _max?: Prisma.CompanyMaxOrderByAggregateInput
+  _min?: Prisma.CompanyMinOrderByAggregateInput
+  _sum?: Prisma.CompanySumOrderByAggregateInput
+}
+
+export type CompanyScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.CompanyScalarWhereWithAggregatesInput | Prisma.CompanyScalarWhereWithAggregatesInput[]
+  OR?: Prisma.CompanyScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.CompanyScalarWhereWithAggregatesInput | Prisma.CompanyScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;Company&quot;&gt; | number
+  name?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | string | null
+  logoCompany?: Prisma.JsonNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt;
+  bannerCompany?: Prisma.JsonNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt;
+  emailCompany?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | string | null
+  typeCompany?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | string | null
+  industryCompany?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | string | null
+  sizeCompany?: Prisma.IntNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | number | null
+  location?: Prisma.JsonNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt;
+  foundedYear?: Prisma.IntNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | number | null
+  overviewCompany?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | string | null
+  imageCompany?: Prisma.JsonNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt;
+  descriptionCompany?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | string | null
+  summaryCompany?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | string | null
+  link?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | string | null
+  addedDate?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;Company&quot;&gt; | Date | string
+  updatedDate?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;Company&quot;&gt; | Date | string
+  deletedDate?: Prisma.DateTimeNullableWithAggregatesFilter&lt;&quot;Company&quot;&gt; | Date | string | null
+}
+
+export type CompanyCreateInput &#x3D; {
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewCreateNestedManyWithoutCompanyInput
+  EmployeeCompany?: Prisma.EmployeeCompanyCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateInput &#x3D; {
+  id?: number
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedCreateNestedManyWithoutCompanyInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUpdateInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUpdateManyWithoutCompanyNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedUpdateManyWithoutCompanyNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateManyInput &#x3D; {
+  id?: number
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+}
+
+export type CompanyUpdateManyMutationInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CompanyUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CompanyScalarRelationFilter &#x3D; {
+  is?: Prisma.CompanyWhereInput
+  isNot?: Prisma.CompanyWhereInput
+}
+
+export type CompanyCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  logoCompany?: Prisma.SortOrder
+  bannerCompany?: Prisma.SortOrder
+  emailCompany?: Prisma.SortOrder
+  typeCompany?: Prisma.SortOrder
+  industryCompany?: Prisma.SortOrder
+  sizeCompany?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  foundedYear?: Prisma.SortOrder
+  overviewCompany?: Prisma.SortOrder
+  imageCompany?: Prisma.SortOrder
+  descriptionCompany?: Prisma.SortOrder
+  summaryCompany?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  addedDate?: Prisma.SortOrder
+  updatedDate?: Prisma.SortOrder
+  deletedDate?: Prisma.SortOrder
+}
+
+export type CompanyAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  sizeCompany?: Prisma.SortOrder
+  foundedYear?: Prisma.SortOrder
+}
+
+export type CompanyMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  emailCompany?: Prisma.SortOrder
+  typeCompany?: Prisma.SortOrder
+  industryCompany?: Prisma.SortOrder
+  sizeCompany?: Prisma.SortOrder
+  foundedYear?: Prisma.SortOrder
+  overviewCompany?: Prisma.SortOrder
+  descriptionCompany?: Prisma.SortOrder
+  summaryCompany?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  addedDate?: Prisma.SortOrder
+  updatedDate?: Prisma.SortOrder
+  deletedDate?: Prisma.SortOrder
+}
+
+export type CompanyMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  emailCompany?: Prisma.SortOrder
+  typeCompany?: Prisma.SortOrder
+  industryCompany?: Prisma.SortOrder
+  sizeCompany?: Prisma.SortOrder
+  foundedYear?: Prisma.SortOrder
+  overviewCompany?: Prisma.SortOrder
+  descriptionCompany?: Prisma.SortOrder
+  summaryCompany?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  addedDate?: Prisma.SortOrder
+  updatedDate?: Prisma.SortOrder
+  deletedDate?: Prisma.SortOrder
+}
+
+export type CompanySumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  sizeCompany?: Prisma.SortOrder
+  foundedYear?: Prisma.SortOrder
+}
+
+export type CompanyCreateNestedOneWithoutCompanySubscriptionInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanySubscriptionInput, Prisma.CompanyUncheckedCreateWithoutCompanySubscriptionInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutCompanySubscriptionInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutCompanySubscriptionNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanySubscriptionInput, Prisma.CompanyUncheckedCreateWithoutCompanySubscriptionInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutCompanySubscriptionInput
+  upsert?: Prisma.CompanyUpsertWithoutCompanySubscriptionInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.CompanyUpdateToOneWithWhereWithoutCompanySubscriptionInput, Prisma.CompanyUpdateWithoutCompanySubscriptionInput&gt;, Prisma.CompanyUncheckedUpdateWithoutCompanySubscriptionInput&gt;
+}
+
+export type CompanyCreateNestedOneWithoutCompanyReviewInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyReviewInput, Prisma.CompanyUncheckedCreateWithoutCompanyReviewInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutCompanyReviewInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutCompanyReviewNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyReviewInput, Prisma.CompanyUncheckedCreateWithoutCompanyReviewInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutCompanyReviewInput
+  upsert?: Prisma.CompanyUpsertWithoutCompanyReviewInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.CompanyUpdateToOneWithWhereWithoutCompanyReviewInput, Prisma.CompanyUpdateWithoutCompanyReviewInput&gt;, Prisma.CompanyUncheckedUpdateWithoutCompanyReviewInput&gt;
+}
+
+export type CompanyCreateNestedOneWithoutEmployeeCompanyInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutEmployeeCompanyInput, Prisma.CompanyUncheckedCreateWithoutEmployeeCompanyInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutEmployeeCompanyInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutEmployeeCompanyNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutEmployeeCompanyInput, Prisma.CompanyUncheckedCreateWithoutEmployeeCompanyInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutEmployeeCompanyInput
+  upsert?: Prisma.CompanyUpsertWithoutEmployeeCompanyInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.CompanyUpdateToOneWithWhereWithoutEmployeeCompanyInput, Prisma.CompanyUpdateWithoutEmployeeCompanyInput&gt;, Prisma.CompanyUncheckedUpdateWithoutEmployeeCompanyInput&gt;
+}
+
+export type CompanyCreateNestedOneWithoutCompanyPartnerInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyPartnerInput, Prisma.CompanyUncheckedCreateWithoutCompanyPartnerInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutCompanyPartnerInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutCompanyPartnerNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyPartnerInput, Prisma.CompanyUncheckedCreateWithoutCompanyPartnerInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutCompanyPartnerInput
+  upsert?: Prisma.CompanyUpsertWithoutCompanyPartnerInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.CompanyUpdateToOneWithWhereWithoutCompanyPartnerInput, Prisma.CompanyUpdateWithoutCompanyPartnerInput&gt;, Prisma.CompanyUncheckedUpdateWithoutCompanyPartnerInput&gt;
+}
+
+export type CompanyCreateNestedOneWithoutJobPostInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutJobPostInput, Prisma.CompanyUncheckedCreateWithoutJobPostInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutJobPostInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutJobPostNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutJobPostInput, Prisma.CompanyUncheckedCreateWithoutJobPostInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutJobPostInput
+  upsert?: Prisma.CompanyUpsertWithoutJobPostInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.CompanyUpdateToOneWithWhereWithoutJobPostInput, Prisma.CompanyUpdateWithoutJobPostInput&gt;, Prisma.CompanyUncheckedUpdateWithoutJobPostInput&gt;
+}
+
+export type CompanyCreateNestedOneWithoutCompanyRatingAggInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyRatingAggInput, Prisma.CompanyUncheckedCreateWithoutCompanyRatingAggInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutCompanyRatingAggInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutCompanyRatingAggNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyRatingAggInput, Prisma.CompanyUncheckedCreateWithoutCompanyRatingAggInput&gt;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutCompanyRatingAggInput
+  upsert?: Prisma.CompanyUpsertWithoutCompanyRatingAggInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.CompanyUpdateToOneWithWhereWithoutCompanyRatingAggInput, Prisma.CompanyUpdateWithoutCompanyRatingAggInput&gt;, Prisma.CompanyUncheckedUpdateWithoutCompanyRatingAggInput&gt;
+}
+
+export type CompanyCreateWithoutCompanySubscriptionInput &#x3D; {
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewCreateNestedManyWithoutCompanyInput
+  EmployeeCompany?: Prisma.EmployeeCompanyCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutCompanySubscriptionInput &#x3D; {
+  id?: number
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedCreateNestedManyWithoutCompanyInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutCompanySubscriptionInput &#x3D; {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanySubscriptionInput, Prisma.CompanyUncheckedCreateWithoutCompanySubscriptionInput&gt;
+}
+
+export type CompanyUpsertWithoutCompanySubscriptionInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutCompanySubscriptionInput, Prisma.CompanyUncheckedUpdateWithoutCompanySubscriptionInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanySubscriptionInput, Prisma.CompanyUncheckedCreateWithoutCompanySubscriptionInput&gt;
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutCompanySubscriptionInput &#x3D; {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutCompanySubscriptionInput, Prisma.CompanyUncheckedUpdateWithoutCompanySubscriptionInput&gt;
+}
+
+export type CompanyUpdateWithoutCompanySubscriptionInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUpdateManyWithoutCompanyNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutCompanySubscriptionInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedUpdateManyWithoutCompanyNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateWithoutCompanyReviewInput &#x3D; {
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  EmployeeCompany?: Prisma.EmployeeCompanyCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutCompanyReviewInput &#x3D; {
+  id?: number
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutCompanyReviewInput &#x3D; {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyReviewInput, Prisma.CompanyUncheckedCreateWithoutCompanyReviewInput&gt;
+}
+
+export type CompanyUpsertWithoutCompanyReviewInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutCompanyReviewInput, Prisma.CompanyUncheckedUpdateWithoutCompanyReviewInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyReviewInput, Prisma.CompanyUncheckedCreateWithoutCompanyReviewInput&gt;
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutCompanyReviewInput &#x3D; {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutCompanyReviewInput, Prisma.CompanyUncheckedUpdateWithoutCompanyReviewInput&gt;
+}
+
+export type CompanyUpdateWithoutCompanyReviewInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  EmployeeCompany?: Prisma.EmployeeCompanyUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutCompanyReviewInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateWithoutEmployeeCompanyInput &#x3D; {
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutEmployeeCompanyInput &#x3D; {
+  id?: number
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutEmployeeCompanyInput &#x3D; {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutEmployeeCompanyInput, Prisma.CompanyUncheckedCreateWithoutEmployeeCompanyInput&gt;
+}
+
+export type CompanyUpsertWithoutEmployeeCompanyInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutEmployeeCompanyInput, Prisma.CompanyUncheckedUpdateWithoutEmployeeCompanyInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutEmployeeCompanyInput, Prisma.CompanyUncheckedCreateWithoutEmployeeCompanyInput&gt;
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutEmployeeCompanyInput &#x3D; {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutEmployeeCompanyInput, Prisma.CompanyUncheckedUpdateWithoutEmployeeCompanyInput&gt;
+}
+
+export type CompanyUpdateWithoutEmployeeCompanyInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutEmployeeCompanyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateWithoutCompanyPartnerInput &#x3D; {
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewCreateNestedManyWithoutCompanyInput
+  EmployeeCompany?: Prisma.EmployeeCompanyCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutCompanyPartnerInput &#x3D; {
+  id?: number
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedCreateNestedManyWithoutCompanyInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostUncheckedCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutCompanyPartnerInput &#x3D; {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyPartnerInput, Prisma.CompanyUncheckedCreateWithoutCompanyPartnerInput&gt;
+}
+
+export type CompanyUpsertWithoutCompanyPartnerInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutCompanyPartnerInput, Prisma.CompanyUncheckedUpdateWithoutCompanyPartnerInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyPartnerInput, Prisma.CompanyUncheckedCreateWithoutCompanyPartnerInput&gt;
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutCompanyPartnerInput &#x3D; {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutCompanyPartnerInput, Prisma.CompanyUncheckedUpdateWithoutCompanyPartnerInput&gt;
+}
+
+export type CompanyUpdateWithoutCompanyPartnerInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUpdateManyWithoutCompanyNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutCompanyPartnerInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedUpdateManyWithoutCompanyNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateWithoutJobPostInput &#x3D; {
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewCreateNestedManyWithoutCompanyInput
+  EmployeeCompany?: Prisma.EmployeeCompanyCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutJobPostInput &#x3D; {
+  id?: number
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedCreateNestedManyWithoutCompanyInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutJobPostInput &#x3D; {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutJobPostInput, Prisma.CompanyUncheckedCreateWithoutJobPostInput&gt;
+}
+
+export type CompanyUpsertWithoutJobPostInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutJobPostInput, Prisma.CompanyUncheckedUpdateWithoutJobPostInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutJobPostInput, Prisma.CompanyUncheckedCreateWithoutJobPostInput&gt;
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutJobPostInput &#x3D; {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutJobPostInput, Prisma.CompanyUncheckedUpdateWithoutJobPostInput&gt;
+}
+
+export type CompanyUpdateWithoutJobPostInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUpdateManyWithoutCompanyNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutJobPostInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedUpdateManyWithoutCompanyNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyRatingAgg?: Prisma.CompanyRatingAggUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateWithoutCompanyRatingAggInput &#x3D; {
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewCreateNestedManyWithoutCompanyInput
+  EmployeeCompany?: Prisma.EmployeeCompanyCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutCompanyRatingAggInput &#x3D; {
+  id?: number
+  name?: string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: string | null
+  typeCompany?: string | null
+  industryCompany?: string | null
+  sizeCompany?: number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: number | null
+  overviewCompany?: string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: string | null
+  summaryCompany?: string | null
+  link?: string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedCreateNestedManyWithoutCompanyInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedCreateNestedManyWithoutCompanyInput
+  JobPost?: Prisma.JobPostUncheckedCreateNestedManyWithoutCompanyInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedCreateNestedManyWithoutCompanyInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutCompanyRatingAggInput &#x3D; {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyRatingAggInput, Prisma.CompanyUncheckedCreateWithoutCompanyRatingAggInput&gt;
+}
+
+export type CompanyUpsertWithoutCompanyRatingAggInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutCompanyRatingAggInput, Prisma.CompanyUncheckedUpdateWithoutCompanyRatingAggInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanyCreateWithoutCompanyRatingAggInput, Prisma.CompanyUncheckedCreateWithoutCompanyRatingAggInput&gt;
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutCompanyRatingAggInput &#x3D; {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanyUpdateWithoutCompanyRatingAggInput, Prisma.CompanyUncheckedUpdateWithoutCompanyRatingAggInput&gt;
+}
+
+export type CompanyUpdateWithoutCompanyRatingAggInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUpdateManyWithoutCompanyNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutCompanyRatingAggInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bannerCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  emailCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeCompany?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  foundedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overviewCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCompany?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryCompany?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  CompanyReview?: Prisma.CompanyReviewUncheckedUpdateManyWithoutCompanyNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedUpdateManyWithoutCompanyNestedInput
+  JobPost?: Prisma.JobPostUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanyPartner?: Prisma.CompanyPartnerUncheckedUpdateManyWithoutCompanyNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+
+/**
+ * Count Type CompanyCountOutputType
+ */
+
+export type CompanyCountOutputType &#x3D; {
+  CompanyReview: number
+  EmployeeCompany: number
+  JobPost: number
+  CompanyPartner: number
+  CompanySubscription: number
+  CompanyRatingAgg: number
+}
+
+export type CompanyCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  CompanyReview?: boolean | CompanyCountOutputTypeCountCompanyReviewArgs
+  EmployeeCompany?: boolean | CompanyCountOutputTypeCountEmployeeCompanyArgs
+  JobPost?: boolean | CompanyCountOutputTypeCountJobPostArgs
+  CompanyPartner?: boolean | CompanyCountOutputTypeCountCompanyPartnerArgs
+  CompanySubscription?: boolean | CompanyCountOutputTypeCountCompanySubscriptionArgs
+  CompanyRatingAgg?: boolean | CompanyCountOutputTypeCountCompanyRatingAggArgs
+}
+
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyCountOutputType
+   */
+  select?: Prisma.CompanyCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountCompanyReviewArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CompanyReviewWhereInput
+}
+
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountEmployeeCompanyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.EmployeeCompanyWhereInput
+}
+
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountJobPostArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.JobPostWhereInput
+}
+
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountCompanyPartnerArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CompanyPartnerWhereInput
+}
+
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountCompanySubscriptionArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CompanySubscriptionWhereInput
+}
+
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountCompanyRatingAggArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CompanyRatingAggWhereInput
+}
+
+
+export type CompanySelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  logoCompany?: boolean
+  bannerCompany?: boolean
+  emailCompany?: boolean
+  typeCompany?: boolean
+  industryCompany?: boolean
+  sizeCompany?: boolean
+  location?: boolean
+  foundedYear?: boolean
+  overviewCompany?: boolean
+  imageCompany?: boolean
+  descriptionCompany?: boolean
+  summaryCompany?: boolean
+  link?: boolean
+  addedDate?: boolean
+  updatedDate?: boolean
+  deletedDate?: boolean
+  CompanyReview?: boolean | Prisma.Company$CompanyReviewArgs&lt;ExtArgs&gt;
+  EmployeeCompany?: boolean | Prisma.Company$EmployeeCompanyArgs&lt;ExtArgs&gt;
+  JobPost?: boolean | Prisma.Company$JobPostArgs&lt;ExtArgs&gt;
+  CompanyPartner?: boolean | Prisma.Company$CompanyPartnerArgs&lt;ExtArgs&gt;
+  CompanySubscription?: boolean | Prisma.Company$CompanySubscriptionArgs&lt;ExtArgs&gt;
+  CompanyRatingAgg?: boolean | Prisma.Company$CompanyRatingAggArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;company&quot;]&gt;
+
+export type CompanySelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  logoCompany?: boolean
+  bannerCompany?: boolean
+  emailCompany?: boolean
+  typeCompany?: boolean
+  industryCompany?: boolean
+  sizeCompany?: boolean
+  location?: boolean
+  foundedYear?: boolean
+  overviewCompany?: boolean
+  imageCompany?: boolean
+  descriptionCompany?: boolean
+  summaryCompany?: boolean
+  link?: boolean
+  addedDate?: boolean
+  updatedDate?: boolean
+  deletedDate?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;company&quot;]&gt;
+
+export type CompanySelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  logoCompany?: boolean
+  bannerCompany?: boolean
+  emailCompany?: boolean
+  typeCompany?: boolean
+  industryCompany?: boolean
+  sizeCompany?: boolean
+  location?: boolean
+  foundedYear?: boolean
+  overviewCompany?: boolean
+  imageCompany?: boolean
+  descriptionCompany?: boolean
+  summaryCompany?: boolean
+  link?: boolean
+  addedDate?: boolean
+  updatedDate?: boolean
+  deletedDate?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;company&quot;]&gt;
+
+export type CompanySelectScalar &#x3D; {
+  id?: boolean
+  name?: boolean
+  logoCompany?: boolean
+  bannerCompany?: boolean
+  emailCompany?: boolean
+  typeCompany?: boolean
+  industryCompany?: boolean
+  sizeCompany?: boolean
+  location?: boolean
+  foundedYear?: boolean
+  overviewCompany?: boolean
+  imageCompany?: boolean
+  descriptionCompany?: boolean
+  summaryCompany?: boolean
+  link?: boolean
+  addedDate?: boolean
+  updatedDate?: boolean
+  deletedDate?: boolean
+}
+
+export type CompanyOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;name&quot; | &quot;logoCompany&quot; | &quot;bannerCompany&quot; | &quot;emailCompany&quot; | &quot;typeCompany&quot; | &quot;industryCompany&quot; | &quot;sizeCompany&quot; | &quot;location&quot; | &quot;foundedYear&quot; | &quot;overviewCompany&quot; | &quot;imageCompany&quot; | &quot;descriptionCompany&quot; | &quot;summaryCompany&quot; | &quot;link&quot; | &quot;addedDate&quot; | &quot;updatedDate&quot; | &quot;deletedDate&quot;, ExtArgs[&quot;result&quot;][&quot;company&quot;]&gt;
+export type CompanyInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  CompanyReview?: boolean | Prisma.Company$CompanyReviewArgs&lt;ExtArgs&gt;
+  EmployeeCompany?: boolean | Prisma.Company$EmployeeCompanyArgs&lt;ExtArgs&gt;
+  JobPost?: boolean | Prisma.Company$JobPostArgs&lt;ExtArgs&gt;
+  CompanyPartner?: boolean | Prisma.Company$CompanyPartnerArgs&lt;ExtArgs&gt;
+  CompanySubscription?: boolean | Prisma.Company$CompanySubscriptionArgs&lt;ExtArgs&gt;
+  CompanyRatingAgg?: boolean | Prisma.Company$CompanyRatingAggArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type CompanyIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+export type CompanyIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+
+export type $CompanyPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Company&quot;
+  objects: {
+    CompanyReview: Prisma.$CompanyReviewPayload&lt;ExtArgs&gt;[]
+    EmployeeCompany: Prisma.$EmployeeCompanyPayload&lt;ExtArgs&gt;[]
+    JobPost: Prisma.$JobPostPayload&lt;ExtArgs&gt;[]
+    CompanyPartner: Prisma.$CompanyPartnerPayload&lt;ExtArgs&gt;[]
+    CompanySubscription: Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;[]
+    CompanyRatingAgg: Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    name: string | null
+    logoCompany: runtime.JsonValue | null
+    bannerCompany: runtime.JsonValue | null
+    emailCompany: string | null
+    typeCompany: string | null
+    industryCompany: string | null
+    sizeCompany: number | null
+    location: runtime.JsonValue | null
+    foundedYear: number | null
+    overviewCompany: string | null
+    imageCompany: runtime.JsonValue | null
+    descriptionCompany: string | null
+    summaryCompany: string | null
+    link: string | null
+    addedDate: Date
+    updatedDate: Date
+    deletedDate: Date | null
+  }, ExtArgs[&quot;result&quot;][&quot;company&quot;]&gt;
+  composites: {}
+}
+
+export type CompanyGetPayload&lt;S extends boolean | null | undefined | CompanyDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload, S&gt;
+
+export type CompanyCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;CompanyFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: CompanyCountAggregateInputType | true
+  }
+
+export interface CompanyDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Company&#x27;], meta: { name: &#x27;Company&#x27; } }
+  /**
+   * Find zero or one Company that matches the filter.
+   * @param {CompanyFindUniqueArgs} args - Arguments to find a Company
+   * @example
+   * // Get one Company
+   * const company &#x3D; await prisma.company.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends CompanyFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Company that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {CompanyFindUniqueOrThrowArgs} args - Arguments to find a Company
+   * @example
+   * // Get one Company
+   * const company &#x3D; await prisma.company.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends CompanyFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Company that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyFindFirstArgs} args - Arguments to find a Company
+   * @example
+   * // Get one Company
+   * const company &#x3D; await prisma.company.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends CompanyFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Company that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyFindFirstOrThrowArgs} args - Arguments to find a Company
+   * @example
+   * // Get one Company
+   * const company &#x3D; await prisma.company.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends CompanyFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Companies that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Companies
+   * const companies &#x3D; await prisma.company.findMany()
+   * 
+   * // Get first 10 Companies
+   * const companies &#x3D; await prisma.company.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const companyWithIdOnly &#x3D; await prisma.company.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends CompanyFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Company.
+   * @param {CompanyCreateArgs} args - Arguments to create a Company.
+   * @example
+   * // Create one Company
+   * const Company &#x3D; await prisma.company.create({
+   *   data: {
+   *     // ... data to create a Company
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends CompanyCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Companies.
+   * @param {CompanyCreateManyArgs} args - Arguments to create many Companies.
+   * @example
+   * // Create many Companies
+   * const company &#x3D; await prisma.company.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends CompanyCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Companies and returns the data saved in the database.
+   * @param {CompanyCreateManyAndReturnArgs} args - Arguments to create many Companies.
+   * @example
+   * // Create many Companies
+   * const company &#x3D; await prisma.company.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Companies and only return the &#x60;id&#x60;
+   * const companyWithIdOnly &#x3D; await prisma.company.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends CompanyCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Company.
+   * @param {CompanyDeleteArgs} args - Arguments to delete one Company.
+   * @example
+   * // Delete one Company
+   * const Company &#x3D; await prisma.company.delete({
+   *   where: {
+   *     // ... filter to delete one Company
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends CompanyDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Company.
+   * @param {CompanyUpdateArgs} args - Arguments to update one Company.
+   * @example
+   * // Update one Company
+   * const company &#x3D; await prisma.company.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends CompanyUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Companies.
+   * @param {CompanyDeleteManyArgs} args - Arguments to filter Companies to delete.
+   * @example
+   * // Delete a few Companies
+   * const { count } &#x3D; await prisma.company.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends CompanyDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanyDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Companies.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Companies
+   * const company &#x3D; await prisma.company.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends CompanyUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Companies and returns the data updated in the database.
+   * @param {CompanyUpdateManyAndReturnArgs} args - Arguments to update many Companies.
+   * @example
+   * // Update many Companies
+   * const company &#x3D; await prisma.company.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Companies and only return the &#x60;id&#x60;
+   * const companyWithIdOnly &#x3D; await prisma.company.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends CompanyUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Company.
+   * @param {CompanyUpsertArgs} args - Arguments to update or create a Company.
+   * @example
+   * // Update or create a Company
+   * const company &#x3D; await prisma.company.upsert({
+   *   create: {
+   *     // ... data to create a Company
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Company we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends CompanyUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanyUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Companies.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyCountArgs} args - Arguments to filter Companies to count.
+   * @example
+   * // Count the number of Companies
+   * const count &#x3D; await prisma.company.count({
+   *   where: {
+   *     // ... the filter for the Companies we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends CompanyCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, CompanyCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], CompanyCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Company.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends CompanyAggregateArgs&gt;(args: Prisma.Subset&lt;T, CompanyAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetCompanyAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Company.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanyGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends CompanyGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: CompanyGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: CompanyGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, CompanyGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetCompanyGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Company model
+ */
+readonly fields: CompanyFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Company.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__CompanyClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  CompanyReview&lt;T extends Prisma.Company$CompanyReviewArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Company$CompanyReviewArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyReviewPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  EmployeeCompany&lt;T extends Prisma.Company$EmployeeCompanyArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Company$EmployeeCompanyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$EmployeeCompanyPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  JobPost&lt;T extends Prisma.Company$JobPostArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Company$JobPostArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPostPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  CompanyPartner&lt;T extends Prisma.Company$CompanyPartnerArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Company$CompanyPartnerArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPartnerPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  CompanySubscription&lt;T extends Prisma.Company$CompanySubscriptionArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Company$CompanySubscriptionArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  CompanyRatingAgg&lt;T extends Prisma.Company$CompanyRatingAggArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Company$CompanyRatingAggArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyRatingAggPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Company model
+ */
+export interface CompanyFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;Int&#x27;&gt;
+  readonly name: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;String&#x27;&gt;
+  readonly logoCompany: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;Json&#x27;&gt;
+  readonly bannerCompany: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;Json&#x27;&gt;
+  readonly emailCompany: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;String&#x27;&gt;
+  readonly typeCompany: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;String&#x27;&gt;
+  readonly industryCompany: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;String&#x27;&gt;
+  readonly sizeCompany: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;Int&#x27;&gt;
+  readonly location: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;Json&#x27;&gt;
+  readonly foundedYear: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;Int&#x27;&gt;
+  readonly overviewCompany: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;String&#x27;&gt;
+  readonly imageCompany: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;Json&#x27;&gt;
+  readonly descriptionCompany: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;String&#x27;&gt;
+  readonly summaryCompany: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;String&#x27;&gt;
+  readonly link: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;String&#x27;&gt;
+  readonly addedDate: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;DateTime&#x27;&gt;
+  readonly updatedDate: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;DateTime&#x27;&gt;
+  readonly deletedDate: Prisma.FieldRef&lt;&quot;Company&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Company findUnique
+ */
+export type CompanyFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Company to fetch.
+   */
+  where: Prisma.CompanyWhereUniqueInput
+}
+
+/**
+ * Company findUniqueOrThrow
+ */
+export type CompanyFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Company to fetch.
+   */
+  where: Prisma.CompanyWhereUniqueInput
+}
+
+/**
+ * Company findFirst
+ */
+export type CompanyFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Company to fetch.
+   */
+  where?: Prisma.CompanyWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Companies to fetch.
+   */
+  orderBy?: Prisma.CompanyOrderByWithRelationInput | Prisma.CompanyOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Companies.
+   */
+  cursor?: Prisma.CompanyWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Companies from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Companies.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Companies.
+   */
+  distinct?: Prisma.CompanyScalarFieldEnum | Prisma.CompanyScalarFieldEnum[]
+}
+
+/**
+ * Company findFirstOrThrow
+ */
+export type CompanyFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Company to fetch.
+   */
+  where?: Prisma.CompanyWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Companies to fetch.
+   */
+  orderBy?: Prisma.CompanyOrderByWithRelationInput | Prisma.CompanyOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Companies.
+   */
+  cursor?: Prisma.CompanyWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Companies from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Companies.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Companies.
+   */
+  distinct?: Prisma.CompanyScalarFieldEnum | Prisma.CompanyScalarFieldEnum[]
+}
+
+/**
+ * Company findMany
+ */
+export type CompanyFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Companies to fetch.
+   */
+  where?: Prisma.CompanyWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Companies to fetch.
+   */
+  orderBy?: Prisma.CompanyOrderByWithRelationInput | Prisma.CompanyOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Companies.
+   */
+  cursor?: Prisma.CompanyWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Companies from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Companies.
+   */
+  skip?: number
+  distinct?: Prisma.CompanyScalarFieldEnum | Prisma.CompanyScalarFieldEnum[]
+}
+
+/**
+ * Company create
+ */
+export type CompanyCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Company.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanyCreateInput, Prisma.CompanyUncheckedCreateInput&gt;
+}
+
+/**
+ * Company createMany
+ */
+export type CompanyCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Companies.
+   */
+  data: Prisma.CompanyCreateManyInput | Prisma.CompanyCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Company createManyAndReturn
+ */
+export type CompanyCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Companies.
+   */
+  data: Prisma.CompanyCreateManyInput | Prisma.CompanyCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Company update
+ */
+export type CompanyUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Company.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanyUpdateInput, Prisma.CompanyUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Company to update.
+   */
+  where: Prisma.CompanyWhereUniqueInput
+}
+
+/**
+ * Company updateMany
+ */
+export type CompanyUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Companies.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanyUpdateManyMutationInput, Prisma.CompanyUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Companies to update
+   */
+  where?: Prisma.CompanyWhereInput
+  /**
+   * Limit how many Companies to update.
+   */
+  limit?: number
+}
+
+/**
+ * Company updateManyAndReturn
+ */
+export type CompanyUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Companies.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanyUpdateManyMutationInput, Prisma.CompanyUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Companies to update
+   */
+  where?: Prisma.CompanyWhereInput
+  /**
+   * Limit how many Companies to update.
+   */
+  limit?: number
+}
+
+/**
+ * Company upsert
+ */
+export type CompanyUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Company to update in case it exists.
+   */
+  where: Prisma.CompanyWhereUniqueInput
+  /**
+   * In case the Company found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Company with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.CompanyCreateInput, Prisma.CompanyUncheckedCreateInput&gt;
+  /**
+   * In case the Company was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.CompanyUpdateInput, Prisma.CompanyUncheckedUpdateInput&gt;
+}
+
+/**
+ * Company delete
+ */
+export type CompanyDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Company to delete.
+   */
+  where: Prisma.CompanyWhereUniqueInput
+}
+
+/**
+ * Company deleteMany
+ */
+export type CompanyDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Companies to delete
+   */
+  where?: Prisma.CompanyWhereInput
+  /**
+   * Limit how many Companies to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Company.CompanyReview
+ */
+export type Company$CompanyReviewArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyReview
+   */
+  select?: Prisma.CompanyReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyReview
+   */
+  omit?: Prisma.CompanyReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyReviewInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.CompanyReviewWhereInput
+  orderBy?: Prisma.CompanyReviewOrderByWithRelationInput | Prisma.CompanyReviewOrderByWithRelationInput[]
+  cursor?: Prisma.CompanyReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompanyReviewScalarFieldEnum | Prisma.CompanyReviewScalarFieldEnum[]
+}
+
+/**
+ * Company.EmployeeCompany
+ */
+export type Company$EmployeeCompanyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the EmployeeCompany
+   */
+  select?: Prisma.EmployeeCompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the EmployeeCompany
+   */
+  omit?: Prisma.EmployeeCompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmployeeCompanyInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.EmployeeCompanyWhereInput
+  orderBy?: Prisma.EmployeeCompanyOrderByWithRelationInput | Prisma.EmployeeCompanyOrderByWithRelationInput[]
+  cursor?: Prisma.EmployeeCompanyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EmployeeCompanyScalarFieldEnum | Prisma.EmployeeCompanyScalarFieldEnum[]
+}
+
+/**
+ * Company.JobPost
+ */
+export type Company$JobPostArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JobPost
+   */
+  select?: Prisma.JobPostSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JobPost
+   */
+  omit?: Prisma.JobPostOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobPostInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.JobPostWhereInput
+  orderBy?: Prisma.JobPostOrderByWithRelationInput | Prisma.JobPostOrderByWithRelationInput[]
+  cursor?: Prisma.JobPostWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobPostScalarFieldEnum | Prisma.JobPostScalarFieldEnum[]
+}
+
+/**
+ * Company.CompanyPartner
+ */
+export type Company$CompanyPartnerArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyPartner
+   */
+  select?: Prisma.CompanyPartnerSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyPartner
+   */
+  omit?: Prisma.CompanyPartnerOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyPartnerInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.CompanyPartnerWhereInput
+  orderBy?: Prisma.CompanyPartnerOrderByWithRelationInput | Prisma.CompanyPartnerOrderByWithRelationInput[]
+  cursor?: Prisma.CompanyPartnerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompanyPartnerScalarFieldEnum | Prisma.CompanyPartnerScalarFieldEnum[]
+}
+
+/**
+ * Company.CompanySubscription
+ */
+export type Company$CompanySubscriptionArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.CompanySubscriptionWhereInput
+  orderBy?: Prisma.CompanySubscriptionOrderByWithRelationInput | Prisma.CompanySubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.CompanySubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompanySubscriptionScalarFieldEnum | Prisma.CompanySubscriptionScalarFieldEnum[]
+}
+
+/**
+ * Company.CompanyRatingAgg
+ */
+export type Company$CompanyRatingAggArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanyRatingAgg
+   */
+  select?: Prisma.CompanyRatingAggSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanyRatingAgg
+   */
+  omit?: Prisma.CompanyRatingAggOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyRatingAggInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.CompanyRatingAggWhereInput
+  orderBy?: Prisma.CompanyRatingAggOrderByWithRelationInput | Prisma.CompanyRatingAggOrderByWithRelationInput[]
+  cursor?: Prisma.CompanyRatingAggWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompanyRatingAggScalarFieldEnum | Prisma.CompanyRatingAggScalarFieldEnum[]
+}
+
+/**
+ * Company without action
+ */
+export type CompanyDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__CompanyClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

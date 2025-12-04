@@ -1,0 +1,3607 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  RoleDelegate</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/Role.ts</code>
+        </p>
+
+
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#fields" 
+>
+                                            fields
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#aggregate" 
+>
+                                        aggregate
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#count" 
+>
+                                        count
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#create" 
+>
+                                        create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#createMany" 
+>
+                                        createMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#createManyAndReturn" 
+>
+                                        createManyAndReturn
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#delete" 
+>
+                                        delete
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#deleteMany" 
+>
+                                        deleteMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findFirst" 
+>
+                                        findFirst
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findFirstOrThrow" 
+>
+                                        findFirstOrThrow
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findMany" 
+>
+                                        findMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findUnique" 
+>
+                                        findUnique
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findUniqueOrThrow" 
+>
+                                        findUniqueOrThrow
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#groupBy" 
+>
+                                        groupBy
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#update" 
+>
+                                        update
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#updateMany" 
+>
+                                        updateMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#updateManyAndReturn" 
+>
+                                        updateManyAndReturn
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#upsert" 
+>
+                                        upsert
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="aggregate"></a>
+                    <span class="name">
+                        <span ><b>aggregate</b></span>
+                        <a href="#aggregate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>aggregate(args: Prisma.Subset<T | RoleAggregateArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="963"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:963</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Allows you to perform aggregations operations on a Role.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Ordered by age ascending
+// Where email contains prisma.io
+// Limited to the 10 users
+const aggregations = await prisma.user.aggregate({
+  _avg: {
+    age: true,
+  },
+  where: {
+    email: {
+      contains: &quot;prisma.io&quot;,
+    },
+  },
+  orderBy: {
+    age: &quot;asc&quot;,
+  },
+  take: 10,
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | RoleAggregateArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Select which aggregations you would like to apply and on what fields.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;GetRoleAggregateType&lt;T&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="count"></a>
+                    <span class="name">
+                        <span ><b>count</b></span>
+                        <a href="#count"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>count(args?: Prisma.Subset<T | RoleCountArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="929"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:929</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Count the number of Roles.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Count the number of Roles
+const count = await prisma.role.count({
+  where: {
+    // ... the filter for the Roles we want to count
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | RoleCountArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter Roles to count.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;unknown&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>create(args: Prisma.SelectSubset<T | RoleCreateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="762"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:762</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create a Role.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create one Role
+const Role = await prisma.role.create({
+  data: {
+    // ... data to create a Role
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleCreateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create a Role.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__RoleClient.html" target="_self" >Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, create, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createMany"></a>
+                    <span class="name">
+                        <span ><b>createMany</b></span>
+                        <a href="#createMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createMany(args?: Prisma.SelectSubset<T | RoleCreateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="776"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:776</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many Roles.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many Roles
+const role = await prisma.role.createMany({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleCreateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many Roles.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>createManyAndReturn</b></span>
+                        <a href="#createManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createManyAndReturn(args?: Prisma.SelectSubset<T | RoleCreateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="800"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:800</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many Roles and returns the data saved in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many Roles
+const role = await prisma.role.createManyAndReturn({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Create many Roles and only return the <code>id</code>
+const roleWithIdOnly = await prisma.role.createManyAndReturn({
+  select: { id: true },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many Roles.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, createManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="delete"></a>
+                    <span class="name">
+                        <span ><b>delete</b></span>
+                        <a href="#delete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>delete(args: Prisma.SelectSubset<T | RoleDeleteArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="814"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:814</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete a Role.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete one Role
+const Role = await prisma.role.delete({
+  where: {
+    // ... filter to delete one Role
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleDeleteArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to delete one Role.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__RoleClient.html" target="_self" >Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, delete, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteMany"></a>
+                    <span class="name">
+                        <span ><b>deleteMany</b></span>
+                        <a href="#deleteMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteMany(args?: Prisma.SelectSubset<T | RoleDeleteManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="845"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:845</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete zero or more Roles.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete a few Roles
+const { count } = await prisma.role.deleteMany({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleDeleteManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter Roles to delete.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirst"></a>
+                    <span class="name">
+                        <span ><b>findFirst</b></span>
+                        <a href="#findFirst"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirst(args?: Prisma.SelectSubset<T | RoleFindFirstArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="714"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:714</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first Role that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Role
+const role = await prisma.role.findFirst({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleFindFirstArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Role</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__RoleClient.html" target="_self" >Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirstOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findFirstOrThrow</b></span>
+                        <a href="#findFirstOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirstOrThrow(args?: Prisma.SelectSubset<T | RoleFindFirstOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="730"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:730</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first Role that matches the filter or
+throw <code>PrismaKnownClientError</code> with <code>P2025</code> code if no matches were found.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Role
+const role = await prisma.role.findFirstOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Role</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__RoleClient.html" target="_self" >Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, findFirstOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findMany"></a>
+                    <span class="name">
+                        <span ><b>findMany</b></span>
+                        <a href="#findMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findMany(args?: Prisma.SelectSubset<T | RoleFindManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="748"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:748</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or more Roles that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get all Roles
+const roles = await prisma.role.findMany()</code></pre></div><p>// Get first 10 Roles
+const roles = await prisma.role.findMany({ take: 10 })</p>
+<p>// Only select the <code>id</code>
+const roleWithIdOnly = await prisma.role.findMany({ select: { id: true } })</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleFindManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter and select certain fields only.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, findMany, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUnique"></a>
+                    <span class="name">
+                        <span ><b>findUnique</b></span>
+                        <a href="#findUnique"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUnique(args: Prisma.SelectSubset<T | RoleFindUniqueArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="685"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:685</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or one Role that matches the filter.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Role
+const role = await prisma.role.findUnique({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleFindUniqueArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Role</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__RoleClient.html" target="_self" >Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUniqueOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findUniqueOrThrow</b></span>
+                        <a href="#findUniqueOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUniqueOrThrow(args: Prisma.SelectSubset<T | RoleFindUniqueOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="699"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:699</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find one Role that matches the filter or throw an error with <code>error.code=&#39;P2025&#39;</code>
+if no matches were found.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Role
+const role = await prisma.role.findUniqueOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Role</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__RoleClient.html" target="_self" >Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, findUniqueOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupBy"></a>
+                    <span class="name">
+                        <span ><b>groupBy</b></span>
+                        <a href="#groupBy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>groupBy(args: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="983"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:983</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                                    <li>HasSelectOrTake</li>
+                                    <li>OrderByArg</li>
+                                    <li>OrderFields</li>
+                                    <li>ByFields</li>
+                                    <li>ByValid</li>
+                                    <li>HavingFields</li>
+                                    <li>HavingValid</li>
+                                    <li>ByEmpty</li>
+                                    <li>InputErrors</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Group by Role.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Group by city, order by createdAt, get count
+const result = await prisma.user.groupBy({
+  by: [&#39;city&#39;, &#39;createdAt&#39;],
+  orderBy: {
+    createdAt: true
+  },
+  _count: {
+    _all: true
+  },
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Group by arguments.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>update(args: Prisma.SelectSubset<T | RoleUpdateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="831"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:831</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update one Role.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update one Role
+const role = await prisma.role.update({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleUpdateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one Role.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__RoleClient.html" target="_self" >Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, update, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateMany"></a>
+                    <span class="name">
+                        <span ><b>updateMany</b></span>
+                        <a href="#updateMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateMany(args: Prisma.SelectSubset<T | RoleUpdateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="864"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:864</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more Roles.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many Roles
+const role = await prisma.role.updateMany({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleUpdateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one or more rows.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>updateManyAndReturn</b></span>
+                        <a href="#updateManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateManyAndReturn(args: Prisma.SelectSubset<T | RoleUpdateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="894"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:894</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more Roles and returns the data updated in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many Roles
+const role = await prisma.role.updateManyAndReturn({
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Update zero or more Roles and only return the <code>id</code>
+const roleWithIdOnly = await prisma.role.updateManyAndReturn({
+  select: { id: true },
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update many Roles.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, updateManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upsert"></a>
+                    <span class="name">
+                        <span ><b>upsert</b></span>
+                        <a href="#upsert"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>upsert(args: Prisma.SelectSubset<T | RoleUpsertArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="913"
+                                    class="link-to-prism">generated/prisma/models/Role.ts:913</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create or update one Role.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update or create a Role
+const role = await prisma.role.upsert({
+  create: {
+    // ... data to create a Role
+  },
+  update: {
+    // ... in case it already exists, update
+  },
+  where: {
+    // ... the filter for the Role we want to update
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | RoleUpsertArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update or create a Role.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__RoleClient.html" target="_self" >Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, upsert, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-indexables">
+    <h3 id="inputs">Indexable</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <code>[K: symbol]:    <code>literal type</code>
+</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="672" class="link-to-prism">generated/prisma/models/Role.ts:672</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="fields"></a>
+                                        <span class="name "><b>fields</b>
+                                            <a href="#fields">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>fields:         <code><a href="../interfaces/RoleFieldRefs.html" target="_self" >RoleFieldRefs</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="../interfaces/RoleFieldRefs.html" target="_self" >RoleFieldRefs</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Fields of the Role model</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model Role
+ * 
+ */
+export type RoleModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$RolePayload&gt;
+
+export type AggregateRole &#x3D; {
+  _count: RoleCountAggregateOutputType | null
+  _avg: RoleAvgAggregateOutputType | null
+  _sum: RoleSumAggregateOutputType | null
+  _min: RoleMinAggregateOutputType | null
+  _max: RoleMaxAggregateOutputType | null
+}
+
+export type RoleAvgAggregateOutputType &#x3D; {
+  id: number | null
+}
+
+export type RoleSumAggregateOutputType &#x3D; {
+  id: number | null
+}
+
+export type RoleMinAggregateOutputType &#x3D; {
+  id: number | null
+  name: string | null
+}
+
+export type RoleMaxAggregateOutputType &#x3D; {
+  id: number | null
+  name: string | null
+}
+
+export type RoleCountAggregateOutputType &#x3D; {
+  id: number
+  name: number
+  _all: number
+}
+
+
+export type RoleAvgAggregateInputType &#x3D; {
+  id?: true
+}
+
+export type RoleSumAggregateInputType &#x3D; {
+  id?: true
+}
+
+export type RoleMinAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+}
+
+export type RoleMaxAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+}
+
+export type RoleCountAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  _all?: true
+}
+
+export type RoleAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Role to aggregate.
+   */
+  where?: Prisma.RoleWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Roles to fetch.
+   */
+  orderBy?: Prisma.RoleOrderByWithRelationInput | Prisma.RoleOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.RoleWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Roles from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Roles.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Roles
+  **/
+  _count?: true | RoleCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: RoleAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: RoleSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: RoleMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: RoleMaxAggregateInputType
+}
+
+export type GetRoleAggregateType&lt;T extends RoleAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateRole]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateRole[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateRole[P]&gt;
+}
+
+
+
+
+export type RoleGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.RoleWhereInput
+  orderBy?: Prisma.RoleOrderByWithAggregationInput | Prisma.RoleOrderByWithAggregationInput[]
+  by: Prisma.RoleScalarFieldEnum[] | Prisma.RoleScalarFieldEnum
+  having?: Prisma.RoleScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: RoleCountAggregateInputType | true
+  _avg?: RoleAvgAggregateInputType
+  _sum?: RoleSumAggregateInputType
+  _min?: RoleMinAggregateInputType
+  _max?: RoleMaxAggregateInputType
+}
+
+export type RoleGroupByOutputType &#x3D; {
+  id: number
+  name: string | null
+  _count: RoleCountAggregateOutputType | null
+  _avg: RoleAvgAggregateOutputType | null
+  _sum: RoleSumAggregateOutputType | null
+  _min: RoleMinAggregateOutputType | null
+  _max: RoleMaxAggregateOutputType | null
+}
+
+type GetRoleGroupByPayload&lt;T extends RoleGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;RoleGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof RoleGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], RoleGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], RoleGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type RoleWhereInput &#x3D; {
+  AND?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
+  OR?: Prisma.RoleWhereInput[]
+  NOT?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;Role&quot;&gt; | number
+  name?: Prisma.StringNullableFilter&lt;&quot;Role&quot;&gt; | string | null
+  asParent?: Prisma.RoleHierarchyListRelationFilter
+  asChild?: Prisma.RoleHierarchyListRelationFilter
+  UserRole?: Prisma.UserRoleListRelationFilter
+  RolePermission?: Prisma.RolePermissionListRelationFilter
+}
+
+export type RoleOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  asParent?: Prisma.RoleHierarchyOrderByRelationAggregateInput
+  asChild?: Prisma.RoleHierarchyOrderByRelationAggregateInput
+  UserRole?: Prisma.UserRoleOrderByRelationAggregateInput
+  RolePermission?: Prisma.RolePermissionOrderByRelationAggregateInput
+}
+
+export type RoleWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  name?: string
+  AND?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
+  OR?: Prisma.RoleWhereInput[]
+  NOT?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
+  asParent?: Prisma.RoleHierarchyListRelationFilter
+  asChild?: Prisma.RoleHierarchyListRelationFilter
+  UserRole?: Prisma.UserRoleListRelationFilter
+  RolePermission?: Prisma.RolePermissionListRelationFilter
+}, &quot;id&quot; | &quot;name&quot;&gt;
+
+export type RoleOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  _count?: Prisma.RoleCountOrderByAggregateInput
+  _avg?: Prisma.RoleAvgOrderByAggregateInput
+  _max?: Prisma.RoleMaxOrderByAggregateInput
+  _min?: Prisma.RoleMinOrderByAggregateInput
+  _sum?: Prisma.RoleSumOrderByAggregateInput
+}
+
+export type RoleScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.RoleScalarWhereWithAggregatesInput | Prisma.RoleScalarWhereWithAggregatesInput[]
+  OR?: Prisma.RoleScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.RoleScalarWhereWithAggregatesInput | Prisma.RoleScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;Role&quot;&gt; | number
+  name?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Role&quot;&gt; | string | null
+}
+
+export type RoleCreateInput &#x3D; {
+  name?: string | null
+  asParent?: Prisma.RoleHierarchyCreateNestedManyWithoutParentRoleInput
+  asChild?: Prisma.RoleHierarchyCreateNestedManyWithoutChildRoleInput
+  UserRole?: Prisma.UserRoleCreateNestedManyWithoutRoleInput
+  RolePermission?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
+}
+
+export type RoleUncheckedCreateInput &#x3D; {
+  id?: number
+  name?: string | null
+  asParent?: Prisma.RoleHierarchyUncheckedCreateNestedManyWithoutParentRoleInput
+  asChild?: Prisma.RoleHierarchyUncheckedCreateNestedManyWithoutChildRoleInput
+  UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRoleInput
+  RolePermission?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
+}
+
+export type RoleUpdateInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asParent?: Prisma.RoleHierarchyUpdateManyWithoutParentRoleNestedInput
+  asChild?: Prisma.RoleHierarchyUpdateManyWithoutChildRoleNestedInput
+  UserRole?: Prisma.UserRoleUpdateManyWithoutRoleNestedInput
+  RolePermission?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asParent?: Prisma.RoleHierarchyUncheckedUpdateManyWithoutParentRoleNestedInput
+  asChild?: Prisma.RoleHierarchyUncheckedUpdateManyWithoutChildRoleNestedInput
+  UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutRoleNestedInput
+  RolePermission?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleCreateManyInput &#x3D; {
+  id?: number
+  name?: string | null
+}
+
+export type RoleUpdateManyMutationInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type RoleUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type RoleCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+}
+
+export type RoleAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+}
+
+export type RoleMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+}
+
+export type RoleMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+}
+
+export type RoleSumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+}
+
+export type RoleScalarRelationFilter &#x3D; {
+  is?: Prisma.RoleWhereInput
+  isNot?: Prisma.RoleWhereInput
+}
+
+export type RoleCreateNestedOneWithoutAsParentInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RoleCreateWithoutAsParentInput, Prisma.RoleUncheckedCreateWithoutAsParentInput&gt;
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutAsParentInput
+  connect?: Prisma.RoleWhereUniqueInput
+}
+
+export type RoleCreateNestedOneWithoutAsChildInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RoleCreateWithoutAsChildInput, Prisma.RoleUncheckedCreateWithoutAsChildInput&gt;
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutAsChildInput
+  connect?: Prisma.RoleWhereUniqueInput
+}
+
+export type RoleUpdateOneRequiredWithoutAsParentNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RoleCreateWithoutAsParentInput, Prisma.RoleUncheckedCreateWithoutAsParentInput&gt;
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutAsParentInput
+  upsert?: Prisma.RoleUpsertWithoutAsParentInput
+  connect?: Prisma.RoleWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.RoleUpdateToOneWithWhereWithoutAsParentInput, Prisma.RoleUpdateWithoutAsParentInput&gt;, Prisma.RoleUncheckedUpdateWithoutAsParentInput&gt;
+}
+
+export type RoleUpdateOneRequiredWithoutAsChildNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RoleCreateWithoutAsChildInput, Prisma.RoleUncheckedCreateWithoutAsChildInput&gt;
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutAsChildInput
+  upsert?: Prisma.RoleUpsertWithoutAsChildInput
+  connect?: Prisma.RoleWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.RoleUpdateToOneWithWhereWithoutAsChildInput, Prisma.RoleUpdateWithoutAsChildInput&gt;, Prisma.RoleUncheckedUpdateWithoutAsChildInput&gt;
+}
+
+export type RoleCreateNestedOneWithoutUserRoleInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RoleCreateWithoutUserRoleInput, Prisma.RoleUncheckedCreateWithoutUserRoleInput&gt;
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutUserRoleInput
+  connect?: Prisma.RoleWhereUniqueInput
+}
+
+export type RoleUpdateOneRequiredWithoutUserRoleNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RoleCreateWithoutUserRoleInput, Prisma.RoleUncheckedCreateWithoutUserRoleInput&gt;
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutUserRoleInput
+  upsert?: Prisma.RoleUpsertWithoutUserRoleInput
+  connect?: Prisma.RoleWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.RoleUpdateToOneWithWhereWithoutUserRoleInput, Prisma.RoleUpdateWithoutUserRoleInput&gt;, Prisma.RoleUncheckedUpdateWithoutUserRoleInput&gt;
+}
+
+export type RoleCreateNestedOneWithoutRolePermissionInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RoleCreateWithoutRolePermissionInput, Prisma.RoleUncheckedCreateWithoutRolePermissionInput&gt;
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutRolePermissionInput
+  connect?: Prisma.RoleWhereUniqueInput
+}
+
+export type RoleUpdateOneRequiredWithoutRolePermissionNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RoleCreateWithoutRolePermissionInput, Prisma.RoleUncheckedCreateWithoutRolePermissionInput&gt;
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutRolePermissionInput
+  upsert?: Prisma.RoleUpsertWithoutRolePermissionInput
+  connect?: Prisma.RoleWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.RoleUpdateToOneWithWhereWithoutRolePermissionInput, Prisma.RoleUpdateWithoutRolePermissionInput&gt;, Prisma.RoleUncheckedUpdateWithoutRolePermissionInput&gt;
+}
+
+export type RoleCreateWithoutAsParentInput &#x3D; {
+  name?: string | null
+  asChild?: Prisma.RoleHierarchyCreateNestedManyWithoutChildRoleInput
+  UserRole?: Prisma.UserRoleCreateNestedManyWithoutRoleInput
+  RolePermission?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
+}
+
+export type RoleUncheckedCreateWithoutAsParentInput &#x3D; {
+  id?: number
+  name?: string | null
+  asChild?: Prisma.RoleHierarchyUncheckedCreateNestedManyWithoutChildRoleInput
+  UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRoleInput
+  RolePermission?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
+}
+
+export type RoleCreateOrConnectWithoutAsParentInput &#x3D; {
+  where: Prisma.RoleWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.RoleCreateWithoutAsParentInput, Prisma.RoleUncheckedCreateWithoutAsParentInput&gt;
+}
+
+export type RoleCreateWithoutAsChildInput &#x3D; {
+  name?: string | null
+  asParent?: Prisma.RoleHierarchyCreateNestedManyWithoutParentRoleInput
+  UserRole?: Prisma.UserRoleCreateNestedManyWithoutRoleInput
+  RolePermission?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
+}
+
+export type RoleUncheckedCreateWithoutAsChildInput &#x3D; {
+  id?: number
+  name?: string | null
+  asParent?: Prisma.RoleHierarchyUncheckedCreateNestedManyWithoutParentRoleInput
+  UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRoleInput
+  RolePermission?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
+}
+
+export type RoleCreateOrConnectWithoutAsChildInput &#x3D; {
+  where: Prisma.RoleWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.RoleCreateWithoutAsChildInput, Prisma.RoleUncheckedCreateWithoutAsChildInput&gt;
+}
+
+export type RoleUpsertWithoutAsParentInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.RoleUpdateWithoutAsParentInput, Prisma.RoleUncheckedUpdateWithoutAsParentInput&gt;
+  create: Prisma.XOR&lt;Prisma.RoleCreateWithoutAsParentInput, Prisma.RoleUncheckedCreateWithoutAsParentInput&gt;
+  where?: Prisma.RoleWhereInput
+}
+
+export type RoleUpdateToOneWithWhereWithoutAsParentInput &#x3D; {
+  where?: Prisma.RoleWhereInput
+  data: Prisma.XOR&lt;Prisma.RoleUpdateWithoutAsParentInput, Prisma.RoleUncheckedUpdateWithoutAsParentInput&gt;
+}
+
+export type RoleUpdateWithoutAsParentInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asChild?: Prisma.RoleHierarchyUpdateManyWithoutChildRoleNestedInput
+  UserRole?: Prisma.UserRoleUpdateManyWithoutRoleNestedInput
+  RolePermission?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleUncheckedUpdateWithoutAsParentInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asChild?: Prisma.RoleHierarchyUncheckedUpdateManyWithoutChildRoleNestedInput
+  UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutRoleNestedInput
+  RolePermission?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleUpsertWithoutAsChildInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.RoleUpdateWithoutAsChildInput, Prisma.RoleUncheckedUpdateWithoutAsChildInput&gt;
+  create: Prisma.XOR&lt;Prisma.RoleCreateWithoutAsChildInput, Prisma.RoleUncheckedCreateWithoutAsChildInput&gt;
+  where?: Prisma.RoleWhereInput
+}
+
+export type RoleUpdateToOneWithWhereWithoutAsChildInput &#x3D; {
+  where?: Prisma.RoleWhereInput
+  data: Prisma.XOR&lt;Prisma.RoleUpdateWithoutAsChildInput, Prisma.RoleUncheckedUpdateWithoutAsChildInput&gt;
+}
+
+export type RoleUpdateWithoutAsChildInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asParent?: Prisma.RoleHierarchyUpdateManyWithoutParentRoleNestedInput
+  UserRole?: Prisma.UserRoleUpdateManyWithoutRoleNestedInput
+  RolePermission?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleUncheckedUpdateWithoutAsChildInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asParent?: Prisma.RoleHierarchyUncheckedUpdateManyWithoutParentRoleNestedInput
+  UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutRoleNestedInput
+  RolePermission?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleCreateWithoutUserRoleInput &#x3D; {
+  name?: string | null
+  asParent?: Prisma.RoleHierarchyCreateNestedManyWithoutParentRoleInput
+  asChild?: Prisma.RoleHierarchyCreateNestedManyWithoutChildRoleInput
+  RolePermission?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
+}
+
+export type RoleUncheckedCreateWithoutUserRoleInput &#x3D; {
+  id?: number
+  name?: string | null
+  asParent?: Prisma.RoleHierarchyUncheckedCreateNestedManyWithoutParentRoleInput
+  asChild?: Prisma.RoleHierarchyUncheckedCreateNestedManyWithoutChildRoleInput
+  RolePermission?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
+}
+
+export type RoleCreateOrConnectWithoutUserRoleInput &#x3D; {
+  where: Prisma.RoleWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.RoleCreateWithoutUserRoleInput, Prisma.RoleUncheckedCreateWithoutUserRoleInput&gt;
+}
+
+export type RoleUpsertWithoutUserRoleInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.RoleUpdateWithoutUserRoleInput, Prisma.RoleUncheckedUpdateWithoutUserRoleInput&gt;
+  create: Prisma.XOR&lt;Prisma.RoleCreateWithoutUserRoleInput, Prisma.RoleUncheckedCreateWithoutUserRoleInput&gt;
+  where?: Prisma.RoleWhereInput
+}
+
+export type RoleUpdateToOneWithWhereWithoutUserRoleInput &#x3D; {
+  where?: Prisma.RoleWhereInput
+  data: Prisma.XOR&lt;Prisma.RoleUpdateWithoutUserRoleInput, Prisma.RoleUncheckedUpdateWithoutUserRoleInput&gt;
+}
+
+export type RoleUpdateWithoutUserRoleInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asParent?: Prisma.RoleHierarchyUpdateManyWithoutParentRoleNestedInput
+  asChild?: Prisma.RoleHierarchyUpdateManyWithoutChildRoleNestedInput
+  RolePermission?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleUncheckedUpdateWithoutUserRoleInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asParent?: Prisma.RoleHierarchyUncheckedUpdateManyWithoutParentRoleNestedInput
+  asChild?: Prisma.RoleHierarchyUncheckedUpdateManyWithoutChildRoleNestedInput
+  RolePermission?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleCreateWithoutRolePermissionInput &#x3D; {
+  name?: string | null
+  asParent?: Prisma.RoleHierarchyCreateNestedManyWithoutParentRoleInput
+  asChild?: Prisma.RoleHierarchyCreateNestedManyWithoutChildRoleInput
+  UserRole?: Prisma.UserRoleCreateNestedManyWithoutRoleInput
+}
+
+export type RoleUncheckedCreateWithoutRolePermissionInput &#x3D; {
+  id?: number
+  name?: string | null
+  asParent?: Prisma.RoleHierarchyUncheckedCreateNestedManyWithoutParentRoleInput
+  asChild?: Prisma.RoleHierarchyUncheckedCreateNestedManyWithoutChildRoleInput
+  UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRoleInput
+}
+
+export type RoleCreateOrConnectWithoutRolePermissionInput &#x3D; {
+  where: Prisma.RoleWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.RoleCreateWithoutRolePermissionInput, Prisma.RoleUncheckedCreateWithoutRolePermissionInput&gt;
+}
+
+export type RoleUpsertWithoutRolePermissionInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.RoleUpdateWithoutRolePermissionInput, Prisma.RoleUncheckedUpdateWithoutRolePermissionInput&gt;
+  create: Prisma.XOR&lt;Prisma.RoleCreateWithoutRolePermissionInput, Prisma.RoleUncheckedCreateWithoutRolePermissionInput&gt;
+  where?: Prisma.RoleWhereInput
+}
+
+export type RoleUpdateToOneWithWhereWithoutRolePermissionInput &#x3D; {
+  where?: Prisma.RoleWhereInput
+  data: Prisma.XOR&lt;Prisma.RoleUpdateWithoutRolePermissionInput, Prisma.RoleUncheckedUpdateWithoutRolePermissionInput&gt;
+}
+
+export type RoleUpdateWithoutRolePermissionInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asParent?: Prisma.RoleHierarchyUpdateManyWithoutParentRoleNestedInput
+  asChild?: Prisma.RoleHierarchyUpdateManyWithoutChildRoleNestedInput
+  UserRole?: Prisma.UserRoleUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleUncheckedUpdateWithoutRolePermissionInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asParent?: Prisma.RoleHierarchyUncheckedUpdateManyWithoutParentRoleNestedInput
+  asChild?: Prisma.RoleHierarchyUncheckedUpdateManyWithoutChildRoleNestedInput
+  UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutRoleNestedInput
+}
+
+
+/**
+ * Count Type RoleCountOutputType
+ */
+
+export type RoleCountOutputType &#x3D; {
+  asParent: number
+  asChild: number
+  UserRole: number
+  RolePermission: number
+}
+
+export type RoleCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  asParent?: boolean | RoleCountOutputTypeCountAsParentArgs
+  asChild?: boolean | RoleCountOutputTypeCountAsChildArgs
+  UserRole?: boolean | RoleCountOutputTypeCountUserRoleArgs
+  RolePermission?: boolean | RoleCountOutputTypeCountRolePermissionArgs
+}
+
+/**
+ * RoleCountOutputType without action
+ */
+export type RoleCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RoleCountOutputType
+   */
+  select?: Prisma.RoleCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * RoleCountOutputType without action
+ */
+export type RoleCountOutputTypeCountAsParentArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.RoleHierarchyWhereInput
+}
+
+/**
+ * RoleCountOutputType without action
+ */
+export type RoleCountOutputTypeCountAsChildArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.RoleHierarchyWhereInput
+}
+
+/**
+ * RoleCountOutputType without action
+ */
+export type RoleCountOutputTypeCountUserRoleArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.UserRoleWhereInput
+}
+
+/**
+ * RoleCountOutputType without action
+ */
+export type RoleCountOutputTypeCountRolePermissionArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.RolePermissionWhereInput
+}
+
+
+export type RoleSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  asParent?: boolean | Prisma.Role$asParentArgs&lt;ExtArgs&gt;
+  asChild?: boolean | Prisma.Role$asChildArgs&lt;ExtArgs&gt;
+  UserRole?: boolean | Prisma.Role$UserRoleArgs&lt;ExtArgs&gt;
+  RolePermission?: boolean | Prisma.Role$RolePermissionArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.RoleCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;role&quot;]&gt;
+
+export type RoleSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;role&quot;]&gt;
+
+export type RoleSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;role&quot;]&gt;
+
+export type RoleSelectScalar &#x3D; {
+  id?: boolean
+  name?: boolean
+}
+
+export type RoleOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;name&quot;, ExtArgs[&quot;result&quot;][&quot;role&quot;]&gt;
+export type RoleInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  asParent?: boolean | Prisma.Role$asParentArgs&lt;ExtArgs&gt;
+  asChild?: boolean | Prisma.Role$asChildArgs&lt;ExtArgs&gt;
+  UserRole?: boolean | Prisma.Role$UserRoleArgs&lt;ExtArgs&gt;
+  RolePermission?: boolean | Prisma.Role$RolePermissionArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.RoleCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type RoleIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+export type RoleIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+
+export type $RolePayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Role&quot;
+  objects: {
+    asParent: Prisma.$RoleHierarchyPayload&lt;ExtArgs&gt;[]
+    asChild: Prisma.$RoleHierarchyPayload&lt;ExtArgs&gt;[]
+    UserRole: Prisma.$UserRolePayload&lt;ExtArgs&gt;[]
+    RolePermission: Prisma.$RolePermissionPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    name: string | null
+  }, ExtArgs[&quot;result&quot;][&quot;role&quot;]&gt;
+  composites: {}
+}
+
+export type RoleGetPayload&lt;S extends boolean | null | undefined | RoleDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$RolePayload, S&gt;
+
+export type RoleCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;RoleFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: RoleCountAggregateInputType | true
+  }
+
+export interface RoleDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Role&#x27;], meta: { name: &#x27;Role&#x27; } }
+  /**
+   * Find zero or one Role that matches the filter.
+   * @param {RoleFindUniqueArgs} args - Arguments to find a Role
+   * @example
+   * // Get one Role
+   * const role &#x3D; await prisma.role.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends RoleFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, RoleFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Role that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {RoleFindUniqueOrThrowArgs} args - Arguments to find a Role
+   * @example
+   * // Get one Role
+   * const role &#x3D; await prisma.role.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends RoleFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, RoleFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Role that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RoleFindFirstArgs} args - Arguments to find a Role
+   * @example
+   * // Get one Role
+   * const role &#x3D; await prisma.role.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends RoleFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, RoleFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Role that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RoleFindFirstOrThrowArgs} args - Arguments to find a Role
+   * @example
+   * // Get one Role
+   * const role &#x3D; await prisma.role.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends RoleFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, RoleFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Roles that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RoleFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Roles
+   * const roles &#x3D; await prisma.role.findMany()
+   * 
+   * // Get first 10 Roles
+   * const roles &#x3D; await prisma.role.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const roleWithIdOnly &#x3D; await prisma.role.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends RoleFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, RoleFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Role.
+   * @param {RoleCreateArgs} args - Arguments to create a Role.
+   * @example
+   * // Create one Role
+   * const Role &#x3D; await prisma.role.create({
+   *   data: {
+   *     // ... data to create a Role
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends RoleCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, RoleCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Roles.
+   * @param {RoleCreateManyArgs} args - Arguments to create many Roles.
+   * @example
+   * // Create many Roles
+   * const role &#x3D; await prisma.role.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends RoleCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, RoleCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Roles and returns the data saved in the database.
+   * @param {RoleCreateManyAndReturnArgs} args - Arguments to create many Roles.
+   * @example
+   * // Create many Roles
+   * const role &#x3D; await prisma.role.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Roles and only return the &#x60;id&#x60;
+   * const roleWithIdOnly &#x3D; await prisma.role.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends RoleCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, RoleCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Role.
+   * @param {RoleDeleteArgs} args - Arguments to delete one Role.
+   * @example
+   * // Delete one Role
+   * const Role &#x3D; await prisma.role.delete({
+   *   where: {
+   *     // ... filter to delete one Role
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends RoleDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, RoleDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Role.
+   * @param {RoleUpdateArgs} args - Arguments to update one Role.
+   * @example
+   * // Update one Role
+   * const role &#x3D; await prisma.role.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends RoleUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, RoleUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Roles.
+   * @param {RoleDeleteManyArgs} args - Arguments to filter Roles to delete.
+   * @example
+   * // Delete a few Roles
+   * const { count } &#x3D; await prisma.role.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends RoleDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, RoleDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Roles.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RoleUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Roles
+   * const role &#x3D; await prisma.role.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends RoleUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, RoleUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Roles and returns the data updated in the database.
+   * @param {RoleUpdateManyAndReturnArgs} args - Arguments to update many Roles.
+   * @example
+   * // Update many Roles
+   * const role &#x3D; await prisma.role.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Roles and only return the &#x60;id&#x60;
+   * const roleWithIdOnly &#x3D; await prisma.role.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends RoleUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, RoleUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Role.
+   * @param {RoleUpsertArgs} args - Arguments to update or create a Role.
+   * @example
+   * // Update or create a Role
+   * const role &#x3D; await prisma.role.upsert({
+   *   create: {
+   *     // ... data to create a Role
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Role we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends RoleUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, RoleUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RoleClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Roles.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RoleCountArgs} args - Arguments to filter Roles to count.
+   * @example
+   * // Count the number of Roles
+   * const count &#x3D; await prisma.role.count({
+   *   where: {
+   *     // ... the filter for the Roles we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends RoleCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, RoleCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], RoleCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Role.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RoleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends RoleAggregateArgs&gt;(args: Prisma.Subset&lt;T, RoleAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetRoleAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Role.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RoleGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends RoleGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: RoleGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: RoleGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, RoleGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetRoleGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Role model
+ */
+readonly fields: RoleFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Role.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__RoleClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  asParent&lt;T extends Prisma.Role$asParentArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Role$asParentArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RoleHierarchyPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  asChild&lt;T extends Prisma.Role$asChildArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Role$asChildArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RoleHierarchyPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  UserRole&lt;T extends Prisma.Role$UserRoleArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Role$UserRoleArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserRolePayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  RolePermission&lt;T extends Prisma.Role$RolePermissionArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Role$RolePermissionArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePermissionPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Role model
+ */
+export interface RoleFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Role&quot;, &#x27;Int&#x27;&gt;
+  readonly name: Prisma.FieldRef&lt;&quot;Role&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Role findUnique
+ */
+export type RoleFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Role to fetch.
+   */
+  where: Prisma.RoleWhereUniqueInput
+}
+
+/**
+ * Role findUniqueOrThrow
+ */
+export type RoleFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Role to fetch.
+   */
+  where: Prisma.RoleWhereUniqueInput
+}
+
+/**
+ * Role findFirst
+ */
+export type RoleFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Role to fetch.
+   */
+  where?: Prisma.RoleWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Roles to fetch.
+   */
+  orderBy?: Prisma.RoleOrderByWithRelationInput | Prisma.RoleOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Roles.
+   */
+  cursor?: Prisma.RoleWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Roles from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Roles.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Roles.
+   */
+  distinct?: Prisma.RoleScalarFieldEnum | Prisma.RoleScalarFieldEnum[]
+}
+
+/**
+ * Role findFirstOrThrow
+ */
+export type RoleFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Role to fetch.
+   */
+  where?: Prisma.RoleWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Roles to fetch.
+   */
+  orderBy?: Prisma.RoleOrderByWithRelationInput | Prisma.RoleOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Roles.
+   */
+  cursor?: Prisma.RoleWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Roles from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Roles.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Roles.
+   */
+  distinct?: Prisma.RoleScalarFieldEnum | Prisma.RoleScalarFieldEnum[]
+}
+
+/**
+ * Role findMany
+ */
+export type RoleFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Roles to fetch.
+   */
+  where?: Prisma.RoleWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Roles to fetch.
+   */
+  orderBy?: Prisma.RoleOrderByWithRelationInput | Prisma.RoleOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Roles.
+   */
+  cursor?: Prisma.RoleWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Roles from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Roles.
+   */
+  skip?: number
+  distinct?: Prisma.RoleScalarFieldEnum | Prisma.RoleScalarFieldEnum[]
+}
+
+/**
+ * Role create
+ */
+export type RoleCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Role.
+   */
+  data?: Prisma.XOR&lt;Prisma.RoleCreateInput, Prisma.RoleUncheckedCreateInput&gt;
+}
+
+/**
+ * Role createMany
+ */
+export type RoleCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Roles.
+   */
+  data: Prisma.RoleCreateManyInput | Prisma.RoleCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Role createManyAndReturn
+ */
+export type RoleCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Roles.
+   */
+  data: Prisma.RoleCreateManyInput | Prisma.RoleCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Role update
+ */
+export type RoleUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Role.
+   */
+  data: Prisma.XOR&lt;Prisma.RoleUpdateInput, Prisma.RoleUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Role to update.
+   */
+  where: Prisma.RoleWhereUniqueInput
+}
+
+/**
+ * Role updateMany
+ */
+export type RoleUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Roles.
+   */
+  data: Prisma.XOR&lt;Prisma.RoleUpdateManyMutationInput, Prisma.RoleUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Roles to update
+   */
+  where?: Prisma.RoleWhereInput
+  /**
+   * Limit how many Roles to update.
+   */
+  limit?: number
+}
+
+/**
+ * Role updateManyAndReturn
+ */
+export type RoleUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Roles.
+   */
+  data: Prisma.XOR&lt;Prisma.RoleUpdateManyMutationInput, Prisma.RoleUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Roles to update
+   */
+  where?: Prisma.RoleWhereInput
+  /**
+   * Limit how many Roles to update.
+   */
+  limit?: number
+}
+
+/**
+ * Role upsert
+ */
+export type RoleUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Role to update in case it exists.
+   */
+  where: Prisma.RoleWhereUniqueInput
+  /**
+   * In case the Role found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Role with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.RoleCreateInput, Prisma.RoleUncheckedCreateInput&gt;
+  /**
+   * In case the Role was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.RoleUpdateInput, Prisma.RoleUncheckedUpdateInput&gt;
+}
+
+/**
+ * Role delete
+ */
+export type RoleDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Role to delete.
+   */
+  where: Prisma.RoleWhereUniqueInput
+}
+
+/**
+ * Role deleteMany
+ */
+export type RoleDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Roles to delete
+   */
+  where?: Prisma.RoleWhereInput
+  /**
+   * Limit how many Roles to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Role.asParent
+ */
+export type Role$asParentArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RoleHierarchy
+   */
+  select?: Prisma.RoleHierarchySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RoleHierarchy
+   */
+  omit?: Prisma.RoleHierarchyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleHierarchyInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.RoleHierarchyWhereInput
+  orderBy?: Prisma.RoleHierarchyOrderByWithRelationInput | Prisma.RoleHierarchyOrderByWithRelationInput[]
+  cursor?: Prisma.RoleHierarchyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RoleHierarchyScalarFieldEnum | Prisma.RoleHierarchyScalarFieldEnum[]
+}
+
+/**
+ * Role.asChild
+ */
+export type Role$asChildArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RoleHierarchy
+   */
+  select?: Prisma.RoleHierarchySelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RoleHierarchy
+   */
+  omit?: Prisma.RoleHierarchyOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleHierarchyInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.RoleHierarchyWhereInput
+  orderBy?: Prisma.RoleHierarchyOrderByWithRelationInput | Prisma.RoleHierarchyOrderByWithRelationInput[]
+  cursor?: Prisma.RoleHierarchyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RoleHierarchyScalarFieldEnum | Prisma.RoleHierarchyScalarFieldEnum[]
+}
+
+/**
+ * Role.UserRole
+ */
+export type Role$UserRoleArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the UserRole
+   */
+  select?: Prisma.UserRoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the UserRole
+   */
+  omit?: Prisma.UserRoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserRoleInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.UserRoleWhereInput
+  orderBy?: Prisma.UserRoleOrderByWithRelationInput | Prisma.UserRoleOrderByWithRelationInput[]
+  cursor?: Prisma.UserRoleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserRoleScalarFieldEnum | Prisma.UserRoleScalarFieldEnum[]
+}
+
+/**
+ * Role.RolePermission
+ */
+export type Role$RolePermissionArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RolePermission
+   */
+  select?: Prisma.RolePermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RolePermission
+   */
+  omit?: Prisma.RolePermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RolePermissionInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.RolePermissionWhereInput
+  orderBy?: Prisma.RolePermissionOrderByWithRelationInput | Prisma.RolePermissionOrderByWithRelationInput[]
+  cursor?: Prisma.RolePermissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RolePermissionScalarFieldEnum | Prisma.RolePermissionScalarFieldEnum[]
+}
+
+/**
+ * Role without action
+ */
+export type RoleDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Role
+   */
+  select?: Prisma.RoleSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Role
+   */
+  omit?: Prisma.RoleOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoleInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'RoleDelegate.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

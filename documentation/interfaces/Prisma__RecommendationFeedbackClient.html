@@ -1,0 +1,1976 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__RecommendationFeedbackClient</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/RecommendationFeedback.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for RecommendationFeedback.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise</a></code>
+            </p>
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#catch" 
+>
+                                        catch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#finally" 
+>
+                                        finally
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#recommendation" 
+>
+                                        recommendation
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#then" 
+>
+                                        then
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="894"
+                                    class="link-to-prism">generated/prisma/models/RecommendationFeedback.ts:894</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="901"
+                                    class="link-to-prism">generated/prisma/models/RecommendationFeedback.ts:901</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="recommendation"></a>
+                    <span class="name">
+                        <span ><b>recommendation</b></span>
+                        <a href="#recommendation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>recommendation(args?: Prisma.Subset<T | Prisma.JobRecommendationDefaultArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="881"
+                                    class="link-to-prism">generated/prisma/models/RecommendationFeedback.ts:881</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.JobRecommendationDefaultArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__JobRecommendationClient.html" target="_self" >Prisma.Prisma__JobRecommendationClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="888"
+                                    class="link-to-prism">generated/prisma/models/RecommendationFeedback.ts:888</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model RecommendationFeedback
+ * 
+ */
+export type RecommendationFeedbackModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$RecommendationFeedbackPayload&gt;
+
+export type AggregateRecommendationFeedback &#x3D; {
+  _count: RecommendationFeedbackCountAggregateOutputType | null
+  _avg: RecommendationFeedbackAvgAggregateOutputType | null
+  _sum: RecommendationFeedbackSumAggregateOutputType | null
+  _min: RecommendationFeedbackMinAggregateOutputType | null
+  _max: RecommendationFeedbackMaxAggregateOutputType | null
+}
+
+export type RecommendationFeedbackAvgAggregateOutputType &#x3D; {
+  recommendationId: number | null
+}
+
+export type RecommendationFeedbackSumAggregateOutputType &#x3D; {
+  recommendationId: number | null
+}
+
+export type RecommendationFeedbackMinAggregateOutputType &#x3D; {
+  recommendationId: number | null
+  userFeedback: $Enums.UserRecommendationFeedback | null
+  feedbackAt: Date | null
+}
+
+export type RecommendationFeedbackMaxAggregateOutputType &#x3D; {
+  recommendationId: number | null
+  userFeedback: $Enums.UserRecommendationFeedback | null
+  feedbackAt: Date | null
+}
+
+export type RecommendationFeedbackCountAggregateOutputType &#x3D; {
+  recommendationId: number
+  userFeedback: number
+  feedbackAt: number
+  _all: number
+}
+
+
+export type RecommendationFeedbackAvgAggregateInputType &#x3D; {
+  recommendationId?: true
+}
+
+export type RecommendationFeedbackSumAggregateInputType &#x3D; {
+  recommendationId?: true
+}
+
+export type RecommendationFeedbackMinAggregateInputType &#x3D; {
+  recommendationId?: true
+  userFeedback?: true
+  feedbackAt?: true
+}
+
+export type RecommendationFeedbackMaxAggregateInputType &#x3D; {
+  recommendationId?: true
+  userFeedback?: true
+  feedbackAt?: true
+}
+
+export type RecommendationFeedbackCountAggregateInputType &#x3D; {
+  recommendationId?: true
+  userFeedback?: true
+  feedbackAt?: true
+  _all?: true
+}
+
+export type RecommendationFeedbackAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which RecommendationFeedback to aggregate.
+   */
+  where?: Prisma.RecommendationFeedbackWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of RecommendationFeedbacks to fetch.
+   */
+  orderBy?: Prisma.RecommendationFeedbackOrderByWithRelationInput | Prisma.RecommendationFeedbackOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.RecommendationFeedbackWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; RecommendationFeedbacks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; RecommendationFeedbacks.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned RecommendationFeedbacks
+  **/
+  _count?: true | RecommendationFeedbackCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: RecommendationFeedbackAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: RecommendationFeedbackSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: RecommendationFeedbackMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: RecommendationFeedbackMaxAggregateInputType
+}
+
+export type GetRecommendationFeedbackAggregateType&lt;T extends RecommendationFeedbackAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateRecommendationFeedback]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateRecommendationFeedback[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateRecommendationFeedback[P]&gt;
+}
+
+
+
+
+export type RecommendationFeedbackGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.RecommendationFeedbackWhereInput
+  orderBy?: Prisma.RecommendationFeedbackOrderByWithAggregationInput | Prisma.RecommendationFeedbackOrderByWithAggregationInput[]
+  by: Prisma.RecommendationFeedbackScalarFieldEnum[] | Prisma.RecommendationFeedbackScalarFieldEnum
+  having?: Prisma.RecommendationFeedbackScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: RecommendationFeedbackCountAggregateInputType | true
+  _avg?: RecommendationFeedbackAvgAggregateInputType
+  _sum?: RecommendationFeedbackSumAggregateInputType
+  _min?: RecommendationFeedbackMinAggregateInputType
+  _max?: RecommendationFeedbackMaxAggregateInputType
+}
+
+export type RecommendationFeedbackGroupByOutputType &#x3D; {
+  recommendationId: number
+  userFeedback: $Enums.UserRecommendationFeedback
+  feedbackAt: Date
+  _count: RecommendationFeedbackCountAggregateOutputType | null
+  _avg: RecommendationFeedbackAvgAggregateOutputType | null
+  _sum: RecommendationFeedbackSumAggregateOutputType | null
+  _min: RecommendationFeedbackMinAggregateOutputType | null
+  _max: RecommendationFeedbackMaxAggregateOutputType | null
+}
+
+type GetRecommendationFeedbackGroupByPayload&lt;T extends RecommendationFeedbackGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;RecommendationFeedbackGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof RecommendationFeedbackGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], RecommendationFeedbackGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], RecommendationFeedbackGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type RecommendationFeedbackWhereInput &#x3D; {
+  AND?: Prisma.RecommendationFeedbackWhereInput | Prisma.RecommendationFeedbackWhereInput[]
+  OR?: Prisma.RecommendationFeedbackWhereInput[]
+  NOT?: Prisma.RecommendationFeedbackWhereInput | Prisma.RecommendationFeedbackWhereInput[]
+  recommendationId?: Prisma.IntFilter&lt;&quot;RecommendationFeedback&quot;&gt; | number
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackFilter&lt;&quot;RecommendationFeedback&quot;&gt; | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeFilter&lt;&quot;RecommendationFeedback&quot;&gt; | Date | string
+  recommendation?: Prisma.XOR&lt;Prisma.JobRecommendationScalarRelationFilter, Prisma.JobRecommendationWhereInput&gt;
+}
+
+export type RecommendationFeedbackOrderByWithRelationInput &#x3D; {
+  recommendationId?: Prisma.SortOrder
+  userFeedback?: Prisma.SortOrder
+  feedbackAt?: Prisma.SortOrder
+  recommendation?: Prisma.JobRecommendationOrderByWithRelationInput
+}
+
+export type RecommendationFeedbackWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  recommendationId_userFeedback_feedbackAt?: Prisma.RecommendationFeedbackRecommendationIdUserFeedbackFeedbackAtCompoundUniqueInput
+  AND?: Prisma.RecommendationFeedbackWhereInput | Prisma.RecommendationFeedbackWhereInput[]
+  OR?: Prisma.RecommendationFeedbackWhereInput[]
+  NOT?: Prisma.RecommendationFeedbackWhereInput | Prisma.RecommendationFeedbackWhereInput[]
+  recommendationId?: Prisma.IntFilter&lt;&quot;RecommendationFeedback&quot;&gt; | number
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackFilter&lt;&quot;RecommendationFeedback&quot;&gt; | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeFilter&lt;&quot;RecommendationFeedback&quot;&gt; | Date | string
+  recommendation?: Prisma.XOR&lt;Prisma.JobRecommendationScalarRelationFilter, Prisma.JobRecommendationWhereInput&gt;
+}, &quot;recommendationId_userFeedback_feedbackAt&quot;&gt;
+
+export type RecommendationFeedbackOrderByWithAggregationInput &#x3D; {
+  recommendationId?: Prisma.SortOrder
+  userFeedback?: Prisma.SortOrder
+  feedbackAt?: Prisma.SortOrder
+  _count?: Prisma.RecommendationFeedbackCountOrderByAggregateInput
+  _avg?: Prisma.RecommendationFeedbackAvgOrderByAggregateInput
+  _max?: Prisma.RecommendationFeedbackMaxOrderByAggregateInput
+  _min?: Prisma.RecommendationFeedbackMinOrderByAggregateInput
+  _sum?: Prisma.RecommendationFeedbackSumOrderByAggregateInput
+}
+
+export type RecommendationFeedbackScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.RecommendationFeedbackScalarWhereWithAggregatesInput | Prisma.RecommendationFeedbackScalarWhereWithAggregatesInput[]
+  OR?: Prisma.RecommendationFeedbackScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.RecommendationFeedbackScalarWhereWithAggregatesInput | Prisma.RecommendationFeedbackScalarWhereWithAggregatesInput[]
+  recommendationId?: Prisma.IntWithAggregatesFilter&lt;&quot;RecommendationFeedback&quot;&gt; | number
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackWithAggregatesFilter&lt;&quot;RecommendationFeedback&quot;&gt; | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;RecommendationFeedback&quot;&gt; | Date | string
+}
+
+export type RecommendationFeedbackCreateInput &#x3D; {
+  userFeedback: $Enums.UserRecommendationFeedback
+  feedbackAt?: Date | string
+  recommendation: Prisma.JobRecommendationCreateNestedOneWithoutRecommendationFeedbackInput
+}
+
+export type RecommendationFeedbackUncheckedCreateInput &#x3D; {
+  recommendationId: number
+  userFeedback: $Enums.UserRecommendationFeedback
+  feedbackAt?: Date | string
+}
+
+export type RecommendationFeedbackUpdateInput &#x3D; {
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackFieldUpdateOperationsInput | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recommendation?: Prisma.JobRecommendationUpdateOneRequiredWithoutRecommendationFeedbackNestedInput
+}
+
+export type RecommendationFeedbackUncheckedUpdateInput &#x3D; {
+  recommendationId?: Prisma.IntFieldUpdateOperationsInput | number
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackFieldUpdateOperationsInput | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RecommendationFeedbackCreateManyInput &#x3D; {
+  recommendationId: number
+  userFeedback: $Enums.UserRecommendationFeedback
+  feedbackAt?: Date | string
+}
+
+export type RecommendationFeedbackUpdateManyMutationInput &#x3D; {
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackFieldUpdateOperationsInput | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RecommendationFeedbackUncheckedUpdateManyInput &#x3D; {
+  recommendationId?: Prisma.IntFieldUpdateOperationsInput | number
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackFieldUpdateOperationsInput | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RecommendationFeedbackListRelationFilter &#x3D; {
+  every?: Prisma.RecommendationFeedbackWhereInput
+  some?: Prisma.RecommendationFeedbackWhereInput
+  none?: Prisma.RecommendationFeedbackWhereInput
+}
+
+export type RecommendationFeedbackOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type RecommendationFeedbackRecommendationIdUserFeedbackFeedbackAtCompoundUniqueInput &#x3D; {
+  recommendationId: number
+  userFeedback: $Enums.UserRecommendationFeedback
+  feedbackAt: Date | string
+}
+
+export type RecommendationFeedbackCountOrderByAggregateInput &#x3D; {
+  recommendationId?: Prisma.SortOrder
+  userFeedback?: Prisma.SortOrder
+  feedbackAt?: Prisma.SortOrder
+}
+
+export type RecommendationFeedbackAvgOrderByAggregateInput &#x3D; {
+  recommendationId?: Prisma.SortOrder
+}
+
+export type RecommendationFeedbackMaxOrderByAggregateInput &#x3D; {
+  recommendationId?: Prisma.SortOrder
+  userFeedback?: Prisma.SortOrder
+  feedbackAt?: Prisma.SortOrder
+}
+
+export type RecommendationFeedbackMinOrderByAggregateInput &#x3D; {
+  recommendationId?: Prisma.SortOrder
+  userFeedback?: Prisma.SortOrder
+  feedbackAt?: Prisma.SortOrder
+}
+
+export type RecommendationFeedbackSumOrderByAggregateInput &#x3D; {
+  recommendationId?: Prisma.SortOrder
+}
+
+export type RecommendationFeedbackCreateNestedManyWithoutRecommendationInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RecommendationFeedbackCreateWithoutRecommendationInput, Prisma.RecommendationFeedbackUncheckedCreateWithoutRecommendationInput&gt; | Prisma.RecommendationFeedbackCreateWithoutRecommendationInput[] | Prisma.RecommendationFeedbackUncheckedCreateWithoutRecommendationInput[]
+  connectOrCreate?: Prisma.RecommendationFeedbackCreateOrConnectWithoutRecommendationInput | Prisma.RecommendationFeedbackCreateOrConnectWithoutRecommendationInput[]
+  createMany?: Prisma.RecommendationFeedbackCreateManyRecommendationInputEnvelope
+  connect?: Prisma.RecommendationFeedbackWhereUniqueInput | Prisma.RecommendationFeedbackWhereUniqueInput[]
+}
+
+export type RecommendationFeedbackUncheckedCreateNestedManyWithoutRecommendationInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RecommendationFeedbackCreateWithoutRecommendationInput, Prisma.RecommendationFeedbackUncheckedCreateWithoutRecommendationInput&gt; | Prisma.RecommendationFeedbackCreateWithoutRecommendationInput[] | Prisma.RecommendationFeedbackUncheckedCreateWithoutRecommendationInput[]
+  connectOrCreate?: Prisma.RecommendationFeedbackCreateOrConnectWithoutRecommendationInput | Prisma.RecommendationFeedbackCreateOrConnectWithoutRecommendationInput[]
+  createMany?: Prisma.RecommendationFeedbackCreateManyRecommendationInputEnvelope
+  connect?: Prisma.RecommendationFeedbackWhereUniqueInput | Prisma.RecommendationFeedbackWhereUniqueInput[]
+}
+
+export type RecommendationFeedbackUpdateManyWithoutRecommendationNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RecommendationFeedbackCreateWithoutRecommendationInput, Prisma.RecommendationFeedbackUncheckedCreateWithoutRecommendationInput&gt; | Prisma.RecommendationFeedbackCreateWithoutRecommendationInput[] | Prisma.RecommendationFeedbackUncheckedCreateWithoutRecommendationInput[]
+  connectOrCreate?: Prisma.RecommendationFeedbackCreateOrConnectWithoutRecommendationInput | Prisma.RecommendationFeedbackCreateOrConnectWithoutRecommendationInput[]
+  upsert?: Prisma.RecommendationFeedbackUpsertWithWhereUniqueWithoutRecommendationInput | Prisma.RecommendationFeedbackUpsertWithWhereUniqueWithoutRecommendationInput[]
+  createMany?: Prisma.RecommendationFeedbackCreateManyRecommendationInputEnvelope
+  set?: Prisma.RecommendationFeedbackWhereUniqueInput | Prisma.RecommendationFeedbackWhereUniqueInput[]
+  disconnect?: Prisma.RecommendationFeedbackWhereUniqueInput | Prisma.RecommendationFeedbackWhereUniqueInput[]
+  delete?: Prisma.RecommendationFeedbackWhereUniqueInput | Prisma.RecommendationFeedbackWhereUniqueInput[]
+  connect?: Prisma.RecommendationFeedbackWhereUniqueInput | Prisma.RecommendationFeedbackWhereUniqueInput[]
+  update?: Prisma.RecommendationFeedbackUpdateWithWhereUniqueWithoutRecommendationInput | Prisma.RecommendationFeedbackUpdateWithWhereUniqueWithoutRecommendationInput[]
+  updateMany?: Prisma.RecommendationFeedbackUpdateManyWithWhereWithoutRecommendationInput | Prisma.RecommendationFeedbackUpdateManyWithWhereWithoutRecommendationInput[]
+  deleteMany?: Prisma.RecommendationFeedbackScalarWhereInput | Prisma.RecommendationFeedbackScalarWhereInput[]
+}
+
+export type RecommendationFeedbackUncheckedUpdateManyWithoutRecommendationNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RecommendationFeedbackCreateWithoutRecommendationInput, Prisma.RecommendationFeedbackUncheckedCreateWithoutRecommendationInput&gt; | Prisma.RecommendationFeedbackCreateWithoutRecommendationInput[] | Prisma.RecommendationFeedbackUncheckedCreateWithoutRecommendationInput[]
+  connectOrCreate?: Prisma.RecommendationFeedbackCreateOrConnectWithoutRecommendationInput | Prisma.RecommendationFeedbackCreateOrConnectWithoutRecommendationInput[]
+  upsert?: Prisma.RecommendationFeedbackUpsertWithWhereUniqueWithoutRecommendationInput | Prisma.RecommendationFeedbackUpsertWithWhereUniqueWithoutRecommendationInput[]
+  createMany?: Prisma.RecommendationFeedbackCreateManyRecommendationInputEnvelope
+  set?: Prisma.RecommendationFeedbackWhereUniqueInput | Prisma.RecommendationFeedbackWhereUniqueInput[]
+  disconnect?: Prisma.RecommendationFeedbackWhereUniqueInput | Prisma.RecommendationFeedbackWhereUniqueInput[]
+  delete?: Prisma.RecommendationFeedbackWhereUniqueInput | Prisma.RecommendationFeedbackWhereUniqueInput[]
+  connect?: Prisma.RecommendationFeedbackWhereUniqueInput | Prisma.RecommendationFeedbackWhereUniqueInput[]
+  update?: Prisma.RecommendationFeedbackUpdateWithWhereUniqueWithoutRecommendationInput | Prisma.RecommendationFeedbackUpdateWithWhereUniqueWithoutRecommendationInput[]
+  updateMany?: Prisma.RecommendationFeedbackUpdateManyWithWhereWithoutRecommendationInput | Prisma.RecommendationFeedbackUpdateManyWithWhereWithoutRecommendationInput[]
+  deleteMany?: Prisma.RecommendationFeedbackScalarWhereInput | Prisma.RecommendationFeedbackScalarWhereInput[]
+}
+
+export type EnumUserRecommendationFeedbackFieldUpdateOperationsInput &#x3D; {
+  set?: $Enums.UserRecommendationFeedback
+}
+
+export type RecommendationFeedbackCreateWithoutRecommendationInput &#x3D; {
+  userFeedback: $Enums.UserRecommendationFeedback
+  feedbackAt?: Date | string
+}
+
+export type RecommendationFeedbackUncheckedCreateWithoutRecommendationInput &#x3D; {
+  userFeedback: $Enums.UserRecommendationFeedback
+  feedbackAt?: Date | string
+}
+
+export type RecommendationFeedbackCreateOrConnectWithoutRecommendationInput &#x3D; {
+  where: Prisma.RecommendationFeedbackWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.RecommendationFeedbackCreateWithoutRecommendationInput, Prisma.RecommendationFeedbackUncheckedCreateWithoutRecommendationInput&gt;
+}
+
+export type RecommendationFeedbackCreateManyRecommendationInputEnvelope &#x3D; {
+  data: Prisma.RecommendationFeedbackCreateManyRecommendationInput | Prisma.RecommendationFeedbackCreateManyRecommendationInput[]
+  skipDuplicates?: boolean
+}
+
+export type RecommendationFeedbackUpsertWithWhereUniqueWithoutRecommendationInput &#x3D; {
+  where: Prisma.RecommendationFeedbackWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.RecommendationFeedbackUpdateWithoutRecommendationInput, Prisma.RecommendationFeedbackUncheckedUpdateWithoutRecommendationInput&gt;
+  create: Prisma.XOR&lt;Prisma.RecommendationFeedbackCreateWithoutRecommendationInput, Prisma.RecommendationFeedbackUncheckedCreateWithoutRecommendationInput&gt;
+}
+
+export type RecommendationFeedbackUpdateWithWhereUniqueWithoutRecommendationInput &#x3D; {
+  where: Prisma.RecommendationFeedbackWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.RecommendationFeedbackUpdateWithoutRecommendationInput, Prisma.RecommendationFeedbackUncheckedUpdateWithoutRecommendationInput&gt;
+}
+
+export type RecommendationFeedbackUpdateManyWithWhereWithoutRecommendationInput &#x3D; {
+  where: Prisma.RecommendationFeedbackScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.RecommendationFeedbackUpdateManyMutationInput, Prisma.RecommendationFeedbackUncheckedUpdateManyWithoutRecommendationInput&gt;
+}
+
+export type RecommendationFeedbackScalarWhereInput &#x3D; {
+  AND?: Prisma.RecommendationFeedbackScalarWhereInput | Prisma.RecommendationFeedbackScalarWhereInput[]
+  OR?: Prisma.RecommendationFeedbackScalarWhereInput[]
+  NOT?: Prisma.RecommendationFeedbackScalarWhereInput | Prisma.RecommendationFeedbackScalarWhereInput[]
+  recommendationId?: Prisma.IntFilter&lt;&quot;RecommendationFeedback&quot;&gt; | number
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackFilter&lt;&quot;RecommendationFeedback&quot;&gt; | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeFilter&lt;&quot;RecommendationFeedback&quot;&gt; | Date | string
+}
+
+export type RecommendationFeedbackCreateManyRecommendationInput &#x3D; {
+  userFeedback: $Enums.UserRecommendationFeedback
+  feedbackAt?: Date | string
+}
+
+export type RecommendationFeedbackUpdateWithoutRecommendationInput &#x3D; {
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackFieldUpdateOperationsInput | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RecommendationFeedbackUncheckedUpdateWithoutRecommendationInput &#x3D; {
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackFieldUpdateOperationsInput | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RecommendationFeedbackUncheckedUpdateManyWithoutRecommendationInput &#x3D; {
+  userFeedback?: Prisma.EnumUserRecommendationFeedbackFieldUpdateOperationsInput | $Enums.UserRecommendationFeedback
+  feedbackAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+
+export type RecommendationFeedbackSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  recommendationId?: boolean
+  userFeedback?: boolean
+  feedbackAt?: boolean
+  recommendation?: boolean | Prisma.JobRecommendationDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;recommendationFeedback&quot;]&gt;
+
+export type RecommendationFeedbackSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  recommendationId?: boolean
+  userFeedback?: boolean
+  feedbackAt?: boolean
+  recommendation?: boolean | Prisma.JobRecommendationDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;recommendationFeedback&quot;]&gt;
+
+export type RecommendationFeedbackSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  recommendationId?: boolean
+  userFeedback?: boolean
+  feedbackAt?: boolean
+  recommendation?: boolean | Prisma.JobRecommendationDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;recommendationFeedback&quot;]&gt;
+
+export type RecommendationFeedbackSelectScalar &#x3D; {
+  recommendationId?: boolean
+  userFeedback?: boolean
+  feedbackAt?: boolean
+}
+
+export type RecommendationFeedbackOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;recommendationId&quot; | &quot;userFeedback&quot; | &quot;feedbackAt&quot;, ExtArgs[&quot;result&quot;][&quot;recommendationFeedback&quot;]&gt;
+export type RecommendationFeedbackInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  recommendation?: boolean | Prisma.JobRecommendationDefaultArgs&lt;ExtArgs&gt;
+}
+export type RecommendationFeedbackIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  recommendation?: boolean | Prisma.JobRecommendationDefaultArgs&lt;ExtArgs&gt;
+}
+export type RecommendationFeedbackIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  recommendation?: boolean | Prisma.JobRecommendationDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $RecommendationFeedbackPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;RecommendationFeedback&quot;
+  objects: {
+    recommendation: Prisma.$JobRecommendationPayload&lt;ExtArgs&gt;
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    recommendationId: number
+    userFeedback: $Enums.UserRecommendationFeedback
+    feedbackAt: Date
+  }, ExtArgs[&quot;result&quot;][&quot;recommendationFeedback&quot;]&gt;
+  composites: {}
+}
+
+export type RecommendationFeedbackGetPayload&lt;S extends boolean | null | undefined | RecommendationFeedbackDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload, S&gt;
+
+export type RecommendationFeedbackCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;RecommendationFeedbackFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: RecommendationFeedbackCountAggregateInputType | true
+  }
+
+export interface RecommendationFeedbackDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;RecommendationFeedback&#x27;], meta: { name: &#x27;RecommendationFeedback&#x27; } }
+  /**
+   * Find zero or one RecommendationFeedback that matches the filter.
+   * @param {RecommendationFeedbackFindUniqueArgs} args - Arguments to find a RecommendationFeedback
+   * @example
+   * // Get one RecommendationFeedback
+   * const recommendationFeedback &#x3D; await prisma.recommendationFeedback.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends RecommendationFeedbackFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, RecommendationFeedbackFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RecommendationFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one RecommendationFeedback that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {RecommendationFeedbackFindUniqueOrThrowArgs} args - Arguments to find a RecommendationFeedback
+   * @example
+   * // Get one RecommendationFeedback
+   * const recommendationFeedback &#x3D; await prisma.recommendationFeedback.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends RecommendationFeedbackFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, RecommendationFeedbackFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RecommendationFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first RecommendationFeedback that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RecommendationFeedbackFindFirstArgs} args - Arguments to find a RecommendationFeedback
+   * @example
+   * // Get one RecommendationFeedback
+   * const recommendationFeedback &#x3D; await prisma.recommendationFeedback.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends RecommendationFeedbackFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, RecommendationFeedbackFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RecommendationFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first RecommendationFeedback that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RecommendationFeedbackFindFirstOrThrowArgs} args - Arguments to find a RecommendationFeedback
+   * @example
+   * // Get one RecommendationFeedback
+   * const recommendationFeedback &#x3D; await prisma.recommendationFeedback.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends RecommendationFeedbackFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, RecommendationFeedbackFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RecommendationFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more RecommendationFeedbacks that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RecommendationFeedbackFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all RecommendationFeedbacks
+   * const recommendationFeedbacks &#x3D; await prisma.recommendationFeedback.findMany()
+   * 
+   * // Get first 10 RecommendationFeedbacks
+   * const recommendationFeedbacks &#x3D; await prisma.recommendationFeedback.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;recommendationId&#x60;
+   * const recommendationFeedbackWithRecommendationIdOnly &#x3D; await prisma.recommendationFeedback.findMany({ select: { recommendationId: true } })
+   * 
+   */
+  findMany&lt;T extends RecommendationFeedbackFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, RecommendationFeedbackFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a RecommendationFeedback.
+   * @param {RecommendationFeedbackCreateArgs} args - Arguments to create a RecommendationFeedback.
+   * @example
+   * // Create one RecommendationFeedback
+   * const RecommendationFeedback &#x3D; await prisma.recommendationFeedback.create({
+   *   data: {
+   *     // ... data to create a RecommendationFeedback
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends RecommendationFeedbackCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, RecommendationFeedbackCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RecommendationFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many RecommendationFeedbacks.
+   * @param {RecommendationFeedbackCreateManyArgs} args - Arguments to create many RecommendationFeedbacks.
+   * @example
+   * // Create many RecommendationFeedbacks
+   * const recommendationFeedback &#x3D; await prisma.recommendationFeedback.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends RecommendationFeedbackCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, RecommendationFeedbackCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many RecommendationFeedbacks and returns the data saved in the database.
+   * @param {RecommendationFeedbackCreateManyAndReturnArgs} args - Arguments to create many RecommendationFeedbacks.
+   * @example
+   * // Create many RecommendationFeedbacks
+   * const recommendationFeedback &#x3D; await prisma.recommendationFeedback.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many RecommendationFeedbacks and only return the &#x60;recommendationId&#x60;
+   * const recommendationFeedbackWithRecommendationIdOnly &#x3D; await prisma.recommendationFeedback.createManyAndReturn({
+   *   select: { recommendationId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends RecommendationFeedbackCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, RecommendationFeedbackCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a RecommendationFeedback.
+   * @param {RecommendationFeedbackDeleteArgs} args - Arguments to delete one RecommendationFeedback.
+   * @example
+   * // Delete one RecommendationFeedback
+   * const RecommendationFeedback &#x3D; await prisma.recommendationFeedback.delete({
+   *   where: {
+   *     // ... filter to delete one RecommendationFeedback
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends RecommendationFeedbackDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, RecommendationFeedbackDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RecommendationFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one RecommendationFeedback.
+   * @param {RecommendationFeedbackUpdateArgs} args - Arguments to update one RecommendationFeedback.
+   * @example
+   * // Update one RecommendationFeedback
+   * const recommendationFeedback &#x3D; await prisma.recommendationFeedback.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends RecommendationFeedbackUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, RecommendationFeedbackUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RecommendationFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more RecommendationFeedbacks.
+   * @param {RecommendationFeedbackDeleteManyArgs} args - Arguments to filter RecommendationFeedbacks to delete.
+   * @example
+   * // Delete a few RecommendationFeedbacks
+   * const { count } &#x3D; await prisma.recommendationFeedback.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends RecommendationFeedbackDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, RecommendationFeedbackDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more RecommendationFeedbacks.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RecommendationFeedbackUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many RecommendationFeedbacks
+   * const recommendationFeedback &#x3D; await prisma.recommendationFeedback.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends RecommendationFeedbackUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, RecommendationFeedbackUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more RecommendationFeedbacks and returns the data updated in the database.
+   * @param {RecommendationFeedbackUpdateManyAndReturnArgs} args - Arguments to update many RecommendationFeedbacks.
+   * @example
+   * // Update many RecommendationFeedbacks
+   * const recommendationFeedback &#x3D; await prisma.recommendationFeedback.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more RecommendationFeedbacks and only return the &#x60;recommendationId&#x60;
+   * const recommendationFeedbackWithRecommendationIdOnly &#x3D; await prisma.recommendationFeedback.updateManyAndReturn({
+   *   select: { recommendationId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends RecommendationFeedbackUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, RecommendationFeedbackUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one RecommendationFeedback.
+   * @param {RecommendationFeedbackUpsertArgs} args - Arguments to update or create a RecommendationFeedback.
+   * @example
+   * // Update or create a RecommendationFeedback
+   * const recommendationFeedback &#x3D; await prisma.recommendationFeedback.upsert({
+   *   create: {
+   *     // ... data to create a RecommendationFeedback
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the RecommendationFeedback we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends RecommendationFeedbackUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, RecommendationFeedbackUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RecommendationFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RecommendationFeedbackPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of RecommendationFeedbacks.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RecommendationFeedbackCountArgs} args - Arguments to filter RecommendationFeedbacks to count.
+   * @example
+   * // Count the number of RecommendationFeedbacks
+   * const count &#x3D; await prisma.recommendationFeedback.count({
+   *   where: {
+   *     // ... the filter for the RecommendationFeedbacks we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends RecommendationFeedbackCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, RecommendationFeedbackCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], RecommendationFeedbackCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a RecommendationFeedback.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RecommendationFeedbackAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends RecommendationFeedbackAggregateArgs&gt;(args: Prisma.Subset&lt;T, RecommendationFeedbackAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetRecommendationFeedbackAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by RecommendationFeedback.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RecommendationFeedbackGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends RecommendationFeedbackGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: RecommendationFeedbackGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: RecommendationFeedbackGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, RecommendationFeedbackGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetRecommendationFeedbackGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the RecommendationFeedback model
+ */
+readonly fields: RecommendationFeedbackFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for RecommendationFeedback.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__RecommendationFeedbackClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  recommendation&lt;T extends Prisma.JobRecommendationDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.JobRecommendationDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JobRecommendationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobRecommendationPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the RecommendationFeedback model
+ */
+export interface RecommendationFeedbackFieldRefs {
+  readonly recommendationId: Prisma.FieldRef&lt;&quot;RecommendationFeedback&quot;, &#x27;Int&#x27;&gt;
+  readonly userFeedback: Prisma.FieldRef&lt;&quot;RecommendationFeedback&quot;, &#x27;UserRecommendationFeedback&#x27;&gt;
+  readonly feedbackAt: Prisma.FieldRef&lt;&quot;RecommendationFeedback&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * RecommendationFeedback findUnique
+ */
+export type RecommendationFeedbackFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which RecommendationFeedback to fetch.
+   */
+  where: Prisma.RecommendationFeedbackWhereUniqueInput
+}
+
+/**
+ * RecommendationFeedback findUniqueOrThrow
+ */
+export type RecommendationFeedbackFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which RecommendationFeedback to fetch.
+   */
+  where: Prisma.RecommendationFeedbackWhereUniqueInput
+}
+
+/**
+ * RecommendationFeedback findFirst
+ */
+export type RecommendationFeedbackFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which RecommendationFeedback to fetch.
+   */
+  where?: Prisma.RecommendationFeedbackWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of RecommendationFeedbacks to fetch.
+   */
+  orderBy?: Prisma.RecommendationFeedbackOrderByWithRelationInput | Prisma.RecommendationFeedbackOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for RecommendationFeedbacks.
+   */
+  cursor?: Prisma.RecommendationFeedbackWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; RecommendationFeedbacks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; RecommendationFeedbacks.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of RecommendationFeedbacks.
+   */
+  distinct?: Prisma.RecommendationFeedbackScalarFieldEnum | Prisma.RecommendationFeedbackScalarFieldEnum[]
+}
+
+/**
+ * RecommendationFeedback findFirstOrThrow
+ */
+export type RecommendationFeedbackFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which RecommendationFeedback to fetch.
+   */
+  where?: Prisma.RecommendationFeedbackWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of RecommendationFeedbacks to fetch.
+   */
+  orderBy?: Prisma.RecommendationFeedbackOrderByWithRelationInput | Prisma.RecommendationFeedbackOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for RecommendationFeedbacks.
+   */
+  cursor?: Prisma.RecommendationFeedbackWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; RecommendationFeedbacks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; RecommendationFeedbacks.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of RecommendationFeedbacks.
+   */
+  distinct?: Prisma.RecommendationFeedbackScalarFieldEnum | Prisma.RecommendationFeedbackScalarFieldEnum[]
+}
+
+/**
+ * RecommendationFeedback findMany
+ */
+export type RecommendationFeedbackFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which RecommendationFeedbacks to fetch.
+   */
+  where?: Prisma.RecommendationFeedbackWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of RecommendationFeedbacks to fetch.
+   */
+  orderBy?: Prisma.RecommendationFeedbackOrderByWithRelationInput | Prisma.RecommendationFeedbackOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing RecommendationFeedbacks.
+   */
+  cursor?: Prisma.RecommendationFeedbackWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; RecommendationFeedbacks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; RecommendationFeedbacks.
+   */
+  skip?: number
+  distinct?: Prisma.RecommendationFeedbackScalarFieldEnum | Prisma.RecommendationFeedbackScalarFieldEnum[]
+}
+
+/**
+ * RecommendationFeedback create
+ */
+export type RecommendationFeedbackCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a RecommendationFeedback.
+   */
+  data: Prisma.XOR&lt;Prisma.RecommendationFeedbackCreateInput, Prisma.RecommendationFeedbackUncheckedCreateInput&gt;
+}
+
+/**
+ * RecommendationFeedback createMany
+ */
+export type RecommendationFeedbackCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many RecommendationFeedbacks.
+   */
+  data: Prisma.RecommendationFeedbackCreateManyInput | Prisma.RecommendationFeedbackCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * RecommendationFeedback createManyAndReturn
+ */
+export type RecommendationFeedbackCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many RecommendationFeedbacks.
+   */
+  data: Prisma.RecommendationFeedbackCreateManyInput | Prisma.RecommendationFeedbackCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * RecommendationFeedback update
+ */
+export type RecommendationFeedbackUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a RecommendationFeedback.
+   */
+  data: Prisma.XOR&lt;Prisma.RecommendationFeedbackUpdateInput, Prisma.RecommendationFeedbackUncheckedUpdateInput&gt;
+  /**
+   * Choose, which RecommendationFeedback to update.
+   */
+  where: Prisma.RecommendationFeedbackWhereUniqueInput
+}
+
+/**
+ * RecommendationFeedback updateMany
+ */
+export type RecommendationFeedbackUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update RecommendationFeedbacks.
+   */
+  data: Prisma.XOR&lt;Prisma.RecommendationFeedbackUpdateManyMutationInput, Prisma.RecommendationFeedbackUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which RecommendationFeedbacks to update
+   */
+  where?: Prisma.RecommendationFeedbackWhereInput
+  /**
+   * Limit how many RecommendationFeedbacks to update.
+   */
+  limit?: number
+}
+
+/**
+ * RecommendationFeedback updateManyAndReturn
+ */
+export type RecommendationFeedbackUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update RecommendationFeedbacks.
+   */
+  data: Prisma.XOR&lt;Prisma.RecommendationFeedbackUpdateManyMutationInput, Prisma.RecommendationFeedbackUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which RecommendationFeedbacks to update
+   */
+  where?: Prisma.RecommendationFeedbackWhereInput
+  /**
+   * Limit how many RecommendationFeedbacks to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * RecommendationFeedback upsert
+ */
+export type RecommendationFeedbackUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the RecommendationFeedback to update in case it exists.
+   */
+  where: Prisma.RecommendationFeedbackWhereUniqueInput
+  /**
+   * In case the RecommendationFeedback found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new RecommendationFeedback with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.RecommendationFeedbackCreateInput, Prisma.RecommendationFeedbackUncheckedCreateInput&gt;
+  /**
+   * In case the RecommendationFeedback was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.RecommendationFeedbackUpdateInput, Prisma.RecommendationFeedbackUncheckedUpdateInput&gt;
+}
+
+/**
+ * RecommendationFeedback delete
+ */
+export type RecommendationFeedbackDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which RecommendationFeedback to delete.
+   */
+  where: Prisma.RecommendationFeedbackWhereUniqueInput
+}
+
+/**
+ * RecommendationFeedback deleteMany
+ */
+export type RecommendationFeedbackDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which RecommendationFeedbacks to delete
+   */
+  where?: Prisma.RecommendationFeedbackWhereInput
+  /**
+   * Limit how many RecommendationFeedbacks to delete.
+   */
+  limit?: number
+}
+
+/**
+ * RecommendationFeedback without action
+ */
+export type RecommendationFeedbackDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RecommendationFeedback
+   */
+  select?: Prisma.RecommendationFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RecommendationFeedback
+   */
+  omit?: Prisma.RecommendationFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationFeedbackInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__RecommendationFeedbackClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

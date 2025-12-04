@@ -1,0 +1,3039 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__CompanySubscriptionClient</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/CompanySubscription.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for CompanySubscription.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise</a></code>
+            </p>
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#catch" 
+>
+                                        catch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#company" 
+>
+                                        company
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#finally" 
+>
+                                        finally
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#payments" 
+>
+                                        payments
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#plan" 
+>
+                                        plan
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#then" 
+>
+                                        then
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#user" 
+>
+                                        user
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1681"
+                                    class="link-to-prism">generated/prisma/models/CompanySubscription.ts:1681</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="company"></a>
+                    <span class="name">
+                        <span ><b>company</b></span>
+                        <a href="#company"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>company(args?: Prisma.Subset<T | Prisma.CompanyDefaultArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1665"
+                                    class="link-to-prism">generated/prisma/models/CompanySubscription.ts:1665</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CompanyClient.html" target="_self" >Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1688"
+                                    class="link-to-prism">generated/prisma/models/CompanySubscription.ts:1688</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="payments"></a>
+                    <span class="name">
+                        <span ><b>payments</b></span>
+                        <a href="#payments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>payments(args?: Prisma.Subset<T | Prisma.CompanySubscription$paymentsArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1668"
+                                    class="link-to-prism">generated/prisma/models/CompanySubscription.ts:1668</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.CompanySubscription$paymentsArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="plan"></a>
+                    <span class="name">
+                        <span ><b>plan</b></span>
+                        <a href="#plan"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>plan(args?: Prisma.Subset<T | Prisma.PlanDefaultArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1666"
+                                    class="link-to-prism">generated/prisma/models/CompanySubscription.ts:1666</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.PlanDefaultArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__PlanClient.html" target="_self" >Prisma.Prisma__PlanClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1675"
+                                    class="link-to-prism">generated/prisma/models/CompanySubscription.ts:1675</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="user"></a>
+                    <span class="name">
+                        <span ><b>user</b></span>
+                        <a href="#user"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>user(args?: Prisma.Subset<T | Prisma.UserDefaultArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1667"
+                                    class="link-to-prism">generated/prisma/models/CompanySubscription.ts:1667</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__UserClient.html" target="_self" >Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model CompanySubscription
+ * 
+ */
+export type CompanySubscriptionModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$CompanySubscriptionPayload&gt;
+
+export type AggregateCompanySubscription &#x3D; {
+  _count: CompanySubscriptionCountAggregateOutputType | null
+  _avg: CompanySubscriptionAvgAggregateOutputType | null
+  _sum: CompanySubscriptionSumAggregateOutputType | null
+  _min: CompanySubscriptionMinAggregateOutputType | null
+  _max: CompanySubscriptionMaxAggregateOutputType | null
+}
+
+export type CompanySubscriptionAvgAggregateOutputType &#x3D; {
+  id: number | null
+  userId: number | null
+  companyId: number | null
+  planId: number | null
+  jobPostsRemaining: number | null
+}
+
+export type CompanySubscriptionSumAggregateOutputType &#x3D; {
+  id: number | null
+  userId: number | null
+  companyId: number | null
+  planId: number | null
+  jobPostsRemaining: number | null
+}
+
+export type CompanySubscriptionMinAggregateOutputType &#x3D; {
+  id: number | null
+  userId: number | null
+  companyId: number | null
+  planId: number | null
+  startsAt: Date | null
+  endsAt: Date | null
+  status: $Enums.SubscriptionStatus | null
+  jobPostsRemaining: number | null
+  autoRenew: boolean | null
+  paymentRef: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
+}
+
+export type CompanySubscriptionMaxAggregateOutputType &#x3D; {
+  id: number | null
+  userId: number | null
+  companyId: number | null
+  planId: number | null
+  startsAt: Date | null
+  endsAt: Date | null
+  status: $Enums.SubscriptionStatus | null
+  jobPostsRemaining: number | null
+  autoRenew: boolean | null
+  paymentRef: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
+}
+
+export type CompanySubscriptionCountAggregateOutputType &#x3D; {
+  id: number
+  userId: number
+  companyId: number
+  planId: number
+  startsAt: number
+  endsAt: number
+  status: number
+  jobPostsRemaining: number
+  autoRenew: number
+  paymentRef: number
+  createdAt: number
+  updatedAt: number
+  _all: number
+}
+
+
+export type CompanySubscriptionAvgAggregateInputType &#x3D; {
+  id?: true
+  userId?: true
+  companyId?: true
+  planId?: true
+  jobPostsRemaining?: true
+}
+
+export type CompanySubscriptionSumAggregateInputType &#x3D; {
+  id?: true
+  userId?: true
+  companyId?: true
+  planId?: true
+  jobPostsRemaining?: true
+}
+
+export type CompanySubscriptionMinAggregateInputType &#x3D; {
+  id?: true
+  userId?: true
+  companyId?: true
+  planId?: true
+  startsAt?: true
+  endsAt?: true
+  status?: true
+  jobPostsRemaining?: true
+  autoRenew?: true
+  paymentRef?: true
+  createdAt?: true
+  updatedAt?: true
+}
+
+export type CompanySubscriptionMaxAggregateInputType &#x3D; {
+  id?: true
+  userId?: true
+  companyId?: true
+  planId?: true
+  startsAt?: true
+  endsAt?: true
+  status?: true
+  jobPostsRemaining?: true
+  autoRenew?: true
+  paymentRef?: true
+  createdAt?: true
+  updatedAt?: true
+}
+
+export type CompanySubscriptionCountAggregateInputType &#x3D; {
+  id?: true
+  userId?: true
+  companyId?: true
+  planId?: true
+  startsAt?: true
+  endsAt?: true
+  status?: true
+  jobPostsRemaining?: true
+  autoRenew?: true
+  paymentRef?: true
+  createdAt?: true
+  updatedAt?: true
+  _all?: true
+}
+
+export type CompanySubscriptionAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which CompanySubscription to aggregate.
+   */
+  where?: Prisma.CompanySubscriptionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CompanySubscriptions to fetch.
+   */
+  orderBy?: Prisma.CompanySubscriptionOrderByWithRelationInput | Prisma.CompanySubscriptionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.CompanySubscriptionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CompanySubscriptions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CompanySubscriptions.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned CompanySubscriptions
+  **/
+  _count?: true | CompanySubscriptionCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: CompanySubscriptionAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CompanySubscriptionSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: CompanySubscriptionMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: CompanySubscriptionMaxAggregateInputType
+}
+
+export type GetCompanySubscriptionAggregateType&lt;T extends CompanySubscriptionAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateCompanySubscription]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateCompanySubscription[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateCompanySubscription[P]&gt;
+}
+
+
+
+
+export type CompanySubscriptionGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CompanySubscriptionWhereInput
+  orderBy?: Prisma.CompanySubscriptionOrderByWithAggregationInput | Prisma.CompanySubscriptionOrderByWithAggregationInput[]
+  by: Prisma.CompanySubscriptionScalarFieldEnum[] | Prisma.CompanySubscriptionScalarFieldEnum
+  having?: Prisma.CompanySubscriptionScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: CompanySubscriptionCountAggregateInputType | true
+  _avg?: CompanySubscriptionAvgAggregateInputType
+  _sum?: CompanySubscriptionSumAggregateInputType
+  _min?: CompanySubscriptionMinAggregateInputType
+  _max?: CompanySubscriptionMaxAggregateInputType
+}
+
+export type CompanySubscriptionGroupByOutputType &#x3D; {
+  id: number
+  userId: number
+  companyId: number
+  planId: number
+  startsAt: Date
+  endsAt: Date
+  status: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew: boolean
+  paymentRef: string | null
+  createdAt: Date
+  updatedAt: Date
+  _count: CompanySubscriptionCountAggregateOutputType | null
+  _avg: CompanySubscriptionAvgAggregateOutputType | null
+  _sum: CompanySubscriptionSumAggregateOutputType | null
+  _min: CompanySubscriptionMinAggregateOutputType | null
+  _max: CompanySubscriptionMaxAggregateOutputType | null
+}
+
+type GetCompanySubscriptionGroupByPayload&lt;T extends CompanySubscriptionGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;CompanySubscriptionGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof CompanySubscriptionGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], CompanySubscriptionGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], CompanySubscriptionGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type CompanySubscriptionWhereInput &#x3D; {
+  AND?: Prisma.CompanySubscriptionWhereInput | Prisma.CompanySubscriptionWhereInput[]
+  OR?: Prisma.CompanySubscriptionWhereInput[]
+  NOT?: Prisma.CompanySubscriptionWhereInput | Prisma.CompanySubscriptionWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  userId?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  companyId?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  planId?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  startsAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  endsAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  status?: Prisma.EnumSubscriptionStatusFilter&lt;&quot;CompanySubscription&quot;&gt; | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  autoRenew?: Prisma.BoolFilter&lt;&quot;CompanySubscription&quot;&gt; | boolean
+  paymentRef?: Prisma.StringNullableFilter&lt;&quot;CompanySubscription&quot;&gt; | string | null
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  company?: Prisma.XOR&lt;Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput&gt;
+  plan?: Prisma.XOR&lt;Prisma.PlanScalarRelationFilter, Prisma.PlanWhereInput&gt;
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  payments?: Prisma.PaymentListRelationFilter
+}
+
+export type CompanySubscriptionOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  startsAt?: Prisma.SortOrder
+  endsAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  jobPostsRemaining?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  paymentRef?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  company?: Prisma.CompanyOrderByWithRelationInput
+  plan?: Prisma.PlanOrderByWithRelationInput
+  user?: Prisma.UserOrderByWithRelationInput
+  payments?: Prisma.PaymentOrderByRelationAggregateInput
+}
+
+export type CompanySubscriptionWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  AND?: Prisma.CompanySubscriptionWhereInput | Prisma.CompanySubscriptionWhereInput[]
+  OR?: Prisma.CompanySubscriptionWhereInput[]
+  NOT?: Prisma.CompanySubscriptionWhereInput | Prisma.CompanySubscriptionWhereInput[]
+  userId?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  companyId?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  planId?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  startsAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  endsAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  status?: Prisma.EnumSubscriptionStatusFilter&lt;&quot;CompanySubscription&quot;&gt; | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  autoRenew?: Prisma.BoolFilter&lt;&quot;CompanySubscription&quot;&gt; | boolean
+  paymentRef?: Prisma.StringNullableFilter&lt;&quot;CompanySubscription&quot;&gt; | string | null
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  company?: Prisma.XOR&lt;Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput&gt;
+  plan?: Prisma.XOR&lt;Prisma.PlanScalarRelationFilter, Prisma.PlanWhereInput&gt;
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  payments?: Prisma.PaymentListRelationFilter
+}, &quot;id&quot;&gt;
+
+export type CompanySubscriptionOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  startsAt?: Prisma.SortOrder
+  endsAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  jobPostsRemaining?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  paymentRef?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  _count?: Prisma.CompanySubscriptionCountOrderByAggregateInput
+  _avg?: Prisma.CompanySubscriptionAvgOrderByAggregateInput
+  _max?: Prisma.CompanySubscriptionMaxOrderByAggregateInput
+  _min?: Prisma.CompanySubscriptionMinOrderByAggregateInput
+  _sum?: Prisma.CompanySubscriptionSumOrderByAggregateInput
+}
+
+export type CompanySubscriptionScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.CompanySubscriptionScalarWhereWithAggregatesInput | Prisma.CompanySubscriptionScalarWhereWithAggregatesInput[]
+  OR?: Prisma.CompanySubscriptionScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.CompanySubscriptionScalarWhereWithAggregatesInput | Prisma.CompanySubscriptionScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  userId?: Prisma.IntWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  companyId?: Prisma.IntWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  planId?: Prisma.IntWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  startsAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  endsAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  status?: Prisma.EnumSubscriptionStatusWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  autoRenew?: Prisma.BoolWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | boolean
+  paymentRef?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | string | null
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+}
+
+export type CompanySubscriptionCreateInput &#x3D; {
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutCompanySubscriptionInput
+  plan: Prisma.PlanCreateNestedOneWithoutCompanySubscriptionsInput
+  user: Prisma.UserCreateNestedOneWithoutCompanySubscriptionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCompanySubscriptionInput
+}
+
+export type CompanySubscriptionUncheckedCreateInput &#x3D; {
+  id?: number
+  userId: number
+  companyId: number
+  planId: number
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCompanySubscriptionInput
+}
+
+export type CompanySubscriptionUpdateInput &#x3D; {
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutCompanySubscriptionNestedInput
+  plan?: Prisma.PlanUpdateOneRequiredWithoutCompanySubscriptionsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutCompanySubscriptionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCompanySubscriptionNestedInput
+}
+
+export type CompanySubscriptionUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  planId?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCompanySubscriptionNestedInput
+}
+
+export type CompanySubscriptionCreateManyInput &#x3D; {
+  id?: number
+  userId: number
+  companyId: number
+  planId: number
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CompanySubscriptionUpdateManyMutationInput &#x3D; {
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CompanySubscriptionUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  planId?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CompanySubscriptionListRelationFilter &#x3D; {
+  every?: Prisma.CompanySubscriptionWhereInput
+  some?: Prisma.CompanySubscriptionWhereInput
+  none?: Prisma.CompanySubscriptionWhereInput
+}
+
+export type CompanySubscriptionOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type CompanySubscriptionCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  startsAt?: Prisma.SortOrder
+  endsAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  jobPostsRemaining?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  paymentRef?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type CompanySubscriptionAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  jobPostsRemaining?: Prisma.SortOrder
+}
+
+export type CompanySubscriptionMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  startsAt?: Prisma.SortOrder
+  endsAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  jobPostsRemaining?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  paymentRef?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type CompanySubscriptionMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  startsAt?: Prisma.SortOrder
+  endsAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  jobPostsRemaining?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  paymentRef?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type CompanySubscriptionSumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  jobPostsRemaining?: Prisma.SortOrder
+}
+
+export type CompanySubscriptionNullableScalarRelationFilter &#x3D; {
+  is?: Prisma.CompanySubscriptionWhereInput | null
+  isNot?: Prisma.CompanySubscriptionWhereInput | null
+}
+
+export type CompanySubscriptionCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutUserInput, Prisma.CompanySubscriptionUncheckedCreateWithoutUserInput&gt; | Prisma.CompanySubscriptionCreateWithoutUserInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutUserInput | Prisma.CompanySubscriptionCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyUserInputEnvelope
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+}
+
+export type CompanySubscriptionUncheckedCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutUserInput, Prisma.CompanySubscriptionUncheckedCreateWithoutUserInput&gt; | Prisma.CompanySubscriptionCreateWithoutUserInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutUserInput | Prisma.CompanySubscriptionCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyUserInputEnvelope
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+}
+
+export type CompanySubscriptionUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutUserInput, Prisma.CompanySubscriptionUncheckedCreateWithoutUserInput&gt; | Prisma.CompanySubscriptionCreateWithoutUserInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutUserInput | Prisma.CompanySubscriptionCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutUserInput | Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyUserInputEnvelope
+  set?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  disconnect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  delete?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  update?: Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutUserInput | Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.CompanySubscriptionUpdateManyWithWhereWithoutUserInput | Prisma.CompanySubscriptionUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.CompanySubscriptionScalarWhereInput | Prisma.CompanySubscriptionScalarWhereInput[]
+}
+
+export type CompanySubscriptionUncheckedUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutUserInput, Prisma.CompanySubscriptionUncheckedCreateWithoutUserInput&gt; | Prisma.CompanySubscriptionCreateWithoutUserInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutUserInput | Prisma.CompanySubscriptionCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutUserInput | Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyUserInputEnvelope
+  set?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  disconnect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  delete?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  update?: Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutUserInput | Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.CompanySubscriptionUpdateManyWithWhereWithoutUserInput | Prisma.CompanySubscriptionUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.CompanySubscriptionScalarWhereInput | Prisma.CompanySubscriptionScalarWhereInput[]
+}
+
+export type CompanySubscriptionCreateNestedManyWithoutPlanInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutPlanInput, Prisma.CompanySubscriptionUncheckedCreateWithoutPlanInput&gt; | Prisma.CompanySubscriptionCreateWithoutPlanInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutPlanInput | Prisma.CompanySubscriptionCreateOrConnectWithoutPlanInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyPlanInputEnvelope
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+}
+
+export type CompanySubscriptionUncheckedCreateNestedManyWithoutPlanInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutPlanInput, Prisma.CompanySubscriptionUncheckedCreateWithoutPlanInput&gt; | Prisma.CompanySubscriptionCreateWithoutPlanInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutPlanInput | Prisma.CompanySubscriptionCreateOrConnectWithoutPlanInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyPlanInputEnvelope
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+}
+
+export type CompanySubscriptionUpdateManyWithoutPlanNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutPlanInput, Prisma.CompanySubscriptionUncheckedCreateWithoutPlanInput&gt; | Prisma.CompanySubscriptionCreateWithoutPlanInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutPlanInput | Prisma.CompanySubscriptionCreateOrConnectWithoutPlanInput[]
+  upsert?: Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutPlanInput | Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutPlanInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyPlanInputEnvelope
+  set?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  disconnect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  delete?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  update?: Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutPlanInput | Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutPlanInput[]
+  updateMany?: Prisma.CompanySubscriptionUpdateManyWithWhereWithoutPlanInput | Prisma.CompanySubscriptionUpdateManyWithWhereWithoutPlanInput[]
+  deleteMany?: Prisma.CompanySubscriptionScalarWhereInput | Prisma.CompanySubscriptionScalarWhereInput[]
+}
+
+export type CompanySubscriptionUncheckedUpdateManyWithoutPlanNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutPlanInput, Prisma.CompanySubscriptionUncheckedCreateWithoutPlanInput&gt; | Prisma.CompanySubscriptionCreateWithoutPlanInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutPlanInput | Prisma.CompanySubscriptionCreateOrConnectWithoutPlanInput[]
+  upsert?: Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutPlanInput | Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutPlanInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyPlanInputEnvelope
+  set?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  disconnect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  delete?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  update?: Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutPlanInput | Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutPlanInput[]
+  updateMany?: Prisma.CompanySubscriptionUpdateManyWithWhereWithoutPlanInput | Prisma.CompanySubscriptionUpdateManyWithWhereWithoutPlanInput[]
+  deleteMany?: Prisma.CompanySubscriptionScalarWhereInput | Prisma.CompanySubscriptionScalarWhereInput[]
+}
+
+export type EnumSubscriptionStatusFieldUpdateOperationsInput &#x3D; {
+  set?: $Enums.SubscriptionStatus
+}
+
+export type CompanySubscriptionCreateNestedOneWithoutPaymentsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutPaymentsInput, Prisma.CompanySubscriptionUncheckedCreateWithoutPaymentsInput&gt;
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutPaymentsInput
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput
+}
+
+export type CompanySubscriptionUpdateOneWithoutPaymentsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutPaymentsInput, Prisma.CompanySubscriptionUncheckedCreateWithoutPaymentsInput&gt;
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutPaymentsInput
+  upsert?: Prisma.CompanySubscriptionUpsertWithoutPaymentsInput
+  disconnect?: Prisma.CompanySubscriptionWhereInput | boolean
+  delete?: Prisma.CompanySubscriptionWhereInput | boolean
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateToOneWithWhereWithoutPaymentsInput, Prisma.CompanySubscriptionUpdateWithoutPaymentsInput&gt;, Prisma.CompanySubscriptionUncheckedUpdateWithoutPaymentsInput&gt;
+}
+
+export type CompanySubscriptionCreateNestedManyWithoutCompanyInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutCompanyInput, Prisma.CompanySubscriptionUncheckedCreateWithoutCompanyInput&gt; | Prisma.CompanySubscriptionCreateWithoutCompanyInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutCompanyInput | Prisma.CompanySubscriptionCreateOrConnectWithoutCompanyInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyCompanyInputEnvelope
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+}
+
+export type CompanySubscriptionUncheckedCreateNestedManyWithoutCompanyInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutCompanyInput, Prisma.CompanySubscriptionUncheckedCreateWithoutCompanyInput&gt; | Prisma.CompanySubscriptionCreateWithoutCompanyInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutCompanyInput | Prisma.CompanySubscriptionCreateOrConnectWithoutCompanyInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyCompanyInputEnvelope
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+}
+
+export type CompanySubscriptionUpdateManyWithoutCompanyNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutCompanyInput, Prisma.CompanySubscriptionUncheckedCreateWithoutCompanyInput&gt; | Prisma.CompanySubscriptionCreateWithoutCompanyInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutCompanyInput | Prisma.CompanySubscriptionCreateOrConnectWithoutCompanyInput[]
+  upsert?: Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutCompanyInput | Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutCompanyInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyCompanyInputEnvelope
+  set?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  disconnect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  delete?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  update?: Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutCompanyInput | Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutCompanyInput[]
+  updateMany?: Prisma.CompanySubscriptionUpdateManyWithWhereWithoutCompanyInput | Prisma.CompanySubscriptionUpdateManyWithWhereWithoutCompanyInput[]
+  deleteMany?: Prisma.CompanySubscriptionScalarWhereInput | Prisma.CompanySubscriptionScalarWhereInput[]
+}
+
+export type CompanySubscriptionUncheckedUpdateManyWithoutCompanyNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutCompanyInput, Prisma.CompanySubscriptionUncheckedCreateWithoutCompanyInput&gt; | Prisma.CompanySubscriptionCreateWithoutCompanyInput[] | Prisma.CompanySubscriptionUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.CompanySubscriptionCreateOrConnectWithoutCompanyInput | Prisma.CompanySubscriptionCreateOrConnectWithoutCompanyInput[]
+  upsert?: Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutCompanyInput | Prisma.CompanySubscriptionUpsertWithWhereUniqueWithoutCompanyInput[]
+  createMany?: Prisma.CompanySubscriptionCreateManyCompanyInputEnvelope
+  set?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  disconnect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  delete?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  connect?: Prisma.CompanySubscriptionWhereUniqueInput | Prisma.CompanySubscriptionWhereUniqueInput[]
+  update?: Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutCompanyInput | Prisma.CompanySubscriptionUpdateWithWhereUniqueWithoutCompanyInput[]
+  updateMany?: Prisma.CompanySubscriptionUpdateManyWithWhereWithoutCompanyInput | Prisma.CompanySubscriptionUpdateManyWithWhereWithoutCompanyInput[]
+  deleteMany?: Prisma.CompanySubscriptionScalarWhereInput | Prisma.CompanySubscriptionScalarWhereInput[]
+}
+
+export type CompanySubscriptionCreateWithoutUserInput &#x3D; {
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutCompanySubscriptionInput
+  plan: Prisma.PlanCreateNestedOneWithoutCompanySubscriptionsInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCompanySubscriptionInput
+}
+
+export type CompanySubscriptionUncheckedCreateWithoutUserInput &#x3D; {
+  id?: number
+  companyId: number
+  planId: number
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCompanySubscriptionInput
+}
+
+export type CompanySubscriptionCreateOrConnectWithoutUserInput &#x3D; {
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutUserInput, Prisma.CompanySubscriptionUncheckedCreateWithoutUserInput&gt;
+}
+
+export type CompanySubscriptionCreateManyUserInputEnvelope &#x3D; {
+  data: Prisma.CompanySubscriptionCreateManyUserInput | Prisma.CompanySubscriptionCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type CompanySubscriptionUpsertWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateWithoutUserInput, Prisma.CompanySubscriptionUncheckedUpdateWithoutUserInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutUserInput, Prisma.CompanySubscriptionUncheckedCreateWithoutUserInput&gt;
+}
+
+export type CompanySubscriptionUpdateWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateWithoutUserInput, Prisma.CompanySubscriptionUncheckedUpdateWithoutUserInput&gt;
+}
+
+export type CompanySubscriptionUpdateManyWithWhereWithoutUserInput &#x3D; {
+  where: Prisma.CompanySubscriptionScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateManyMutationInput, Prisma.CompanySubscriptionUncheckedUpdateManyWithoutUserInput&gt;
+}
+
+export type CompanySubscriptionScalarWhereInput &#x3D; {
+  AND?: Prisma.CompanySubscriptionScalarWhereInput | Prisma.CompanySubscriptionScalarWhereInput[]
+  OR?: Prisma.CompanySubscriptionScalarWhereInput[]
+  NOT?: Prisma.CompanySubscriptionScalarWhereInput | Prisma.CompanySubscriptionScalarWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  userId?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  companyId?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  planId?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  startsAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  endsAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  status?: Prisma.EnumSubscriptionStatusFilter&lt;&quot;CompanySubscription&quot;&gt; | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFilter&lt;&quot;CompanySubscription&quot;&gt; | number
+  autoRenew?: Prisma.BoolFilter&lt;&quot;CompanySubscription&quot;&gt; | boolean
+  paymentRef?: Prisma.StringNullableFilter&lt;&quot;CompanySubscription&quot;&gt; | string | null
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;CompanySubscription&quot;&gt; | Date | string
+}
+
+export type CompanySubscriptionCreateWithoutPlanInput &#x3D; {
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutCompanySubscriptionInput
+  user: Prisma.UserCreateNestedOneWithoutCompanySubscriptionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCompanySubscriptionInput
+}
+
+export type CompanySubscriptionUncheckedCreateWithoutPlanInput &#x3D; {
+  id?: number
+  userId: number
+  companyId: number
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCompanySubscriptionInput
+}
+
+export type CompanySubscriptionCreateOrConnectWithoutPlanInput &#x3D; {
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutPlanInput, Prisma.CompanySubscriptionUncheckedCreateWithoutPlanInput&gt;
+}
+
+export type CompanySubscriptionCreateManyPlanInputEnvelope &#x3D; {
+  data: Prisma.CompanySubscriptionCreateManyPlanInput | Prisma.CompanySubscriptionCreateManyPlanInput[]
+  skipDuplicates?: boolean
+}
+
+export type CompanySubscriptionUpsertWithWhereUniqueWithoutPlanInput &#x3D; {
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateWithoutPlanInput, Prisma.CompanySubscriptionUncheckedUpdateWithoutPlanInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutPlanInput, Prisma.CompanySubscriptionUncheckedCreateWithoutPlanInput&gt;
+}
+
+export type CompanySubscriptionUpdateWithWhereUniqueWithoutPlanInput &#x3D; {
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateWithoutPlanInput, Prisma.CompanySubscriptionUncheckedUpdateWithoutPlanInput&gt;
+}
+
+export type CompanySubscriptionUpdateManyWithWhereWithoutPlanInput &#x3D; {
+  where: Prisma.CompanySubscriptionScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateManyMutationInput, Prisma.CompanySubscriptionUncheckedUpdateManyWithoutPlanInput&gt;
+}
+
+export type CompanySubscriptionCreateWithoutPaymentsInput &#x3D; {
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutCompanySubscriptionInput
+  plan: Prisma.PlanCreateNestedOneWithoutCompanySubscriptionsInput
+  user: Prisma.UserCreateNestedOneWithoutCompanySubscriptionInput
+}
+
+export type CompanySubscriptionUncheckedCreateWithoutPaymentsInput &#x3D; {
+  id?: number
+  userId: number
+  companyId: number
+  planId: number
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CompanySubscriptionCreateOrConnectWithoutPaymentsInput &#x3D; {
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutPaymentsInput, Prisma.CompanySubscriptionUncheckedCreateWithoutPaymentsInput&gt;
+}
+
+export type CompanySubscriptionUpsertWithoutPaymentsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateWithoutPaymentsInput, Prisma.CompanySubscriptionUncheckedUpdateWithoutPaymentsInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutPaymentsInput, Prisma.CompanySubscriptionUncheckedCreateWithoutPaymentsInput&gt;
+  where?: Prisma.CompanySubscriptionWhereInput
+}
+
+export type CompanySubscriptionUpdateToOneWithWhereWithoutPaymentsInput &#x3D; {
+  where?: Prisma.CompanySubscriptionWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateWithoutPaymentsInput, Prisma.CompanySubscriptionUncheckedUpdateWithoutPaymentsInput&gt;
+}
+
+export type CompanySubscriptionUpdateWithoutPaymentsInput &#x3D; {
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutCompanySubscriptionNestedInput
+  plan?: Prisma.PlanUpdateOneRequiredWithoutCompanySubscriptionsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutCompanySubscriptionNestedInput
+}
+
+export type CompanySubscriptionUncheckedUpdateWithoutPaymentsInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  planId?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CompanySubscriptionCreateWithoutCompanyInput &#x3D; {
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan: Prisma.PlanCreateNestedOneWithoutCompanySubscriptionsInput
+  user: Prisma.UserCreateNestedOneWithoutCompanySubscriptionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCompanySubscriptionInput
+}
+
+export type CompanySubscriptionUncheckedCreateWithoutCompanyInput &#x3D; {
+  id?: number
+  userId: number
+  planId: number
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCompanySubscriptionInput
+}
+
+export type CompanySubscriptionCreateOrConnectWithoutCompanyInput &#x3D; {
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutCompanyInput, Prisma.CompanySubscriptionUncheckedCreateWithoutCompanyInput&gt;
+}
+
+export type CompanySubscriptionCreateManyCompanyInputEnvelope &#x3D; {
+  data: Prisma.CompanySubscriptionCreateManyCompanyInput | Prisma.CompanySubscriptionCreateManyCompanyInput[]
+  skipDuplicates?: boolean
+}
+
+export type CompanySubscriptionUpsertWithWhereUniqueWithoutCompanyInput &#x3D; {
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateWithoutCompanyInput, Prisma.CompanySubscriptionUncheckedUpdateWithoutCompanyInput&gt;
+  create: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateWithoutCompanyInput, Prisma.CompanySubscriptionUncheckedCreateWithoutCompanyInput&gt;
+}
+
+export type CompanySubscriptionUpdateWithWhereUniqueWithoutCompanyInput &#x3D; {
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateWithoutCompanyInput, Prisma.CompanySubscriptionUncheckedUpdateWithoutCompanyInput&gt;
+}
+
+export type CompanySubscriptionUpdateManyWithWhereWithoutCompanyInput &#x3D; {
+  where: Prisma.CompanySubscriptionScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateManyMutationInput, Prisma.CompanySubscriptionUncheckedUpdateManyWithoutCompanyInput&gt;
+}
+
+export type CompanySubscriptionCreateManyUserInput &#x3D; {
+  id?: number
+  companyId: number
+  planId: number
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CompanySubscriptionUpdateWithoutUserInput &#x3D; {
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutCompanySubscriptionNestedInput
+  plan?: Prisma.PlanUpdateOneRequiredWithoutCompanySubscriptionsNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCompanySubscriptionNestedInput
+}
+
+export type CompanySubscriptionUncheckedUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  planId?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCompanySubscriptionNestedInput
+}
+
+export type CompanySubscriptionUncheckedUpdateManyWithoutUserInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  planId?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CompanySubscriptionCreateManyPlanInput &#x3D; {
+  id?: number
+  userId: number
+  companyId: number
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CompanySubscriptionUpdateWithoutPlanInput &#x3D; {
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutCompanySubscriptionNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutCompanySubscriptionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCompanySubscriptionNestedInput
+}
+
+export type CompanySubscriptionUncheckedUpdateWithoutPlanInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCompanySubscriptionNestedInput
+}
+
+export type CompanySubscriptionUncheckedUpdateManyWithoutPlanInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CompanySubscriptionCreateManyCompanyInput &#x3D; {
+  id?: number
+  userId: number
+  planId: number
+  startsAt?: Date | string
+  endsAt: Date | string
+  status?: $Enums.SubscriptionStatus
+  jobPostsRemaining: number
+  autoRenew?: boolean
+  paymentRef?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CompanySubscriptionUpdateWithoutCompanyInput &#x3D; {
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.PlanUpdateOneRequiredWithoutCompanySubscriptionsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutCompanySubscriptionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCompanySubscriptionNestedInput
+}
+
+export type CompanySubscriptionUncheckedUpdateWithoutCompanyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  planId?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCompanySubscriptionNestedInput
+}
+
+export type CompanySubscriptionUncheckedUpdateManyWithoutCompanyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  planId?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  jobPostsRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type CompanySubscriptionCountOutputType
+ */
+
+export type CompanySubscriptionCountOutputType &#x3D; {
+  payments: number
+}
+
+export type CompanySubscriptionCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  payments?: boolean | CompanySubscriptionCountOutputTypeCountPaymentsArgs
+}
+
+/**
+ * CompanySubscriptionCountOutputType without action
+ */
+export type CompanySubscriptionCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscriptionCountOutputType
+   */
+  select?: Prisma.CompanySubscriptionCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CompanySubscriptionCountOutputType without action
+ */
+export type CompanySubscriptionCountOutputTypeCountPaymentsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.PaymentWhereInput
+}
+
+
+export type CompanySubscriptionSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  userId?: boolean
+  companyId?: boolean
+  planId?: boolean
+  startsAt?: boolean
+  endsAt?: boolean
+  status?: boolean
+  jobPostsRemaining?: boolean
+  autoRenew?: boolean
+  paymentRef?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+  plan?: boolean | Prisma.PlanDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  payments?: boolean | Prisma.CompanySubscription$paymentsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.CompanySubscriptionCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;companySubscription&quot;]&gt;
+
+export type CompanySubscriptionSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  userId?: boolean
+  companyId?: boolean
+  planId?: boolean
+  startsAt?: boolean
+  endsAt?: boolean
+  status?: boolean
+  jobPostsRemaining?: boolean
+  autoRenew?: boolean
+  paymentRef?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+  plan?: boolean | Prisma.PlanDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;companySubscription&quot;]&gt;
+
+export type CompanySubscriptionSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  userId?: boolean
+  companyId?: boolean
+  planId?: boolean
+  startsAt?: boolean
+  endsAt?: boolean
+  status?: boolean
+  jobPostsRemaining?: boolean
+  autoRenew?: boolean
+  paymentRef?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+  plan?: boolean | Prisma.PlanDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;companySubscription&quot;]&gt;
+
+export type CompanySubscriptionSelectScalar &#x3D; {
+  id?: boolean
+  userId?: boolean
+  companyId?: boolean
+  planId?: boolean
+  startsAt?: boolean
+  endsAt?: boolean
+  status?: boolean
+  jobPostsRemaining?: boolean
+  autoRenew?: boolean
+  paymentRef?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}
+
+export type CompanySubscriptionOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;userId&quot; | &quot;companyId&quot; | &quot;planId&quot; | &quot;startsAt&quot; | &quot;endsAt&quot; | &quot;status&quot; | &quot;jobPostsRemaining&quot; | &quot;autoRenew&quot; | &quot;paymentRef&quot; | &quot;createdAt&quot; | &quot;updatedAt&quot;, ExtArgs[&quot;result&quot;][&quot;companySubscription&quot;]&gt;
+export type CompanySubscriptionInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+  plan?: boolean | Prisma.PlanDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  payments?: boolean | Prisma.CompanySubscription$paymentsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.CompanySubscriptionCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type CompanySubscriptionIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+  plan?: boolean | Prisma.PlanDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+export type CompanySubscriptionIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  company?: boolean | Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;
+  plan?: boolean | Prisma.PlanDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $CompanySubscriptionPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;CompanySubscription&quot;
+  objects: {
+    company: Prisma.$CompanyPayload&lt;ExtArgs&gt;
+    plan: Prisma.$PlanPayload&lt;ExtArgs&gt;
+    user: Prisma.$UserPayload&lt;ExtArgs&gt;
+    payments: Prisma.$PaymentPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    userId: number
+    companyId: number
+    planId: number
+    startsAt: Date
+    endsAt: Date
+    status: $Enums.SubscriptionStatus
+    jobPostsRemaining: number
+    autoRenew: boolean
+    paymentRef: string | null
+    createdAt: Date
+    updatedAt: Date
+  }, ExtArgs[&quot;result&quot;][&quot;companySubscription&quot;]&gt;
+  composites: {}
+}
+
+export type CompanySubscriptionGetPayload&lt;S extends boolean | null | undefined | CompanySubscriptionDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload, S&gt;
+
+export type CompanySubscriptionCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;CompanySubscriptionFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: CompanySubscriptionCountAggregateInputType | true
+  }
+
+export interface CompanySubscriptionDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;CompanySubscription&#x27;], meta: { name: &#x27;CompanySubscription&#x27; } }
+  /**
+   * Find zero or one CompanySubscription that matches the filter.
+   * @param {CompanySubscriptionFindUniqueArgs} args - Arguments to find a CompanySubscription
+   * @example
+   * // Get one CompanySubscription
+   * const companySubscription &#x3D; await prisma.companySubscription.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends CompanySubscriptionFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanySubscriptionFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanySubscriptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one CompanySubscription that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {CompanySubscriptionFindUniqueOrThrowArgs} args - Arguments to find a CompanySubscription
+   * @example
+   * // Get one CompanySubscription
+   * const companySubscription &#x3D; await prisma.companySubscription.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends CompanySubscriptionFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanySubscriptionFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanySubscriptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first CompanySubscription that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanySubscriptionFindFirstArgs} args - Arguments to find a CompanySubscription
+   * @example
+   * // Get one CompanySubscription
+   * const companySubscription &#x3D; await prisma.companySubscription.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends CompanySubscriptionFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanySubscriptionFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanySubscriptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first CompanySubscription that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanySubscriptionFindFirstOrThrowArgs} args - Arguments to find a CompanySubscription
+   * @example
+   * // Get one CompanySubscription
+   * const companySubscription &#x3D; await prisma.companySubscription.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends CompanySubscriptionFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanySubscriptionFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanySubscriptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more CompanySubscriptions that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanySubscriptionFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all CompanySubscriptions
+   * const companySubscriptions &#x3D; await prisma.companySubscription.findMany()
+   * 
+   * // Get first 10 CompanySubscriptions
+   * const companySubscriptions &#x3D; await prisma.companySubscription.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const companySubscriptionWithIdOnly &#x3D; await prisma.companySubscription.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends CompanySubscriptionFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanySubscriptionFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a CompanySubscription.
+   * @param {CompanySubscriptionCreateArgs} args - Arguments to create a CompanySubscription.
+   * @example
+   * // Create one CompanySubscription
+   * const CompanySubscription &#x3D; await prisma.companySubscription.create({
+   *   data: {
+   *     // ... data to create a CompanySubscription
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends CompanySubscriptionCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanySubscriptionCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanySubscriptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many CompanySubscriptions.
+   * @param {CompanySubscriptionCreateManyArgs} args - Arguments to create many CompanySubscriptions.
+   * @example
+   * // Create many CompanySubscriptions
+   * const companySubscription &#x3D; await prisma.companySubscription.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends CompanySubscriptionCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanySubscriptionCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many CompanySubscriptions and returns the data saved in the database.
+   * @param {CompanySubscriptionCreateManyAndReturnArgs} args - Arguments to create many CompanySubscriptions.
+   * @example
+   * // Create many CompanySubscriptions
+   * const companySubscription &#x3D; await prisma.companySubscription.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many CompanySubscriptions and only return the &#x60;id&#x60;
+   * const companySubscriptionWithIdOnly &#x3D; await prisma.companySubscription.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends CompanySubscriptionCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanySubscriptionCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a CompanySubscription.
+   * @param {CompanySubscriptionDeleteArgs} args - Arguments to delete one CompanySubscription.
+   * @example
+   * // Delete one CompanySubscription
+   * const CompanySubscription &#x3D; await prisma.companySubscription.delete({
+   *   where: {
+   *     // ... filter to delete one CompanySubscription
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends CompanySubscriptionDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanySubscriptionDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanySubscriptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one CompanySubscription.
+   * @param {CompanySubscriptionUpdateArgs} args - Arguments to update one CompanySubscription.
+   * @example
+   * // Update one CompanySubscription
+   * const companySubscription &#x3D; await prisma.companySubscription.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends CompanySubscriptionUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanySubscriptionUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanySubscriptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more CompanySubscriptions.
+   * @param {CompanySubscriptionDeleteManyArgs} args - Arguments to filter CompanySubscriptions to delete.
+   * @example
+   * // Delete a few CompanySubscriptions
+   * const { count } &#x3D; await prisma.companySubscription.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends CompanySubscriptionDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CompanySubscriptionDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more CompanySubscriptions.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanySubscriptionUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many CompanySubscriptions
+   * const companySubscription &#x3D; await prisma.companySubscription.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends CompanySubscriptionUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanySubscriptionUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more CompanySubscriptions and returns the data updated in the database.
+   * @param {CompanySubscriptionUpdateManyAndReturnArgs} args - Arguments to update many CompanySubscriptions.
+   * @example
+   * // Update many CompanySubscriptions
+   * const companySubscription &#x3D; await prisma.companySubscription.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more CompanySubscriptions and only return the &#x60;id&#x60;
+   * const companySubscriptionWithIdOnly &#x3D; await prisma.companySubscription.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends CompanySubscriptionUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanySubscriptionUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one CompanySubscription.
+   * @param {CompanySubscriptionUpsertArgs} args - Arguments to update or create a CompanySubscription.
+   * @example
+   * // Update or create a CompanySubscription
+   * const companySubscription &#x3D; await prisma.companySubscription.upsert({
+   *   create: {
+   *     // ... data to create a CompanySubscription
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the CompanySubscription we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends CompanySubscriptionUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, CompanySubscriptionUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanySubscriptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanySubscriptionPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of CompanySubscriptions.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanySubscriptionCountArgs} args - Arguments to filter CompanySubscriptions to count.
+   * @example
+   * // Count the number of CompanySubscriptions
+   * const count &#x3D; await prisma.companySubscription.count({
+   *   where: {
+   *     // ... the filter for the CompanySubscriptions we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends CompanySubscriptionCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, CompanySubscriptionCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], CompanySubscriptionCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a CompanySubscription.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanySubscriptionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends CompanySubscriptionAggregateArgs&gt;(args: Prisma.Subset&lt;T, CompanySubscriptionAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetCompanySubscriptionAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by CompanySubscription.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CompanySubscriptionGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends CompanySubscriptionGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: CompanySubscriptionGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: CompanySubscriptionGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, CompanySubscriptionGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetCompanySubscriptionGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the CompanySubscription model
+ */
+readonly fields: CompanySubscriptionFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for CompanySubscription.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__CompanySubscriptionClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  company&lt;T extends Prisma.CompanyDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.CompanyDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CompanyClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CompanyPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  plan&lt;T extends Prisma.PlanDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.PlanDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PlanClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PlanPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  user&lt;T extends Prisma.UserDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  payments&lt;T extends Prisma.CompanySubscription$paymentsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.CompanySubscription$paymentsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PaymentPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the CompanySubscription model
+ */
+export interface CompanySubscriptionFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;Int&#x27;&gt;
+  readonly userId: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;Int&#x27;&gt;
+  readonly companyId: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;Int&#x27;&gt;
+  readonly planId: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;Int&#x27;&gt;
+  readonly startsAt: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;DateTime&#x27;&gt;
+  readonly endsAt: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;DateTime&#x27;&gt;
+  readonly status: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;SubscriptionStatus&#x27;&gt;
+  readonly jobPostsRemaining: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;Int&#x27;&gt;
+  readonly autoRenew: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;Boolean&#x27;&gt;
+  readonly paymentRef: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;String&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;DateTime&#x27;&gt;
+  readonly updatedAt: Prisma.FieldRef&lt;&quot;CompanySubscription&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * CompanySubscription findUnique
+ */
+export type CompanySubscriptionFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CompanySubscription to fetch.
+   */
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+}
+
+/**
+ * CompanySubscription findUniqueOrThrow
+ */
+export type CompanySubscriptionFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CompanySubscription to fetch.
+   */
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+}
+
+/**
+ * CompanySubscription findFirst
+ */
+export type CompanySubscriptionFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CompanySubscription to fetch.
+   */
+  where?: Prisma.CompanySubscriptionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CompanySubscriptions to fetch.
+   */
+  orderBy?: Prisma.CompanySubscriptionOrderByWithRelationInput | Prisma.CompanySubscriptionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for CompanySubscriptions.
+   */
+  cursor?: Prisma.CompanySubscriptionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CompanySubscriptions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CompanySubscriptions.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CompanySubscriptions.
+   */
+  distinct?: Prisma.CompanySubscriptionScalarFieldEnum | Prisma.CompanySubscriptionScalarFieldEnum[]
+}
+
+/**
+ * CompanySubscription findFirstOrThrow
+ */
+export type CompanySubscriptionFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CompanySubscription to fetch.
+   */
+  where?: Prisma.CompanySubscriptionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CompanySubscriptions to fetch.
+   */
+  orderBy?: Prisma.CompanySubscriptionOrderByWithRelationInput | Prisma.CompanySubscriptionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for CompanySubscriptions.
+   */
+  cursor?: Prisma.CompanySubscriptionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CompanySubscriptions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CompanySubscriptions.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CompanySubscriptions.
+   */
+  distinct?: Prisma.CompanySubscriptionScalarFieldEnum | Prisma.CompanySubscriptionScalarFieldEnum[]
+}
+
+/**
+ * CompanySubscription findMany
+ */
+export type CompanySubscriptionFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CompanySubscriptions to fetch.
+   */
+  where?: Prisma.CompanySubscriptionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CompanySubscriptions to fetch.
+   */
+  orderBy?: Prisma.CompanySubscriptionOrderByWithRelationInput | Prisma.CompanySubscriptionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing CompanySubscriptions.
+   */
+  cursor?: Prisma.CompanySubscriptionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CompanySubscriptions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CompanySubscriptions.
+   */
+  skip?: number
+  distinct?: Prisma.CompanySubscriptionScalarFieldEnum | Prisma.CompanySubscriptionScalarFieldEnum[]
+}
+
+/**
+ * CompanySubscription create
+ */
+export type CompanySubscriptionCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a CompanySubscription.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateInput, Prisma.CompanySubscriptionUncheckedCreateInput&gt;
+}
+
+/**
+ * CompanySubscription createMany
+ */
+export type CompanySubscriptionCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many CompanySubscriptions.
+   */
+  data: Prisma.CompanySubscriptionCreateManyInput | Prisma.CompanySubscriptionCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * CompanySubscription createManyAndReturn
+ */
+export type CompanySubscriptionCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many CompanySubscriptions.
+   */
+  data: Prisma.CompanySubscriptionCreateManyInput | Prisma.CompanySubscriptionCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CompanySubscription update
+ */
+export type CompanySubscriptionUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a CompanySubscription.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateInput, Prisma.CompanySubscriptionUncheckedUpdateInput&gt;
+  /**
+   * Choose, which CompanySubscription to update.
+   */
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+}
+
+/**
+ * CompanySubscription updateMany
+ */
+export type CompanySubscriptionUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update CompanySubscriptions.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateManyMutationInput, Prisma.CompanySubscriptionUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which CompanySubscriptions to update
+   */
+  where?: Prisma.CompanySubscriptionWhereInput
+  /**
+   * Limit how many CompanySubscriptions to update.
+   */
+  limit?: number
+}
+
+/**
+ * CompanySubscription updateManyAndReturn
+ */
+export type CompanySubscriptionUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update CompanySubscriptions.
+   */
+  data: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateManyMutationInput, Prisma.CompanySubscriptionUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which CompanySubscriptions to update
+   */
+  where?: Prisma.CompanySubscriptionWhereInput
+  /**
+   * Limit how many CompanySubscriptions to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CompanySubscription upsert
+ */
+export type CompanySubscriptionUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the CompanySubscription to update in case it exists.
+   */
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+  /**
+   * In case the CompanySubscription found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new CompanySubscription with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.CompanySubscriptionCreateInput, Prisma.CompanySubscriptionUncheckedCreateInput&gt;
+  /**
+   * In case the CompanySubscription was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.CompanySubscriptionUpdateInput, Prisma.CompanySubscriptionUncheckedUpdateInput&gt;
+}
+
+/**
+ * CompanySubscription delete
+ */
+export type CompanySubscriptionDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which CompanySubscription to delete.
+   */
+  where: Prisma.CompanySubscriptionWhereUniqueInput
+}
+
+/**
+ * CompanySubscription deleteMany
+ */
+export type CompanySubscriptionDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which CompanySubscriptions to delete
+   */
+  where?: Prisma.CompanySubscriptionWhereInput
+  /**
+   * Limit how many CompanySubscriptions to delete.
+   */
+  limit?: number
+}
+
+/**
+ * CompanySubscription.payments
+ */
+export type CompanySubscription$paymentsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.PaymentWhereInput
+  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * CompanySubscription without action
+ */
+export type CompanySubscriptionDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CompanySubscription
+   */
+  select?: Prisma.CompanySubscriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CompanySubscription
+   */
+  omit?: Prisma.CompanySubscriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanySubscriptionInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__CompanySubscriptionClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -4,6 +4,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { RecommendationAIService } from './recommendation-ai.service';
 import { OpenRouterClient } from '../common-ai/openrouter.client';
 import { TokenService } from '../auth/token.service';
+import { HuggingFaceClient } from '../common-ai/huggingface.client';
 
 @Module({
   controllers: [RecommendationAiController],
@@ -11,6 +12,7 @@ import { TokenService } from '../auth/token.service';
     RecommendationAIService,
     PrismaService,
     OpenRouterClient,
+    HuggingFaceClient,
     TokenService,
   ],
 })

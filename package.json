@@ -21,6 +21,12 @@
     "check:benefits": "ts-node --transpile-only scripts/check-benefits.ts"
   },
   "dependencies": {
+    "@angular/common": "^21.0.3",
+    "@angular/core": "^21.0.3",
+    "@angular/forms": "^21.0.3",
+    "@angular/platform-browser": "^21.0.3",
+    "@angular/platform-browser-dynamic": "^21.0.3",
+    "@huggingface/inference": "^4.13.4",
     "@keyv/redis": "^5.1.4",
     "@nestjs-modules/mailer": "^2.0.2",
     "@nestjs/axios": "^4.0.1",
@@ -75,6 +81,7 @@
     "zod": "^4.1.8"
   },
   "devDependencies": {
+    "@compodoc/compodoc": "^1.1.32",
     "@eslint/eslintrc": "latest",
     "@eslint/js": "^9.35.0",
     "@nestjs/cli": "^11.0.10",

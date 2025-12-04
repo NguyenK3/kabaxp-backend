@@ -1,0 +1,1776 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  InterviewerAssignmentFieldRefs</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/InterviewerAssignment.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Fields of the InterviewerAssignment model</p>
+
+            </p>
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#interviewerId" 
+>
+                                            interviewerId
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#interviewId" 
+>
+                                            interviewId
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#required" 
+>
+                                            required
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#role" 
+>
+                                            role
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="interviewerId"></a>
+                                        <span class="name "><b>interviewerId</b>
+                                            <a href="#interviewerId">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>interviewerId:     <code>Prisma.FieldRef&lt;InterviewerAssignment | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;InterviewerAssignment | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="interviewId"></a>
+                                        <span class="name "><b>interviewId</b>
+                                            <a href="#interviewId">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>interviewId:     <code>Prisma.FieldRef&lt;InterviewerAssignment | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;InterviewerAssignment | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="required"></a>
+                                        <span class="name "><b>required</b>
+                                            <a href="#required">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>required:     <code>Prisma.FieldRef&lt;InterviewerAssignment | Boolean&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;InterviewerAssignment | Boolean&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="role"></a>
+                                        <span class="name "><b>role</b>
+                                            <a href="#role">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>role:     <code>Prisma.FieldRef&lt;InterviewerAssignment | PanelRole&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;InterviewerAssignment | PanelRole&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model InterviewerAssignment
+ * 
+ */
+export type InterviewerAssignmentModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$InterviewerAssignmentPayload&gt;
+
+export type AggregateInterviewerAssignment &#x3D; {
+  _count: InterviewerAssignmentCountAggregateOutputType | null
+  _avg: InterviewerAssignmentAvgAggregateOutputType | null
+  _sum: InterviewerAssignmentSumAggregateOutputType | null
+  _min: InterviewerAssignmentMinAggregateOutputType | null
+  _max: InterviewerAssignmentMaxAggregateOutputType | null
+}
+
+export type InterviewerAssignmentAvgAggregateOutputType &#x3D; {
+  interviewId: number | null
+  interviewerId: number | null
+}
+
+export type InterviewerAssignmentSumAggregateOutputType &#x3D; {
+  interviewId: number | null
+  interviewerId: number | null
+}
+
+export type InterviewerAssignmentMinAggregateOutputType &#x3D; {
+  interviewId: number | null
+  interviewerId: number | null
+  role: $Enums.PanelRole | null
+  required: boolean | null
+}
+
+export type InterviewerAssignmentMaxAggregateOutputType &#x3D; {
+  interviewId: number | null
+  interviewerId: number | null
+  role: $Enums.PanelRole | null
+  required: boolean | null
+}
+
+export type InterviewerAssignmentCountAggregateOutputType &#x3D; {
+  interviewId: number
+  interviewerId: number
+  role: number
+  required: number
+  _all: number
+}
+
+
+export type InterviewerAssignmentAvgAggregateInputType &#x3D; {
+  interviewId?: true
+  interviewerId?: true
+}
+
+export type InterviewerAssignmentSumAggregateInputType &#x3D; {
+  interviewId?: true
+  interviewerId?: true
+}
+
+export type InterviewerAssignmentMinAggregateInputType &#x3D; {
+  interviewId?: true
+  interviewerId?: true
+  role?: true
+  required?: true
+}
+
+export type InterviewerAssignmentMaxAggregateInputType &#x3D; {
+  interviewId?: true
+  interviewerId?: true
+  role?: true
+  required?: true
+}
+
+export type InterviewerAssignmentCountAggregateInputType &#x3D; {
+  interviewId?: true
+  interviewerId?: true
+  role?: true
+  required?: true
+  _all?: true
+}
+
+export type InterviewerAssignmentAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which InterviewerAssignment to aggregate.
+   */
+  where?: Prisma.InterviewerAssignmentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewerAssignments to fetch.
+   */
+  orderBy?: Prisma.InterviewerAssignmentOrderByWithRelationInput | Prisma.InterviewerAssignmentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.InterviewerAssignmentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewerAssignments from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewerAssignments.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned InterviewerAssignments
+  **/
+  _count?: true | InterviewerAssignmentCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: InterviewerAssignmentAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: InterviewerAssignmentSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: InterviewerAssignmentMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: InterviewerAssignmentMaxAggregateInputType
+}
+
+export type GetInterviewerAssignmentAggregateType&lt;T extends InterviewerAssignmentAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateInterviewerAssignment]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateInterviewerAssignment[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateInterviewerAssignment[P]&gt;
+}
+
+
+
+
+export type InterviewerAssignmentGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.InterviewerAssignmentWhereInput
+  orderBy?: Prisma.InterviewerAssignmentOrderByWithAggregationInput | Prisma.InterviewerAssignmentOrderByWithAggregationInput[]
+  by: Prisma.InterviewerAssignmentScalarFieldEnum[] | Prisma.InterviewerAssignmentScalarFieldEnum
+  having?: Prisma.InterviewerAssignmentScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: InterviewerAssignmentCountAggregateInputType | true
+  _avg?: InterviewerAssignmentAvgAggregateInputType
+  _sum?: InterviewerAssignmentSumAggregateInputType
+  _min?: InterviewerAssignmentMinAggregateInputType
+  _max?: InterviewerAssignmentMaxAggregateInputType
+}
+
+export type InterviewerAssignmentGroupByOutputType &#x3D; {
+  interviewId: number
+  interviewerId: number
+  role: $Enums.PanelRole
+  required: boolean
+  _count: InterviewerAssignmentCountAggregateOutputType | null
+  _avg: InterviewerAssignmentAvgAggregateOutputType | null
+  _sum: InterviewerAssignmentSumAggregateOutputType | null
+  _min: InterviewerAssignmentMinAggregateOutputType | null
+  _max: InterviewerAssignmentMaxAggregateOutputType | null
+}
+
+type GetInterviewerAssignmentGroupByPayload&lt;T extends InterviewerAssignmentGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;InterviewerAssignmentGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof InterviewerAssignmentGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], InterviewerAssignmentGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], InterviewerAssignmentGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type InterviewerAssignmentWhereInput &#x3D; {
+  AND?: Prisma.InterviewerAssignmentWhereInput | Prisma.InterviewerAssignmentWhereInput[]
+  OR?: Prisma.InterviewerAssignmentWhereInput[]
+  NOT?: Prisma.InterviewerAssignmentWhereInput | Prisma.InterviewerAssignmentWhereInput[]
+  interviewId?: Prisma.IntFilter&lt;&quot;InterviewerAssignment&quot;&gt; | number
+  interviewerId?: Prisma.IntFilter&lt;&quot;InterviewerAssignment&quot;&gt; | number
+  role?: Prisma.EnumPanelRoleFilter&lt;&quot;InterviewerAssignment&quot;&gt; | $Enums.PanelRole
+  required?: Prisma.BoolFilter&lt;&quot;InterviewerAssignment&quot;&gt; | boolean
+  interview?: Prisma.XOR&lt;Prisma.InterviewScalarRelationFilter, Prisma.InterviewWhereInput&gt;
+}
+
+export type InterviewerAssignmentOrderByWithRelationInput &#x3D; {
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  required?: Prisma.SortOrder
+  interview?: Prisma.InterviewOrderByWithRelationInput
+}
+
+export type InterviewerAssignmentWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  interviewId_interviewerId?: Prisma.InterviewerAssignmentInterviewIdInterviewerIdCompoundUniqueInput
+  AND?: Prisma.InterviewerAssignmentWhereInput | Prisma.InterviewerAssignmentWhereInput[]
+  OR?: Prisma.InterviewerAssignmentWhereInput[]
+  NOT?: Prisma.InterviewerAssignmentWhereInput | Prisma.InterviewerAssignmentWhereInput[]
+  interviewId?: Prisma.IntFilter&lt;&quot;InterviewerAssignment&quot;&gt; | number
+  interviewerId?: Prisma.IntFilter&lt;&quot;InterviewerAssignment&quot;&gt; | number
+  role?: Prisma.EnumPanelRoleFilter&lt;&quot;InterviewerAssignment&quot;&gt; | $Enums.PanelRole
+  required?: Prisma.BoolFilter&lt;&quot;InterviewerAssignment&quot;&gt; | boolean
+  interview?: Prisma.XOR&lt;Prisma.InterviewScalarRelationFilter, Prisma.InterviewWhereInput&gt;
+}, &quot;interviewId_interviewerId&quot;&gt;
+
+export type InterviewerAssignmentOrderByWithAggregationInput &#x3D; {
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  required?: Prisma.SortOrder
+  _count?: Prisma.InterviewerAssignmentCountOrderByAggregateInput
+  _avg?: Prisma.InterviewerAssignmentAvgOrderByAggregateInput
+  _max?: Prisma.InterviewerAssignmentMaxOrderByAggregateInput
+  _min?: Prisma.InterviewerAssignmentMinOrderByAggregateInput
+  _sum?: Prisma.InterviewerAssignmentSumOrderByAggregateInput
+}
+
+export type InterviewerAssignmentScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.InterviewerAssignmentScalarWhereWithAggregatesInput | Prisma.InterviewerAssignmentScalarWhereWithAggregatesInput[]
+  OR?: Prisma.InterviewerAssignmentScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.InterviewerAssignmentScalarWhereWithAggregatesInput | Prisma.InterviewerAssignmentScalarWhereWithAggregatesInput[]
+  interviewId?: Prisma.IntWithAggregatesFilter&lt;&quot;InterviewerAssignment&quot;&gt; | number
+  interviewerId?: Prisma.IntWithAggregatesFilter&lt;&quot;InterviewerAssignment&quot;&gt; | number
+  role?: Prisma.EnumPanelRoleWithAggregatesFilter&lt;&quot;InterviewerAssignment&quot;&gt; | $Enums.PanelRole
+  required?: Prisma.BoolWithAggregatesFilter&lt;&quot;InterviewerAssignment&quot;&gt; | boolean
+}
+
+export type InterviewerAssignmentCreateInput &#x3D; {
+  interviewerId: number
+  role: $Enums.PanelRole
+  required?: boolean
+  interview: Prisma.InterviewCreateNestedOneWithoutAssignmentsInput
+}
+
+export type InterviewerAssignmentUncheckedCreateInput &#x3D; {
+  interviewId: number
+  interviewerId: number
+  role: $Enums.PanelRole
+  required?: boolean
+}
+
+export type InterviewerAssignmentUpdateInput &#x3D; {
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumPanelRoleFieldUpdateOperationsInput | $Enums.PanelRole
+  required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  interview?: Prisma.InterviewUpdateOneRequiredWithoutAssignmentsNestedInput
+}
+
+export type InterviewerAssignmentUncheckedUpdateInput &#x3D; {
+  interviewId?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumPanelRoleFieldUpdateOperationsInput | $Enums.PanelRole
+  required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type InterviewerAssignmentCreateManyInput &#x3D; {
+  interviewId: number
+  interviewerId: number
+  role: $Enums.PanelRole
+  required?: boolean
+}
+
+export type InterviewerAssignmentUpdateManyMutationInput &#x3D; {
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumPanelRoleFieldUpdateOperationsInput | $Enums.PanelRole
+  required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type InterviewerAssignmentUncheckedUpdateManyInput &#x3D; {
+  interviewId?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumPanelRoleFieldUpdateOperationsInput | $Enums.PanelRole
+  required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type InterviewerAssignmentListRelationFilter &#x3D; {
+  every?: Prisma.InterviewerAssignmentWhereInput
+  some?: Prisma.InterviewerAssignmentWhereInput
+  none?: Prisma.InterviewerAssignmentWhereInput
+}
+
+export type InterviewerAssignmentOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type InterviewerAssignmentInterviewIdInterviewerIdCompoundUniqueInput &#x3D; {
+  interviewId: number
+  interviewerId: number
+}
+
+export type InterviewerAssignmentCountOrderByAggregateInput &#x3D; {
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  required?: Prisma.SortOrder
+}
+
+export type InterviewerAssignmentAvgOrderByAggregateInput &#x3D; {
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+}
+
+export type InterviewerAssignmentMaxOrderByAggregateInput &#x3D; {
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  required?: Prisma.SortOrder
+}
+
+export type InterviewerAssignmentMinOrderByAggregateInput &#x3D; {
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  required?: Prisma.SortOrder
+}
+
+export type InterviewerAssignmentSumOrderByAggregateInput &#x3D; {
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+}
+
+export type InterviewerAssignmentCreateNestedManyWithoutInterviewInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewerAssignmentCreateWithoutInterviewInput, Prisma.InterviewerAssignmentUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewerAssignmentCreateWithoutInterviewInput[] | Prisma.InterviewerAssignmentUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewerAssignmentCreateOrConnectWithoutInterviewInput | Prisma.InterviewerAssignmentCreateOrConnectWithoutInterviewInput[]
+  createMany?: Prisma.InterviewerAssignmentCreateManyInterviewInputEnvelope
+  connect?: Prisma.InterviewerAssignmentWhereUniqueInput | Prisma.InterviewerAssignmentWhereUniqueInput[]
+}
+
+export type InterviewerAssignmentUncheckedCreateNestedManyWithoutInterviewInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewerAssignmentCreateWithoutInterviewInput, Prisma.InterviewerAssignmentUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewerAssignmentCreateWithoutInterviewInput[] | Prisma.InterviewerAssignmentUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewerAssignmentCreateOrConnectWithoutInterviewInput | Prisma.InterviewerAssignmentCreateOrConnectWithoutInterviewInput[]
+  createMany?: Prisma.InterviewerAssignmentCreateManyInterviewInputEnvelope
+  connect?: Prisma.InterviewerAssignmentWhereUniqueInput | Prisma.InterviewerAssignmentWhereUniqueInput[]
+}
+
+export type InterviewerAssignmentUpdateManyWithoutInterviewNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewerAssignmentCreateWithoutInterviewInput, Prisma.InterviewerAssignmentUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewerAssignmentCreateWithoutInterviewInput[] | Prisma.InterviewerAssignmentUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewerAssignmentCreateOrConnectWithoutInterviewInput | Prisma.InterviewerAssignmentCreateOrConnectWithoutInterviewInput[]
+  upsert?: Prisma.InterviewerAssignmentUpsertWithWhereUniqueWithoutInterviewInput | Prisma.InterviewerAssignmentUpsertWithWhereUniqueWithoutInterviewInput[]
+  createMany?: Prisma.InterviewerAssignmentCreateManyInterviewInputEnvelope
+  set?: Prisma.InterviewerAssignmentWhereUniqueInput | Prisma.InterviewerAssignmentWhereUniqueInput[]
+  disconnect?: Prisma.InterviewerAssignmentWhereUniqueInput | Prisma.InterviewerAssignmentWhereUniqueInput[]
+  delete?: Prisma.InterviewerAssignmentWhereUniqueInput | Prisma.InterviewerAssignmentWhereUniqueInput[]
+  connect?: Prisma.InterviewerAssignmentWhereUniqueInput | Prisma.InterviewerAssignmentWhereUniqueInput[]
+  update?: Prisma.InterviewerAssignmentUpdateWithWhereUniqueWithoutInterviewInput | Prisma.InterviewerAssignmentUpdateWithWhereUniqueWithoutInterviewInput[]
+  updateMany?: Prisma.InterviewerAssignmentUpdateManyWithWhereWithoutInterviewInput | Prisma.InterviewerAssignmentUpdateManyWithWhereWithoutInterviewInput[]
+  deleteMany?: Prisma.InterviewerAssignmentScalarWhereInput | Prisma.InterviewerAssignmentScalarWhereInput[]
+}
+
+export type InterviewerAssignmentUncheckedUpdateManyWithoutInterviewNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewerAssignmentCreateWithoutInterviewInput, Prisma.InterviewerAssignmentUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewerAssignmentCreateWithoutInterviewInput[] | Prisma.InterviewerAssignmentUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewerAssignmentCreateOrConnectWithoutInterviewInput | Prisma.InterviewerAssignmentCreateOrConnectWithoutInterviewInput[]
+  upsert?: Prisma.InterviewerAssignmentUpsertWithWhereUniqueWithoutInterviewInput | Prisma.InterviewerAssignmentUpsertWithWhereUniqueWithoutInterviewInput[]
+  createMany?: Prisma.InterviewerAssignmentCreateManyInterviewInputEnvelope
+  set?: Prisma.InterviewerAssignmentWhereUniqueInput | Prisma.InterviewerAssignmentWhereUniqueInput[]
+  disconnect?: Prisma.InterviewerAssignmentWhereUniqueInput | Prisma.InterviewerAssignmentWhereUniqueInput[]
+  delete?: Prisma.InterviewerAssignmentWhereUniqueInput | Prisma.InterviewerAssignmentWhereUniqueInput[]
+  connect?: Prisma.InterviewerAssignmentWhereUniqueInput | Prisma.InterviewerAssignmentWhereUniqueInput[]
+  update?: Prisma.InterviewerAssignmentUpdateWithWhereUniqueWithoutInterviewInput | Prisma.InterviewerAssignmentUpdateWithWhereUniqueWithoutInterviewInput[]
+  updateMany?: Prisma.InterviewerAssignmentUpdateManyWithWhereWithoutInterviewInput | Prisma.InterviewerAssignmentUpdateManyWithWhereWithoutInterviewInput[]
+  deleteMany?: Prisma.InterviewerAssignmentScalarWhereInput | Prisma.InterviewerAssignmentScalarWhereInput[]
+}
+
+export type EnumPanelRoleFieldUpdateOperationsInput &#x3D; {
+  set?: $Enums.PanelRole
+}
+
+export type InterviewerAssignmentCreateWithoutInterviewInput &#x3D; {
+  interviewerId: number
+  role: $Enums.PanelRole
+  required?: boolean
+}
+
+export type InterviewerAssignmentUncheckedCreateWithoutInterviewInput &#x3D; {
+  interviewerId: number
+  role: $Enums.PanelRole
+  required?: boolean
+}
+
+export type InterviewerAssignmentCreateOrConnectWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewerAssignmentWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.InterviewerAssignmentCreateWithoutInterviewInput, Prisma.InterviewerAssignmentUncheckedCreateWithoutInterviewInput&gt;
+}
+
+export type InterviewerAssignmentCreateManyInterviewInputEnvelope &#x3D; {
+  data: Prisma.InterviewerAssignmentCreateManyInterviewInput | Prisma.InterviewerAssignmentCreateManyInterviewInput[]
+  skipDuplicates?: boolean
+}
+
+export type InterviewerAssignmentUpsertWithWhereUniqueWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewerAssignmentWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.InterviewerAssignmentUpdateWithoutInterviewInput, Prisma.InterviewerAssignmentUncheckedUpdateWithoutInterviewInput&gt;
+  create: Prisma.XOR&lt;Prisma.InterviewerAssignmentCreateWithoutInterviewInput, Prisma.InterviewerAssignmentUncheckedCreateWithoutInterviewInput&gt;
+}
+
+export type InterviewerAssignmentUpdateWithWhereUniqueWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewerAssignmentWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.InterviewerAssignmentUpdateWithoutInterviewInput, Prisma.InterviewerAssignmentUncheckedUpdateWithoutInterviewInput&gt;
+}
+
+export type InterviewerAssignmentUpdateManyWithWhereWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewerAssignmentScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.InterviewerAssignmentUpdateManyMutationInput, Prisma.InterviewerAssignmentUncheckedUpdateManyWithoutInterviewInput&gt;
+}
+
+export type InterviewerAssignmentScalarWhereInput &#x3D; {
+  AND?: Prisma.InterviewerAssignmentScalarWhereInput | Prisma.InterviewerAssignmentScalarWhereInput[]
+  OR?: Prisma.InterviewerAssignmentScalarWhereInput[]
+  NOT?: Prisma.InterviewerAssignmentScalarWhereInput | Prisma.InterviewerAssignmentScalarWhereInput[]
+  interviewId?: Prisma.IntFilter&lt;&quot;InterviewerAssignment&quot;&gt; | number
+  interviewerId?: Prisma.IntFilter&lt;&quot;InterviewerAssignment&quot;&gt; | number
+  role?: Prisma.EnumPanelRoleFilter&lt;&quot;InterviewerAssignment&quot;&gt; | $Enums.PanelRole
+  required?: Prisma.BoolFilter&lt;&quot;InterviewerAssignment&quot;&gt; | boolean
+}
+
+export type InterviewerAssignmentCreateManyInterviewInput &#x3D; {
+  interviewerId: number
+  role: $Enums.PanelRole
+  required?: boolean
+}
+
+export type InterviewerAssignmentUpdateWithoutInterviewInput &#x3D; {
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumPanelRoleFieldUpdateOperationsInput | $Enums.PanelRole
+  required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type InterviewerAssignmentUncheckedUpdateWithoutInterviewInput &#x3D; {
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumPanelRoleFieldUpdateOperationsInput | $Enums.PanelRole
+  required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type InterviewerAssignmentUncheckedUpdateManyWithoutInterviewInput &#x3D; {
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumPanelRoleFieldUpdateOperationsInput | $Enums.PanelRole
+  required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+
+
+export type InterviewerAssignmentSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  interviewId?: boolean
+  interviewerId?: boolean
+  role?: boolean
+  required?: boolean
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;interviewerAssignment&quot;]&gt;
+
+export type InterviewerAssignmentSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  interviewId?: boolean
+  interviewerId?: boolean
+  role?: boolean
+  required?: boolean
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;interviewerAssignment&quot;]&gt;
+
+export type InterviewerAssignmentSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  interviewId?: boolean
+  interviewerId?: boolean
+  role?: boolean
+  required?: boolean
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;interviewerAssignment&quot;]&gt;
+
+export type InterviewerAssignmentSelectScalar &#x3D; {
+  interviewId?: boolean
+  interviewerId?: boolean
+  role?: boolean
+  required?: boolean
+}
+
+export type InterviewerAssignmentOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;interviewId&quot; | &quot;interviewerId&quot; | &quot;role&quot; | &quot;required&quot;, ExtArgs[&quot;result&quot;][&quot;interviewerAssignment&quot;]&gt;
+export type InterviewerAssignmentInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}
+export type InterviewerAssignmentIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}
+export type InterviewerAssignmentIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $InterviewerAssignmentPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;InterviewerAssignment&quot;
+  objects: {
+    interview: Prisma.$InterviewPayload&lt;ExtArgs&gt;
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    interviewId: number
+    interviewerId: number
+    role: $Enums.PanelRole
+    required: boolean
+  }, ExtArgs[&quot;result&quot;][&quot;interviewerAssignment&quot;]&gt;
+  composites: {}
+}
+
+export type InterviewerAssignmentGetPayload&lt;S extends boolean | null | undefined | InterviewerAssignmentDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload, S&gt;
+
+export type InterviewerAssignmentCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;InterviewerAssignmentFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: InterviewerAssignmentCountAggregateInputType | true
+  }
+
+export interface InterviewerAssignmentDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;InterviewerAssignment&#x27;], meta: { name: &#x27;InterviewerAssignment&#x27; } }
+  /**
+   * Find zero or one InterviewerAssignment that matches the filter.
+   * @param {InterviewerAssignmentFindUniqueArgs} args - Arguments to find a InterviewerAssignment
+   * @example
+   * // Get one InterviewerAssignment
+   * const interviewerAssignment &#x3D; await prisma.interviewerAssignment.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends InterviewerAssignmentFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewerAssignmentFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewerAssignmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one InterviewerAssignment that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {InterviewerAssignmentFindUniqueOrThrowArgs} args - Arguments to find a InterviewerAssignment
+   * @example
+   * // Get one InterviewerAssignment
+   * const interviewerAssignment &#x3D; await prisma.interviewerAssignment.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends InterviewerAssignmentFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewerAssignmentFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewerAssignmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first InterviewerAssignment that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewerAssignmentFindFirstArgs} args - Arguments to find a InterviewerAssignment
+   * @example
+   * // Get one InterviewerAssignment
+   * const interviewerAssignment &#x3D; await prisma.interviewerAssignment.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends InterviewerAssignmentFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewerAssignmentFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewerAssignmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first InterviewerAssignment that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewerAssignmentFindFirstOrThrowArgs} args - Arguments to find a InterviewerAssignment
+   * @example
+   * // Get one InterviewerAssignment
+   * const interviewerAssignment &#x3D; await prisma.interviewerAssignment.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends InterviewerAssignmentFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewerAssignmentFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewerAssignmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more InterviewerAssignments that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewerAssignmentFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all InterviewerAssignments
+   * const interviewerAssignments &#x3D; await prisma.interviewerAssignment.findMany()
+   * 
+   * // Get first 10 InterviewerAssignments
+   * const interviewerAssignments &#x3D; await prisma.interviewerAssignment.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;interviewId&#x60;
+   * const interviewerAssignmentWithInterviewIdOnly &#x3D; await prisma.interviewerAssignment.findMany({ select: { interviewId: true } })
+   * 
+   */
+  findMany&lt;T extends InterviewerAssignmentFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewerAssignmentFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a InterviewerAssignment.
+   * @param {InterviewerAssignmentCreateArgs} args - Arguments to create a InterviewerAssignment.
+   * @example
+   * // Create one InterviewerAssignment
+   * const InterviewerAssignment &#x3D; await prisma.interviewerAssignment.create({
+   *   data: {
+   *     // ... data to create a InterviewerAssignment
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends InterviewerAssignmentCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewerAssignmentCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewerAssignmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many InterviewerAssignments.
+   * @param {InterviewerAssignmentCreateManyArgs} args - Arguments to create many InterviewerAssignments.
+   * @example
+   * // Create many InterviewerAssignments
+   * const interviewerAssignment &#x3D; await prisma.interviewerAssignment.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends InterviewerAssignmentCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewerAssignmentCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many InterviewerAssignments and returns the data saved in the database.
+   * @param {InterviewerAssignmentCreateManyAndReturnArgs} args - Arguments to create many InterviewerAssignments.
+   * @example
+   * // Create many InterviewerAssignments
+   * const interviewerAssignment &#x3D; await prisma.interviewerAssignment.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many InterviewerAssignments and only return the &#x60;interviewId&#x60;
+   * const interviewerAssignmentWithInterviewIdOnly &#x3D; await prisma.interviewerAssignment.createManyAndReturn({
+   *   select: { interviewId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends InterviewerAssignmentCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewerAssignmentCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a InterviewerAssignment.
+   * @param {InterviewerAssignmentDeleteArgs} args - Arguments to delete one InterviewerAssignment.
+   * @example
+   * // Delete one InterviewerAssignment
+   * const InterviewerAssignment &#x3D; await prisma.interviewerAssignment.delete({
+   *   where: {
+   *     // ... filter to delete one InterviewerAssignment
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends InterviewerAssignmentDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewerAssignmentDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewerAssignmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one InterviewerAssignment.
+   * @param {InterviewerAssignmentUpdateArgs} args - Arguments to update one InterviewerAssignment.
+   * @example
+   * // Update one InterviewerAssignment
+   * const interviewerAssignment &#x3D; await prisma.interviewerAssignment.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends InterviewerAssignmentUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewerAssignmentUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewerAssignmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more InterviewerAssignments.
+   * @param {InterviewerAssignmentDeleteManyArgs} args - Arguments to filter InterviewerAssignments to delete.
+   * @example
+   * // Delete a few InterviewerAssignments
+   * const { count } &#x3D; await prisma.interviewerAssignment.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends InterviewerAssignmentDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewerAssignmentDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more InterviewerAssignments.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewerAssignmentUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many InterviewerAssignments
+   * const interviewerAssignment &#x3D; await prisma.interviewerAssignment.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends InterviewerAssignmentUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewerAssignmentUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more InterviewerAssignments and returns the data updated in the database.
+   * @param {InterviewerAssignmentUpdateManyAndReturnArgs} args - Arguments to update many InterviewerAssignments.
+   * @example
+   * // Update many InterviewerAssignments
+   * const interviewerAssignment &#x3D; await prisma.interviewerAssignment.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more InterviewerAssignments and only return the &#x60;interviewId&#x60;
+   * const interviewerAssignmentWithInterviewIdOnly &#x3D; await prisma.interviewerAssignment.updateManyAndReturn({
+   *   select: { interviewId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends InterviewerAssignmentUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewerAssignmentUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one InterviewerAssignment.
+   * @param {InterviewerAssignmentUpsertArgs} args - Arguments to update or create a InterviewerAssignment.
+   * @example
+   * // Update or create a InterviewerAssignment
+   * const interviewerAssignment &#x3D; await prisma.interviewerAssignment.upsert({
+   *   create: {
+   *     // ... data to create a InterviewerAssignment
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the InterviewerAssignment we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends InterviewerAssignmentUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewerAssignmentUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewerAssignmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewerAssignmentPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of InterviewerAssignments.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewerAssignmentCountArgs} args - Arguments to filter InterviewerAssignments to count.
+   * @example
+   * // Count the number of InterviewerAssignments
+   * const count &#x3D; await prisma.interviewerAssignment.count({
+   *   where: {
+   *     // ... the filter for the InterviewerAssignments we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends InterviewerAssignmentCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, InterviewerAssignmentCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], InterviewerAssignmentCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a InterviewerAssignment.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewerAssignmentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends InterviewerAssignmentAggregateArgs&gt;(args: Prisma.Subset&lt;T, InterviewerAssignmentAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetInterviewerAssignmentAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by InterviewerAssignment.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewerAssignmentGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends InterviewerAssignmentGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: InterviewerAssignmentGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: InterviewerAssignmentGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, InterviewerAssignmentGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetInterviewerAssignmentGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the InterviewerAssignment model
+ */
+readonly fields: InterviewerAssignmentFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for InterviewerAssignment.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__InterviewerAssignmentClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  interview&lt;T extends Prisma.InterviewDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the InterviewerAssignment model
+ */
+export interface InterviewerAssignmentFieldRefs {
+  readonly interviewId: Prisma.FieldRef&lt;&quot;InterviewerAssignment&quot;, &#x27;Int&#x27;&gt;
+  readonly interviewerId: Prisma.FieldRef&lt;&quot;InterviewerAssignment&quot;, &#x27;Int&#x27;&gt;
+  readonly role: Prisma.FieldRef&lt;&quot;InterviewerAssignment&quot;, &#x27;PanelRole&#x27;&gt;
+  readonly required: Prisma.FieldRef&lt;&quot;InterviewerAssignment&quot;, &#x27;Boolean&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * InterviewerAssignment findUnique
+ */
+export type InterviewerAssignmentFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewerAssignment to fetch.
+   */
+  where: Prisma.InterviewerAssignmentWhereUniqueInput
+}
+
+/**
+ * InterviewerAssignment findUniqueOrThrow
+ */
+export type InterviewerAssignmentFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewerAssignment to fetch.
+   */
+  where: Prisma.InterviewerAssignmentWhereUniqueInput
+}
+
+/**
+ * InterviewerAssignment findFirst
+ */
+export type InterviewerAssignmentFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewerAssignment to fetch.
+   */
+  where?: Prisma.InterviewerAssignmentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewerAssignments to fetch.
+   */
+  orderBy?: Prisma.InterviewerAssignmentOrderByWithRelationInput | Prisma.InterviewerAssignmentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for InterviewerAssignments.
+   */
+  cursor?: Prisma.InterviewerAssignmentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewerAssignments from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewerAssignments.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of InterviewerAssignments.
+   */
+  distinct?: Prisma.InterviewerAssignmentScalarFieldEnum | Prisma.InterviewerAssignmentScalarFieldEnum[]
+}
+
+/**
+ * InterviewerAssignment findFirstOrThrow
+ */
+export type InterviewerAssignmentFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewerAssignment to fetch.
+   */
+  where?: Prisma.InterviewerAssignmentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewerAssignments to fetch.
+   */
+  orderBy?: Prisma.InterviewerAssignmentOrderByWithRelationInput | Prisma.InterviewerAssignmentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for InterviewerAssignments.
+   */
+  cursor?: Prisma.InterviewerAssignmentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewerAssignments from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewerAssignments.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of InterviewerAssignments.
+   */
+  distinct?: Prisma.InterviewerAssignmentScalarFieldEnum | Prisma.InterviewerAssignmentScalarFieldEnum[]
+}
+
+/**
+ * InterviewerAssignment findMany
+ */
+export type InterviewerAssignmentFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewerAssignments to fetch.
+   */
+  where?: Prisma.InterviewerAssignmentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewerAssignments to fetch.
+   */
+  orderBy?: Prisma.InterviewerAssignmentOrderByWithRelationInput | Prisma.InterviewerAssignmentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing InterviewerAssignments.
+   */
+  cursor?: Prisma.InterviewerAssignmentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewerAssignments from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewerAssignments.
+   */
+  skip?: number
+  distinct?: Prisma.InterviewerAssignmentScalarFieldEnum | Prisma.InterviewerAssignmentScalarFieldEnum[]
+}
+
+/**
+ * InterviewerAssignment create
+ */
+export type InterviewerAssignmentCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a InterviewerAssignment.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewerAssignmentCreateInput, Prisma.InterviewerAssignmentUncheckedCreateInput&gt;
+}
+
+/**
+ * InterviewerAssignment createMany
+ */
+export type InterviewerAssignmentCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many InterviewerAssignments.
+   */
+  data: Prisma.InterviewerAssignmentCreateManyInput | Prisma.InterviewerAssignmentCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * InterviewerAssignment createManyAndReturn
+ */
+export type InterviewerAssignmentCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many InterviewerAssignments.
+   */
+  data: Prisma.InterviewerAssignmentCreateManyInput | Prisma.InterviewerAssignmentCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * InterviewerAssignment update
+ */
+export type InterviewerAssignmentUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a InterviewerAssignment.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewerAssignmentUpdateInput, Prisma.InterviewerAssignmentUncheckedUpdateInput&gt;
+  /**
+   * Choose, which InterviewerAssignment to update.
+   */
+  where: Prisma.InterviewerAssignmentWhereUniqueInput
+}
+
+/**
+ * InterviewerAssignment updateMany
+ */
+export type InterviewerAssignmentUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update InterviewerAssignments.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewerAssignmentUpdateManyMutationInput, Prisma.InterviewerAssignmentUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which InterviewerAssignments to update
+   */
+  where?: Prisma.InterviewerAssignmentWhereInput
+  /**
+   * Limit how many InterviewerAssignments to update.
+   */
+  limit?: number
+}
+
+/**
+ * InterviewerAssignment updateManyAndReturn
+ */
+export type InterviewerAssignmentUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update InterviewerAssignments.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewerAssignmentUpdateManyMutationInput, Prisma.InterviewerAssignmentUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which InterviewerAssignments to update
+   */
+  where?: Prisma.InterviewerAssignmentWhereInput
+  /**
+   * Limit how many InterviewerAssignments to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * InterviewerAssignment upsert
+ */
+export type InterviewerAssignmentUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the InterviewerAssignment to update in case it exists.
+   */
+  where: Prisma.InterviewerAssignmentWhereUniqueInput
+  /**
+   * In case the InterviewerAssignment found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new InterviewerAssignment with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.InterviewerAssignmentCreateInput, Prisma.InterviewerAssignmentUncheckedCreateInput&gt;
+  /**
+   * In case the InterviewerAssignment was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.InterviewerAssignmentUpdateInput, Prisma.InterviewerAssignmentUncheckedUpdateInput&gt;
+}
+
+/**
+ * InterviewerAssignment delete
+ */
+export type InterviewerAssignmentDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which InterviewerAssignment to delete.
+   */
+  where: Prisma.InterviewerAssignmentWhereUniqueInput
+}
+
+/**
+ * InterviewerAssignment deleteMany
+ */
+export type InterviewerAssignmentDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which InterviewerAssignments to delete
+   */
+  where?: Prisma.InterviewerAssignmentWhereInput
+  /**
+   * Limit how many InterviewerAssignments to delete.
+   */
+  limit?: number
+}
+
+/**
+ * InterviewerAssignment without action
+ */
+export type InterviewerAssignmentDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewerAssignment
+   */
+  select?: Prisma.InterviewerAssignmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewerAssignment
+   */
+  omit?: Prisma.InterviewerAssignmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewerAssignmentInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'InterviewerAssignmentFieldRefs.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,3843 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  InterviewFeedbackDelegate</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/InterviewFeedback.ts</code>
+        </p>
+
+
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#fields" 
+>
+                                            fields
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#aggregate" 
+>
+                                        aggregate
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#count" 
+>
+                                        count
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#create" 
+>
+                                        create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#createMany" 
+>
+                                        createMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#createManyAndReturn" 
+>
+                                        createManyAndReturn
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#delete" 
+>
+                                        delete
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#deleteMany" 
+>
+                                        deleteMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findFirst" 
+>
+                                        findFirst
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findFirstOrThrow" 
+>
+                                        findFirstOrThrow
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findMany" 
+>
+                                        findMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findUnique" 
+>
+                                        findUnique
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findUniqueOrThrow" 
+>
+                                        findUniqueOrThrow
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#groupBy" 
+>
+                                        groupBy
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#update" 
+>
+                                        update
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#updateMany" 
+>
+                                        updateMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#updateManyAndReturn" 
+>
+                                        updateManyAndReturn
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#upsert" 
+>
+                                        upsert
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="aggregate"></a>
+                    <span class="name">
+                        <span ><b>aggregate</b></span>
+                        <a href="#aggregate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>aggregate(args: Prisma.Subset<T | InterviewFeedbackAggregateArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1260"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1260</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Allows you to perform aggregations operations on a InterviewFeedback.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Ordered by age ascending
+// Where email contains prisma.io
+// Limited to the 10 users
+const aggregations = await prisma.user.aggregate({
+  _avg: {
+    age: true,
+  },
+  where: {
+    email: {
+      contains: &quot;prisma.io&quot;,
+    },
+  },
+  orderBy: {
+    age: &quot;asc&quot;,
+  },
+  take: 10,
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | InterviewFeedbackAggregateArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Select which aggregations you would like to apply and on what fields.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;GetInterviewFeedbackAggregateType&lt;T&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="count"></a>
+                    <span class="name">
+                        <span ><b>count</b></span>
+                        <a href="#count"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>count(args?: Prisma.Subset<T | InterviewFeedbackCountArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1226"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1226</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Count the number of InterviewFeedbacks.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Count the number of InterviewFeedbacks
+const count = await prisma.interviewFeedback.count({
+  where: {
+    // ... the filter for the InterviewFeedbacks we want to count
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | InterviewFeedbackCountArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter InterviewFeedbacks to count.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;unknown&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>create(args: Prisma.SelectSubset<T | InterviewFeedbackCreateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1059"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1059</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create a InterviewFeedback.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create one InterviewFeedback
+const InterviewFeedback = await prisma.interviewFeedback.create({
+  data: {
+    // ... data to create a InterviewFeedback
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackCreateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create a InterviewFeedback.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__InterviewFeedbackClient.html" target="_self" >Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, create, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createMany"></a>
+                    <span class="name">
+                        <span ><b>createMany</b></span>
+                        <a href="#createMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createMany(args?: Prisma.SelectSubset<T | InterviewFeedbackCreateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1073"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1073</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many InterviewFeedbacks.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many InterviewFeedbacks
+const interviewFeedback = await prisma.interviewFeedback.createMany({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackCreateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many InterviewFeedbacks.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>createManyAndReturn</b></span>
+                        <a href="#createManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createManyAndReturn(args?: Prisma.SelectSubset<T | InterviewFeedbackCreateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1097"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1097</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many InterviewFeedbacks and returns the data saved in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many InterviewFeedbacks
+const interviewFeedback = await prisma.interviewFeedback.createManyAndReturn({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Create many InterviewFeedbacks and only return the <code>id</code>
+const interviewFeedbackWithIdOnly = await prisma.interviewFeedback.createManyAndReturn({
+  select: { id: true },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many InterviewFeedbacks.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, createManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="delete"></a>
+                    <span class="name">
+                        <span ><b>delete</b></span>
+                        <a href="#delete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>delete(args: Prisma.SelectSubset<T | InterviewFeedbackDeleteArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1111"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1111</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete a InterviewFeedback.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete one InterviewFeedback
+const InterviewFeedback = await prisma.interviewFeedback.delete({
+  where: {
+    // ... filter to delete one InterviewFeedback
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackDeleteArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to delete one InterviewFeedback.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__InterviewFeedbackClient.html" target="_self" >Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, delete, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteMany"></a>
+                    <span class="name">
+                        <span ><b>deleteMany</b></span>
+                        <a href="#deleteMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteMany(args?: Prisma.SelectSubset<T | InterviewFeedbackDeleteManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1142"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1142</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete zero or more InterviewFeedbacks.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete a few InterviewFeedbacks
+const { count } = await prisma.interviewFeedback.deleteMany({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackDeleteManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter InterviewFeedbacks to delete.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirst"></a>
+                    <span class="name">
+                        <span ><b>findFirst</b></span>
+                        <a href="#findFirst"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirst(args?: Prisma.SelectSubset<T | InterviewFeedbackFindFirstArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1011"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1011</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first InterviewFeedback that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one InterviewFeedback
+const interviewFeedback = await prisma.interviewFeedback.findFirst({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackFindFirstArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a InterviewFeedback</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__InterviewFeedbackClient.html" target="_self" >Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirstOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findFirstOrThrow</b></span>
+                        <a href="#findFirstOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirstOrThrow(args?: Prisma.SelectSubset<T | InterviewFeedbackFindFirstOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1027"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1027</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first InterviewFeedback that matches the filter or
+throw <code>PrismaKnownClientError</code> with <code>P2025</code> code if no matches were found.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one InterviewFeedback
+const interviewFeedback = await prisma.interviewFeedback.findFirstOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a InterviewFeedback</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__InterviewFeedbackClient.html" target="_self" >Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, findFirstOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findMany"></a>
+                    <span class="name">
+                        <span ><b>findMany</b></span>
+                        <a href="#findMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findMany(args?: Prisma.SelectSubset<T | InterviewFeedbackFindManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1045"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1045</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or more InterviewFeedbacks that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get all InterviewFeedbacks
+const interviewFeedbacks = await prisma.interviewFeedback.findMany()</code></pre></div><p>// Get first 10 InterviewFeedbacks
+const interviewFeedbacks = await prisma.interviewFeedback.findMany({ take: 10 })</p>
+<p>// Only select the <code>id</code>
+const interviewFeedbackWithIdOnly = await prisma.interviewFeedback.findMany({ select: { id: true } })</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackFindManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter and select certain fields only.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, findMany, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUnique"></a>
+                    <span class="name">
+                        <span ><b>findUnique</b></span>
+                        <a href="#findUnique"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUnique(args: Prisma.SelectSubset<T | InterviewFeedbackFindUniqueArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="982"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:982</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or one InterviewFeedback that matches the filter.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one InterviewFeedback
+const interviewFeedback = await prisma.interviewFeedback.findUnique({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackFindUniqueArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a InterviewFeedback</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__InterviewFeedbackClient.html" target="_self" >Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUniqueOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findUniqueOrThrow</b></span>
+                        <a href="#findUniqueOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUniqueOrThrow(args: Prisma.SelectSubset<T | InterviewFeedbackFindUniqueOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="996"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:996</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find one InterviewFeedback that matches the filter or throw an error with <code>error.code=&#39;P2025&#39;</code>
+if no matches were found.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one InterviewFeedback
+const interviewFeedback = await prisma.interviewFeedback.findUniqueOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a InterviewFeedback</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__InterviewFeedbackClient.html" target="_self" >Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, findUniqueOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupBy"></a>
+                    <span class="name">
+                        <span ><b>groupBy</b></span>
+                        <a href="#groupBy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>groupBy(args: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1280"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1280</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                                    <li>HasSelectOrTake</li>
+                                    <li>OrderByArg</li>
+                                    <li>OrderFields</li>
+                                    <li>ByFields</li>
+                                    <li>ByValid</li>
+                                    <li>HavingFields</li>
+                                    <li>HavingValid</li>
+                                    <li>ByEmpty</li>
+                                    <li>InputErrors</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Group by InterviewFeedback.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Group by city, order by createdAt, get count
+const result = await prisma.user.groupBy({
+  by: [&#39;city&#39;, &#39;createdAt&#39;],
+  orderBy: {
+    createdAt: true
+  },
+  _count: {
+    _all: true
+  },
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Group by arguments.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>update(args: Prisma.SelectSubset<T | InterviewFeedbackUpdateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1128"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1128</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update one InterviewFeedback.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update one InterviewFeedback
+const interviewFeedback = await prisma.interviewFeedback.update({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackUpdateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one InterviewFeedback.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__InterviewFeedbackClient.html" target="_self" >Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, update, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateMany"></a>
+                    <span class="name">
+                        <span ><b>updateMany</b></span>
+                        <a href="#updateMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateMany(args: Prisma.SelectSubset<T | InterviewFeedbackUpdateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1161"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1161</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more InterviewFeedbacks.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many InterviewFeedbacks
+const interviewFeedback = await prisma.interviewFeedback.updateMany({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackUpdateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one or more rows.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>updateManyAndReturn</b></span>
+                        <a href="#updateManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateManyAndReturn(args: Prisma.SelectSubset<T | InterviewFeedbackUpdateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1191"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1191</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more InterviewFeedbacks and returns the data updated in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many InterviewFeedbacks
+const interviewFeedback = await prisma.interviewFeedback.updateManyAndReturn({
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Update zero or more InterviewFeedbacks and only return the <code>id</code>
+const interviewFeedbackWithIdOnly = await prisma.interviewFeedback.updateManyAndReturn({
+  select: { id: true },
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update many InterviewFeedbacks.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, updateManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upsert"></a>
+                    <span class="name">
+                        <span ><b>upsert</b></span>
+                        <a href="#upsert"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>upsert(args: Prisma.SelectSubset<T | InterviewFeedbackUpsertArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1210"
+                                    class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:1210</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create or update one InterviewFeedback.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update or create a InterviewFeedback
+const interviewFeedback = await prisma.interviewFeedback.upsert({
+  create: {
+    // ... data to create a InterviewFeedback
+  },
+  update: {
+    // ... in case it already exists, update
+  },
+  where: {
+    // ... the filter for the InterviewFeedback we want to update
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | InterviewFeedbackUpsertArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update or create a InterviewFeedback.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__InterviewFeedbackClient.html" target="_self" >Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, upsert, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-indexables">
+    <h3 id="inputs">Indexable</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <code>[K: symbol]:    <code>literal type</code>
+</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="969" class="link-to-prism">generated/prisma/models/InterviewFeedback.ts:969</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="fields"></a>
+                                        <span class="name "><b>fields</b>
+                                            <a href="#fields">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>fields:         <code><a href="../interfaces/InterviewFeedbackFieldRefs.html" target="_self" >InterviewFeedbackFieldRefs</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="../interfaces/InterviewFeedbackFieldRefs.html" target="_self" >InterviewFeedbackFieldRefs</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Fields of the InterviewFeedback model</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model InterviewFeedback
+ * 
+ */
+export type InterviewFeedbackModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$InterviewFeedbackPayload&gt;
+
+export type AggregateInterviewFeedback &#x3D; {
+  _count: InterviewFeedbackCountAggregateOutputType | null
+  _avg: InterviewFeedbackAvgAggregateOutputType | null
+  _sum: InterviewFeedbackSumAggregateOutputType | null
+  _min: InterviewFeedbackMinAggregateOutputType | null
+  _max: InterviewFeedbackMaxAggregateOutputType | null
+}
+
+export type InterviewFeedbackAvgAggregateOutputType &#x3D; {
+  id: number | null
+  interviewId: number | null
+  interviewerId: number | null
+  overall: number | null
+  userId: number | null
+}
+
+export type InterviewFeedbackSumAggregateOutputType &#x3D; {
+  id: number | null
+  interviewId: number | null
+  interviewerId: number | null
+  overall: number | null
+  userId: number | null
+}
+
+export type InterviewFeedbackMinAggregateOutputType &#x3D; {
+  id: number | null
+  interviewId: number | null
+  interviewerId: number | null
+  submittedAt: Date | null
+  lockVisible: boolean | null
+  overall: number | null
+  reasons: string | null
+  recommendation: $Enums.FeedbackDecision | null
+  createdAt: Date | null
+  updatedAt: Date | null
+  userId: number | null
+}
+
+export type InterviewFeedbackMaxAggregateOutputType &#x3D; {
+  id: number | null
+  interviewId: number | null
+  interviewerId: number | null
+  submittedAt: Date | null
+  lockVisible: boolean | null
+  overall: number | null
+  reasons: string | null
+  recommendation: $Enums.FeedbackDecision | null
+  createdAt: Date | null
+  updatedAt: Date | null
+  userId: number | null
+}
+
+export type InterviewFeedbackCountAggregateOutputType &#x3D; {
+  id: number
+  interviewId: number
+  interviewerId: number
+  submittedAt: number
+  lockVisible: number
+  overall: number
+  ratingsJson: number
+  reasons: number
+  recommendation: number
+  createdAt: number
+  updatedAt: number
+  userId: number
+  _all: number
+}
+
+
+export type InterviewFeedbackAvgAggregateInputType &#x3D; {
+  id?: true
+  interviewId?: true
+  interviewerId?: true
+  overall?: true
+  userId?: true
+}
+
+export type InterviewFeedbackSumAggregateInputType &#x3D; {
+  id?: true
+  interviewId?: true
+  interviewerId?: true
+  overall?: true
+  userId?: true
+}
+
+export type InterviewFeedbackMinAggregateInputType &#x3D; {
+  id?: true
+  interviewId?: true
+  interviewerId?: true
+  submittedAt?: true
+  lockVisible?: true
+  overall?: true
+  reasons?: true
+  recommendation?: true
+  createdAt?: true
+  updatedAt?: true
+  userId?: true
+}
+
+export type InterviewFeedbackMaxAggregateInputType &#x3D; {
+  id?: true
+  interviewId?: true
+  interviewerId?: true
+  submittedAt?: true
+  lockVisible?: true
+  overall?: true
+  reasons?: true
+  recommendation?: true
+  createdAt?: true
+  updatedAt?: true
+  userId?: true
+}
+
+export type InterviewFeedbackCountAggregateInputType &#x3D; {
+  id?: true
+  interviewId?: true
+  interviewerId?: true
+  submittedAt?: true
+  lockVisible?: true
+  overall?: true
+  ratingsJson?: true
+  reasons?: true
+  recommendation?: true
+  createdAt?: true
+  updatedAt?: true
+  userId?: true
+  _all?: true
+}
+
+export type InterviewFeedbackAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which InterviewFeedback to aggregate.
+   */
+  where?: Prisma.InterviewFeedbackWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewFeedbacks to fetch.
+   */
+  orderBy?: Prisma.InterviewFeedbackOrderByWithRelationInput | Prisma.InterviewFeedbackOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.InterviewFeedbackWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewFeedbacks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewFeedbacks.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned InterviewFeedbacks
+  **/
+  _count?: true | InterviewFeedbackCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: InterviewFeedbackAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: InterviewFeedbackSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: InterviewFeedbackMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: InterviewFeedbackMaxAggregateInputType
+}
+
+export type GetInterviewFeedbackAggregateType&lt;T extends InterviewFeedbackAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateInterviewFeedback]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateInterviewFeedback[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateInterviewFeedback[P]&gt;
+}
+
+
+
+
+export type InterviewFeedbackGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.InterviewFeedbackWhereInput
+  orderBy?: Prisma.InterviewFeedbackOrderByWithAggregationInput | Prisma.InterviewFeedbackOrderByWithAggregationInput[]
+  by: Prisma.InterviewFeedbackScalarFieldEnum[] | Prisma.InterviewFeedbackScalarFieldEnum
+  having?: Prisma.InterviewFeedbackScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: InterviewFeedbackCountAggregateInputType | true
+  _avg?: InterviewFeedbackAvgAggregateInputType
+  _sum?: InterviewFeedbackSumAggregateInputType
+  _min?: InterviewFeedbackMinAggregateInputType
+  _max?: InterviewFeedbackMaxAggregateInputType
+}
+
+export type InterviewFeedbackGroupByOutputType &#x3D; {
+  id: number
+  interviewId: number
+  interviewerId: number
+  submittedAt: Date | null
+  lockVisible: boolean
+  overall: number | null
+  ratingsJson: runtime.JsonValue | null
+  reasons: string | null
+  recommendation: $Enums.FeedbackDecision | null
+  createdAt: Date
+  updatedAt: Date
+  userId: number | null
+  _count: InterviewFeedbackCountAggregateOutputType | null
+  _avg: InterviewFeedbackAvgAggregateOutputType | null
+  _sum: InterviewFeedbackSumAggregateOutputType | null
+  _min: InterviewFeedbackMinAggregateOutputType | null
+  _max: InterviewFeedbackMaxAggregateOutputType | null
+}
+
+type GetInterviewFeedbackGroupByPayload&lt;T extends InterviewFeedbackGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;InterviewFeedbackGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof InterviewFeedbackGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], InterviewFeedbackGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], InterviewFeedbackGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type InterviewFeedbackWhereInput &#x3D; {
+  AND?: Prisma.InterviewFeedbackWhereInput | Prisma.InterviewFeedbackWhereInput[]
+  OR?: Prisma.InterviewFeedbackWhereInput[]
+  NOT?: Prisma.InterviewFeedbackWhereInput | Prisma.InterviewFeedbackWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  interviewId?: Prisma.IntFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  interviewerId?: Prisma.IntFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  submittedAt?: Prisma.DateTimeNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string | null
+  lockVisible?: Prisma.BoolFilter&lt;&quot;InterviewFeedback&quot;&gt; | boolean
+  overall?: Prisma.IntNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | number | null
+  ratingsJson?: Prisma.JsonNullableFilter&lt;&quot;InterviewFeedback&quot;&gt;
+  reasons?: Prisma.StringNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | string | null
+  recommendation?: Prisma.EnumFeedbackDecisionNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string
+  userId?: Prisma.IntNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | number | null
+  interview?: Prisma.XOR&lt;Prisma.InterviewScalarRelationFilter, Prisma.InterviewWhereInput&gt;
+  User?: Prisma.XOR&lt;Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput&gt; | null
+}
+
+export type InterviewFeedbackOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lockVisible?: Prisma.SortOrder
+  overall?: Prisma.SortOrderInput | Prisma.SortOrder
+  ratingsJson?: Prisma.SortOrderInput | Prisma.SortOrder
+  reasons?: Prisma.SortOrderInput | Prisma.SortOrder
+  recommendation?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  interview?: Prisma.InterviewOrderByWithRelationInput
+  User?: Prisma.UserOrderByWithRelationInput
+}
+
+export type InterviewFeedbackWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  AND?: Prisma.InterviewFeedbackWhereInput | Prisma.InterviewFeedbackWhereInput[]
+  OR?: Prisma.InterviewFeedbackWhereInput[]
+  NOT?: Prisma.InterviewFeedbackWhereInput | Prisma.InterviewFeedbackWhereInput[]
+  interviewId?: Prisma.IntFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  interviewerId?: Prisma.IntFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  submittedAt?: Prisma.DateTimeNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string | null
+  lockVisible?: Prisma.BoolFilter&lt;&quot;InterviewFeedback&quot;&gt; | boolean
+  overall?: Prisma.IntNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | number | null
+  ratingsJson?: Prisma.JsonNullableFilter&lt;&quot;InterviewFeedback&quot;&gt;
+  reasons?: Prisma.StringNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | string | null
+  recommendation?: Prisma.EnumFeedbackDecisionNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string
+  userId?: Prisma.IntNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | number | null
+  interview?: Prisma.XOR&lt;Prisma.InterviewScalarRelationFilter, Prisma.InterviewWhereInput&gt;
+  User?: Prisma.XOR&lt;Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput&gt; | null
+}, &quot;id&quot;&gt;
+
+export type InterviewFeedbackOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lockVisible?: Prisma.SortOrder
+  overall?: Prisma.SortOrderInput | Prisma.SortOrder
+  ratingsJson?: Prisma.SortOrderInput | Prisma.SortOrder
+  reasons?: Prisma.SortOrderInput | Prisma.SortOrder
+  recommendation?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  _count?: Prisma.InterviewFeedbackCountOrderByAggregateInput
+  _avg?: Prisma.InterviewFeedbackAvgOrderByAggregateInput
+  _max?: Prisma.InterviewFeedbackMaxOrderByAggregateInput
+  _min?: Prisma.InterviewFeedbackMinOrderByAggregateInput
+  _sum?: Prisma.InterviewFeedbackSumOrderByAggregateInput
+}
+
+export type InterviewFeedbackScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.InterviewFeedbackScalarWhereWithAggregatesInput | Prisma.InterviewFeedbackScalarWhereWithAggregatesInput[]
+  OR?: Prisma.InterviewFeedbackScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.InterviewFeedbackScalarWhereWithAggregatesInput | Prisma.InterviewFeedbackScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  interviewId?: Prisma.IntWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  interviewerId?: Prisma.IntWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string | null
+  lockVisible?: Prisma.BoolWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | boolean
+  overall?: Prisma.IntNullableWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | number | null
+  ratingsJson?: Prisma.JsonNullableWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt;
+  reasons?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | string | null
+  recommendation?: Prisma.EnumFeedbackDecisionNullableWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string
+  userId?: Prisma.IntNullableWithAggregatesFilter&lt;&quot;InterviewFeedback&quot;&gt; | number | null
+}
+
+export type InterviewFeedbackCreateInput &#x3D; {
+  interviewerId: number
+  submittedAt?: Date | string | null
+  lockVisible?: boolean
+  overall?: number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: string | null
+  recommendation?: $Enums.FeedbackDecision | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  interview: Prisma.InterviewCreateNestedOneWithoutFeedbacksInput
+  User?: Prisma.UserCreateNestedOneWithoutInterviewFeedbackInput
+}
+
+export type InterviewFeedbackUncheckedCreateInput &#x3D; {
+  id?: number
+  interviewId: number
+  interviewerId: number
+  submittedAt?: Date | string | null
+  lockVisible?: boolean
+  overall?: number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: string | null
+  recommendation?: $Enums.FeedbackDecision | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userId?: number | null
+}
+
+export type InterviewFeedbackUpdateInput &#x3D; {
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  overall?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recommendation?: Prisma.NullableEnumFeedbackDecisionFieldUpdateOperationsInput | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  interview?: Prisma.InterviewUpdateOneRequiredWithoutFeedbacksNestedInput
+  User?: Prisma.UserUpdateOneWithoutInterviewFeedbackNestedInput
+}
+
+export type InterviewFeedbackUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewId?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  overall?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recommendation?: Prisma.NullableEnumFeedbackDecisionFieldUpdateOperationsInput | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type InterviewFeedbackCreateManyInput &#x3D; {
+  id?: number
+  interviewId: number
+  interviewerId: number
+  submittedAt?: Date | string | null
+  lockVisible?: boolean
+  overall?: number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: string | null
+  recommendation?: $Enums.FeedbackDecision | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userId?: number | null
+}
+
+export type InterviewFeedbackUpdateManyMutationInput &#x3D; {
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  overall?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recommendation?: Prisma.NullableEnumFeedbackDecisionFieldUpdateOperationsInput | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InterviewFeedbackUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewId?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  overall?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recommendation?: Prisma.NullableEnumFeedbackDecisionFieldUpdateOperationsInput | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type InterviewFeedbackListRelationFilter &#x3D; {
+  every?: Prisma.InterviewFeedbackWhereInput
+  some?: Prisma.InterviewFeedbackWhereInput
+  none?: Prisma.InterviewFeedbackWhereInput
+}
+
+export type InterviewFeedbackOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type InterviewFeedbackCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrder
+  lockVisible?: Prisma.SortOrder
+  overall?: Prisma.SortOrder
+  ratingsJson?: Prisma.SortOrder
+  reasons?: Prisma.SortOrder
+  recommendation?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type InterviewFeedbackAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  overall?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type InterviewFeedbackMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrder
+  lockVisible?: Prisma.SortOrder
+  overall?: Prisma.SortOrder
+  reasons?: Prisma.SortOrder
+  recommendation?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type InterviewFeedbackMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrder
+  lockVisible?: Prisma.SortOrder
+  overall?: Prisma.SortOrder
+  reasons?: Prisma.SortOrder
+  recommendation?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type InterviewFeedbackSumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  interviewerId?: Prisma.SortOrder
+  overall?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type InterviewFeedbackCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutUserInput, Prisma.InterviewFeedbackUncheckedCreateWithoutUserInput&gt; | Prisma.InterviewFeedbackCreateWithoutUserInput[] | Prisma.InterviewFeedbackUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.InterviewFeedbackCreateOrConnectWithoutUserInput | Prisma.InterviewFeedbackCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.InterviewFeedbackCreateManyUserInputEnvelope
+  connect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+}
+
+export type InterviewFeedbackUncheckedCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutUserInput, Prisma.InterviewFeedbackUncheckedCreateWithoutUserInput&gt; | Prisma.InterviewFeedbackCreateWithoutUserInput[] | Prisma.InterviewFeedbackUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.InterviewFeedbackCreateOrConnectWithoutUserInput | Prisma.InterviewFeedbackCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.InterviewFeedbackCreateManyUserInputEnvelope
+  connect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+}
+
+export type InterviewFeedbackUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutUserInput, Prisma.InterviewFeedbackUncheckedCreateWithoutUserInput&gt; | Prisma.InterviewFeedbackCreateWithoutUserInput[] | Prisma.InterviewFeedbackUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.InterviewFeedbackCreateOrConnectWithoutUserInput | Prisma.InterviewFeedbackCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.InterviewFeedbackUpsertWithWhereUniqueWithoutUserInput | Prisma.InterviewFeedbackUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.InterviewFeedbackCreateManyUserInputEnvelope
+  set?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  disconnect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  delete?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  connect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  update?: Prisma.InterviewFeedbackUpdateWithWhereUniqueWithoutUserInput | Prisma.InterviewFeedbackUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.InterviewFeedbackUpdateManyWithWhereWithoutUserInput | Prisma.InterviewFeedbackUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.InterviewFeedbackScalarWhereInput | Prisma.InterviewFeedbackScalarWhereInput[]
+}
+
+export type InterviewFeedbackUncheckedUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutUserInput, Prisma.InterviewFeedbackUncheckedCreateWithoutUserInput&gt; | Prisma.InterviewFeedbackCreateWithoutUserInput[] | Prisma.InterviewFeedbackUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.InterviewFeedbackCreateOrConnectWithoutUserInput | Prisma.InterviewFeedbackCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.InterviewFeedbackUpsertWithWhereUniqueWithoutUserInput | Prisma.InterviewFeedbackUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.InterviewFeedbackCreateManyUserInputEnvelope
+  set?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  disconnect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  delete?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  connect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  update?: Prisma.InterviewFeedbackUpdateWithWhereUniqueWithoutUserInput | Prisma.InterviewFeedbackUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.InterviewFeedbackUpdateManyWithWhereWithoutUserInput | Prisma.InterviewFeedbackUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.InterviewFeedbackScalarWhereInput | Prisma.InterviewFeedbackScalarWhereInput[]
+}
+
+export type InterviewFeedbackCreateNestedManyWithoutInterviewInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutInterviewInput, Prisma.InterviewFeedbackUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewFeedbackCreateWithoutInterviewInput[] | Prisma.InterviewFeedbackUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewFeedbackCreateOrConnectWithoutInterviewInput | Prisma.InterviewFeedbackCreateOrConnectWithoutInterviewInput[]
+  createMany?: Prisma.InterviewFeedbackCreateManyInterviewInputEnvelope
+  connect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+}
+
+export type InterviewFeedbackUncheckedCreateNestedManyWithoutInterviewInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutInterviewInput, Prisma.InterviewFeedbackUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewFeedbackCreateWithoutInterviewInput[] | Prisma.InterviewFeedbackUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewFeedbackCreateOrConnectWithoutInterviewInput | Prisma.InterviewFeedbackCreateOrConnectWithoutInterviewInput[]
+  createMany?: Prisma.InterviewFeedbackCreateManyInterviewInputEnvelope
+  connect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+}
+
+export type InterviewFeedbackUpdateManyWithoutInterviewNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutInterviewInput, Prisma.InterviewFeedbackUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewFeedbackCreateWithoutInterviewInput[] | Prisma.InterviewFeedbackUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewFeedbackCreateOrConnectWithoutInterviewInput | Prisma.InterviewFeedbackCreateOrConnectWithoutInterviewInput[]
+  upsert?: Prisma.InterviewFeedbackUpsertWithWhereUniqueWithoutInterviewInput | Prisma.InterviewFeedbackUpsertWithWhereUniqueWithoutInterviewInput[]
+  createMany?: Prisma.InterviewFeedbackCreateManyInterviewInputEnvelope
+  set?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  disconnect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  delete?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  connect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  update?: Prisma.InterviewFeedbackUpdateWithWhereUniqueWithoutInterviewInput | Prisma.InterviewFeedbackUpdateWithWhereUniqueWithoutInterviewInput[]
+  updateMany?: Prisma.InterviewFeedbackUpdateManyWithWhereWithoutInterviewInput | Prisma.InterviewFeedbackUpdateManyWithWhereWithoutInterviewInput[]
+  deleteMany?: Prisma.InterviewFeedbackScalarWhereInput | Prisma.InterviewFeedbackScalarWhereInput[]
+}
+
+export type InterviewFeedbackUncheckedUpdateManyWithoutInterviewNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutInterviewInput, Prisma.InterviewFeedbackUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewFeedbackCreateWithoutInterviewInput[] | Prisma.InterviewFeedbackUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewFeedbackCreateOrConnectWithoutInterviewInput | Prisma.InterviewFeedbackCreateOrConnectWithoutInterviewInput[]
+  upsert?: Prisma.InterviewFeedbackUpsertWithWhereUniqueWithoutInterviewInput | Prisma.InterviewFeedbackUpsertWithWhereUniqueWithoutInterviewInput[]
+  createMany?: Prisma.InterviewFeedbackCreateManyInterviewInputEnvelope
+  set?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  disconnect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  delete?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  connect?: Prisma.InterviewFeedbackWhereUniqueInput | Prisma.InterviewFeedbackWhereUniqueInput[]
+  update?: Prisma.InterviewFeedbackUpdateWithWhereUniqueWithoutInterviewInput | Prisma.InterviewFeedbackUpdateWithWhereUniqueWithoutInterviewInput[]
+  updateMany?: Prisma.InterviewFeedbackUpdateManyWithWhereWithoutInterviewInput | Prisma.InterviewFeedbackUpdateManyWithWhereWithoutInterviewInput[]
+  deleteMany?: Prisma.InterviewFeedbackScalarWhereInput | Prisma.InterviewFeedbackScalarWhereInput[]
+}
+
+export type NullableEnumFeedbackDecisionFieldUpdateOperationsInput &#x3D; {
+  set?: $Enums.FeedbackDecision | null
+}
+
+export type InterviewFeedbackCreateWithoutUserInput &#x3D; {
+  interviewerId: number
+  submittedAt?: Date | string | null
+  lockVisible?: boolean
+  overall?: number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: string | null
+  recommendation?: $Enums.FeedbackDecision | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  interview: Prisma.InterviewCreateNestedOneWithoutFeedbacksInput
+}
+
+export type InterviewFeedbackUncheckedCreateWithoutUserInput &#x3D; {
+  id?: number
+  interviewId: number
+  interviewerId: number
+  submittedAt?: Date | string | null
+  lockVisible?: boolean
+  overall?: number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: string | null
+  recommendation?: $Enums.FeedbackDecision | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InterviewFeedbackCreateOrConnectWithoutUserInput &#x3D; {
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutUserInput, Prisma.InterviewFeedbackUncheckedCreateWithoutUserInput&gt;
+}
+
+export type InterviewFeedbackCreateManyUserInputEnvelope &#x3D; {
+  data: Prisma.InterviewFeedbackCreateManyUserInput | Prisma.InterviewFeedbackCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type InterviewFeedbackUpsertWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.InterviewFeedbackUpdateWithoutUserInput, Prisma.InterviewFeedbackUncheckedUpdateWithoutUserInput&gt;
+  create: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutUserInput, Prisma.InterviewFeedbackUncheckedCreateWithoutUserInput&gt;
+}
+
+export type InterviewFeedbackUpdateWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.InterviewFeedbackUpdateWithoutUserInput, Prisma.InterviewFeedbackUncheckedUpdateWithoutUserInput&gt;
+}
+
+export type InterviewFeedbackUpdateManyWithWhereWithoutUserInput &#x3D; {
+  where: Prisma.InterviewFeedbackScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.InterviewFeedbackUpdateManyMutationInput, Prisma.InterviewFeedbackUncheckedUpdateManyWithoutUserInput&gt;
+}
+
+export type InterviewFeedbackScalarWhereInput &#x3D; {
+  AND?: Prisma.InterviewFeedbackScalarWhereInput | Prisma.InterviewFeedbackScalarWhereInput[]
+  OR?: Prisma.InterviewFeedbackScalarWhereInput[]
+  NOT?: Prisma.InterviewFeedbackScalarWhereInput | Prisma.InterviewFeedbackScalarWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  interviewId?: Prisma.IntFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  interviewerId?: Prisma.IntFilter&lt;&quot;InterviewFeedback&quot;&gt; | number
+  submittedAt?: Prisma.DateTimeNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string | null
+  lockVisible?: Prisma.BoolFilter&lt;&quot;InterviewFeedback&quot;&gt; | boolean
+  overall?: Prisma.IntNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | number | null
+  ratingsJson?: Prisma.JsonNullableFilter&lt;&quot;InterviewFeedback&quot;&gt;
+  reasons?: Prisma.StringNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | string | null
+  recommendation?: Prisma.EnumFeedbackDecisionNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;InterviewFeedback&quot;&gt; | Date | string
+  userId?: Prisma.IntNullableFilter&lt;&quot;InterviewFeedback&quot;&gt; | number | null
+}
+
+export type InterviewFeedbackCreateWithoutInterviewInput &#x3D; {
+  interviewerId: number
+  submittedAt?: Date | string | null
+  lockVisible?: boolean
+  overall?: number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: string | null
+  recommendation?: $Enums.FeedbackDecision | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  User?: Prisma.UserCreateNestedOneWithoutInterviewFeedbackInput
+}
+
+export type InterviewFeedbackUncheckedCreateWithoutInterviewInput &#x3D; {
+  id?: number
+  interviewerId: number
+  submittedAt?: Date | string | null
+  lockVisible?: boolean
+  overall?: number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: string | null
+  recommendation?: $Enums.FeedbackDecision | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userId?: number | null
+}
+
+export type InterviewFeedbackCreateOrConnectWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutInterviewInput, Prisma.InterviewFeedbackUncheckedCreateWithoutInterviewInput&gt;
+}
+
+export type InterviewFeedbackCreateManyInterviewInputEnvelope &#x3D; {
+  data: Prisma.InterviewFeedbackCreateManyInterviewInput | Prisma.InterviewFeedbackCreateManyInterviewInput[]
+  skipDuplicates?: boolean
+}
+
+export type InterviewFeedbackUpsertWithWhereUniqueWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.InterviewFeedbackUpdateWithoutInterviewInput, Prisma.InterviewFeedbackUncheckedUpdateWithoutInterviewInput&gt;
+  create: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateWithoutInterviewInput, Prisma.InterviewFeedbackUncheckedCreateWithoutInterviewInput&gt;
+}
+
+export type InterviewFeedbackUpdateWithWhereUniqueWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.InterviewFeedbackUpdateWithoutInterviewInput, Prisma.InterviewFeedbackUncheckedUpdateWithoutInterviewInput&gt;
+}
+
+export type InterviewFeedbackUpdateManyWithWhereWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewFeedbackScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.InterviewFeedbackUpdateManyMutationInput, Prisma.InterviewFeedbackUncheckedUpdateManyWithoutInterviewInput&gt;
+}
+
+export type InterviewFeedbackCreateManyUserInput &#x3D; {
+  id?: number
+  interviewId: number
+  interviewerId: number
+  submittedAt?: Date | string | null
+  lockVisible?: boolean
+  overall?: number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: string | null
+  recommendation?: $Enums.FeedbackDecision | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InterviewFeedbackUpdateWithoutUserInput &#x3D; {
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  overall?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recommendation?: Prisma.NullableEnumFeedbackDecisionFieldUpdateOperationsInput | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  interview?: Prisma.InterviewUpdateOneRequiredWithoutFeedbacksNestedInput
+}
+
+export type InterviewFeedbackUncheckedUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewId?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  overall?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recommendation?: Prisma.NullableEnumFeedbackDecisionFieldUpdateOperationsInput | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InterviewFeedbackUncheckedUpdateManyWithoutUserInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewId?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  overall?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recommendation?: Prisma.NullableEnumFeedbackDecisionFieldUpdateOperationsInput | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InterviewFeedbackCreateManyInterviewInput &#x3D; {
+  id?: number
+  interviewerId: number
+  submittedAt?: Date | string | null
+  lockVisible?: boolean
+  overall?: number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: string | null
+  recommendation?: $Enums.FeedbackDecision | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userId?: number | null
+}
+
+export type InterviewFeedbackUpdateWithoutInterviewInput &#x3D; {
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  overall?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recommendation?: Prisma.NullableEnumFeedbackDecisionFieldUpdateOperationsInput | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  User?: Prisma.UserUpdateOneWithoutInterviewFeedbackNestedInput
+}
+
+export type InterviewFeedbackUncheckedUpdateWithoutInterviewInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  overall?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recommendation?: Prisma.NullableEnumFeedbackDecisionFieldUpdateOperationsInput | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type InterviewFeedbackUncheckedUpdateManyWithoutInterviewInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  overall?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reasons?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recommendation?: Prisma.NullableEnumFeedbackDecisionFieldUpdateOperationsInput | $Enums.FeedbackDecision | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+
+
+export type InterviewFeedbackSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  interviewId?: boolean
+  interviewerId?: boolean
+  submittedAt?: boolean
+  lockVisible?: boolean
+  overall?: boolean
+  ratingsJson?: boolean
+  reasons?: boolean
+  recommendation?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  userId?: boolean
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+  User?: boolean | Prisma.InterviewFeedback$UserArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;interviewFeedback&quot;]&gt;
+
+export type InterviewFeedbackSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  interviewId?: boolean
+  interviewerId?: boolean
+  submittedAt?: boolean
+  lockVisible?: boolean
+  overall?: boolean
+  ratingsJson?: boolean
+  reasons?: boolean
+  recommendation?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  userId?: boolean
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+  User?: boolean | Prisma.InterviewFeedback$UserArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;interviewFeedback&quot;]&gt;
+
+export type InterviewFeedbackSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  interviewId?: boolean
+  interviewerId?: boolean
+  submittedAt?: boolean
+  lockVisible?: boolean
+  overall?: boolean
+  ratingsJson?: boolean
+  reasons?: boolean
+  recommendation?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  userId?: boolean
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+  User?: boolean | Prisma.InterviewFeedback$UserArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;interviewFeedback&quot;]&gt;
+
+export type InterviewFeedbackSelectScalar &#x3D; {
+  id?: boolean
+  interviewId?: boolean
+  interviewerId?: boolean
+  submittedAt?: boolean
+  lockVisible?: boolean
+  overall?: boolean
+  ratingsJson?: boolean
+  reasons?: boolean
+  recommendation?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  userId?: boolean
+}
+
+export type InterviewFeedbackOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;interviewId&quot; | &quot;interviewerId&quot; | &quot;submittedAt&quot; | &quot;lockVisible&quot; | &quot;overall&quot; | &quot;ratingsJson&quot; | &quot;reasons&quot; | &quot;recommendation&quot; | &quot;createdAt&quot; | &quot;updatedAt&quot; | &quot;userId&quot;, ExtArgs[&quot;result&quot;][&quot;interviewFeedback&quot;]&gt;
+export type InterviewFeedbackInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+  User?: boolean | Prisma.InterviewFeedback$UserArgs&lt;ExtArgs&gt;
+}
+export type InterviewFeedbackIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+  User?: boolean | Prisma.InterviewFeedback$UserArgs&lt;ExtArgs&gt;
+}
+export type InterviewFeedbackIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+  User?: boolean | Prisma.InterviewFeedback$UserArgs&lt;ExtArgs&gt;
+}
+
+export type $InterviewFeedbackPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;InterviewFeedback&quot;
+  objects: {
+    interview: Prisma.$InterviewPayload&lt;ExtArgs&gt;
+    User: Prisma.$UserPayload&lt;ExtArgs&gt; | null
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    interviewId: number
+    interviewerId: number
+    submittedAt: Date | null
+    lockVisible: boolean
+    overall: number | null
+    ratingsJson: runtime.JsonValue | null
+    reasons: string | null
+    recommendation: $Enums.FeedbackDecision | null
+    createdAt: Date
+    updatedAt: Date
+    userId: number | null
+  }, ExtArgs[&quot;result&quot;][&quot;interviewFeedback&quot;]&gt;
+  composites: {}
+}
+
+export type InterviewFeedbackGetPayload&lt;S extends boolean | null | undefined | InterviewFeedbackDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload, S&gt;
+
+export type InterviewFeedbackCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;InterviewFeedbackFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: InterviewFeedbackCountAggregateInputType | true
+  }
+
+export interface InterviewFeedbackDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;InterviewFeedback&#x27;], meta: { name: &#x27;InterviewFeedback&#x27; } }
+  /**
+   * Find zero or one InterviewFeedback that matches the filter.
+   * @param {InterviewFeedbackFindUniqueArgs} args - Arguments to find a InterviewFeedback
+   * @example
+   * // Get one InterviewFeedback
+   * const interviewFeedback &#x3D; await prisma.interviewFeedback.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends InterviewFeedbackFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewFeedbackFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one InterviewFeedback that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {InterviewFeedbackFindUniqueOrThrowArgs} args - Arguments to find a InterviewFeedback
+   * @example
+   * // Get one InterviewFeedback
+   * const interviewFeedback &#x3D; await prisma.interviewFeedback.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends InterviewFeedbackFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewFeedbackFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first InterviewFeedback that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewFeedbackFindFirstArgs} args - Arguments to find a InterviewFeedback
+   * @example
+   * // Get one InterviewFeedback
+   * const interviewFeedback &#x3D; await prisma.interviewFeedback.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends InterviewFeedbackFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewFeedbackFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first InterviewFeedback that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewFeedbackFindFirstOrThrowArgs} args - Arguments to find a InterviewFeedback
+   * @example
+   * // Get one InterviewFeedback
+   * const interviewFeedback &#x3D; await prisma.interviewFeedback.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends InterviewFeedbackFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewFeedbackFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more InterviewFeedbacks that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewFeedbackFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all InterviewFeedbacks
+   * const interviewFeedbacks &#x3D; await prisma.interviewFeedback.findMany()
+   * 
+   * // Get first 10 InterviewFeedbacks
+   * const interviewFeedbacks &#x3D; await prisma.interviewFeedback.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const interviewFeedbackWithIdOnly &#x3D; await prisma.interviewFeedback.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends InterviewFeedbackFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewFeedbackFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a InterviewFeedback.
+   * @param {InterviewFeedbackCreateArgs} args - Arguments to create a InterviewFeedback.
+   * @example
+   * // Create one InterviewFeedback
+   * const InterviewFeedback &#x3D; await prisma.interviewFeedback.create({
+   *   data: {
+   *     // ... data to create a InterviewFeedback
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends InterviewFeedbackCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewFeedbackCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many InterviewFeedbacks.
+   * @param {InterviewFeedbackCreateManyArgs} args - Arguments to create many InterviewFeedbacks.
+   * @example
+   * // Create many InterviewFeedbacks
+   * const interviewFeedback &#x3D; await prisma.interviewFeedback.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends InterviewFeedbackCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewFeedbackCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many InterviewFeedbacks and returns the data saved in the database.
+   * @param {InterviewFeedbackCreateManyAndReturnArgs} args - Arguments to create many InterviewFeedbacks.
+   * @example
+   * // Create many InterviewFeedbacks
+   * const interviewFeedback &#x3D; await prisma.interviewFeedback.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many InterviewFeedbacks and only return the &#x60;id&#x60;
+   * const interviewFeedbackWithIdOnly &#x3D; await prisma.interviewFeedback.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends InterviewFeedbackCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewFeedbackCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a InterviewFeedback.
+   * @param {InterviewFeedbackDeleteArgs} args - Arguments to delete one InterviewFeedback.
+   * @example
+   * // Delete one InterviewFeedback
+   * const InterviewFeedback &#x3D; await prisma.interviewFeedback.delete({
+   *   where: {
+   *     // ... filter to delete one InterviewFeedback
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends InterviewFeedbackDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewFeedbackDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one InterviewFeedback.
+   * @param {InterviewFeedbackUpdateArgs} args - Arguments to update one InterviewFeedback.
+   * @example
+   * // Update one InterviewFeedback
+   * const interviewFeedback &#x3D; await prisma.interviewFeedback.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends InterviewFeedbackUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewFeedbackUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more InterviewFeedbacks.
+   * @param {InterviewFeedbackDeleteManyArgs} args - Arguments to filter InterviewFeedbacks to delete.
+   * @example
+   * // Delete a few InterviewFeedbacks
+   * const { count } &#x3D; await prisma.interviewFeedback.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends InterviewFeedbackDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewFeedbackDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more InterviewFeedbacks.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewFeedbackUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many InterviewFeedbacks
+   * const interviewFeedback &#x3D; await prisma.interviewFeedback.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends InterviewFeedbackUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewFeedbackUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more InterviewFeedbacks and returns the data updated in the database.
+   * @param {InterviewFeedbackUpdateManyAndReturnArgs} args - Arguments to update many InterviewFeedbacks.
+   * @example
+   * // Update many InterviewFeedbacks
+   * const interviewFeedback &#x3D; await prisma.interviewFeedback.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more InterviewFeedbacks and only return the &#x60;id&#x60;
+   * const interviewFeedbackWithIdOnly &#x3D; await prisma.interviewFeedback.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends InterviewFeedbackUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewFeedbackUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one InterviewFeedback.
+   * @param {InterviewFeedbackUpsertArgs} args - Arguments to update or create a InterviewFeedback.
+   * @example
+   * // Update or create a InterviewFeedback
+   * const interviewFeedback &#x3D; await prisma.interviewFeedback.upsert({
+   *   create: {
+   *     // ... data to create a InterviewFeedback
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the InterviewFeedback we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends InterviewFeedbackUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewFeedbackUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewFeedbackClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewFeedbackPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of InterviewFeedbacks.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewFeedbackCountArgs} args - Arguments to filter InterviewFeedbacks to count.
+   * @example
+   * // Count the number of InterviewFeedbacks
+   * const count &#x3D; await prisma.interviewFeedback.count({
+   *   where: {
+   *     // ... the filter for the InterviewFeedbacks we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends InterviewFeedbackCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, InterviewFeedbackCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], InterviewFeedbackCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a InterviewFeedback.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewFeedbackAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends InterviewFeedbackAggregateArgs&gt;(args: Prisma.Subset&lt;T, InterviewFeedbackAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetInterviewFeedbackAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by InterviewFeedback.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewFeedbackGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends InterviewFeedbackGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: InterviewFeedbackGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: InterviewFeedbackGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, InterviewFeedbackGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetInterviewFeedbackGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the InterviewFeedback model
+ */
+readonly fields: InterviewFeedbackFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for InterviewFeedback.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__InterviewFeedbackClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  interview&lt;T extends Prisma.InterviewDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  User&lt;T extends Prisma.InterviewFeedback$UserArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.InterviewFeedback$UserArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the InterviewFeedback model
+ */
+export interface InterviewFeedbackFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;Int&#x27;&gt;
+  readonly interviewId: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;Int&#x27;&gt;
+  readonly interviewerId: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;Int&#x27;&gt;
+  readonly submittedAt: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;DateTime&#x27;&gt;
+  readonly lockVisible: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;Boolean&#x27;&gt;
+  readonly overall: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;Int&#x27;&gt;
+  readonly ratingsJson: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;Json&#x27;&gt;
+  readonly reasons: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;String&#x27;&gt;
+  readonly recommendation: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;FeedbackDecision&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;DateTime&#x27;&gt;
+  readonly updatedAt: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;DateTime&#x27;&gt;
+  readonly userId: Prisma.FieldRef&lt;&quot;InterviewFeedback&quot;, &#x27;Int&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * InterviewFeedback findUnique
+ */
+export type InterviewFeedbackFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewFeedback to fetch.
+   */
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+}
+
+/**
+ * InterviewFeedback findUniqueOrThrow
+ */
+export type InterviewFeedbackFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewFeedback to fetch.
+   */
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+}
+
+/**
+ * InterviewFeedback findFirst
+ */
+export type InterviewFeedbackFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewFeedback to fetch.
+   */
+  where?: Prisma.InterviewFeedbackWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewFeedbacks to fetch.
+   */
+  orderBy?: Prisma.InterviewFeedbackOrderByWithRelationInput | Prisma.InterviewFeedbackOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for InterviewFeedbacks.
+   */
+  cursor?: Prisma.InterviewFeedbackWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewFeedbacks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewFeedbacks.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of InterviewFeedbacks.
+   */
+  distinct?: Prisma.InterviewFeedbackScalarFieldEnum | Prisma.InterviewFeedbackScalarFieldEnum[]
+}
+
+/**
+ * InterviewFeedback findFirstOrThrow
+ */
+export type InterviewFeedbackFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewFeedback to fetch.
+   */
+  where?: Prisma.InterviewFeedbackWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewFeedbacks to fetch.
+   */
+  orderBy?: Prisma.InterviewFeedbackOrderByWithRelationInput | Prisma.InterviewFeedbackOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for InterviewFeedbacks.
+   */
+  cursor?: Prisma.InterviewFeedbackWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewFeedbacks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewFeedbacks.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of InterviewFeedbacks.
+   */
+  distinct?: Prisma.InterviewFeedbackScalarFieldEnum | Prisma.InterviewFeedbackScalarFieldEnum[]
+}
+
+/**
+ * InterviewFeedback findMany
+ */
+export type InterviewFeedbackFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewFeedbacks to fetch.
+   */
+  where?: Prisma.InterviewFeedbackWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewFeedbacks to fetch.
+   */
+  orderBy?: Prisma.InterviewFeedbackOrderByWithRelationInput | Prisma.InterviewFeedbackOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing InterviewFeedbacks.
+   */
+  cursor?: Prisma.InterviewFeedbackWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewFeedbacks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewFeedbacks.
+   */
+  skip?: number
+  distinct?: Prisma.InterviewFeedbackScalarFieldEnum | Prisma.InterviewFeedbackScalarFieldEnum[]
+}
+
+/**
+ * InterviewFeedback create
+ */
+export type InterviewFeedbackCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a InterviewFeedback.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateInput, Prisma.InterviewFeedbackUncheckedCreateInput&gt;
+}
+
+/**
+ * InterviewFeedback createMany
+ */
+export type InterviewFeedbackCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many InterviewFeedbacks.
+   */
+  data: Prisma.InterviewFeedbackCreateManyInput | Prisma.InterviewFeedbackCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * InterviewFeedback createManyAndReturn
+ */
+export type InterviewFeedbackCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many InterviewFeedbacks.
+   */
+  data: Prisma.InterviewFeedbackCreateManyInput | Prisma.InterviewFeedbackCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * InterviewFeedback update
+ */
+export type InterviewFeedbackUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a InterviewFeedback.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewFeedbackUpdateInput, Prisma.InterviewFeedbackUncheckedUpdateInput&gt;
+  /**
+   * Choose, which InterviewFeedback to update.
+   */
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+}
+
+/**
+ * InterviewFeedback updateMany
+ */
+export type InterviewFeedbackUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update InterviewFeedbacks.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewFeedbackUpdateManyMutationInput, Prisma.InterviewFeedbackUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which InterviewFeedbacks to update
+   */
+  where?: Prisma.InterviewFeedbackWhereInput
+  /**
+   * Limit how many InterviewFeedbacks to update.
+   */
+  limit?: number
+}
+
+/**
+ * InterviewFeedback updateManyAndReturn
+ */
+export type InterviewFeedbackUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update InterviewFeedbacks.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewFeedbackUpdateManyMutationInput, Prisma.InterviewFeedbackUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which InterviewFeedbacks to update
+   */
+  where?: Prisma.InterviewFeedbackWhereInput
+  /**
+   * Limit how many InterviewFeedbacks to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * InterviewFeedback upsert
+ */
+export type InterviewFeedbackUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the InterviewFeedback to update in case it exists.
+   */
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+  /**
+   * In case the InterviewFeedback found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new InterviewFeedback with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.InterviewFeedbackCreateInput, Prisma.InterviewFeedbackUncheckedCreateInput&gt;
+  /**
+   * In case the InterviewFeedback was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.InterviewFeedbackUpdateInput, Prisma.InterviewFeedbackUncheckedUpdateInput&gt;
+}
+
+/**
+ * InterviewFeedback delete
+ */
+export type InterviewFeedbackDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which InterviewFeedback to delete.
+   */
+  where: Prisma.InterviewFeedbackWhereUniqueInput
+}
+
+/**
+ * InterviewFeedback deleteMany
+ */
+export type InterviewFeedbackDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which InterviewFeedbacks to delete
+   */
+  where?: Prisma.InterviewFeedbackWhereInput
+  /**
+   * Limit how many InterviewFeedbacks to delete.
+   */
+  limit?: number
+}
+
+/**
+ * InterviewFeedback.User
+ */
+export type InterviewFeedback$UserArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * InterviewFeedback without action
+ */
+export type InterviewFeedbackDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewFeedback
+   */
+  select?: Prisma.InterviewFeedbackSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewFeedback
+   */
+  omit?: Prisma.InterviewFeedbackOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewFeedbackInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'InterviewFeedbackDelegate.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

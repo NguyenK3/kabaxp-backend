@@ -1,0 +1,1911 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  BenefitFieldRefs</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/Benefit.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Fields of the Benefit model</p>
+
+            </p>
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#createdAt" 
+>
+                                            createdAt
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#groupId" 
+>
+                                            groupId
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#id" 
+>
+                                            id
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#updatedAt" 
+>
+                                            updatedAt
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="createdAt"></a>
+                                        <span class="name "><b>createdAt</b>
+                                            <a href="#createdAt">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>createdAt:     <code>Prisma.FieldRef&lt;Benefit | DateTime&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Benefit | DateTime&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="groupId"></a>
+                                        <span class="name "><b>groupId</b>
+                                            <a href="#groupId">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>groupId:     <code>Prisma.FieldRef&lt;Benefit | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Benefit | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="id"></a>
+                                        <span class="name "><b>id</b>
+                                            <a href="#id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>id:     <code>Prisma.FieldRef&lt;Benefit | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Benefit | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="updatedAt"></a>
+                                        <span class="name "><b>updatedAt</b>
+                                            <a href="#updatedAt">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>updatedAt:     <code>Prisma.FieldRef&lt;Benefit | DateTime&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Benefit | DateTime&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model Benefit
+ * 
+ */
+export type BenefitModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$BenefitPayload&gt;
+
+export type AggregateBenefit &#x3D; {
+  _count: BenefitCountAggregateOutputType | null
+  _avg: BenefitAvgAggregateOutputType | null
+  _sum: BenefitSumAggregateOutputType | null
+  _min: BenefitMinAggregateOutputType | null
+  _max: BenefitMaxAggregateOutputType | null
+}
+
+export type BenefitAvgAggregateOutputType &#x3D; {
+  id: number | null
+  groupId: number | null
+}
+
+export type BenefitSumAggregateOutputType &#x3D; {
+  id: number | null
+  groupId: number | null
+}
+
+export type BenefitMinAggregateOutputType &#x3D; {
+  id: number | null
+  groupId: number | null
+  createdAt: Date | null
+  updatedAt: Date | null
+}
+
+export type BenefitMaxAggregateOutputType &#x3D; {
+  id: number | null
+  groupId: number | null
+  createdAt: Date | null
+  updatedAt: Date | null
+}
+
+export type BenefitCountAggregateOutputType &#x3D; {
+  id: number
+  groupId: number
+  createdAt: number
+  updatedAt: number
+  _all: number
+}
+
+
+export type BenefitAvgAggregateInputType &#x3D; {
+  id?: true
+  groupId?: true
+}
+
+export type BenefitSumAggregateInputType &#x3D; {
+  id?: true
+  groupId?: true
+}
+
+export type BenefitMinAggregateInputType &#x3D; {
+  id?: true
+  groupId?: true
+  createdAt?: true
+  updatedAt?: true
+}
+
+export type BenefitMaxAggregateInputType &#x3D; {
+  id?: true
+  groupId?: true
+  createdAt?: true
+  updatedAt?: true
+}
+
+export type BenefitCountAggregateInputType &#x3D; {
+  id?: true
+  groupId?: true
+  createdAt?: true
+  updatedAt?: true
+  _all?: true
+}
+
+export type BenefitAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Benefit to aggregate.
+   */
+  where?: Prisma.BenefitWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Benefits to fetch.
+   */
+  orderBy?: Prisma.BenefitOrderByWithRelationInput | Prisma.BenefitOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.BenefitWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Benefits from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Benefits.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Benefits
+  **/
+  _count?: true | BenefitCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: BenefitAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: BenefitSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: BenefitMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: BenefitMaxAggregateInputType
+}
+
+export type GetBenefitAggregateType&lt;T extends BenefitAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateBenefit]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateBenefit[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateBenefit[P]&gt;
+}
+
+
+
+
+export type BenefitGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.BenefitWhereInput
+  orderBy?: Prisma.BenefitOrderByWithAggregationInput | Prisma.BenefitOrderByWithAggregationInput[]
+  by: Prisma.BenefitScalarFieldEnum[] | Prisma.BenefitScalarFieldEnum
+  having?: Prisma.BenefitScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: BenefitCountAggregateInputType | true
+  _avg?: BenefitAvgAggregateInputType
+  _sum?: BenefitSumAggregateInputType
+  _min?: BenefitMinAggregateInputType
+  _max?: BenefitMaxAggregateInputType
+}
+
+export type BenefitGroupByOutputType &#x3D; {
+  id: number
+  groupId: number | null
+  createdAt: Date
+  updatedAt: Date
+  _count: BenefitCountAggregateOutputType | null
+  _avg: BenefitAvgAggregateOutputType | null
+  _sum: BenefitSumAggregateOutputType | null
+  _min: BenefitMinAggregateOutputType | null
+  _max: BenefitMaxAggregateOutputType | null
+}
+
+type GetBenefitGroupByPayload&lt;T extends BenefitGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;BenefitGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof BenefitGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], BenefitGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], BenefitGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type BenefitWhereInput &#x3D; {
+  AND?: Prisma.BenefitWhereInput | Prisma.BenefitWhereInput[]
+  OR?: Prisma.BenefitWhereInput[]
+  NOT?: Prisma.BenefitWhereInput | Prisma.BenefitWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;Benefit&quot;&gt; | number
+  groupId?: Prisma.IntNullableFilter&lt;&quot;Benefit&quot;&gt; | number | null
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Benefit&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;Benefit&quot;&gt; | Date | string
+  group?: Prisma.XOR&lt;Prisma.BenefitGroupNullableScalarRelationFilter, Prisma.BenefitGroupWhereInput&gt; | null
+  jobBenefits?: Prisma.JobBenefitListRelationFilter
+}
+
+export type BenefitOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  groupId?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  group?: Prisma.BenefitGroupOrderByWithRelationInput
+  jobBenefits?: Prisma.JobBenefitOrderByRelationAggregateInput
+}
+
+export type BenefitWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  AND?: Prisma.BenefitWhereInput | Prisma.BenefitWhereInput[]
+  OR?: Prisma.BenefitWhereInput[]
+  NOT?: Prisma.BenefitWhereInput | Prisma.BenefitWhereInput[]
+  groupId?: Prisma.IntNullableFilter&lt;&quot;Benefit&quot;&gt; | number | null
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Benefit&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;Benefit&quot;&gt; | Date | string
+  group?: Prisma.XOR&lt;Prisma.BenefitGroupNullableScalarRelationFilter, Prisma.BenefitGroupWhereInput&gt; | null
+  jobBenefits?: Prisma.JobBenefitListRelationFilter
+}, &quot;id&quot;&gt;
+
+export type BenefitOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  groupId?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  _count?: Prisma.BenefitCountOrderByAggregateInput
+  _avg?: Prisma.BenefitAvgOrderByAggregateInput
+  _max?: Prisma.BenefitMaxOrderByAggregateInput
+  _min?: Prisma.BenefitMinOrderByAggregateInput
+  _sum?: Prisma.BenefitSumOrderByAggregateInput
+}
+
+export type BenefitScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.BenefitScalarWhereWithAggregatesInput | Prisma.BenefitScalarWhereWithAggregatesInput[]
+  OR?: Prisma.BenefitScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.BenefitScalarWhereWithAggregatesInput | Prisma.BenefitScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;Benefit&quot;&gt; | number
+  groupId?: Prisma.IntNullableWithAggregatesFilter&lt;&quot;Benefit&quot;&gt; | number | null
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;Benefit&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;Benefit&quot;&gt; | Date | string
+}
+
+export type BenefitCreateInput &#x3D; {
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  group?: Prisma.BenefitGroupCreateNestedOneWithoutBenefitsInput
+  jobBenefits?: Prisma.JobBenefitCreateNestedManyWithoutBenefitInput
+}
+
+export type BenefitUncheckedCreateInput &#x3D; {
+  id?: number
+  groupId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobBenefits?: Prisma.JobBenefitUncheckedCreateNestedManyWithoutBenefitInput
+}
+
+export type BenefitUpdateInput &#x3D; {
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  group?: Prisma.BenefitGroupUpdateOneWithoutBenefitsNestedInput
+  jobBenefits?: Prisma.JobBenefitUpdateManyWithoutBenefitNestedInput
+}
+
+export type BenefitUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  groupId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobBenefits?: Prisma.JobBenefitUncheckedUpdateManyWithoutBenefitNestedInput
+}
+
+export type BenefitCreateManyInput &#x3D; {
+  id?: number
+  groupId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BenefitUpdateManyMutationInput &#x3D; {
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BenefitUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  groupId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BenefitListRelationFilter &#x3D; {
+  every?: Prisma.BenefitWhereInput
+  some?: Prisma.BenefitWhereInput
+  none?: Prisma.BenefitWhereInput
+}
+
+export type BenefitOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type BenefitCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  groupId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type BenefitAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  groupId?: Prisma.SortOrder
+}
+
+export type BenefitMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  groupId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type BenefitMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  groupId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type BenefitSumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  groupId?: Prisma.SortOrder
+}
+
+export type BenefitScalarRelationFilter &#x3D; {
+  is?: Prisma.BenefitWhereInput
+  isNot?: Prisma.BenefitWhereInput
+}
+
+export type BenefitCreateNestedManyWithoutGroupInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.BenefitCreateWithoutGroupInput, Prisma.BenefitUncheckedCreateWithoutGroupInput&gt; | Prisma.BenefitCreateWithoutGroupInput[] | Prisma.BenefitUncheckedCreateWithoutGroupInput[]
+  connectOrCreate?: Prisma.BenefitCreateOrConnectWithoutGroupInput | Prisma.BenefitCreateOrConnectWithoutGroupInput[]
+  createMany?: Prisma.BenefitCreateManyGroupInputEnvelope
+  connect?: Prisma.BenefitWhereUniqueInput | Prisma.BenefitWhereUniqueInput[]
+}
+
+export type BenefitUncheckedCreateNestedManyWithoutGroupInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.BenefitCreateWithoutGroupInput, Prisma.BenefitUncheckedCreateWithoutGroupInput&gt; | Prisma.BenefitCreateWithoutGroupInput[] | Prisma.BenefitUncheckedCreateWithoutGroupInput[]
+  connectOrCreate?: Prisma.BenefitCreateOrConnectWithoutGroupInput | Prisma.BenefitCreateOrConnectWithoutGroupInput[]
+  createMany?: Prisma.BenefitCreateManyGroupInputEnvelope
+  connect?: Prisma.BenefitWhereUniqueInput | Prisma.BenefitWhereUniqueInput[]
+}
+
+export type BenefitUpdateManyWithoutGroupNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.BenefitCreateWithoutGroupInput, Prisma.BenefitUncheckedCreateWithoutGroupInput&gt; | Prisma.BenefitCreateWithoutGroupInput[] | Prisma.BenefitUncheckedCreateWithoutGroupInput[]
+  connectOrCreate?: Prisma.BenefitCreateOrConnectWithoutGroupInput | Prisma.BenefitCreateOrConnectWithoutGroupInput[]
+  upsert?: Prisma.BenefitUpsertWithWhereUniqueWithoutGroupInput | Prisma.BenefitUpsertWithWhereUniqueWithoutGroupInput[]
+  createMany?: Prisma.BenefitCreateManyGroupInputEnvelope
+  set?: Prisma.BenefitWhereUniqueInput | Prisma.BenefitWhereUniqueInput[]
+  disconnect?: Prisma.BenefitWhereUniqueInput | Prisma.BenefitWhereUniqueInput[]
+  delete?: Prisma.BenefitWhereUniqueInput | Prisma.BenefitWhereUniqueInput[]
+  connect?: Prisma.BenefitWhereUniqueInput | Prisma.BenefitWhereUniqueInput[]
+  update?: Prisma.BenefitUpdateWithWhereUniqueWithoutGroupInput | Prisma.BenefitUpdateWithWhereUniqueWithoutGroupInput[]
+  updateMany?: Prisma.BenefitUpdateManyWithWhereWithoutGroupInput | Prisma.BenefitUpdateManyWithWhereWithoutGroupInput[]
+  deleteMany?: Prisma.BenefitScalarWhereInput | Prisma.BenefitScalarWhereInput[]
+}
+
+export type BenefitUncheckedUpdateManyWithoutGroupNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.BenefitCreateWithoutGroupInput, Prisma.BenefitUncheckedCreateWithoutGroupInput&gt; | Prisma.BenefitCreateWithoutGroupInput[] | Prisma.BenefitUncheckedCreateWithoutGroupInput[]
+  connectOrCreate?: Prisma.BenefitCreateOrConnectWithoutGroupInput | Prisma.BenefitCreateOrConnectWithoutGroupInput[]
+  upsert?: Prisma.BenefitUpsertWithWhereUniqueWithoutGroupInput | Prisma.BenefitUpsertWithWhereUniqueWithoutGroupInput[]
+  createMany?: Prisma.BenefitCreateManyGroupInputEnvelope
+  set?: Prisma.BenefitWhereUniqueInput | Prisma.BenefitWhereUniqueInput[]
+  disconnect?: Prisma.BenefitWhereUniqueInput | Prisma.BenefitWhereUniqueInput[]
+  delete?: Prisma.BenefitWhereUniqueInput | Prisma.BenefitWhereUniqueInput[]
+  connect?: Prisma.BenefitWhereUniqueInput | Prisma.BenefitWhereUniqueInput[]
+  update?: Prisma.BenefitUpdateWithWhereUniqueWithoutGroupInput | Prisma.BenefitUpdateWithWhereUniqueWithoutGroupInput[]
+  updateMany?: Prisma.BenefitUpdateManyWithWhereWithoutGroupInput | Prisma.BenefitUpdateManyWithWhereWithoutGroupInput[]
+  deleteMany?: Prisma.BenefitScalarWhereInput | Prisma.BenefitScalarWhereInput[]
+}
+
+export type BenefitCreateNestedOneWithoutJobBenefitsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.BenefitCreateWithoutJobBenefitsInput, Prisma.BenefitUncheckedCreateWithoutJobBenefitsInput&gt;
+  connectOrCreate?: Prisma.BenefitCreateOrConnectWithoutJobBenefitsInput
+  connect?: Prisma.BenefitWhereUniqueInput
+}
+
+export type BenefitUpdateOneRequiredWithoutJobBenefitsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.BenefitCreateWithoutJobBenefitsInput, Prisma.BenefitUncheckedCreateWithoutJobBenefitsInput&gt;
+  connectOrCreate?: Prisma.BenefitCreateOrConnectWithoutJobBenefitsInput
+  upsert?: Prisma.BenefitUpsertWithoutJobBenefitsInput
+  connect?: Prisma.BenefitWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.BenefitUpdateToOneWithWhereWithoutJobBenefitsInput, Prisma.BenefitUpdateWithoutJobBenefitsInput&gt;, Prisma.BenefitUncheckedUpdateWithoutJobBenefitsInput&gt;
+}
+
+export type BenefitCreateWithoutGroupInput &#x3D; {
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobBenefits?: Prisma.JobBenefitCreateNestedManyWithoutBenefitInput
+}
+
+export type BenefitUncheckedCreateWithoutGroupInput &#x3D; {
+  id?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobBenefits?: Prisma.JobBenefitUncheckedCreateNestedManyWithoutBenefitInput
+}
+
+export type BenefitCreateOrConnectWithoutGroupInput &#x3D; {
+  where: Prisma.BenefitWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.BenefitCreateWithoutGroupInput, Prisma.BenefitUncheckedCreateWithoutGroupInput&gt;
+}
+
+export type BenefitCreateManyGroupInputEnvelope &#x3D; {
+  data: Prisma.BenefitCreateManyGroupInput | Prisma.BenefitCreateManyGroupInput[]
+  skipDuplicates?: boolean
+}
+
+export type BenefitUpsertWithWhereUniqueWithoutGroupInput &#x3D; {
+  where: Prisma.BenefitWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.BenefitUpdateWithoutGroupInput, Prisma.BenefitUncheckedUpdateWithoutGroupInput&gt;
+  create: Prisma.XOR&lt;Prisma.BenefitCreateWithoutGroupInput, Prisma.BenefitUncheckedCreateWithoutGroupInput&gt;
+}
+
+export type BenefitUpdateWithWhereUniqueWithoutGroupInput &#x3D; {
+  where: Prisma.BenefitWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.BenefitUpdateWithoutGroupInput, Prisma.BenefitUncheckedUpdateWithoutGroupInput&gt;
+}
+
+export type BenefitUpdateManyWithWhereWithoutGroupInput &#x3D; {
+  where: Prisma.BenefitScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.BenefitUpdateManyMutationInput, Prisma.BenefitUncheckedUpdateManyWithoutGroupInput&gt;
+}
+
+export type BenefitScalarWhereInput &#x3D; {
+  AND?: Prisma.BenefitScalarWhereInput | Prisma.BenefitScalarWhereInput[]
+  OR?: Prisma.BenefitScalarWhereInput[]
+  NOT?: Prisma.BenefitScalarWhereInput | Prisma.BenefitScalarWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;Benefit&quot;&gt; | number
+  groupId?: Prisma.IntNullableFilter&lt;&quot;Benefit&quot;&gt; | number | null
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Benefit&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;Benefit&quot;&gt; | Date | string
+}
+
+export type BenefitCreateWithoutJobBenefitsInput &#x3D; {
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  group?: Prisma.BenefitGroupCreateNestedOneWithoutBenefitsInput
+}
+
+export type BenefitUncheckedCreateWithoutJobBenefitsInput &#x3D; {
+  id?: number
+  groupId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BenefitCreateOrConnectWithoutJobBenefitsInput &#x3D; {
+  where: Prisma.BenefitWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.BenefitCreateWithoutJobBenefitsInput, Prisma.BenefitUncheckedCreateWithoutJobBenefitsInput&gt;
+}
+
+export type BenefitUpsertWithoutJobBenefitsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.BenefitUpdateWithoutJobBenefitsInput, Prisma.BenefitUncheckedUpdateWithoutJobBenefitsInput&gt;
+  create: Prisma.XOR&lt;Prisma.BenefitCreateWithoutJobBenefitsInput, Prisma.BenefitUncheckedCreateWithoutJobBenefitsInput&gt;
+  where?: Prisma.BenefitWhereInput
+}
+
+export type BenefitUpdateToOneWithWhereWithoutJobBenefitsInput &#x3D; {
+  where?: Prisma.BenefitWhereInput
+  data: Prisma.XOR&lt;Prisma.BenefitUpdateWithoutJobBenefitsInput, Prisma.BenefitUncheckedUpdateWithoutJobBenefitsInput&gt;
+}
+
+export type BenefitUpdateWithoutJobBenefitsInput &#x3D; {
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  group?: Prisma.BenefitGroupUpdateOneWithoutBenefitsNestedInput
+}
+
+export type BenefitUncheckedUpdateWithoutJobBenefitsInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  groupId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BenefitCreateManyGroupInput &#x3D; {
+  id?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BenefitUpdateWithoutGroupInput &#x3D; {
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobBenefits?: Prisma.JobBenefitUpdateManyWithoutBenefitNestedInput
+}
+
+export type BenefitUncheckedUpdateWithoutGroupInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobBenefits?: Prisma.JobBenefitUncheckedUpdateManyWithoutBenefitNestedInput
+}
+
+export type BenefitUncheckedUpdateManyWithoutGroupInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type BenefitCountOutputType
+ */
+
+export type BenefitCountOutputType &#x3D; {
+  jobBenefits: number
+}
+
+export type BenefitCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  jobBenefits?: boolean | BenefitCountOutputTypeCountJobBenefitsArgs
+}
+
+/**
+ * BenefitCountOutputType without action
+ */
+export type BenefitCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the BenefitCountOutputType
+   */
+  select?: Prisma.BenefitCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * BenefitCountOutputType without action
+ */
+export type BenefitCountOutputTypeCountJobBenefitsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.JobBenefitWhereInput
+}
+
+
+export type BenefitSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  groupId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  group?: boolean | Prisma.Benefit$groupArgs&lt;ExtArgs&gt;
+  jobBenefits?: boolean | Prisma.Benefit$jobBenefitsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.BenefitCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;benefit&quot;]&gt;
+
+export type BenefitSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  groupId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  group?: boolean | Prisma.Benefit$groupArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;benefit&quot;]&gt;
+
+export type BenefitSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  groupId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  group?: boolean | Prisma.Benefit$groupArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;benefit&quot;]&gt;
+
+export type BenefitSelectScalar &#x3D; {
+  id?: boolean
+  groupId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}
+
+export type BenefitOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;groupId&quot; | &quot;createdAt&quot; | &quot;updatedAt&quot;, ExtArgs[&quot;result&quot;][&quot;benefit&quot;]&gt;
+export type BenefitInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  group?: boolean | Prisma.Benefit$groupArgs&lt;ExtArgs&gt;
+  jobBenefits?: boolean | Prisma.Benefit$jobBenefitsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.BenefitCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type BenefitIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  group?: boolean | Prisma.Benefit$groupArgs&lt;ExtArgs&gt;
+}
+export type BenefitIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  group?: boolean | Prisma.Benefit$groupArgs&lt;ExtArgs&gt;
+}
+
+export type $BenefitPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Benefit&quot;
+  objects: {
+    group: Prisma.$BenefitGroupPayload&lt;ExtArgs&gt; | null
+    jobBenefits: Prisma.$JobBenefitPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    groupId: number | null
+    createdAt: Date
+    updatedAt: Date
+  }, ExtArgs[&quot;result&quot;][&quot;benefit&quot;]&gt;
+  composites: {}
+}
+
+export type BenefitGetPayload&lt;S extends boolean | null | undefined | BenefitDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload, S&gt;
+
+export type BenefitCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;BenefitFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: BenefitCountAggregateInputType | true
+  }
+
+export interface BenefitDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Benefit&#x27;], meta: { name: &#x27;Benefit&#x27; } }
+  /**
+   * Find zero or one Benefit that matches the filter.
+   * @param {BenefitFindUniqueArgs} args - Arguments to find a Benefit
+   * @example
+   * // Get one Benefit
+   * const benefit &#x3D; await prisma.benefit.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends BenefitFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, BenefitFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__BenefitClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Benefit that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {BenefitFindUniqueOrThrowArgs} args - Arguments to find a Benefit
+   * @example
+   * // Get one Benefit
+   * const benefit &#x3D; await prisma.benefit.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends BenefitFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, BenefitFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__BenefitClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Benefit that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {BenefitFindFirstArgs} args - Arguments to find a Benefit
+   * @example
+   * // Get one Benefit
+   * const benefit &#x3D; await prisma.benefit.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends BenefitFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, BenefitFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__BenefitClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Benefit that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {BenefitFindFirstOrThrowArgs} args - Arguments to find a Benefit
+   * @example
+   * // Get one Benefit
+   * const benefit &#x3D; await prisma.benefit.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends BenefitFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, BenefitFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__BenefitClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Benefits that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {BenefitFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Benefits
+   * const benefits &#x3D; await prisma.benefit.findMany()
+   * 
+   * // Get first 10 Benefits
+   * const benefits &#x3D; await prisma.benefit.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const benefitWithIdOnly &#x3D; await prisma.benefit.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends BenefitFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, BenefitFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Benefit.
+   * @param {BenefitCreateArgs} args - Arguments to create a Benefit.
+   * @example
+   * // Create one Benefit
+   * const Benefit &#x3D; await prisma.benefit.create({
+   *   data: {
+   *     // ... data to create a Benefit
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends BenefitCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, BenefitCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__BenefitClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Benefits.
+   * @param {BenefitCreateManyArgs} args - Arguments to create many Benefits.
+   * @example
+   * // Create many Benefits
+   * const benefit &#x3D; await prisma.benefit.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends BenefitCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, BenefitCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Benefits and returns the data saved in the database.
+   * @param {BenefitCreateManyAndReturnArgs} args - Arguments to create many Benefits.
+   * @example
+   * // Create many Benefits
+   * const benefit &#x3D; await prisma.benefit.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Benefits and only return the &#x60;id&#x60;
+   * const benefitWithIdOnly &#x3D; await prisma.benefit.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends BenefitCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, BenefitCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Benefit.
+   * @param {BenefitDeleteArgs} args - Arguments to delete one Benefit.
+   * @example
+   * // Delete one Benefit
+   * const Benefit &#x3D; await prisma.benefit.delete({
+   *   where: {
+   *     // ... filter to delete one Benefit
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends BenefitDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, BenefitDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__BenefitClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Benefit.
+   * @param {BenefitUpdateArgs} args - Arguments to update one Benefit.
+   * @example
+   * // Update one Benefit
+   * const benefit &#x3D; await prisma.benefit.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends BenefitUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, BenefitUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__BenefitClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Benefits.
+   * @param {BenefitDeleteManyArgs} args - Arguments to filter Benefits to delete.
+   * @example
+   * // Delete a few Benefits
+   * const { count } &#x3D; await prisma.benefit.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends BenefitDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, BenefitDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Benefits.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {BenefitUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Benefits
+   * const benefit &#x3D; await prisma.benefit.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends BenefitUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, BenefitUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Benefits and returns the data updated in the database.
+   * @param {BenefitUpdateManyAndReturnArgs} args - Arguments to update many Benefits.
+   * @example
+   * // Update many Benefits
+   * const benefit &#x3D; await prisma.benefit.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Benefits and only return the &#x60;id&#x60;
+   * const benefitWithIdOnly &#x3D; await prisma.benefit.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends BenefitUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, BenefitUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Benefit.
+   * @param {BenefitUpsertArgs} args - Arguments to update or create a Benefit.
+   * @example
+   * // Update or create a Benefit
+   * const benefit &#x3D; await prisma.benefit.upsert({
+   *   create: {
+   *     // ... data to create a Benefit
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Benefit we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends BenefitUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, BenefitUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__BenefitClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Benefits.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {BenefitCountArgs} args - Arguments to filter Benefits to count.
+   * @example
+   * // Count the number of Benefits
+   * const count &#x3D; await prisma.benefit.count({
+   *   where: {
+   *     // ... the filter for the Benefits we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends BenefitCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, BenefitCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], BenefitCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Benefit.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {BenefitAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends BenefitAggregateArgs&gt;(args: Prisma.Subset&lt;T, BenefitAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetBenefitAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Benefit.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {BenefitGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends BenefitGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: BenefitGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: BenefitGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, BenefitGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetBenefitGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Benefit model
+ */
+readonly fields: BenefitFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Benefit.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__BenefitClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  group&lt;T extends Prisma.Benefit$groupArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Benefit$groupArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__BenefitGroupClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$BenefitGroupPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+  jobBenefits&lt;T extends Prisma.Benefit$jobBenefitsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Benefit$jobBenefitsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobBenefitPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Benefit model
+ */
+export interface BenefitFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Benefit&quot;, &#x27;Int&#x27;&gt;
+  readonly groupId: Prisma.FieldRef&lt;&quot;Benefit&quot;, &#x27;Int&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;Benefit&quot;, &#x27;DateTime&#x27;&gt;
+  readonly updatedAt: Prisma.FieldRef&lt;&quot;Benefit&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Benefit findUnique
+ */
+export type BenefitFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Benefit to fetch.
+   */
+  where: Prisma.BenefitWhereUniqueInput
+}
+
+/**
+ * Benefit findUniqueOrThrow
+ */
+export type BenefitFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Benefit to fetch.
+   */
+  where: Prisma.BenefitWhereUniqueInput
+}
+
+/**
+ * Benefit findFirst
+ */
+export type BenefitFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Benefit to fetch.
+   */
+  where?: Prisma.BenefitWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Benefits to fetch.
+   */
+  orderBy?: Prisma.BenefitOrderByWithRelationInput | Prisma.BenefitOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Benefits.
+   */
+  cursor?: Prisma.BenefitWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Benefits from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Benefits.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Benefits.
+   */
+  distinct?: Prisma.BenefitScalarFieldEnum | Prisma.BenefitScalarFieldEnum[]
+}
+
+/**
+ * Benefit findFirstOrThrow
+ */
+export type BenefitFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Benefit to fetch.
+   */
+  where?: Prisma.BenefitWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Benefits to fetch.
+   */
+  orderBy?: Prisma.BenefitOrderByWithRelationInput | Prisma.BenefitOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Benefits.
+   */
+  cursor?: Prisma.BenefitWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Benefits from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Benefits.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Benefits.
+   */
+  distinct?: Prisma.BenefitScalarFieldEnum | Prisma.BenefitScalarFieldEnum[]
+}
+
+/**
+ * Benefit findMany
+ */
+export type BenefitFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Benefits to fetch.
+   */
+  where?: Prisma.BenefitWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Benefits to fetch.
+   */
+  orderBy?: Prisma.BenefitOrderByWithRelationInput | Prisma.BenefitOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Benefits.
+   */
+  cursor?: Prisma.BenefitWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Benefits from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Benefits.
+   */
+  skip?: number
+  distinct?: Prisma.BenefitScalarFieldEnum | Prisma.BenefitScalarFieldEnum[]
+}
+
+/**
+ * Benefit create
+ */
+export type BenefitCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Benefit.
+   */
+  data: Prisma.XOR&lt;Prisma.BenefitCreateInput, Prisma.BenefitUncheckedCreateInput&gt;
+}
+
+/**
+ * Benefit createMany
+ */
+export type BenefitCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Benefits.
+   */
+  data: Prisma.BenefitCreateManyInput | Prisma.BenefitCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Benefit createManyAndReturn
+ */
+export type BenefitCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Benefits.
+   */
+  data: Prisma.BenefitCreateManyInput | Prisma.BenefitCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Benefit update
+ */
+export type BenefitUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Benefit.
+   */
+  data: Prisma.XOR&lt;Prisma.BenefitUpdateInput, Prisma.BenefitUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Benefit to update.
+   */
+  where: Prisma.BenefitWhereUniqueInput
+}
+
+/**
+ * Benefit updateMany
+ */
+export type BenefitUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Benefits.
+   */
+  data: Prisma.XOR&lt;Prisma.BenefitUpdateManyMutationInput, Prisma.BenefitUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Benefits to update
+   */
+  where?: Prisma.BenefitWhereInput
+  /**
+   * Limit how many Benefits to update.
+   */
+  limit?: number
+}
+
+/**
+ * Benefit updateManyAndReturn
+ */
+export type BenefitUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Benefits.
+   */
+  data: Prisma.XOR&lt;Prisma.BenefitUpdateManyMutationInput, Prisma.BenefitUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Benefits to update
+   */
+  where?: Prisma.BenefitWhereInput
+  /**
+   * Limit how many Benefits to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Benefit upsert
+ */
+export type BenefitUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Benefit to update in case it exists.
+   */
+  where: Prisma.BenefitWhereUniqueInput
+  /**
+   * In case the Benefit found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Benefit with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.BenefitCreateInput, Prisma.BenefitUncheckedCreateInput&gt;
+  /**
+   * In case the Benefit was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.BenefitUpdateInput, Prisma.BenefitUncheckedUpdateInput&gt;
+}
+
+/**
+ * Benefit delete
+ */
+export type BenefitDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Benefit to delete.
+   */
+  where: Prisma.BenefitWhereUniqueInput
+}
+
+/**
+ * Benefit deleteMany
+ */
+export type BenefitDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Benefits to delete
+   */
+  where?: Prisma.BenefitWhereInput
+  /**
+   * Limit how many Benefits to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Benefit.group
+ */
+export type Benefit$groupArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the BenefitGroup
+   */
+  select?: Prisma.BenefitGroupSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the BenefitGroup
+   */
+  omit?: Prisma.BenefitGroupOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitGroupInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.BenefitGroupWhereInput
+}
+
+/**
+ * Benefit.jobBenefits
+ */
+export type Benefit$jobBenefitsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JobBenefit
+   */
+  select?: Prisma.JobBenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JobBenefit
+   */
+  omit?: Prisma.JobBenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobBenefitInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.JobBenefitWhereInput
+  orderBy?: Prisma.JobBenefitOrderByWithRelationInput | Prisma.JobBenefitOrderByWithRelationInput[]
+  cursor?: Prisma.JobBenefitWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobBenefitScalarFieldEnum | Prisma.JobBenefitScalarFieldEnum[]
+}
+
+/**
+ * Benefit without action
+ */
+export type BenefitDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Benefit
+   */
+  select?: Prisma.BenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Benefit
+   */
+  omit?: Prisma.BenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BenefitInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'BenefitFieldRefs.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

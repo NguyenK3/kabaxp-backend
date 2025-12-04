@@ -1,0 +1,3569 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >ApplicationsService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/applications/applications.service.ts</code>
+        </p>
+
+
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#apply" >apply</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#applyWithFile" >applyWithFile</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#assertCvReachable" >assertCvReachable</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#buildSummary" >buildSummary</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#createAssessmentTest" >createAssessmentTest</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#ensureApplicationExists" >ensureApplicationExists</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#getApplicationId" >getApplicationId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#getAssessmentResultForUser" >getAssessmentResultForUser</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#getAssessmentTest" >getAssessmentTest</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#myApplications" >myApplications</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#reopenApplied" >reopenApplied</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#resetAssessmentTestForCandidate" >resetAssessmentTestForCandidate</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#resolveDefaultQuestionBank" >resolveDefaultQuestionBank</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#resolveDefaultRubric" >resolveDefaultRubric</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#reviewAssessmentResult" >reviewAssessmentResult</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#seedInterviewQuestions" >seedInterviewQuestions</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#setStageForCandidate" >setStageForCandidate</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#status" >status</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#submitAssessmentTest" >submitAssessmentTest</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#withdraw" >withdraw</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(prisma: <a href="../injectables/PrismaService.html" target="_self">PrismaService</a>, http: HttpService, interviewService: <a href="../injectables/InterviewService.html" target="_self">InterviewService</a>, kit: <a href="../injectables/InterviewKitService.html" target="_self">InterviewKitService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">src/applications/applications.service.ts:92</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>prisma</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PrismaService.html" target="_self" >PrismaService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpService</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>interviewService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/InterviewService.html" target="_self" >InterviewService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>kit</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/InterviewKitService.html" target="_self" >InterviewKitService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="apply"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>apply</b></span>
+                        <a href="#apply"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>apply(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, input: <a href="../undefineds/ApplyBody.html" target="_self">ApplyBody</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="135"
+                                    class="link-to-prism">src/applications/applications.service.ts:135</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ứng tuyển (idempotent theo userId + jobPostId).</p>
+<ul>
+<li>Tạo stage &#39;applied&#39;</li>
+<li>Upsert ResumePersonal.linkCV</li>
+<li>Ghi CandidateSource / EEOData nếu có</li>
+<li>Trả về ApplicationSummary</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>input</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#ApplyBody" target="_self" >ApplyBody</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;ApplicationSummary&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applyWithFile"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>applyWithFile</b></span>
+                        <a href="#applyWithFile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>applyWithFile(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, file: <a href="../undefineds/UploadedCvFile.html" target="_self">UploadedCvFile</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="227"
+                                    class="link-to-prism">src/applications/applications.service.ts:227</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>file</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#UploadedCvFile" target="_self" >UploadedCvFile</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;ApplicationSummary&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="assertCvReachable"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>assertCvReachable</b></span>
+                        <a href="#assertCvReachable"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>assertCvReachable(url: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="103"
+                                    class="link-to-prism">src/applications/applications.service.ts:103</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Kiểm tra linkCV có tồn tại/bắt tay được (HEAD) bằng nestjs/axios.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>url</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildSummary"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>buildSummary</b></span>
+                        <a href="#buildSummary"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildSummary(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="726"
+                                    class="link-to-prism">src/applications/applications.service.ts:726</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createAssessmentTest"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>createAssessmentTest</b></span>
+                        <a href="#createAssessmentTest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createAssessmentTest(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, raw: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="814"
+                                    class="link-to-prism">src/applications/applications.service.ts:814</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Tạo Assessment Test cho một ứng viên trên 1 jobPost:</p>
+<ul>
+<li>Chỉ cho phép nếu latest stage = &#39;assessment&#39;</li>
+<li>Tạo QuestionBank + Questions + RubricTemplate</li>
+<li>Tạo ApplicationTest link tới 3 entity trên</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;literal type&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ensureApplicationExists"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>ensureApplicationExists</b></span>
+                        <a href="#ensureApplicationExists"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>ensureApplicationExists(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="717"
+                                    class="link-to-prism">src/applications/applications.service.ts:717</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getApplicationId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>getApplicationId</b></span>
+                        <a href="#getApplicationId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getApplicationId(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="339"
+                                    class="link-to-prism">src/applications/applications.service.ts:339</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;number&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getAssessmentResultForUser"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>getAssessmentResultForUser</b></span>
+                        <a href="#getAssessmentResultForUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getAssessmentResultForUser(candidateId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1181"
+                                    class="link-to-prism">src/applications/applications.service.ts:1181</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Lấy kết quả bài Assessment Test (kèm câu trả lời) cho 1 ứng viên trên 1 jobPost.
+Dùng cho admin (hoặc candidate xem lại) – caller sẽ quyết định quyền.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>candidateId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getAssessmentTest"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>getAssessmentTest</b></span>
+                        <a href="#getAssessmentTest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getAssessmentTest(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1083"
+                                    class="link-to-prism">src/applications/applications.service.ts:1083</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="myApplications"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>myApplications</b></span>
+                        <a href="#myApplications"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>myApplications(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, page: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, limit: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, companyId?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="690"
+                                    class="link-to-prism">src/applications/applications.service.ts:690</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Danh sách các đơn đã nộp của user (pagination page/limit).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>page</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>1</code>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>limit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>20</code>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;literal type&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reopenApplied"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>reopenApplied</b></span>
+                        <a href="#reopenApplied"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>reopenApplied(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="619"
+                                    class="link-to-prism">src/applications/applications.service.ts:619</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resetAssessmentTestForCandidate"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>resetAssessmentTestForCandidate</b></span>
+                        <a href="#resetAssessmentTestForCandidate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resetAssessmentTestForCandidate(adminId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, candidateId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1058"
+                                    class="link-to-prism">src/applications/applications.service.ts:1058</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>adminId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>candidateId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resolveDefaultQuestionBank"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>resolveDefaultQuestionBank</b></span>
+                        <a href="#resolveDefaultQuestionBank"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resolveDefaultQuestionBank(_jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, _ivType: <a href="../undefineds/IvType.html" target="_self">IvType</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="365"
+                                    class="link-to-prism">src/applications/applications.service.ts:365</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>_jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>_ivType</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#IvType" target="_self" >IvType</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resolveDefaultRubric"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>resolveDefaultRubric</b></span>
+                        <a href="#resolveDefaultRubric"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resolveDefaultRubric(_jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, _ivType: <a href="../undefineds/IvType.html" target="_self">IvType</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="358"
+                                    class="link-to-prism">src/applications/applications.service.ts:358</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>_jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>_ivType</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#IvType" target="_self" >IvType</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reviewAssessmentResult"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>reviewAssessmentResult</b></span>
+                        <a href="#reviewAssessmentResult"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>reviewAssessmentResult(adminId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, candidateId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, raw: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1274"
+                                    class="link-to-prism">src/applications/applications.service.ts:1274</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Admin chấm điểm / nhận xét bài Assessment Test.</p>
+<ul>
+<li>candidateId: id ứng viên cần chấm</li>
+<li>jobPostId: job tương ứng</li>
+<li>raw: { score, comment }</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>adminId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>candidateId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="seedInterviewQuestions"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>seedInterviewQuestions</b></span>
+                        <a href="#seedInterviewQuestions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>seedInterviewQuestions(interviewId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, questionBankId?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="386"
+                                    class="link-to-prism">src/applications/applications.service.ts:386</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Seed một số câu hỏi “mặc định” cho interview vừa tạo.</p>
+<ul>
+<li>KHÔNG phụ thuộc questionBank.questions (schema hiện không có)</li>
+<li>KHÔNG dùng where/order theo field chưa chắc tồn tại (isActive, roleTag, createdAt)</li>
+<li>Ghi xuống bảng đúng tên: interviewQuestionUsage</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>interviewId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>questionBankId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setStageForCandidate"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>setStageForCandidate</b></span>
+                        <a href="#setStageForCandidate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>setStageForCandidate(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, next: <a href="../undefineds/Stage.html" target="_self">Stage</a>, note?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="418"
+                                    class="link-to-prism">src/applications/applications.service.ts:418</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>next</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#Stage" target="_self" >Stage</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>note</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="status"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>status</b></span>
+                        <a href="#status"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>status(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="534"
+                                    class="link-to-prism">src/applications/applications.service.ts:534</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Timeline stage cho một đơn.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitAssessmentTest"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>submitAssessmentTest</b></span>
+                        <a href="#submitAssessmentTest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>submitAssessmentTest(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, raw: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1110"
+                                    class="link-to-prism">src/applications/applications.service.ts:1110</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Candidate submit bài Assessment Test:</p>
+<ul>
+<li>Xác thực application thuộc user hiện tại + jobPostId</li>
+<li>Đảm bảo đã có ApplicationTest</li>
+<li>Tạo 1 AssessmentTest (đơn giản) + CandidateTestResult để lưu kết quả</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="withdraw"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>withdraw</b></span>
+                        <a href="#withdraw"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>withdraw(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, jobPostId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="663"
+                                    class="link-to-prism">src/applications/applications.service.ts:663</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Rút đơn (idempotent nếu stage mới nhất đã là &#39;withdrawn&#39;).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>jobPostId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  BadRequestException,
+  ConflictException,
+  HttpException,
+  Injectable,
+  NotFoundException,
+} from &#x27;@nestjs/common&#x27;;
+import { PrismaService } from &#x27;../../prisma/prisma.service&#x27;;
+import { HttpService } from &#x27;@nestjs/axios&#x27;;
+import { firstValueFrom, timeout, TimeoutError } from &#x27;rxjs&#x27;;
+import {
+  ApplicationSummary,
+  ApplyBody,
+  Stage,
+} from &#x27;./schema/application.schema&#x27;;
+import { UploadedCvFile } from &#x27;../files/src/types/uploaded-file&#x27;;
+import { InterviewService } from &#x27;../interview/interview.service&#x27;;
+import { InterviewKitService } from &#x27;../interview/interviews/kit/interview-kit.service&#x27;;
+import {
+  CreateAssessmentTestDto,
+  ReviewAssessmentResultDto,
+  SubmitAssessmentResultDto,
+} from &#x27;../shared/zod&#x27;;
+import { ApplicationTest, Prisma } from &#x27;../../generated/prisma/client&#x27;;
+
+// --- THÊM Ở ĐẦU FILE
+const STAGE_ORDER: Record&lt;Stage, number&gt; &#x3D; {
+  applied: 0,
+  application_review: 1,
+  screening: 2,
+  assessment: 3,
+  interview_tech: 4,
+  interview_manager: 5,
+  offer_extended: 6,
+  offer_accepted: 7,
+  rejected: 8,
+  withdrawn: 9,
+};
+
+function ensureStage(stage: string): asserts stage is Stage {
+  if (!(stage in STAGE_ORDER)) {
+    throw new BadRequestException(&#x27;Invalid stage&#x27;);
+  }
+}
+
+type IvType &#x3D; &#x27;SCREENING&#x27; | &#x27;TECH&#x27; | &#x27;MANAGER&#x27;;
+
+type ReviewShape &#x3D; {
+  score?: number;
+  adminId?: number;
+  comment?: string | null;
+  reviewedAt?: string;
+};
+type PanelItem &#x3D; {
+  interviewerId: number;
+  role: &#x27;LEAD&#x27; | &#x27;SCRIBE&#x27; | &#x27;OBSERVER&#x27;;
+  required: boolean;
+};
+
+const StageToIvType: Partial&lt;Record&lt;Stage, IvType&gt;&gt; &#x3D; {
+  screening: &#x27;SCREENING&#x27;,
+  interview_tech: &#x27;TECH&#x27;,
+  interview_manager: &#x27;MANAGER&#x27;,
+};
+
+/** Cho phép đi tới stage mới có thứ tự &gt;&#x3D; stage hiện tại.
+ *  Ngoại lệ: luôn cho phép nhảy sang &#x27;rejected&#x27; hoặc &#x27;withdrawn&#x27;.
+ */
+function canTransition(from: Stage | null, to: Stage): boolean {
+  if (to &#x3D;&#x3D;&#x3D; &#x27;rejected&#x27; || to &#x3D;&#x3D;&#x3D; &#x27;withdrawn&#x27;) return true;
+  if (!from) return true;
+  return STAGE_ORDER[to] &gt;&#x3D; STAGE_ORDER[from];
+}
+
+function isPlainObject(v: unknown): v is Record&lt;string, unknown&gt; {
+  return !!v &amp;&amp; typeof v &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; !Array.isArray(v);
+}
+
+function getReviewFromResultData(
+  v: Prisma.JsonValue | null | undefined,
+): ReviewShape | undefined {
+  if (!isPlainObject(v)) return undefined;
+
+  const reviewVal &#x3D; v[&#x27;review&#x27;];
+  if (!isPlainObject(reviewVal)) return undefined;
+
+  // reviewVal có thể chứa các field bạn định nghĩa trong ReviewShape
+  return reviewVal as ReviewShape;
+}
+
+@Injectable()
+export class ApplicationsService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly http: HttpService,
+    private readonly interviewService: InterviewService,
+    private readonly kit: InterviewKitService,
+  ) {}
+
+  /**
+   * Kiểm tra linkCV có tồn tại/bắt tay được (HEAD) bằng nestjs/axios.
+   */
+  private async assertCvReachable(url: string): Promise&lt;void&gt; {
+    try {
+      const obs$ &#x3D; this.http
+        .head(url, { maxRedirects: 5, validateStatus: () &#x3D;&gt; true })
+        .pipe(timeout({ each: 5000 }));
+      const res &#x3D; await firstValueFrom(obs$);
+      if (res.status &gt;&#x3D; 400) {
+        throw new BadRequestException(
+          &#x60;CV link is not reachable (HTTP ${res.status})&#x60;,
+        );
+      }
+    } catch (err: unknown) {
+      if (err instanceof TimeoutError) {
+        throw new BadRequestException(&#x27;CV link timeout when checking&#x27;, {
+          cause: err as Error,
+        });
+      }
+      if (err instanceof HttpException) throw err;
+      throw new BadRequestException(&#x27;CV link is not reachable&#x27;, {
+        cause: err as Error,
+      });
+    }
+  }
+
+  /**
+   * Ứng tuyển (idempotent theo userId + jobPostId).
+   * - Tạo stage &#x27;applied&#x27;
+   * - Upsert ResumePersonal.linkCV
+   * - Ghi CandidateSource / EEOData nếu có
+   * - Trả về ApplicationSummary
+   */
+
+  async apply(userId: number, input: ApplyBody): Promise&lt;ApplicationSummary&gt; {
+    const jobPost &#x3D; await this.prisma.jobPost.findUnique({
+      where: { id: input.jobPostId },
+      select: { id: true, status: true, validUntil: true },
+    });
+    if (!jobPost) throw new NotFoundException(&#x27;JobPost not found&#x27;);
+    if (jobPost.status &amp;&amp; jobPost.status.toLowerCase() !&#x3D;&#x3D; &#x27;open&#x27;) {
+      throw new ConflictException(&#x27;Job is not open for applications&#x27;);
+    }
+    if (jobPost.validUntil &amp;&amp; jobPost.validUntil &lt; new Date()) {
+      throw new ConflictException(&#x27;JobPost is expired&#x27;);
+    }
+
+    await this.assertCvReachable(input.resume.linkCV);
+
+    // Đã nộp trước đó? -&gt; Idempotent: trả summary
+    const alreadyApplied &#x3D; await this.prisma.candidateStage.findFirst({
+      where: { userId, jobPostId: input.jobPostId, stage: &#x27;applied&#x27; },
+      select: { userId: true },
+    });
+    if (alreadyApplied) {
+      return this.buildSummary(userId, input.jobPostId);
+    }
+
+    // Tạo mới
+    const countSameStage &#x3D; await this.prisma.candidateStage.count({
+      where: { userId, jobPostId: input.jobPostId, stage: &#x27;applied&#x27; },
+    });
+    const nextSequence &#x3D; countSameStage + 1;
+
+    const now &#x3D; new Date();
+    await this.prisma.$transaction(async (tx) &#x3D;&gt; {
+      // Upsert ResumePersonal
+      const existingResume &#x3D; await tx.resumePersonal.findFirst({
+        where: { userId, jobPostId: input.jobPostId, deletedDate: null },
+        select: { id: true },
+      });
+      if (existingResume) {
+        await tx.resumePersonal.update({
+          where: { id: existingResume.id },
+          data: { linkCV: input.resume.linkCV, addedDate: now },
+        });
+      } else {
+        await tx.resumePersonal.create({
+          data: {
+            userId,
+            jobPostId: input.jobPostId,
+            linkCV: input.resume.linkCV,
+            addedDate: now,
+          },
+        });
+      }
+
+      // CandidateSource (nếu có)
+      if (input.source?.sourceType) {
+        await tx.candidateSource.create({
+          data: {
+            userId,
+            jobPostId: input.jobPostId,
+            sourceType: input.source.sourceType,
+            addedAt: now,
+          },
+        });
+      }
+
+      // EEO (nếu có)
+      if (input.eeo &amp;&amp; Object.keys(input.eeo).length &gt; 0) {
+        await tx.eEOData.create({
+          data: {
+            userId,
+            jobPostId: input.jobPostId,
+            collectedAt: now,
+            ...input.eeo,
+          },
+        });
+      }
+
+      // Stage &#x27;applied&#x27;
+      await tx.candidateStage.create({
+        data: {
+          userId,
+          jobPostId: input.jobPostId,
+          stage: &#x27;applied&#x27;,
+          enteredAt: now,
+          sequence: nextSequence,
+        },
+      });
+    });
+
+    return this.buildSummary(userId, input.jobPostId);
+  }
+
+  async applyWithFile(
+    userId: number,
+    jobPostId: number,
+    file: UploadedCvFile,
+  ): Promise&lt;ApplicationSummary&gt; {
+    if (!file) throw new BadRequestException(&#x27;Missing file&#x27;);
+
+    const jobPost &#x3D; await this.prisma.jobPost.findUnique({
+      where: { id: jobPostId },
+      select: { id: true, status: true, validUntil: true },
+    });
+    if (!jobPost) throw new NotFoundException(&#x27;JobPost not found&#x27;);
+    if (jobPost.status &amp;&amp; jobPost.status.toLowerCase() !&#x3D;&#x3D; &#x27;open&#x27;) {
+      throw new ConflictException(&#x27;Job is not open for applications&#x27;);
+    }
+    if (jobPost.validUntil &amp;&amp; jobPost.validUntil &lt; new Date()) {
+      throw new ConflictException(&#x27;JobPost is expired&#x27;);
+    }
+
+    const alreadyApplied &#x3D; await this.prisma.candidateStage.findFirst({
+      where: { userId, jobPostId, stage: &#x27;applied&#x27; },
+      select: { userId: true },
+    });
+    if (alreadyApplied) return this.buildSummary(userId, jobPostId);
+
+    const now &#x3D; new Date();
+    const storagePath &#x3D; &#x60;uploads/cv/${file.filename}&#x60;;
+
+    await this.prisma.$transaction(async (tx) &#x3D;&gt; {
+      const existingResume &#x3D; await tx.resumePersonal.findFirst({
+        where: { userId, jobPostId, deletedDate: null },
+        select: { id: true },
+      });
+      if (existingResume) {
+        await tx.resumePersonal.update({
+          where: { id: existingResume.id },
+          data: { linkCV: storagePath, addedDate: now },
+        });
+      } else {
+        await tx.resumePersonal.create({
+          data: { userId, jobPostId, linkCV: storagePath, addedDate: now },
+        });
+      }
+      // THAY thế chỗ sequence: 1 bằng:
+      const cntApplied &#x3D; await tx.candidateStage.count({
+        where: { userId, jobPostId, stage: &#x27;applied&#x27; },
+      });
+      await tx.candidateStage.create({
+        data: {
+          userId,
+          jobPostId,
+          stage: &#x27;applied&#x27;,
+          enteredAt: now,
+          sequence: cntApplied + 1,
+        },
+      });
+    });
+
+    return this.buildSummary(userId, jobPostId);
+  }
+
+  // --- THÊM MỚI TRONG CLASS ApplicationsService
+  // applications.service.ts
+
+  // async setStageForCandidate(
+  //   userId: number,
+  //   jobPostId: number,
+  //   next: Stage,
+  //   note?: string,
+  // ) {
+  //   ensureStage(next);
+  //
+  //   const latest &#x3D; await this.prisma.candidateStage.findFirst({
+  //     where: { userId, jobPostId },
+  //     orderBy: [{ enteredAt: &#x27;desc&#x27; }, { sequence: &#x27;desc&#x27; }],
+  //     select: { stage: true },
+  //   });
+  //
+  //   const from &#x3D; (latest?.stage as Stage) ?? null;
+  //   if (!canTransition(from, next)) {
+  //     throw new ConflictException(
+  //       &#x60;Cannot move from ${from ?? &#x27;N/A&#x27;} → ${next}&#x60;,
+  //     );
+  //   }
+  //
+  //   // ⬇️ GHI NOTE VỀ RESUME PERSONAL (nếu có)
+  //   if (note &amp;&amp; note.trim()) {
+  //     await this.prisma.resumePersonal.updateMany({
+  //       where: { userId, jobPostId, deletedDate: null },
+  //       data: { note },
+  //     });
+  //   }
+  //
+  //   const seq &#x3D; await this.prisma.candidateStage.count({
+  //     where: { userId, jobPostId, stage: next },
+  //   });
+  //
+  //   // ⬇️ KHÔNG ghi note vào CandidateStage
+  //   await this.prisma.candidateStage.create({
+  //     data: {
+  //       userId,
+  //       jobPostId,
+  //       stage: next,
+  //       enteredAt: new Date(),
+  //       sequence: seq + 1,
+  //     },
+  //   });
+  //
+  //   // ⬇️ KHÔNG truyền note vào buildSummary
+  //   return this.buildSummary(userId, jobPostId);
+  // }
+
+  private async getApplicationId(
+    userId: number,
+    jobPostId: number,
+  ): Promise&lt;number&gt; {
+    const rp &#x3D; await this.prisma.resumePersonal.findFirst({
+      where: { userId, jobPostId, deletedDate: null },
+      select: { id: true },
+    });
+    if (!rp) {
+      // Nếu chưa có ResumePersonal thì coi như chưa nộp đơn hợp lệ
+      // (Apply flow của bạn luôn tạo/ cập nhật ResumePersonal trước)
+      throw new NotFoundException(
+        &#x27;Application (resume) not found for this user &amp; jobPost&#x27;,
+      );
+    }
+    return rp.id;
+  }
+
+  // ✅ An toàn: không dựa vào companyId/jobPostId để tránh TS2353
+  private async resolveDefaultRubric(_jobPostId: number, _ivType: IvType) {
+    const tmpl &#x3D; await this.prisma.rubricTemplate.findFirst({
+      select: { id: true },
+    });
+    return tmpl?.id;
+  }
+
+  private async resolveDefaultQuestionBank(
+    _jobPostId: number,
+    _ivType: IvType,
+  ) {
+    const bank &#x3D; await this.prisma.questionBank.findFirst({
+      select: { id: true },
+    });
+    return bank?.id;
+  }
+
+  // Seed câu hỏi từ question bank → bảng nối interviewQuestion
+  /** Seed một số câu hỏi “mặc định” cho interview vừa tạo.
+   *  - Không phụ thuộc vào quan hệ questionBank.questions (schema hiện không có)
+   *  - Ghi xuống bảng interviewQuestionUsage (đúng model theo schema)
+   */
+  /**
+   * Seed một số câu hỏi “mặc định” cho interview vừa tạo.
+   * - KHÔNG phụ thuộc questionBank.questions (schema hiện không có)
+   * - KHÔNG dùng where/order theo field chưa chắc tồn tại (isActive, roleTag, createdAt)
+   * - Ghi xuống bảng đúng tên: interviewQuestionUsage
+   */
+  private async seedInterviewQuestions(
+    interviewId: number,
+    questionBankId?: number,
+  ): Promise&lt;void&gt; {
+    // Không có bank → bỏ qua
+    if (!questionBankId) return;
+
+    // Chỉ xác thực bank có tồn tại (không cần roleTag để tránh sai field)
+    const bank &#x3D; await this.prisma.questionBank.findUnique({
+      where: { id: questionBankId },
+      select: { id: true },
+    });
+    if (!bank) return;
+
+    // Lấy một tập câu hỏi tối thiểu (tránh where/orderBy các cột không chắc tồn tại)
+    const picked &#x3D; await this.prisma.question.findMany({
+      select: { id: true },
+      take: 8, // có thể chỉnh số lượng
+    });
+
+    if (!picked || picked.length &#x3D;&#x3D;&#x3D; 0) return;
+
+    // Ghi vào bảng nối đúng tên (không thêm orderIndex nếu schema không có)
+    await this.prisma.interviewQuestionUsage.createMany({
+      data: picked.map((q) &#x3D;&gt; ({
+        interviewId,
+        questionId: q.id,
+      })),
+      skipDuplicates: true,
+    });
+  }
+
+  async setStageForCandidate(
+    userId: number,
+    jobPostId: number,
+    next: Stage,
+    note?: string,
+  ) {
+    // 1) Lưu note vào resumePersonal (note KHÔNG thuộc candidateStage)
+    if (note &amp;&amp; note.trim()) {
+      await this.prisma.resumePersonal.updateMany({
+        where: { userId, jobPostId, deletedDate: null },
+        data: { note },
+      });
+    }
+
+    // 2) Ghi stage (sequence tăng dần)
+    const seq &#x3D; await this.prisma.candidateStage.count({
+      where: { userId, jobPostId, stage: next },
+    });
+
+    await this.prisma.candidateStage.create({
+      data: {
+        userId,
+        jobPostId,
+        stage: next,
+        enteredAt: new Date(),
+        sequence: seq + 1,
+      },
+    });
+
+    // 3) Nếu là stage phỏng vấn → auto create Interview + đủ mảnh ghép
+    const ivType &#x3D; StageToIvType[next];
+    if (ivType) {
+      // Panel mặc định
+      const jp &#x3D; await this.prisma.jobPost.findUnique({
+        where: { id: jobPostId },
+        select: { recruiterId: true, hiringManagerId: true },
+      });
+
+      const panel: PanelItem[] &#x3D; [];
+      if (jp?.hiringManagerId) {
+        panel.push({
+          interviewerId: jp.hiringManagerId,
+          role: &#x27;LEAD&#x27;,
+          required: true,
+        });
+      } else if (jp?.recruiterId) {
+        panel.push({
+          interviewerId: jp.recruiterId,
+          role: &#x27;LEAD&#x27;,
+          required: true,
+        });
+      }
+
+      if (panel.length &gt; 0) {
+        // Lấy applicationId từ resumePersonal
+        const rp &#x3D; await this.prisma.resumePersonal.findFirst({
+          where: { userId, jobPostId, deletedDate: null },
+          select: { id: true },
+        });
+        if (!rp) {
+          throw new NotFoundException(
+            &#x27;Application (resume) not found for this user &amp; jobPost&#x27;,
+          );
+        }
+
+        // Chống tạo trùng Interview ở trạng thái đang plan/schedule
+        const exists &#x3D; await this.prisma.interview.findFirst({
+          where: {
+            applicationId: rp.id,
+            jobPostId,
+            stageType: ivType, // union literal khớp DTO service
+            status: { in: [&#x27;PLANNING&#x27;, &#x27;SCHEDULED&#x27;] },
+          },
+          select: { id: true },
+        });
+
+        if (!exists) {
+          // Lấy rubric &amp; bank mặc định (nếu có; an toàn với schema hiện tại)
+          const [rubricTemplateId, questionBankId] &#x3D; await Promise.all([
+            this.resolveDefaultRubric(jobPostId, ivType),
+            this.resolveDefaultQuestionBank(jobPostId, ivType),
+          ]);
+
+          // Tạo Interview (PLANNING)
+          const iv &#x3D; await this.interviewService.create({
+            applicationId: rp.id,
+            jobPostId,
+            stageType: ivType,
+            roundIndex: 1,
+            durationMin: 60,
+            timezone: &#x27;Asia/Ho_Chi_Minh&#x27;,
+            locationType: &#x27;REMOTE&#x27;,
+            anonymize: true,
+            rubricTemplateId, // optional
+            questionBankId, // optional
+            panel, // assignments
+          });
+
+          // Seed câu hỏi (an toàn, không đụng field/quan hệ thiếu)
+          await this.seedInterviewQuestions(iv.id, questionBankId);
+
+          // Tạo snapshot “Interview Kit” lần đầu — FE có thể xem ngay
+          await this.kit.generateSnapshot(iv.id);
+          // (Sau này khi FE schedule: service schedule sẽ tạo calendar event,
+          // enqueue nhắc lịch và regenerate snapshot theo thời lượng thực tế.)
+        }
+      }
+    }
+
+    // 4) Trả summary
+    return this.buildSummary(userId, jobPostId);
+  }
+
+  /**
+   * Timeline stage cho một đơn.
+   */
+  async status(userId: number, jobPostId: number) {
+    await this.ensureApplicationExists(userId, jobPostId);
+
+    const [stages, resume, jp, user] &#x3D; await this.prisma.$transaction([
+      this.prisma.candidateStage.findMany({
+        where: { userId, jobPostId },
+        orderBy: [{ enteredAt: &#x27;asc&#x27; }, { sequence: &#x27;asc&#x27; }],
+        select: {
+          stage: true,
+          enteredAt: true,
+          exitedAt: true,
+          sequence: true,
+        },
+      }),
+      this.prisma.resumePersonal.findFirst({
+        where: { userId, jobPostId, deletedDate: null },
+        select: { linkCV: true, addedDate: true },
+      }),
+      this.prisma.jobPost.findUnique({
+        where: { id: jobPostId },
+        select: {
+          id: true,
+          status: true,
+          validUntil: true,
+          company: { select: { id: true, name: true } },
+          jobDescription: {
+            select: {
+              id: true,
+              job: {
+                select: {
+                  id: true,
+                  nameJob: true,
+                  typeJob: true,
+                  domain: true,
+                  major: true,
+                },
+              },
+            },
+          },
+        },
+      }),
+      this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { id: true, displayName: true, email: true, phoneNumber: true },
+      }),
+    ]);
+
+    const latest &#x3D; stages.at(-1);
+    if (!latest) throw new NotFoundException(&#x27;Application not found&#x27;);
+
+    const job &#x3D; jp?.jobDescription?.job
+      ? {
+          id: jp.jobDescription.job.id,
+          title: jp.jobDescription.job.nameJob ?? null,
+          type: jp.jobDescription.job.typeJob ?? null,
+          domain: jp.jobDescription.job.domain ?? null,
+          major: jp.jobDescription.job.major ?? null,
+          company: jp?.company
+            ? { id: jp.company.id, name: jp.company.name }
+            : null,
+          post: {
+            id: jp.id,
+            status: jp.status ?? null,
+            validUntil: jp.validUntil ?? null,
+          },
+        }
+      : null;
+
+    return {
+      stages,
+      resume: resume
+        ? { linkCV: resume.linkCV, addedDate: resume.addedDate }
+        : null,
+      candidate: user
+        ? {
+            id: user.id,
+            displayName: user.displayName,
+            email: user.email,
+            phoneNumber: user.phoneNumber ?? null,
+          }
+        : null,
+      job,
+    };
+  }
+
+  async reopenApplied(userId: number, jobPostId: number) {
+    await this.ensureApplicationExists(userId, jobPostId);
+
+    // (Tuỳ) constraint giống apply: job còn mở &amp; chưa hết hạn
+    const jp &#x3D; await this.prisma.jobPost.findUnique({
+      where: { id: jobPostId },
+      select: { id: true, status: true, validUntil: true },
+    });
+    if (!jp) throw new NotFoundException(&#x27;JobPost not found&#x27;);
+    if (jp.status &amp;&amp; String(jp.status).toLowerCase() !&#x3D;&#x3D; &#x27;open&#x27;) {
+      throw new ConflictException(&#x27;Job is not open for applications&#x27;);
+    }
+    if (jp.validUntil &amp;&amp; jp.validUntil &lt; new Date()) {
+      throw new ConflictException(&#x27;JobPost is expired&#x27;);
+    }
+
+    const latest &#x3D; await this.prisma.candidateStage.findFirst({
+      where: { userId, jobPostId },
+      orderBy: [{ enteredAt: &#x27;desc&#x27; }, { sequence: &#x27;desc&#x27; }],
+      select: { stage: true },
+    });
+    if (latest?.stage &#x3D;&#x3D;&#x3D; &#x27;applied&#x27;) {
+      return this.buildSummary(userId, jobPostId); // idempotent
+    }
+
+    const cnt &#x3D; await this.prisma.candidateStage.count({
+      where: { userId, jobPostId, stage: &#x27;applied&#x27; },
+    });
+    await this.prisma.candidateStage.create({
+      data: {
+        userId,
+        jobPostId,
+        stage: &#x27;applied&#x27;,
+        sequence: cnt + 1,
+        enteredAt: new Date(),
+      },
+    });
+
+    return this.buildSummary(userId, jobPostId);
+  }
+
+  /**
+   * Rút đơn (idempotent nếu stage mới nhất đã là &#x27;withdrawn&#x27;).
+   */
+  async withdraw(userId: number, jobPostId: number) {
+    const last &#x3D; await this.prisma.candidateStage.findFirst({
+      where: { userId, jobPostId },
+      orderBy: [{ enteredAt: &#x27;desc&#x27; }, { sequence: &#x27;desc&#x27; }],
+      select: { stage: true },
+    });
+    if (last?.stage &#x3D;&#x3D;&#x3D; &#x27;withdrawn&#x27;)
+      return { ok: true, message: &#x27;Already withdrawn&#x27; };
+
+    const countSameStage &#x3D; await this.prisma.candidateStage.count({
+      where: { userId, jobPostId, stage: &#x27;withdrawn&#x27; },
+    });
+    await this.prisma.candidateStage.create({
+      data: {
+        userId,
+        jobPostId,
+        stage: &#x27;withdrawn&#x27;,
+        sequence: countSameStage + 1,
+        enteredAt: new Date(),
+      },
+    });
+    return { ok: true };
+  }
+
+  /**
+   * Danh sách các đơn đã nộp của user (pagination page/limit).
+   */
+  async myApplications(
+    userId: number,
+    page &#x3D; 1,
+    limit &#x3D; 20,
+    companyId?: number,
+  ): Promise&lt;{ items: ApplicationSummary[]; page: number; limit: number }&gt; {
+    const where: Prisma.CandidateStageWhereInput &#x3D; {
+      userId,
+      ...(companyId ? { jobPost: { companyId } } : {}),
+    };
+    const skip &#x3D; (page - 1) * limit;
+
+    const stages &#x3D; await this.prisma.candidateStage.findMany({
+      where,
+      orderBy: [{ enteredAt: &#x27;desc&#x27; }, { sequence: &#x27;desc&#x27; }],
+      take: limit,
+      skip,
+      select: { userId: true, jobPostId: true, stage: true, enteredAt: true },
+      distinct: [&#x27;jobPostId&#x27;],
+    });
+
+    const items &#x3D; await Promise.all(
+      stages.map((s) &#x3D;&gt; this.buildSummary(userId, s.jobPostId)),
+    );
+    return { items, page, limit };
+  }
+
+  private async ensureApplicationExists(userId: number, jobPostId: number) {
+    const exists &#x3D; await this.prisma.candidateStage.findFirst({
+      where: { userId, jobPostId },
+      select: { stage: true },
+    });
+    if (!exists) throw new NotFoundException(&#x27;Application not found&#x27;);
+  }
+
+  // applications.service.ts
+  private async buildSummary(userId: number, jobPostId: number) {
+    const [latest, resume, jp, user] &#x3D; await this.prisma.$transaction([
+      this.prisma.candidateStage.findFirst({
+        where: { userId, jobPostId },
+        orderBy: [{ enteredAt: &#x27;desc&#x27; }, { sequence: &#x27;desc&#x27; }],
+        select: { stage: true, enteredAt: true },
+      }),
+      this.prisma.resumePersonal.findFirst({
+        where: { userId, jobPostId, deletedDate: null },
+        select: { linkCV: true, addedDate: true },
+      }),
+      this.prisma.jobPost.findUnique({
+        where: { id: jobPostId },
+        select: {
+          id: true,
+          status: true,
+          validUntil: true,
+          company: { select: { id: true, name: true } },
+          jobDescription: {
+            select: {
+              id: true,
+              job: {
+                select: {
+                  id: true,
+                  nameJob: true,
+                  typeJob: true,
+                  domain: true,
+                  major: true,
+                },
+              },
+            },
+          },
+        },
+      }),
+      this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { id: true, displayName: true, email: true, phoneNumber: true },
+      }),
+    ]);
+
+    if (!latest) throw new NotFoundException(&#x27;Application not found&#x27;);
+
+    // ... Lấy latest, resume, jp, user như bạn đang làm
+
+    const job &#x3D; jp?.jobDescription?.job
+      ? {
+          id: jp.jobDescription.job.id,
+          title: jp.jobDescription.job.nameJob ?? null,
+          post: {
+            id: jp.id,
+            status: jp.status ?? null,
+            validUntil: jp.validUntil ?? null,
+          },
+          // Nếu FE type có:
+          // department: jp.jobDescription.job.major ?? null,
+          // location: null as string | null,
+
+          company: jp?.company
+            ? { id: jp.company.id, name: jp.company.name ?? &#x27;&#x27; } // ép về string
+            : null,
+        }
+      : null;
+
+    return {
+      jobPostId,
+      appliedAt:
+        resume?.addedDate?.toISOString() ?? latest.enteredAt.toISOString(),
+      resumeLink: resume?.linkCV ?? &#x27;&#x27;,
+      latestStage: latest.stage,
+      latestStageAt: latest.enteredAt.toISOString(),
+      candidate: user
+        ? {
+            id: user.id,
+            displayName: user.displayName ?? user.email ?? &#x60;User#${user.id}&#x60;,
+            email: user.email,
+            phoneNumber: user.phoneNumber ?? null,
+          }
+        : null,
+      job,
+    };
+  }
+
+  /**
+   * Tạo Assessment Test cho một ứng viên trên 1 jobPost:
+   * - Chỉ cho phép nếu latest stage &#x3D; &#x27;assessment&#x27;
+   * - Tạo QuestionBank + Questions + RubricTemplate
+   * - Tạo ApplicationTest link tới 3 entity trên
+   */
+  async createAssessmentTest(
+    userId: number,
+    jobPostId: number,
+    raw: unknown,
+  ): Promise&lt;{
+    test: ApplicationTest;
+    questionBankId: number;
+    rubricTemplateId: number;
+  }&gt; {
+    const body &#x3D; CreateAssessmentTestDto.parse(raw);
+    // 1) Đảm bảo application tồn tại
+    await this.ensureApplicationExists(userId, jobPostId);
+
+    // 2) Lấy latest stage
+    const latest &#x3D; await this.prisma.candidateStage.findFirst({
+      where: { userId, jobPostId },
+      orderBy: [{ enteredAt: &#x27;desc&#x27; }, { sequence: &#x27;desc&#x27; }],
+      select: { stage: true },
+    });
+
+    if (!latest || latest.stage !&#x3D;&#x3D; &#x27;assessment&#x27;) {
+      throw new BadRequestException(
+        &#x27;Chỉ tạo Assessment Test khi stage hiện tại là Assessment&#x27;,
+      );
+    }
+
+    // 3) Lấy &quot;applicationId&quot; (id của ResumePersonal) giống logic tạo Interview
+    const app &#x3D; await this.prisma.resumePersonal.findFirst({
+      where: { userId, jobPostId, deletedDate: null },
+      select: { id: true },
+    });
+    if (!app) {
+      throw new NotFoundException(
+        &#x27;Application (resume) not found for this user &amp; jobPost&#x27;,
+      );
+    }
+
+    // NEW: nếu đã có result thì KHÔNG cho tạo/start lại
+    const existingResult &#x3D; await this.prisma.candidateTestResult.findFirst({
+      where: { candidateId: userId, jobPostId },
+      orderBy: { completedAt: &#x27;desc&#x27; },
+      select: { score: true, resultData: true },
+    });
+
+    if (existingResult) {
+      const review &#x3D; getReviewFromResultData(existingResult.resultData);
+      const hasReview &#x3D; !!review;
+
+      if (hasReview || existingResult.score !&#x3D; null) {
+        throw new ConflictException(
+          &#x27;Assessment test đã hoàn thành và/hoặc đã được review, không thể bắt đầu lại.&#x27;,
+        );
+      }
+
+      // nếu muốn chặn cả trường hợp đã nộp nhưng chưa review:
+      throw new ConflictException(
+        &#x27;Assessment test đã được nộp, không thể bắt đầu lại.&#x27;,
+      );
+    }
+
+    // // 4) Không tạo trùng test cho cùng application
+    // const existing &#x3D; await this.prisma.applicationTest.findFirst({
+    //   where: { applicationId: app.id },
+    //   select: { id: true },
+    // });
+    // if (existing) {
+    //   // tuỳ bạn: throw hoặc trả lại record cũ
+    //   return existing;
+    // }
+
+    // 5) Transaction: tạo Bank + Questions + Rubric + ApplicationTest
+    // return this.prisma.$transaction(async (tx) &#x3D;&gt; {
+    //   // 5.1 QuestionBank
+    //   // QuestionBank schema: id, title, roleTag?, language?, isActive, createdById,...
+    //   const firstRoleTag &#x3D; body.questionBank.questions?.[0]?.roleTag ?? null;
+    //
+    //   const bank &#x3D; await tx.questionBank.create({
+    //     data: {
+    //       // DB dùng title, KHÔNG có name/description/jobPostId
+    //       title:
+    //         body.questionBank.name || &#x60;Assessment Test cho JD #${jobPostId}&#x60;,
+    //       roleTag: firstRoleTag,
+    //       language: null,
+    //       isActive: true,
+    //       createdById: userId,
+    //     },
+    //   });
+    //
+    //   // 5.2 Questions
+    //   // Question schema: id, bankId, text, competencyKey?, difficulty?, sampleAnswer?, tags, language?
+    //   if (body.questionBank.questions?.length) {
+    //     await tx.question.createMany({
+    //       data: body.questionBank.questions.map((q) &#x3D;&gt; ({
+    //         bankId: bank.id,
+    //         text: q.text,
+    //         competencyKey: q.competencyKey ?? null,
+    //         // map roleTag → tags (String[])
+    //         tags: q.roleTag ? [q.roleTag] : [],
+    //         language: null,
+    //       })),
+    //     });
+    //   }
+    //
+    //   // 5.3 RubricTemplate
+    //   // RubricTemplate schema: id, title, scaleMax, language?, criteria
+    //   const rubric &#x3D; await tx.rubricTemplate.create({
+    //     data: {
+    //       title: body.rubric.name || &#x60;Assessment rubric cho JD #${jobPostId}&#x60;,
+    //       scaleMax: body.rubric.scaleMax ?? 4,
+    //       language: null,
+    //       // KHÔNG có isActive trong schema RubricTemplate
+    //     },
+    //   });
+    //
+    //   // 5.4 ApplicationTest
+    //   // LƯU Ý: Trong schema bạn gửi hiện KHÔNG có model &#x60;ApplicationTest&#x60;,
+    //   // chỉ có &#x60;AssessmentTest&#x60; + &#x60;CandidateTestResult&#x60;.
+    //   // Nếu bạn đã tự thêm model ApplicationTest trong schema local của mình
+    //   // thì đoạn dưới sẽ khớp với model đó.
+    //   // Nếu chưa có, bạn cần:
+    //   //  - Hoặc thêm model ApplicationTest vào schema
+    //   //  - Hoặc sửa đoạn này dùng AssessmentTest/CandidateTestResult.
+    //   const test &#x3D; await tx.applicationTest.create({
+    //     data: {
+    //       applicationId: app.id,
+    //       jobPostId,
+    //       questionBankId: bank.id,
+    //       rubricTemplateId: rubric.id,
+    //     },
+    //   });
+    //
+    //   return {
+    //     test,
+    //     questionBankId: bank.id,
+    //     rubricTemplateId: rubric.id,
+    //   };
+    // });
+    return this.prisma.$transaction(async (tx) &#x3D;&gt; {
+      let questionBankId: number;
+
+      if (body.questionBankId) {
+        // ✅ CASE 1: FE gửi questionBankId -&gt; dùng bank có sẵn
+        const existingBank &#x3D; await tx.questionBank.findFirst({
+          where: {
+            id: body.questionBankId,
+            createdById: userId,
+          },
+          select: { id: true },
+        });
+
+        if (!existingBank) {
+          throw new NotFoundException(
+            &#x27;QuestionBank not found hoặc không thuộc user hiện tại&#x27;,
+          );
+        }
+
+        questionBankId &#x3D; existingBank.id;
+      } else {
+        // ✅ CASE 2: flow cũ - tạo bank mới từ questionBank
+        if (!body.questionBank) {
+          throw new BadRequestException(
+            &#x27;questionBank phải có dữ liệu khi không truyền questionBankId&#x27;,
+          );
+        }
+
+        const bankInput &#x3D; body.questionBank;
+        const questions &#x3D;
+          bankInput.questions &amp;&amp; bankInput.questions.length &gt; 0
+            ? bankInput.questions
+            : [];
+
+        if (questions.length &#x3D;&#x3D;&#x3D; 0) {
+          throw new BadRequestException(
+            &#x27;questionBank.questions phải có ít nhất 1 câu hỏi khi không truyền questionBankId&#x27;,
+          );
+        }
+
+        const firstRoleTag &#x3D; questions[0].roleTag ?? null;
+
+        const bank &#x3D; await tx.questionBank.create({
+          data: {
+            title: bankInput.name || &#x60;Assessment Test cho JD #${jobPostId}&#x60;,
+            roleTag: firstRoleTag,
+            language: null,
+            isActive: true,
+            createdById: userId,
+          },
+        });
+
+        await tx.question.createMany({
+          data: questions.map((q) &#x3D;&gt; ({
+            bankId: bank.id,
+            text: q.text,
+            competencyKey: q.competencyKey ?? null,
+            tags: q.roleTag ? [q.roleTag] : [],
+            language: null,
+          })),
+        });
+
+        questionBankId &#x3D; bank.id;
+      }
+
+      // Tạo rubric mới mỗi lần (hoặc bạn có thể tái sử dụng nếu muốn)
+      const rubric &#x3D; await tx.rubricTemplate.create({
+        data: {
+          title: body.rubric.name || &#x60;Assessment rubric cho JD #${jobPostId}&#x60;,
+          scaleMax: body.rubric.scaleMax ?? 4,
+          language: null,
+        },
+      });
+
+      // 🔁 Nếu đã có test -&gt; update, nếu chưa có -&gt; create
+      const existingTest &#x3D; await tx.applicationTest.findFirst({
+        where: { applicationId: app.id },
+        select: { id: true },
+      });
+
+      let test: ApplicationTest;
+      if (existingTest) {
+        test &#x3D; await tx.applicationTest.update({
+          where: { id: existingTest.id },
+          data: {
+            questionBankId,
+            rubricTemplateId: rubric.id,
+          },
+        });
+      } else {
+        test &#x3D; await tx.applicationTest.create({
+          data: {
+            applicationId: app.id,
+            jobPostId,
+            questionBankId,
+            rubricTemplateId: rubric.id,
+          },
+        });
+      }
+
+      return {
+        test,
+        questionBankId,
+        rubricTemplateId: rubric.id,
+      };
+    });
+  }
+  async resetAssessmentTestForCandidate(
+    adminId: number,
+    candidateId: number,
+    jobPostId: number,
+  ) {
+    // đảm bảo candidate có application
+    const applicationId &#x3D; await this.getApplicationId(candidateId, jobPostId);
+
+    // TODO: check RBAC adminId if needed
+
+    return this.prisma.$transaction(async (tx) &#x3D;&gt; {
+      // 1) xóa hết result của candidate trên job này
+      await tx.candidateTestResult.deleteMany({
+        where: { candidateId, jobPostId },
+      });
+
+      // 2) (tuỳ chọn) xóa luôn applicationTest để lần sau tạo lại từ đầu
+      await tx.applicationTest.deleteMany({
+        where: { applicationId, jobPostId },
+      });
+
+      return { ok: true };
+    });
+  }
+
+  async getAssessmentTest(userId: number, jobPostId: number) {
+    await this.ensureApplicationExists(userId, jobPostId);
+
+    const app &#x3D; await this.prisma.resumePersonal.findFirst({
+      where: { userId, jobPostId, deletedDate: null },
+      select: { id: true },
+    });
+    if (!app) return null;
+
+    return this.prisma.applicationTest.findFirst({
+      where: { applicationId: app.id },
+      select: {
+        id: true,
+        questionBankId: true,
+        rubricTemplateId: true,
+        jobPostId: true,
+        applicationId: true,
+      },
+    });
+  }
+
+  /**
+   * Candidate submit bài Assessment Test:
+   * - Xác thực application thuộc user hiện tại + jobPostId
+   * - Đảm bảo đã có ApplicationTest
+   * - Tạo 1 AssessmentTest (đơn giản) + CandidateTestResult để lưu kết quả
+   */
+  async submitAssessmentTest(userId: number, jobPostId: number, raw: unknown) {
+    const body &#x3D; SubmitAssessmentResultDto.parse(raw);
+
+    // 1) Lấy applicationId (id của ResumePersonal) – sẽ throw nếu không tồn tại
+    const applicationId &#x3D; await this.getApplicationId(userId, jobPostId);
+
+    // 2) Kiểm tra đã có ApplicationTest chưa
+    const hasTest &#x3D; await this.prisma.applicationTest.count({
+      where: {
+        applicationId,
+        jobPostId,
+      },
+    });
+
+    if (!hasTest) {
+      throw new BadRequestException(
+        &#x27;Chưa tạo Assessment Test cho application này&#x27;,
+      );
+    }
+
+    // 3) Chuẩn hoá thời gian hoàn thành
+    const completedAt &#x3D; body.completedAt
+      ? new Date(body.completedAt)
+      : new Date();
+
+    // 4) Transaction: tạo AssessmentTest + CandidateTestResult
+    return this.prisma.$transaction(async (tx) &#x3D;&gt; {
+      // 4.1 Tạo một AssessmentTest đơn giản để gắn với CandidateTestResult
+      const assessment &#x3D; await tx.assessmentTest.create({
+        data: {
+          name: &#x60;Assessment cho application #${applicationId}&#x60;,
+          description: null,
+          createdBy: userId,
+        },
+      });
+
+      // 4.2 Upsert CandidateTestResult (one-shot theo testId + candidateId + jobPostId)
+      const result &#x3D; await tx.candidateTestResult.upsert({
+        where: {
+          testId_candidateId_jobPostId: {
+            testId: assessment.id,
+            candidateId: userId,
+            jobPostId,
+          },
+        },
+        update: {
+          score: body.score ?? null,
+          resultData: body.answers as Prisma.InputJsonValue,
+          completedAt,
+        },
+        create: {
+          testId: assessment.id,
+          candidateId: userId,
+          jobPostId,
+          score: body.score ?? null,
+          resultData: body.answers as Prisma.InputJsonValue,
+          completedAt,
+        },
+      });
+
+      return {
+        assessmentId: assessment.id,
+        result,
+      };
+    });
+  }
+
+  /**
+   * Lấy kết quả bài Assessment Test (kèm câu trả lời) cho 1 ứng viên trên 1 jobPost.
+   * Dùng cho admin (hoặc candidate xem lại) – caller sẽ quyết định quyền.
+   */
+  async getAssessmentResultForUser(candidateId: number, jobPostId: number) {
+    // Xác thực ứng viên thực sự có application cho job này
+    const applicationId &#x3D; await this.getApplicationId(candidateId, jobPostId);
+
+    // Lấy bản ghi CandidateTestResult mới nhất (nếu có nhiều lần nộp)
+    const result &#x3D; await this.prisma.candidateTestResult.findFirst({
+      where: {
+        candidateId,
+        jobPostId,
+      },
+      orderBy: { completedAt: &#x27;desc&#x27; },
+    });
+
+    if (!result) {
+      throw new NotFoundException(
+        &#x27;Ứng viên chưa có kết quả assessment test cho job này&#x27;,
+      );
+    }
+
+    // NEW: lấy assessment test + questions
+    const test &#x3D; await this.prisma.applicationTest.findFirst({
+      where: { applicationId },
+      select: {
+        id: true,
+        questionBankId: true,
+        rubricTemplateId: true,
+        jobPostId: true,
+        applicationId: true,
+      },
+    });
+
+    const questions &#x3D; test
+      ? await this.prisma.question.findMany({
+          where: { bankId: test.questionBankId },
+          select: { id: true, text: true },
+          orderBy: { id: &#x27;asc&#x27; },
+        })
+      : [];
+
+    // Có thể join thêm thông tin job, candidate, rubric nếu cần
+    const [candidate, job] &#x3D; await this.prisma.$transaction([
+      this.prisma.user.findUnique({
+        where: { id: candidateId },
+        select: { id: true, displayName: true, email: true },
+      }),
+      this.prisma.jobPost.findUnique({
+        where: { id: jobPostId },
+        select: {
+          id: true,
+          company: { select: { id: true, name: true } },
+          jobDescription: {
+            select: {
+              job: { select: { id: true, nameJob: true } },
+            },
+          },
+        },
+      }),
+    ]);
+
+    return {
+      candidate: candidate
+        ? {
+            id: candidate.id,
+            displayName: candidate.displayName,
+            email: candidate.email,
+          }
+        : null,
+      job: job
+        ? {
+            id: job.id,
+            title: job.jobDescription?.job?.nameJob ?? null,
+            company: job.company
+              ? { id: job.company.id, name: job.company.name }
+              : null,
+          }
+        : null,
+      assessmentTest: test ? { ...test, questions } : null,
+      result,
+    };
+  }
+
+  /**
+   * Admin chấm điểm / nhận xét bài Assessment Test.
+   * - candidateId: id ứng viên cần chấm
+   * - jobPostId: job tương ứng
+   * - raw: { score, comment }
+   */
+  /**
+   * Admin chấm điểm / nhận xét bài Assessment Test.
+   * - candidateId: id ứng viên cần chấm
+   * - jobPostId: job tương ứng
+   * - raw: { score, comment }
+   */
+  async reviewAssessmentResult(
+    adminId: number,
+    candidateId: number,
+    jobPostId: number,
+    raw: unknown,
+  ) {
+    const body &#x3D; ReviewAssessmentResultDto.parse(raw);
+
+    // Đảm bảo ứng viên có application
+    await this.getApplicationId(candidateId, jobPostId);
+
+    // Lấy kết quả mới nhất – chỉ select đúng các field cần
+    const existing &#x3D; await this.prisma.candidateTestResult.findFirst({
+      where: {
+        candidateId,
+        jobPostId,
+      },
+      orderBy: { completedAt: &#x27;desc&#x27; },
+      select: {
+        testId: true,
+        candidateId: true,
+        jobPostId: true,
+        resultData: true,
+        score: true,
+      },
+    });
+
+    if (!existing) {
+      throw new NotFoundException(
+        &#x27;Ứng viên chưa có kết quả assessment test để chấm điểm&#x27;,
+      );
+    }
+
+    // Gộp comment của admin vào resultData.review (JSON)
+    const prev &#x3D;
+      (existing.resultData as Prisma.JsonObject | null) ??
+      ({} as Prisma.JsonObject);
+
+    const nextData: Prisma.JsonObject &#x3D; {
+      ...prev,
+      review: {
+        ...(prev[&#x27;review&#x27;] as Prisma.JsonObject | undefined),
+        adminId,
+        score: body.score,
+        comment: body.comment ?? null,
+        reviewedAt: new Date().toISOString(),
+      },
+    };
+
+    // ✅ Update bằng khóa duy nhất tổng hợp testId + candidateId + jobPostId
+    return this.prisma.candidateTestResult.update({
+      where: {
+        testId_candidateId_jobPostId: {
+          testId: existing.testId,
+          candidateId: existing.candidateId,
+          jobPostId: existing.jobPostId,
+        },
+      },
+      data: {
+        score: body.score, // điểm chính thức
+        resultData: nextData,
+      },
+    });
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'ApplicationsService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

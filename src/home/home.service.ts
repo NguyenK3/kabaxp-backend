@@ -1,6 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { CreateHomeDto } from './dto/create-home.dto';
-import { UpdateHomeDto } from './dto/update-home.dto';
 import {
   HomeCategoriesRes,
   HomeStatsRes,

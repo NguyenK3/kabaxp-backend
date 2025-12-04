@@ -1,0 +1,2252 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__AssessmentTestClient</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/AssessmentTest.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for AssessmentTest.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise</a></code>
+            </p>
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#CandidateTestResult" 
+>
+                                        CandidateTestResult
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#catch" 
+>
+                                        catch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#creator" 
+>
+                                        creator
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#finally" 
+>
+                                        finally
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#then" 
+>
+                                        then
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CandidateTestResult"></a>
+                    <span class="name">
+                        <span ><b>CandidateTestResult</b></span>
+                        <a href="#CandidateTestResult"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>CandidateTestResult(args?: Prisma.Subset<T | Prisma.AssessmentTest$CandidateTestResultArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1050"
+                                    class="link-to-prism">generated/prisma/models/AssessmentTest.ts:1050</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.AssessmentTest$CandidateTestResultArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1063"
+                                    class="link-to-prism">generated/prisma/models/AssessmentTest.ts:1063</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="creator"></a>
+                    <span class="name">
+                        <span ><b>creator</b></span>
+                        <a href="#creator"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>creator(args?: Prisma.Subset<T | Prisma.UserDefaultArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1049"
+                                    class="link-to-prism">generated/prisma/models/AssessmentTest.ts:1049</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__UserClient.html" target="_self" >Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1070"
+                                    class="link-to-prism">generated/prisma/models/AssessmentTest.ts:1070</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1057"
+                                    class="link-to-prism">generated/prisma/models/AssessmentTest.ts:1057</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model AssessmentTest
+ * 
+ */
+export type AssessmentTestModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$AssessmentTestPayload&gt;
+
+export type AggregateAssessmentTest &#x3D; {
+  _count: AssessmentTestCountAggregateOutputType | null
+  _avg: AssessmentTestAvgAggregateOutputType | null
+  _sum: AssessmentTestSumAggregateOutputType | null
+  _min: AssessmentTestMinAggregateOutputType | null
+  _max: AssessmentTestMaxAggregateOutputType | null
+}
+
+export type AssessmentTestAvgAggregateOutputType &#x3D; {
+  id: number | null
+  createdBy: number | null
+}
+
+export type AssessmentTestSumAggregateOutputType &#x3D; {
+  id: number | null
+  createdBy: number | null
+}
+
+export type AssessmentTestMinAggregateOutputType &#x3D; {
+  id: number | null
+  name: string | null
+  description: string | null
+  createdBy: number | null
+  createdAt: Date | null
+}
+
+export type AssessmentTestMaxAggregateOutputType &#x3D; {
+  id: number | null
+  name: string | null
+  description: string | null
+  createdBy: number | null
+  createdAt: Date | null
+}
+
+export type AssessmentTestCountAggregateOutputType &#x3D; {
+  id: number
+  name: number
+  description: number
+  createdBy: number
+  createdAt: number
+  _all: number
+}
+
+
+export type AssessmentTestAvgAggregateInputType &#x3D; {
+  id?: true
+  createdBy?: true
+}
+
+export type AssessmentTestSumAggregateInputType &#x3D; {
+  id?: true
+  createdBy?: true
+}
+
+export type AssessmentTestMinAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  description?: true
+  createdBy?: true
+  createdAt?: true
+}
+
+export type AssessmentTestMaxAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  description?: true
+  createdBy?: true
+  createdAt?: true
+}
+
+export type AssessmentTestCountAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  description?: true
+  createdBy?: true
+  createdAt?: true
+  _all?: true
+}
+
+export type AssessmentTestAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which AssessmentTest to aggregate.
+   */
+  where?: Prisma.AssessmentTestWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of AssessmentTests to fetch.
+   */
+  orderBy?: Prisma.AssessmentTestOrderByWithRelationInput | Prisma.AssessmentTestOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.AssessmentTestWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; AssessmentTests from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; AssessmentTests.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned AssessmentTests
+  **/
+  _count?: true | AssessmentTestCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: AssessmentTestAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: AssessmentTestSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: AssessmentTestMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: AssessmentTestMaxAggregateInputType
+}
+
+export type GetAssessmentTestAggregateType&lt;T extends AssessmentTestAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateAssessmentTest]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateAssessmentTest[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateAssessmentTest[P]&gt;
+}
+
+
+
+
+export type AssessmentTestGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.AssessmentTestWhereInput
+  orderBy?: Prisma.AssessmentTestOrderByWithAggregationInput | Prisma.AssessmentTestOrderByWithAggregationInput[]
+  by: Prisma.AssessmentTestScalarFieldEnum[] | Prisma.AssessmentTestScalarFieldEnum
+  having?: Prisma.AssessmentTestScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: AssessmentTestCountAggregateInputType | true
+  _avg?: AssessmentTestAvgAggregateInputType
+  _sum?: AssessmentTestSumAggregateInputType
+  _min?: AssessmentTestMinAggregateInputType
+  _max?: AssessmentTestMaxAggregateInputType
+}
+
+export type AssessmentTestGroupByOutputType &#x3D; {
+  id: number
+  name: string | null
+  description: string | null
+  createdBy: number
+  createdAt: Date
+  _count: AssessmentTestCountAggregateOutputType | null
+  _avg: AssessmentTestAvgAggregateOutputType | null
+  _sum: AssessmentTestSumAggregateOutputType | null
+  _min: AssessmentTestMinAggregateOutputType | null
+  _max: AssessmentTestMaxAggregateOutputType | null
+}
+
+type GetAssessmentTestGroupByPayload&lt;T extends AssessmentTestGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;AssessmentTestGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof AssessmentTestGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], AssessmentTestGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], AssessmentTestGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type AssessmentTestWhereInput &#x3D; {
+  AND?: Prisma.AssessmentTestWhereInput | Prisma.AssessmentTestWhereInput[]
+  OR?: Prisma.AssessmentTestWhereInput[]
+  NOT?: Prisma.AssessmentTestWhereInput | Prisma.AssessmentTestWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;AssessmentTest&quot;&gt; | number
+  name?: Prisma.StringNullableFilter&lt;&quot;AssessmentTest&quot;&gt; | string | null
+  description?: Prisma.StringNullableFilter&lt;&quot;AssessmentTest&quot;&gt; | string | null
+  createdBy?: Prisma.IntFilter&lt;&quot;AssessmentTest&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;AssessmentTest&quot;&gt; | Date | string
+  creator?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  CandidateTestResult?: Prisma.CandidateTestResultListRelationFilter
+}
+
+export type AssessmentTestOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  creator?: Prisma.UserOrderByWithRelationInput
+  CandidateTestResult?: Prisma.CandidateTestResultOrderByRelationAggregateInput
+}
+
+export type AssessmentTestWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  AND?: Prisma.AssessmentTestWhereInput | Prisma.AssessmentTestWhereInput[]
+  OR?: Prisma.AssessmentTestWhereInput[]
+  NOT?: Prisma.AssessmentTestWhereInput | Prisma.AssessmentTestWhereInput[]
+  name?: Prisma.StringNullableFilter&lt;&quot;AssessmentTest&quot;&gt; | string | null
+  description?: Prisma.StringNullableFilter&lt;&quot;AssessmentTest&quot;&gt; | string | null
+  createdBy?: Prisma.IntFilter&lt;&quot;AssessmentTest&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;AssessmentTest&quot;&gt; | Date | string
+  creator?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  CandidateTestResult?: Prisma.CandidateTestResultListRelationFilter
+}, &quot;id&quot;&gt;
+
+export type AssessmentTestOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  _count?: Prisma.AssessmentTestCountOrderByAggregateInput
+  _avg?: Prisma.AssessmentTestAvgOrderByAggregateInput
+  _max?: Prisma.AssessmentTestMaxOrderByAggregateInput
+  _min?: Prisma.AssessmentTestMinOrderByAggregateInput
+  _sum?: Prisma.AssessmentTestSumOrderByAggregateInput
+}
+
+export type AssessmentTestScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.AssessmentTestScalarWhereWithAggregatesInput | Prisma.AssessmentTestScalarWhereWithAggregatesInput[]
+  OR?: Prisma.AssessmentTestScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.AssessmentTestScalarWhereWithAggregatesInput | Prisma.AssessmentTestScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;AssessmentTest&quot;&gt; | number
+  name?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;AssessmentTest&quot;&gt; | string | null
+  description?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;AssessmentTest&quot;&gt; | string | null
+  createdBy?: Prisma.IntWithAggregatesFilter&lt;&quot;AssessmentTest&quot;&gt; | number
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;AssessmentTest&quot;&gt; | Date | string
+}
+
+export type AssessmentTestCreateInput &#x3D; {
+  name?: string | null
+  description?: string | null
+  createdAt?: Date | string
+  creator: Prisma.UserCreateNestedOneWithoutAssessmentTestInput
+  CandidateTestResult?: Prisma.CandidateTestResultCreateNestedManyWithoutTestInput
+}
+
+export type AssessmentTestUncheckedCreateInput &#x3D; {
+  id?: number
+  name?: string | null
+  description?: string | null
+  createdBy: number
+  createdAt?: Date | string
+  CandidateTestResult?: Prisma.CandidateTestResultUncheckedCreateNestedManyWithoutTestInput
+}
+
+export type AssessmentTestUpdateInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneRequiredWithoutAssessmentTestNestedInput
+  CandidateTestResult?: Prisma.CandidateTestResultUpdateManyWithoutTestNestedInput
+}
+
+export type AssessmentTestUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdBy?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  CandidateTestResult?: Prisma.CandidateTestResultUncheckedUpdateManyWithoutTestNestedInput
+}
+
+export type AssessmentTestCreateManyInput &#x3D; {
+  id?: number
+  name?: string | null
+  description?: string | null
+  createdBy: number
+  createdAt?: Date | string
+}
+
+export type AssessmentTestUpdateManyMutationInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssessmentTestUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdBy?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssessmentTestListRelationFilter &#x3D; {
+  every?: Prisma.AssessmentTestWhereInput
+  some?: Prisma.AssessmentTestWhereInput
+  none?: Prisma.AssessmentTestWhereInput
+}
+
+export type AssessmentTestOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type AssessmentTestCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type AssessmentTestAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+}
+
+export type AssessmentTestMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type AssessmentTestMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type AssessmentTestSumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+}
+
+export type AssessmentTestScalarRelationFilter &#x3D; {
+  is?: Prisma.AssessmentTestWhereInput
+  isNot?: Prisma.AssessmentTestWhereInput
+}
+
+export type AssessmentTestCreateNestedManyWithoutCreatorInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.AssessmentTestCreateWithoutCreatorInput, Prisma.AssessmentTestUncheckedCreateWithoutCreatorInput&gt; | Prisma.AssessmentTestCreateWithoutCreatorInput[] | Prisma.AssessmentTestUncheckedCreateWithoutCreatorInput[]
+  connectOrCreate?: Prisma.AssessmentTestCreateOrConnectWithoutCreatorInput | Prisma.AssessmentTestCreateOrConnectWithoutCreatorInput[]
+  createMany?: Prisma.AssessmentTestCreateManyCreatorInputEnvelope
+  connect?: Prisma.AssessmentTestWhereUniqueInput | Prisma.AssessmentTestWhereUniqueInput[]
+}
+
+export type AssessmentTestUncheckedCreateNestedManyWithoutCreatorInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.AssessmentTestCreateWithoutCreatorInput, Prisma.AssessmentTestUncheckedCreateWithoutCreatorInput&gt; | Prisma.AssessmentTestCreateWithoutCreatorInput[] | Prisma.AssessmentTestUncheckedCreateWithoutCreatorInput[]
+  connectOrCreate?: Prisma.AssessmentTestCreateOrConnectWithoutCreatorInput | Prisma.AssessmentTestCreateOrConnectWithoutCreatorInput[]
+  createMany?: Prisma.AssessmentTestCreateManyCreatorInputEnvelope
+  connect?: Prisma.AssessmentTestWhereUniqueInput | Prisma.AssessmentTestWhereUniqueInput[]
+}
+
+export type AssessmentTestUpdateManyWithoutCreatorNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.AssessmentTestCreateWithoutCreatorInput, Prisma.AssessmentTestUncheckedCreateWithoutCreatorInput&gt; | Prisma.AssessmentTestCreateWithoutCreatorInput[] | Prisma.AssessmentTestUncheckedCreateWithoutCreatorInput[]
+  connectOrCreate?: Prisma.AssessmentTestCreateOrConnectWithoutCreatorInput | Prisma.AssessmentTestCreateOrConnectWithoutCreatorInput[]
+  upsert?: Prisma.AssessmentTestUpsertWithWhereUniqueWithoutCreatorInput | Prisma.AssessmentTestUpsertWithWhereUniqueWithoutCreatorInput[]
+  createMany?: Prisma.AssessmentTestCreateManyCreatorInputEnvelope
+  set?: Prisma.AssessmentTestWhereUniqueInput | Prisma.AssessmentTestWhereUniqueInput[]
+  disconnect?: Prisma.AssessmentTestWhereUniqueInput | Prisma.AssessmentTestWhereUniqueInput[]
+  delete?: Prisma.AssessmentTestWhereUniqueInput | Prisma.AssessmentTestWhereUniqueInput[]
+  connect?: Prisma.AssessmentTestWhereUniqueInput | Prisma.AssessmentTestWhereUniqueInput[]
+  update?: Prisma.AssessmentTestUpdateWithWhereUniqueWithoutCreatorInput | Prisma.AssessmentTestUpdateWithWhereUniqueWithoutCreatorInput[]
+  updateMany?: Prisma.AssessmentTestUpdateManyWithWhereWithoutCreatorInput | Prisma.AssessmentTestUpdateManyWithWhereWithoutCreatorInput[]
+  deleteMany?: Prisma.AssessmentTestScalarWhereInput | Prisma.AssessmentTestScalarWhereInput[]
+}
+
+export type AssessmentTestUncheckedUpdateManyWithoutCreatorNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.AssessmentTestCreateWithoutCreatorInput, Prisma.AssessmentTestUncheckedCreateWithoutCreatorInput&gt; | Prisma.AssessmentTestCreateWithoutCreatorInput[] | Prisma.AssessmentTestUncheckedCreateWithoutCreatorInput[]
+  connectOrCreate?: Prisma.AssessmentTestCreateOrConnectWithoutCreatorInput | Prisma.AssessmentTestCreateOrConnectWithoutCreatorInput[]
+  upsert?: Prisma.AssessmentTestUpsertWithWhereUniqueWithoutCreatorInput | Prisma.AssessmentTestUpsertWithWhereUniqueWithoutCreatorInput[]
+  createMany?: Prisma.AssessmentTestCreateManyCreatorInputEnvelope
+  set?: Prisma.AssessmentTestWhereUniqueInput | Prisma.AssessmentTestWhereUniqueInput[]
+  disconnect?: Prisma.AssessmentTestWhereUniqueInput | Prisma.AssessmentTestWhereUniqueInput[]
+  delete?: Prisma.AssessmentTestWhereUniqueInput | Prisma.AssessmentTestWhereUniqueInput[]
+  connect?: Prisma.AssessmentTestWhereUniqueInput | Prisma.AssessmentTestWhereUniqueInput[]
+  update?: Prisma.AssessmentTestUpdateWithWhereUniqueWithoutCreatorInput | Prisma.AssessmentTestUpdateWithWhereUniqueWithoutCreatorInput[]
+  updateMany?: Prisma.AssessmentTestUpdateManyWithWhereWithoutCreatorInput | Prisma.AssessmentTestUpdateManyWithWhereWithoutCreatorInput[]
+  deleteMany?: Prisma.AssessmentTestScalarWhereInput | Prisma.AssessmentTestScalarWhereInput[]
+}
+
+export type AssessmentTestCreateNestedOneWithoutCandidateTestResultInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.AssessmentTestCreateWithoutCandidateTestResultInput, Prisma.AssessmentTestUncheckedCreateWithoutCandidateTestResultInput&gt;
+  connectOrCreate?: Prisma.AssessmentTestCreateOrConnectWithoutCandidateTestResultInput
+  connect?: Prisma.AssessmentTestWhereUniqueInput
+}
+
+export type AssessmentTestUpdateOneRequiredWithoutCandidateTestResultNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.AssessmentTestCreateWithoutCandidateTestResultInput, Prisma.AssessmentTestUncheckedCreateWithoutCandidateTestResultInput&gt;
+  connectOrCreate?: Prisma.AssessmentTestCreateOrConnectWithoutCandidateTestResultInput
+  upsert?: Prisma.AssessmentTestUpsertWithoutCandidateTestResultInput
+  connect?: Prisma.AssessmentTestWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.AssessmentTestUpdateToOneWithWhereWithoutCandidateTestResultInput, Prisma.AssessmentTestUpdateWithoutCandidateTestResultInput&gt;, Prisma.AssessmentTestUncheckedUpdateWithoutCandidateTestResultInput&gt;
+}
+
+export type AssessmentTestCreateWithoutCreatorInput &#x3D; {
+  name?: string | null
+  description?: string | null
+  createdAt?: Date | string
+  CandidateTestResult?: Prisma.CandidateTestResultCreateNestedManyWithoutTestInput
+}
+
+export type AssessmentTestUncheckedCreateWithoutCreatorInput &#x3D; {
+  id?: number
+  name?: string | null
+  description?: string | null
+  createdAt?: Date | string
+  CandidateTestResult?: Prisma.CandidateTestResultUncheckedCreateNestedManyWithoutTestInput
+}
+
+export type AssessmentTestCreateOrConnectWithoutCreatorInput &#x3D; {
+  where: Prisma.AssessmentTestWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.AssessmentTestCreateWithoutCreatorInput, Prisma.AssessmentTestUncheckedCreateWithoutCreatorInput&gt;
+}
+
+export type AssessmentTestCreateManyCreatorInputEnvelope &#x3D; {
+  data: Prisma.AssessmentTestCreateManyCreatorInput | Prisma.AssessmentTestCreateManyCreatorInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssessmentTestUpsertWithWhereUniqueWithoutCreatorInput &#x3D; {
+  where: Prisma.AssessmentTestWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.AssessmentTestUpdateWithoutCreatorInput, Prisma.AssessmentTestUncheckedUpdateWithoutCreatorInput&gt;
+  create: Prisma.XOR&lt;Prisma.AssessmentTestCreateWithoutCreatorInput, Prisma.AssessmentTestUncheckedCreateWithoutCreatorInput&gt;
+}
+
+export type AssessmentTestUpdateWithWhereUniqueWithoutCreatorInput &#x3D; {
+  where: Prisma.AssessmentTestWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.AssessmentTestUpdateWithoutCreatorInput, Prisma.AssessmentTestUncheckedUpdateWithoutCreatorInput&gt;
+}
+
+export type AssessmentTestUpdateManyWithWhereWithoutCreatorInput &#x3D; {
+  where: Prisma.AssessmentTestScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.AssessmentTestUpdateManyMutationInput, Prisma.AssessmentTestUncheckedUpdateManyWithoutCreatorInput&gt;
+}
+
+export type AssessmentTestScalarWhereInput &#x3D; {
+  AND?: Prisma.AssessmentTestScalarWhereInput | Prisma.AssessmentTestScalarWhereInput[]
+  OR?: Prisma.AssessmentTestScalarWhereInput[]
+  NOT?: Prisma.AssessmentTestScalarWhereInput | Prisma.AssessmentTestScalarWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;AssessmentTest&quot;&gt; | number
+  name?: Prisma.StringNullableFilter&lt;&quot;AssessmentTest&quot;&gt; | string | null
+  description?: Prisma.StringNullableFilter&lt;&quot;AssessmentTest&quot;&gt; | string | null
+  createdBy?: Prisma.IntFilter&lt;&quot;AssessmentTest&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;AssessmentTest&quot;&gt; | Date | string
+}
+
+export type AssessmentTestCreateWithoutCandidateTestResultInput &#x3D; {
+  name?: string | null
+  description?: string | null
+  createdAt?: Date | string
+  creator: Prisma.UserCreateNestedOneWithoutAssessmentTestInput
+}
+
+export type AssessmentTestUncheckedCreateWithoutCandidateTestResultInput &#x3D; {
+  id?: number
+  name?: string | null
+  description?: string | null
+  createdBy: number
+  createdAt?: Date | string
+}
+
+export type AssessmentTestCreateOrConnectWithoutCandidateTestResultInput &#x3D; {
+  where: Prisma.AssessmentTestWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.AssessmentTestCreateWithoutCandidateTestResultInput, Prisma.AssessmentTestUncheckedCreateWithoutCandidateTestResultInput&gt;
+}
+
+export type AssessmentTestUpsertWithoutCandidateTestResultInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.AssessmentTestUpdateWithoutCandidateTestResultInput, Prisma.AssessmentTestUncheckedUpdateWithoutCandidateTestResultInput&gt;
+  create: Prisma.XOR&lt;Prisma.AssessmentTestCreateWithoutCandidateTestResultInput, Prisma.AssessmentTestUncheckedCreateWithoutCandidateTestResultInput&gt;
+  where?: Prisma.AssessmentTestWhereInput
+}
+
+export type AssessmentTestUpdateToOneWithWhereWithoutCandidateTestResultInput &#x3D; {
+  where?: Prisma.AssessmentTestWhereInput
+  data: Prisma.XOR&lt;Prisma.AssessmentTestUpdateWithoutCandidateTestResultInput, Prisma.AssessmentTestUncheckedUpdateWithoutCandidateTestResultInput&gt;
+}
+
+export type AssessmentTestUpdateWithoutCandidateTestResultInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneRequiredWithoutAssessmentTestNestedInput
+}
+
+export type AssessmentTestUncheckedUpdateWithoutCandidateTestResultInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdBy?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssessmentTestCreateManyCreatorInput &#x3D; {
+  id?: number
+  name?: string | null
+  description?: string | null
+  createdAt?: Date | string
+}
+
+export type AssessmentTestUpdateWithoutCreatorInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  CandidateTestResult?: Prisma.CandidateTestResultUpdateManyWithoutTestNestedInput
+}
+
+export type AssessmentTestUncheckedUpdateWithoutCreatorInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  CandidateTestResult?: Prisma.CandidateTestResultUncheckedUpdateManyWithoutTestNestedInput
+}
+
+export type AssessmentTestUncheckedUpdateManyWithoutCreatorInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type AssessmentTestCountOutputType
+ */
+
+export type AssessmentTestCountOutputType &#x3D; {
+  CandidateTestResult: number
+}
+
+export type AssessmentTestCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  CandidateTestResult?: boolean | AssessmentTestCountOutputTypeCountCandidateTestResultArgs
+}
+
+/**
+ * AssessmentTestCountOutputType without action
+ */
+export type AssessmentTestCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTestCountOutputType
+   */
+  select?: Prisma.AssessmentTestCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * AssessmentTestCountOutputType without action
+ */
+export type AssessmentTestCountOutputTypeCountCandidateTestResultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CandidateTestResultWhereInput
+}
+
+
+export type AssessmentTestSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  description?: boolean
+  createdBy?: boolean
+  createdAt?: boolean
+  creator?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  CandidateTestResult?: boolean | Prisma.AssessmentTest$CandidateTestResultArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.AssessmentTestCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;assessmentTest&quot;]&gt;
+
+export type AssessmentTestSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  description?: boolean
+  createdBy?: boolean
+  createdAt?: boolean
+  creator?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;assessmentTest&quot;]&gt;
+
+export type AssessmentTestSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  description?: boolean
+  createdBy?: boolean
+  createdAt?: boolean
+  creator?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;assessmentTest&quot;]&gt;
+
+export type AssessmentTestSelectScalar &#x3D; {
+  id?: boolean
+  name?: boolean
+  description?: boolean
+  createdBy?: boolean
+  createdAt?: boolean
+}
+
+export type AssessmentTestOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;name&quot; | &quot;description&quot; | &quot;createdBy&quot; | &quot;createdAt&quot;, ExtArgs[&quot;result&quot;][&quot;assessmentTest&quot;]&gt;
+export type AssessmentTestInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  creator?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  CandidateTestResult?: boolean | Prisma.AssessmentTest$CandidateTestResultArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.AssessmentTestCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type AssessmentTestIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  creator?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+export type AssessmentTestIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  creator?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $AssessmentTestPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;AssessmentTest&quot;
+  objects: {
+    creator: Prisma.$UserPayload&lt;ExtArgs&gt;
+    CandidateTestResult: Prisma.$CandidateTestResultPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    name: string | null
+    description: string | null
+    createdBy: number
+    createdAt: Date
+  }, ExtArgs[&quot;result&quot;][&quot;assessmentTest&quot;]&gt;
+  composites: {}
+}
+
+export type AssessmentTestGetPayload&lt;S extends boolean | null | undefined | AssessmentTestDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload, S&gt;
+
+export type AssessmentTestCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;AssessmentTestFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: AssessmentTestCountAggregateInputType | true
+  }
+
+export interface AssessmentTestDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;AssessmentTest&#x27;], meta: { name: &#x27;AssessmentTest&#x27; } }
+  /**
+   * Find zero or one AssessmentTest that matches the filter.
+   * @param {AssessmentTestFindUniqueArgs} args - Arguments to find a AssessmentTest
+   * @example
+   * // Get one AssessmentTest
+   * const assessmentTest &#x3D; await prisma.assessmentTest.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends AssessmentTestFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, AssessmentTestFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AssessmentTestClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one AssessmentTest that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {AssessmentTestFindUniqueOrThrowArgs} args - Arguments to find a AssessmentTest
+   * @example
+   * // Get one AssessmentTest
+   * const assessmentTest &#x3D; await prisma.assessmentTest.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends AssessmentTestFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, AssessmentTestFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AssessmentTestClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first AssessmentTest that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AssessmentTestFindFirstArgs} args - Arguments to find a AssessmentTest
+   * @example
+   * // Get one AssessmentTest
+   * const assessmentTest &#x3D; await prisma.assessmentTest.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends AssessmentTestFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, AssessmentTestFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AssessmentTestClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first AssessmentTest that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AssessmentTestFindFirstOrThrowArgs} args - Arguments to find a AssessmentTest
+   * @example
+   * // Get one AssessmentTest
+   * const assessmentTest &#x3D; await prisma.assessmentTest.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends AssessmentTestFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, AssessmentTestFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AssessmentTestClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more AssessmentTests that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AssessmentTestFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all AssessmentTests
+   * const assessmentTests &#x3D; await prisma.assessmentTest.findMany()
+   * 
+   * // Get first 10 AssessmentTests
+   * const assessmentTests &#x3D; await prisma.assessmentTest.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const assessmentTestWithIdOnly &#x3D; await prisma.assessmentTest.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends AssessmentTestFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, AssessmentTestFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a AssessmentTest.
+   * @param {AssessmentTestCreateArgs} args - Arguments to create a AssessmentTest.
+   * @example
+   * // Create one AssessmentTest
+   * const AssessmentTest &#x3D; await prisma.assessmentTest.create({
+   *   data: {
+   *     // ... data to create a AssessmentTest
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends AssessmentTestCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, AssessmentTestCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AssessmentTestClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many AssessmentTests.
+   * @param {AssessmentTestCreateManyArgs} args - Arguments to create many AssessmentTests.
+   * @example
+   * // Create many AssessmentTests
+   * const assessmentTest &#x3D; await prisma.assessmentTest.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends AssessmentTestCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, AssessmentTestCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many AssessmentTests and returns the data saved in the database.
+   * @param {AssessmentTestCreateManyAndReturnArgs} args - Arguments to create many AssessmentTests.
+   * @example
+   * // Create many AssessmentTests
+   * const assessmentTest &#x3D; await prisma.assessmentTest.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many AssessmentTests and only return the &#x60;id&#x60;
+   * const assessmentTestWithIdOnly &#x3D; await prisma.assessmentTest.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends AssessmentTestCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, AssessmentTestCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a AssessmentTest.
+   * @param {AssessmentTestDeleteArgs} args - Arguments to delete one AssessmentTest.
+   * @example
+   * // Delete one AssessmentTest
+   * const AssessmentTest &#x3D; await prisma.assessmentTest.delete({
+   *   where: {
+   *     // ... filter to delete one AssessmentTest
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends AssessmentTestDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, AssessmentTestDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AssessmentTestClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one AssessmentTest.
+   * @param {AssessmentTestUpdateArgs} args - Arguments to update one AssessmentTest.
+   * @example
+   * // Update one AssessmentTest
+   * const assessmentTest &#x3D; await prisma.assessmentTest.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends AssessmentTestUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, AssessmentTestUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AssessmentTestClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more AssessmentTests.
+   * @param {AssessmentTestDeleteManyArgs} args - Arguments to filter AssessmentTests to delete.
+   * @example
+   * // Delete a few AssessmentTests
+   * const { count } &#x3D; await prisma.assessmentTest.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends AssessmentTestDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, AssessmentTestDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more AssessmentTests.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AssessmentTestUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many AssessmentTests
+   * const assessmentTest &#x3D; await prisma.assessmentTest.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends AssessmentTestUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, AssessmentTestUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more AssessmentTests and returns the data updated in the database.
+   * @param {AssessmentTestUpdateManyAndReturnArgs} args - Arguments to update many AssessmentTests.
+   * @example
+   * // Update many AssessmentTests
+   * const assessmentTest &#x3D; await prisma.assessmentTest.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more AssessmentTests and only return the &#x60;id&#x60;
+   * const assessmentTestWithIdOnly &#x3D; await prisma.assessmentTest.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends AssessmentTestUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, AssessmentTestUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one AssessmentTest.
+   * @param {AssessmentTestUpsertArgs} args - Arguments to update or create a AssessmentTest.
+   * @example
+   * // Update or create a AssessmentTest
+   * const assessmentTest &#x3D; await prisma.assessmentTest.upsert({
+   *   create: {
+   *     // ... data to create a AssessmentTest
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the AssessmentTest we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends AssessmentTestUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, AssessmentTestUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AssessmentTestClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AssessmentTestPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of AssessmentTests.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AssessmentTestCountArgs} args - Arguments to filter AssessmentTests to count.
+   * @example
+   * // Count the number of AssessmentTests
+   * const count &#x3D; await prisma.assessmentTest.count({
+   *   where: {
+   *     // ... the filter for the AssessmentTests we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends AssessmentTestCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, AssessmentTestCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], AssessmentTestCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a AssessmentTest.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AssessmentTestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends AssessmentTestAggregateArgs&gt;(args: Prisma.Subset&lt;T, AssessmentTestAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetAssessmentTestAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by AssessmentTest.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AssessmentTestGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends AssessmentTestGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: AssessmentTestGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: AssessmentTestGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, AssessmentTestGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetAssessmentTestGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the AssessmentTest model
+ */
+readonly fields: AssessmentTestFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for AssessmentTest.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__AssessmentTestClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  creator&lt;T extends Prisma.UserDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  CandidateTestResult&lt;T extends Prisma.AssessmentTest$CandidateTestResultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.AssessmentTest$CandidateTestResultArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidateTestResultPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the AssessmentTest model
+ */
+export interface AssessmentTestFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;AssessmentTest&quot;, &#x27;Int&#x27;&gt;
+  readonly name: Prisma.FieldRef&lt;&quot;AssessmentTest&quot;, &#x27;String&#x27;&gt;
+  readonly description: Prisma.FieldRef&lt;&quot;AssessmentTest&quot;, &#x27;String&#x27;&gt;
+  readonly createdBy: Prisma.FieldRef&lt;&quot;AssessmentTest&quot;, &#x27;Int&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;AssessmentTest&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * AssessmentTest findUnique
+ */
+export type AssessmentTestFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which AssessmentTest to fetch.
+   */
+  where: Prisma.AssessmentTestWhereUniqueInput
+}
+
+/**
+ * AssessmentTest findUniqueOrThrow
+ */
+export type AssessmentTestFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which AssessmentTest to fetch.
+   */
+  where: Prisma.AssessmentTestWhereUniqueInput
+}
+
+/**
+ * AssessmentTest findFirst
+ */
+export type AssessmentTestFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which AssessmentTest to fetch.
+   */
+  where?: Prisma.AssessmentTestWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of AssessmentTests to fetch.
+   */
+  orderBy?: Prisma.AssessmentTestOrderByWithRelationInput | Prisma.AssessmentTestOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for AssessmentTests.
+   */
+  cursor?: Prisma.AssessmentTestWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; AssessmentTests from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; AssessmentTests.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of AssessmentTests.
+   */
+  distinct?: Prisma.AssessmentTestScalarFieldEnum | Prisma.AssessmentTestScalarFieldEnum[]
+}
+
+/**
+ * AssessmentTest findFirstOrThrow
+ */
+export type AssessmentTestFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which AssessmentTest to fetch.
+   */
+  where?: Prisma.AssessmentTestWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of AssessmentTests to fetch.
+   */
+  orderBy?: Prisma.AssessmentTestOrderByWithRelationInput | Prisma.AssessmentTestOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for AssessmentTests.
+   */
+  cursor?: Prisma.AssessmentTestWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; AssessmentTests from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; AssessmentTests.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of AssessmentTests.
+   */
+  distinct?: Prisma.AssessmentTestScalarFieldEnum | Prisma.AssessmentTestScalarFieldEnum[]
+}
+
+/**
+ * AssessmentTest findMany
+ */
+export type AssessmentTestFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which AssessmentTests to fetch.
+   */
+  where?: Prisma.AssessmentTestWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of AssessmentTests to fetch.
+   */
+  orderBy?: Prisma.AssessmentTestOrderByWithRelationInput | Prisma.AssessmentTestOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing AssessmentTests.
+   */
+  cursor?: Prisma.AssessmentTestWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; AssessmentTests from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; AssessmentTests.
+   */
+  skip?: number
+  distinct?: Prisma.AssessmentTestScalarFieldEnum | Prisma.AssessmentTestScalarFieldEnum[]
+}
+
+/**
+ * AssessmentTest create
+ */
+export type AssessmentTestCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a AssessmentTest.
+   */
+  data: Prisma.XOR&lt;Prisma.AssessmentTestCreateInput, Prisma.AssessmentTestUncheckedCreateInput&gt;
+}
+
+/**
+ * AssessmentTest createMany
+ */
+export type AssessmentTestCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many AssessmentTests.
+   */
+  data: Prisma.AssessmentTestCreateManyInput | Prisma.AssessmentTestCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * AssessmentTest createManyAndReturn
+ */
+export type AssessmentTestCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many AssessmentTests.
+   */
+  data: Prisma.AssessmentTestCreateManyInput | Prisma.AssessmentTestCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * AssessmentTest update
+ */
+export type AssessmentTestUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a AssessmentTest.
+   */
+  data: Prisma.XOR&lt;Prisma.AssessmentTestUpdateInput, Prisma.AssessmentTestUncheckedUpdateInput&gt;
+  /**
+   * Choose, which AssessmentTest to update.
+   */
+  where: Prisma.AssessmentTestWhereUniqueInput
+}
+
+/**
+ * AssessmentTest updateMany
+ */
+export type AssessmentTestUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update AssessmentTests.
+   */
+  data: Prisma.XOR&lt;Prisma.AssessmentTestUpdateManyMutationInput, Prisma.AssessmentTestUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which AssessmentTests to update
+   */
+  where?: Prisma.AssessmentTestWhereInput
+  /**
+   * Limit how many AssessmentTests to update.
+   */
+  limit?: number
+}
+
+/**
+ * AssessmentTest updateManyAndReturn
+ */
+export type AssessmentTestUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update AssessmentTests.
+   */
+  data: Prisma.XOR&lt;Prisma.AssessmentTestUpdateManyMutationInput, Prisma.AssessmentTestUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which AssessmentTests to update
+   */
+  where?: Prisma.AssessmentTestWhereInput
+  /**
+   * Limit how many AssessmentTests to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * AssessmentTest upsert
+ */
+export type AssessmentTestUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the AssessmentTest to update in case it exists.
+   */
+  where: Prisma.AssessmentTestWhereUniqueInput
+  /**
+   * In case the AssessmentTest found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new AssessmentTest with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.AssessmentTestCreateInput, Prisma.AssessmentTestUncheckedCreateInput&gt;
+  /**
+   * In case the AssessmentTest was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.AssessmentTestUpdateInput, Prisma.AssessmentTestUncheckedUpdateInput&gt;
+}
+
+/**
+ * AssessmentTest delete
+ */
+export type AssessmentTestDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which AssessmentTest to delete.
+   */
+  where: Prisma.AssessmentTestWhereUniqueInput
+}
+
+/**
+ * AssessmentTest deleteMany
+ */
+export type AssessmentTestDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which AssessmentTests to delete
+   */
+  where?: Prisma.AssessmentTestWhereInput
+  /**
+   * Limit how many AssessmentTests to delete.
+   */
+  limit?: number
+}
+
+/**
+ * AssessmentTest.CandidateTestResult
+ */
+export type AssessmentTest$CandidateTestResultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidateTestResult
+   */
+  select?: Prisma.CandidateTestResultSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidateTestResult
+   */
+  omit?: Prisma.CandidateTestResultOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateTestResultInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.CandidateTestResultWhereInput
+  orderBy?: Prisma.CandidateTestResultOrderByWithRelationInput | Prisma.CandidateTestResultOrderByWithRelationInput[]
+  cursor?: Prisma.CandidateTestResultWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CandidateTestResultScalarFieldEnum | Prisma.CandidateTestResultScalarFieldEnum[]
+}
+
+/**
+ * AssessmentTest without action
+ */
+export type AssessmentTestDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the AssessmentTest
+   */
+  select?: Prisma.AssessmentTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the AssessmentTest
+   */
+  omit?: Prisma.AssessmentTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentTestInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__AssessmentTestClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,2283 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__QuestionBankClient</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/QuestionBank.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for QuestionBank.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise</a></code>
+            </p>
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#ApplicationTest" 
+>
+                                        ApplicationTest
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#catch" 
+>
+                                        catch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#finally" 
+>
+                                        finally
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#questions" 
+>
+                                        questions
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#then" 
+>
+                                        then
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ApplicationTest"></a>
+                    <span class="name">
+                        <span ><b>ApplicationTest</b></span>
+                        <a href="#ApplicationTest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ApplicationTest(args?: Prisma.Subset<T | Prisma.QuestionBank$ApplicationTestArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1063"
+                                    class="link-to-prism">generated/prisma/models/QuestionBank.ts:1063</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.QuestionBank$ApplicationTestArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1076"
+                                    class="link-to-prism">generated/prisma/models/QuestionBank.ts:1076</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1083"
+                                    class="link-to-prism">generated/prisma/models/QuestionBank.ts:1083</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="questions"></a>
+                    <span class="name">
+                        <span ><b>questions</b></span>
+                        <a href="#questions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>questions(args?: Prisma.Subset<T | Prisma.QuestionBank$questionsArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1062"
+                                    class="link-to-prism">generated/prisma/models/QuestionBank.ts:1062</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.QuestionBank$questionsArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1070"
+                                    class="link-to-prism">generated/prisma/models/QuestionBank.ts:1070</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model QuestionBank
+ * 
+ */
+export type QuestionBankModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$QuestionBankPayload&gt;
+
+export type AggregateQuestionBank &#x3D; {
+  _count: QuestionBankCountAggregateOutputType | null
+  _avg: QuestionBankAvgAggregateOutputType | null
+  _sum: QuestionBankSumAggregateOutputType | null
+  _min: QuestionBankMinAggregateOutputType | null
+  _max: QuestionBankMaxAggregateOutputType | null
+}
+
+export type QuestionBankAvgAggregateOutputType &#x3D; {
+  id: number | null
+  createdById: number | null
+}
+
+export type QuestionBankSumAggregateOutputType &#x3D; {
+  id: number | null
+  createdById: number | null
+}
+
+export type QuestionBankMinAggregateOutputType &#x3D; {
+  id: number | null
+  title: string | null
+  roleTag: string | null
+  language: string | null
+  isActive: boolean | null
+  createdById: number | null
+  createdAt: Date | null
+}
+
+export type QuestionBankMaxAggregateOutputType &#x3D; {
+  id: number | null
+  title: string | null
+  roleTag: string | null
+  language: string | null
+  isActive: boolean | null
+  createdById: number | null
+  createdAt: Date | null
+}
+
+export type QuestionBankCountAggregateOutputType &#x3D; {
+  id: number
+  title: number
+  roleTag: number
+  language: number
+  isActive: number
+  createdById: number
+  createdAt: number
+  _all: number
+}
+
+
+export type QuestionBankAvgAggregateInputType &#x3D; {
+  id?: true
+  createdById?: true
+}
+
+export type QuestionBankSumAggregateInputType &#x3D; {
+  id?: true
+  createdById?: true
+}
+
+export type QuestionBankMinAggregateInputType &#x3D; {
+  id?: true
+  title?: true
+  roleTag?: true
+  language?: true
+  isActive?: true
+  createdById?: true
+  createdAt?: true
+}
+
+export type QuestionBankMaxAggregateInputType &#x3D; {
+  id?: true
+  title?: true
+  roleTag?: true
+  language?: true
+  isActive?: true
+  createdById?: true
+  createdAt?: true
+}
+
+export type QuestionBankCountAggregateInputType &#x3D; {
+  id?: true
+  title?: true
+  roleTag?: true
+  language?: true
+  isActive?: true
+  createdById?: true
+  createdAt?: true
+  _all?: true
+}
+
+export type QuestionBankAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which QuestionBank to aggregate.
+   */
+  where?: Prisma.QuestionBankWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of QuestionBanks to fetch.
+   */
+  orderBy?: Prisma.QuestionBankOrderByWithRelationInput | Prisma.QuestionBankOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.QuestionBankWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; QuestionBanks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; QuestionBanks.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned QuestionBanks
+  **/
+  _count?: true | QuestionBankCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: QuestionBankAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: QuestionBankSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: QuestionBankMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: QuestionBankMaxAggregateInputType
+}
+
+export type GetQuestionBankAggregateType&lt;T extends QuestionBankAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateQuestionBank]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateQuestionBank[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateQuestionBank[P]&gt;
+}
+
+
+
+
+export type QuestionBankGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.QuestionBankWhereInput
+  orderBy?: Prisma.QuestionBankOrderByWithAggregationInput | Prisma.QuestionBankOrderByWithAggregationInput[]
+  by: Prisma.QuestionBankScalarFieldEnum[] | Prisma.QuestionBankScalarFieldEnum
+  having?: Prisma.QuestionBankScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: QuestionBankCountAggregateInputType | true
+  _avg?: QuestionBankAvgAggregateInputType
+  _sum?: QuestionBankSumAggregateInputType
+  _min?: QuestionBankMinAggregateInputType
+  _max?: QuestionBankMaxAggregateInputType
+}
+
+export type QuestionBankGroupByOutputType &#x3D; {
+  id: number
+  title: string
+  roleTag: string | null
+  language: string | null
+  isActive: boolean
+  createdById: number
+  createdAt: Date
+  _count: QuestionBankCountAggregateOutputType | null
+  _avg: QuestionBankAvgAggregateOutputType | null
+  _sum: QuestionBankSumAggregateOutputType | null
+  _min: QuestionBankMinAggregateOutputType | null
+  _max: QuestionBankMaxAggregateOutputType | null
+}
+
+type GetQuestionBankGroupByPayload&lt;T extends QuestionBankGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;QuestionBankGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof QuestionBankGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], QuestionBankGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], QuestionBankGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type QuestionBankWhereInput &#x3D; {
+  AND?: Prisma.QuestionBankWhereInput | Prisma.QuestionBankWhereInput[]
+  OR?: Prisma.QuestionBankWhereInput[]
+  NOT?: Prisma.QuestionBankWhereInput | Prisma.QuestionBankWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;QuestionBank&quot;&gt; | number
+  title?: Prisma.StringFilter&lt;&quot;QuestionBank&quot;&gt; | string
+  roleTag?: Prisma.StringNullableFilter&lt;&quot;QuestionBank&quot;&gt; | string | null
+  language?: Prisma.StringNullableFilter&lt;&quot;QuestionBank&quot;&gt; | string | null
+  isActive?: Prisma.BoolFilter&lt;&quot;QuestionBank&quot;&gt; | boolean
+  createdById?: Prisma.IntFilter&lt;&quot;QuestionBank&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;QuestionBank&quot;&gt; | Date | string
+  questions?: Prisma.QuestionListRelationFilter
+  ApplicationTest?: Prisma.ApplicationTestListRelationFilter
+}
+
+export type QuestionBankOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  roleTag?: Prisma.SortOrderInput | Prisma.SortOrder
+  language?: Prisma.SortOrderInput | Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  questions?: Prisma.QuestionOrderByRelationAggregateInput
+  ApplicationTest?: Prisma.ApplicationTestOrderByRelationAggregateInput
+}
+
+export type QuestionBankWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  AND?: Prisma.QuestionBankWhereInput | Prisma.QuestionBankWhereInput[]
+  OR?: Prisma.QuestionBankWhereInput[]
+  NOT?: Prisma.QuestionBankWhereInput | Prisma.QuestionBankWhereInput[]
+  title?: Prisma.StringFilter&lt;&quot;QuestionBank&quot;&gt; | string
+  roleTag?: Prisma.StringNullableFilter&lt;&quot;QuestionBank&quot;&gt; | string | null
+  language?: Prisma.StringNullableFilter&lt;&quot;QuestionBank&quot;&gt; | string | null
+  isActive?: Prisma.BoolFilter&lt;&quot;QuestionBank&quot;&gt; | boolean
+  createdById?: Prisma.IntFilter&lt;&quot;QuestionBank&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;QuestionBank&quot;&gt; | Date | string
+  questions?: Prisma.QuestionListRelationFilter
+  ApplicationTest?: Prisma.ApplicationTestListRelationFilter
+}, &quot;id&quot;&gt;
+
+export type QuestionBankOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  roleTag?: Prisma.SortOrderInput | Prisma.SortOrder
+  language?: Prisma.SortOrderInput | Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  _count?: Prisma.QuestionBankCountOrderByAggregateInput
+  _avg?: Prisma.QuestionBankAvgOrderByAggregateInput
+  _max?: Prisma.QuestionBankMaxOrderByAggregateInput
+  _min?: Prisma.QuestionBankMinOrderByAggregateInput
+  _sum?: Prisma.QuestionBankSumOrderByAggregateInput
+}
+
+export type QuestionBankScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.QuestionBankScalarWhereWithAggregatesInput | Prisma.QuestionBankScalarWhereWithAggregatesInput[]
+  OR?: Prisma.QuestionBankScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.QuestionBankScalarWhereWithAggregatesInput | Prisma.QuestionBankScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;QuestionBank&quot;&gt; | number
+  title?: Prisma.StringWithAggregatesFilter&lt;&quot;QuestionBank&quot;&gt; | string
+  roleTag?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;QuestionBank&quot;&gt; | string | null
+  language?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;QuestionBank&quot;&gt; | string | null
+  isActive?: Prisma.BoolWithAggregatesFilter&lt;&quot;QuestionBank&quot;&gt; | boolean
+  createdById?: Prisma.IntWithAggregatesFilter&lt;&quot;QuestionBank&quot;&gt; | number
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;QuestionBank&quot;&gt; | Date | string
+}
+
+export type QuestionBankCreateInput &#x3D; {
+  title: string
+  roleTag?: string | null
+  language?: string | null
+  isActive?: boolean
+  createdById: number
+  createdAt?: Date | string
+  questions?: Prisma.QuestionCreateNestedManyWithoutBankInput
+  ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutQuestionBankInput
+}
+
+export type QuestionBankUncheckedCreateInput &#x3D; {
+  id?: number
+  title: string
+  roleTag?: string | null
+  language?: string | null
+  isActive?: boolean
+  createdById: number
+  createdAt?: Date | string
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutBankInput
+  ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutQuestionBankInput
+}
+
+export type QuestionBankUpdateInput &#x3D; {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  questions?: Prisma.QuestionUpdateManyWithoutBankNestedInput
+  ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutQuestionBankNestedInput
+}
+
+export type QuestionBankUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutBankNestedInput
+  ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutQuestionBankNestedInput
+}
+
+export type QuestionBankCreateManyInput &#x3D; {
+  id?: number
+  title: string
+  roleTag?: string | null
+  language?: string | null
+  isActive?: boolean
+  createdById: number
+  createdAt?: Date | string
+}
+
+export type QuestionBankUpdateManyMutationInput &#x3D; {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type QuestionBankUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type QuestionBankCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  roleTag?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type QuestionBankAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+}
+
+export type QuestionBankMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  roleTag?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type QuestionBankMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  roleTag?: Prisma.SortOrder
+  language?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type QuestionBankSumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+}
+
+export type QuestionBankScalarRelationFilter &#x3D; {
+  is?: Prisma.QuestionBankWhereInput
+  isNot?: Prisma.QuestionBankWhereInput
+}
+
+export type QuestionBankCreateNestedOneWithoutQuestionsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.QuestionBankCreateWithoutQuestionsInput, Prisma.QuestionBankUncheckedCreateWithoutQuestionsInput&gt;
+  connectOrCreate?: Prisma.QuestionBankCreateOrConnectWithoutQuestionsInput
+  connect?: Prisma.QuestionBankWhereUniqueInput
+}
+
+export type QuestionBankUpdateOneRequiredWithoutQuestionsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.QuestionBankCreateWithoutQuestionsInput, Prisma.QuestionBankUncheckedCreateWithoutQuestionsInput&gt;
+  connectOrCreate?: Prisma.QuestionBankCreateOrConnectWithoutQuestionsInput
+  upsert?: Prisma.QuestionBankUpsertWithoutQuestionsInput
+  connect?: Prisma.QuestionBankWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.QuestionBankUpdateToOneWithWhereWithoutQuestionsInput, Prisma.QuestionBankUpdateWithoutQuestionsInput&gt;, Prisma.QuestionBankUncheckedUpdateWithoutQuestionsInput&gt;
+}
+
+export type QuestionBankCreateNestedOneWithoutApplicationTestInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.QuestionBankCreateWithoutApplicationTestInput, Prisma.QuestionBankUncheckedCreateWithoutApplicationTestInput&gt;
+  connectOrCreate?: Prisma.QuestionBankCreateOrConnectWithoutApplicationTestInput
+  connect?: Prisma.QuestionBankWhereUniqueInput
+}
+
+export type QuestionBankUpdateOneRequiredWithoutApplicationTestNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.QuestionBankCreateWithoutApplicationTestInput, Prisma.QuestionBankUncheckedCreateWithoutApplicationTestInput&gt;
+  connectOrCreate?: Prisma.QuestionBankCreateOrConnectWithoutApplicationTestInput
+  upsert?: Prisma.QuestionBankUpsertWithoutApplicationTestInput
+  connect?: Prisma.QuestionBankWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.QuestionBankUpdateToOneWithWhereWithoutApplicationTestInput, Prisma.QuestionBankUpdateWithoutApplicationTestInput&gt;, Prisma.QuestionBankUncheckedUpdateWithoutApplicationTestInput&gt;
+}
+
+export type QuestionBankCreateWithoutQuestionsInput &#x3D; {
+  title: string
+  roleTag?: string | null
+  language?: string | null
+  isActive?: boolean
+  createdById: number
+  createdAt?: Date | string
+  ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutQuestionBankInput
+}
+
+export type QuestionBankUncheckedCreateWithoutQuestionsInput &#x3D; {
+  id?: number
+  title: string
+  roleTag?: string | null
+  language?: string | null
+  isActive?: boolean
+  createdById: number
+  createdAt?: Date | string
+  ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutQuestionBankInput
+}
+
+export type QuestionBankCreateOrConnectWithoutQuestionsInput &#x3D; {
+  where: Prisma.QuestionBankWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.QuestionBankCreateWithoutQuestionsInput, Prisma.QuestionBankUncheckedCreateWithoutQuestionsInput&gt;
+}
+
+export type QuestionBankUpsertWithoutQuestionsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.QuestionBankUpdateWithoutQuestionsInput, Prisma.QuestionBankUncheckedUpdateWithoutQuestionsInput&gt;
+  create: Prisma.XOR&lt;Prisma.QuestionBankCreateWithoutQuestionsInput, Prisma.QuestionBankUncheckedCreateWithoutQuestionsInput&gt;
+  where?: Prisma.QuestionBankWhereInput
+}
+
+export type QuestionBankUpdateToOneWithWhereWithoutQuestionsInput &#x3D; {
+  where?: Prisma.QuestionBankWhereInput
+  data: Prisma.XOR&lt;Prisma.QuestionBankUpdateWithoutQuestionsInput, Prisma.QuestionBankUncheckedUpdateWithoutQuestionsInput&gt;
+}
+
+export type QuestionBankUpdateWithoutQuestionsInput &#x3D; {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutQuestionBankNestedInput
+}
+
+export type QuestionBankUncheckedUpdateWithoutQuestionsInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutQuestionBankNestedInput
+}
+
+export type QuestionBankCreateWithoutApplicationTestInput &#x3D; {
+  title: string
+  roleTag?: string | null
+  language?: string | null
+  isActive?: boolean
+  createdById: number
+  createdAt?: Date | string
+  questions?: Prisma.QuestionCreateNestedManyWithoutBankInput
+}
+
+export type QuestionBankUncheckedCreateWithoutApplicationTestInput &#x3D; {
+  id?: number
+  title: string
+  roleTag?: string | null
+  language?: string | null
+  isActive?: boolean
+  createdById: number
+  createdAt?: Date | string
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutBankInput
+}
+
+export type QuestionBankCreateOrConnectWithoutApplicationTestInput &#x3D; {
+  where: Prisma.QuestionBankWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.QuestionBankCreateWithoutApplicationTestInput, Prisma.QuestionBankUncheckedCreateWithoutApplicationTestInput&gt;
+}
+
+export type QuestionBankUpsertWithoutApplicationTestInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.QuestionBankUpdateWithoutApplicationTestInput, Prisma.QuestionBankUncheckedUpdateWithoutApplicationTestInput&gt;
+  create: Prisma.XOR&lt;Prisma.QuestionBankCreateWithoutApplicationTestInput, Prisma.QuestionBankUncheckedCreateWithoutApplicationTestInput&gt;
+  where?: Prisma.QuestionBankWhereInput
+}
+
+export type QuestionBankUpdateToOneWithWhereWithoutApplicationTestInput &#x3D; {
+  where?: Prisma.QuestionBankWhereInput
+  data: Prisma.XOR&lt;Prisma.QuestionBankUpdateWithoutApplicationTestInput, Prisma.QuestionBankUncheckedUpdateWithoutApplicationTestInput&gt;
+}
+
+export type QuestionBankUpdateWithoutApplicationTestInput &#x3D; {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  questions?: Prisma.QuestionUpdateManyWithoutBankNestedInput
+}
+
+export type QuestionBankUncheckedUpdateWithoutApplicationTestInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutBankNestedInput
+}
+
+
+/**
+ * Count Type QuestionBankCountOutputType
+ */
+
+export type QuestionBankCountOutputType &#x3D; {
+  questions: number
+  ApplicationTest: number
+}
+
+export type QuestionBankCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  questions?: boolean | QuestionBankCountOutputTypeCountQuestionsArgs
+  ApplicationTest?: boolean | QuestionBankCountOutputTypeCountApplicationTestArgs
+}
+
+/**
+ * QuestionBankCountOutputType without action
+ */
+export type QuestionBankCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBankCountOutputType
+   */
+  select?: Prisma.QuestionBankCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * QuestionBankCountOutputType without action
+ */
+export type QuestionBankCountOutputTypeCountQuestionsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.QuestionWhereInput
+}
+
+/**
+ * QuestionBankCountOutputType without action
+ */
+export type QuestionBankCountOutputTypeCountApplicationTestArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.ApplicationTestWhereInput
+}
+
+
+export type QuestionBankSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  title?: boolean
+  roleTag?: boolean
+  language?: boolean
+  isActive?: boolean
+  createdById?: boolean
+  createdAt?: boolean
+  questions?: boolean | Prisma.QuestionBank$questionsArgs&lt;ExtArgs&gt;
+  ApplicationTest?: boolean | Prisma.QuestionBank$ApplicationTestArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.QuestionBankCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;questionBank&quot;]&gt;
+
+export type QuestionBankSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  title?: boolean
+  roleTag?: boolean
+  language?: boolean
+  isActive?: boolean
+  createdById?: boolean
+  createdAt?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;questionBank&quot;]&gt;
+
+export type QuestionBankSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  title?: boolean
+  roleTag?: boolean
+  language?: boolean
+  isActive?: boolean
+  createdById?: boolean
+  createdAt?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;questionBank&quot;]&gt;
+
+export type QuestionBankSelectScalar &#x3D; {
+  id?: boolean
+  title?: boolean
+  roleTag?: boolean
+  language?: boolean
+  isActive?: boolean
+  createdById?: boolean
+  createdAt?: boolean
+}
+
+export type QuestionBankOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;title&quot; | &quot;roleTag&quot; | &quot;language&quot; | &quot;isActive&quot; | &quot;createdById&quot; | &quot;createdAt&quot;, ExtArgs[&quot;result&quot;][&quot;questionBank&quot;]&gt;
+export type QuestionBankInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  questions?: boolean | Prisma.QuestionBank$questionsArgs&lt;ExtArgs&gt;
+  ApplicationTest?: boolean | Prisma.QuestionBank$ApplicationTestArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.QuestionBankCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type QuestionBankIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+export type QuestionBankIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+
+export type $QuestionBankPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;QuestionBank&quot;
+  objects: {
+    questions: Prisma.$QuestionPayload&lt;ExtArgs&gt;[]
+    ApplicationTest: Prisma.$ApplicationTestPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    title: string
+    roleTag: string | null
+    language: string | null
+    isActive: boolean
+    createdById: number
+    createdAt: Date
+  }, ExtArgs[&quot;result&quot;][&quot;questionBank&quot;]&gt;
+  composites: {}
+}
+
+export type QuestionBankGetPayload&lt;S extends boolean | null | undefined | QuestionBankDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload, S&gt;
+
+export type QuestionBankCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;QuestionBankFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: QuestionBankCountAggregateInputType | true
+  }
+
+export interface QuestionBankDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;QuestionBank&#x27;], meta: { name: &#x27;QuestionBank&#x27; } }
+  /**
+   * Find zero or one QuestionBank that matches the filter.
+   * @param {QuestionBankFindUniqueArgs} args - Arguments to find a QuestionBank
+   * @example
+   * // Get one QuestionBank
+   * const questionBank &#x3D; await prisma.questionBank.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends QuestionBankFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, QuestionBankFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__QuestionBankClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one QuestionBank that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {QuestionBankFindUniqueOrThrowArgs} args - Arguments to find a QuestionBank
+   * @example
+   * // Get one QuestionBank
+   * const questionBank &#x3D; await prisma.questionBank.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends QuestionBankFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, QuestionBankFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__QuestionBankClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first QuestionBank that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {QuestionBankFindFirstArgs} args - Arguments to find a QuestionBank
+   * @example
+   * // Get one QuestionBank
+   * const questionBank &#x3D; await prisma.questionBank.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends QuestionBankFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, QuestionBankFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__QuestionBankClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first QuestionBank that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {QuestionBankFindFirstOrThrowArgs} args - Arguments to find a QuestionBank
+   * @example
+   * // Get one QuestionBank
+   * const questionBank &#x3D; await prisma.questionBank.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends QuestionBankFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, QuestionBankFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__QuestionBankClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more QuestionBanks that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {QuestionBankFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all QuestionBanks
+   * const questionBanks &#x3D; await prisma.questionBank.findMany()
+   * 
+   * // Get first 10 QuestionBanks
+   * const questionBanks &#x3D; await prisma.questionBank.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const questionBankWithIdOnly &#x3D; await prisma.questionBank.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends QuestionBankFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, QuestionBankFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a QuestionBank.
+   * @param {QuestionBankCreateArgs} args - Arguments to create a QuestionBank.
+   * @example
+   * // Create one QuestionBank
+   * const QuestionBank &#x3D; await prisma.questionBank.create({
+   *   data: {
+   *     // ... data to create a QuestionBank
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends QuestionBankCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, QuestionBankCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__QuestionBankClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many QuestionBanks.
+   * @param {QuestionBankCreateManyArgs} args - Arguments to create many QuestionBanks.
+   * @example
+   * // Create many QuestionBanks
+   * const questionBank &#x3D; await prisma.questionBank.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends QuestionBankCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, QuestionBankCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many QuestionBanks and returns the data saved in the database.
+   * @param {QuestionBankCreateManyAndReturnArgs} args - Arguments to create many QuestionBanks.
+   * @example
+   * // Create many QuestionBanks
+   * const questionBank &#x3D; await prisma.questionBank.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many QuestionBanks and only return the &#x60;id&#x60;
+   * const questionBankWithIdOnly &#x3D; await prisma.questionBank.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends QuestionBankCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, QuestionBankCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a QuestionBank.
+   * @param {QuestionBankDeleteArgs} args - Arguments to delete one QuestionBank.
+   * @example
+   * // Delete one QuestionBank
+   * const QuestionBank &#x3D; await prisma.questionBank.delete({
+   *   where: {
+   *     // ... filter to delete one QuestionBank
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends QuestionBankDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, QuestionBankDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__QuestionBankClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one QuestionBank.
+   * @param {QuestionBankUpdateArgs} args - Arguments to update one QuestionBank.
+   * @example
+   * // Update one QuestionBank
+   * const questionBank &#x3D; await prisma.questionBank.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends QuestionBankUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, QuestionBankUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__QuestionBankClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more QuestionBanks.
+   * @param {QuestionBankDeleteManyArgs} args - Arguments to filter QuestionBanks to delete.
+   * @example
+   * // Delete a few QuestionBanks
+   * const { count } &#x3D; await prisma.questionBank.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends QuestionBankDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, QuestionBankDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more QuestionBanks.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {QuestionBankUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many QuestionBanks
+   * const questionBank &#x3D; await prisma.questionBank.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends QuestionBankUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, QuestionBankUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more QuestionBanks and returns the data updated in the database.
+   * @param {QuestionBankUpdateManyAndReturnArgs} args - Arguments to update many QuestionBanks.
+   * @example
+   * // Update many QuestionBanks
+   * const questionBank &#x3D; await prisma.questionBank.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more QuestionBanks and only return the &#x60;id&#x60;
+   * const questionBankWithIdOnly &#x3D; await prisma.questionBank.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends QuestionBankUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, QuestionBankUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one QuestionBank.
+   * @param {QuestionBankUpsertArgs} args - Arguments to update or create a QuestionBank.
+   * @example
+   * // Update or create a QuestionBank
+   * const questionBank &#x3D; await prisma.questionBank.upsert({
+   *   create: {
+   *     // ... data to create a QuestionBank
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the QuestionBank we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends QuestionBankUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, QuestionBankUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__QuestionBankClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionBankPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of QuestionBanks.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {QuestionBankCountArgs} args - Arguments to filter QuestionBanks to count.
+   * @example
+   * // Count the number of QuestionBanks
+   * const count &#x3D; await prisma.questionBank.count({
+   *   where: {
+   *     // ... the filter for the QuestionBanks we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends QuestionBankCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, QuestionBankCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], QuestionBankCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a QuestionBank.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {QuestionBankAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends QuestionBankAggregateArgs&gt;(args: Prisma.Subset&lt;T, QuestionBankAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetQuestionBankAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by QuestionBank.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {QuestionBankGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends QuestionBankGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: QuestionBankGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: QuestionBankGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, QuestionBankGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetQuestionBankGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the QuestionBank model
+ */
+readonly fields: QuestionBankFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for QuestionBank.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__QuestionBankClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  questions&lt;T extends Prisma.QuestionBank$questionsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.QuestionBank$questionsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$QuestionPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  ApplicationTest&lt;T extends Prisma.QuestionBank$ApplicationTestArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.QuestionBank$ApplicationTestArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$ApplicationTestPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the QuestionBank model
+ */
+export interface QuestionBankFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;QuestionBank&quot;, &#x27;Int&#x27;&gt;
+  readonly title: Prisma.FieldRef&lt;&quot;QuestionBank&quot;, &#x27;String&#x27;&gt;
+  readonly roleTag: Prisma.FieldRef&lt;&quot;QuestionBank&quot;, &#x27;String&#x27;&gt;
+  readonly language: Prisma.FieldRef&lt;&quot;QuestionBank&quot;, &#x27;String&#x27;&gt;
+  readonly isActive: Prisma.FieldRef&lt;&quot;QuestionBank&quot;, &#x27;Boolean&#x27;&gt;
+  readonly createdById: Prisma.FieldRef&lt;&quot;QuestionBank&quot;, &#x27;Int&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;QuestionBank&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * QuestionBank findUnique
+ */
+export type QuestionBankFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionBankInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which QuestionBank to fetch.
+   */
+  where: Prisma.QuestionBankWhereUniqueInput
+}
+
+/**
+ * QuestionBank findUniqueOrThrow
+ */
+export type QuestionBankFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionBankInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which QuestionBank to fetch.
+   */
+  where: Prisma.QuestionBankWhereUniqueInput
+}
+
+/**
+ * QuestionBank findFirst
+ */
+export type QuestionBankFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionBankInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which QuestionBank to fetch.
+   */
+  where?: Prisma.QuestionBankWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of QuestionBanks to fetch.
+   */
+  orderBy?: Prisma.QuestionBankOrderByWithRelationInput | Prisma.QuestionBankOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for QuestionBanks.
+   */
+  cursor?: Prisma.QuestionBankWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; QuestionBanks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; QuestionBanks.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of QuestionBanks.
+   */
+  distinct?: Prisma.QuestionBankScalarFieldEnum | Prisma.QuestionBankScalarFieldEnum[]
+}
+
+/**
+ * QuestionBank findFirstOrThrow
+ */
+export type QuestionBankFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionBankInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which QuestionBank to fetch.
+   */
+  where?: Prisma.QuestionBankWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of QuestionBanks to fetch.
+   */
+  orderBy?: Prisma.QuestionBankOrderByWithRelationInput | Prisma.QuestionBankOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for QuestionBanks.
+   */
+  cursor?: Prisma.QuestionBankWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; QuestionBanks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; QuestionBanks.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of QuestionBanks.
+   */
+  distinct?: Prisma.QuestionBankScalarFieldEnum | Prisma.QuestionBankScalarFieldEnum[]
+}
+
+/**
+ * QuestionBank findMany
+ */
+export type QuestionBankFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionBankInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which QuestionBanks to fetch.
+   */
+  where?: Prisma.QuestionBankWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of QuestionBanks to fetch.
+   */
+  orderBy?: Prisma.QuestionBankOrderByWithRelationInput | Prisma.QuestionBankOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing QuestionBanks.
+   */
+  cursor?: Prisma.QuestionBankWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; QuestionBanks from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; QuestionBanks.
+   */
+  skip?: number
+  distinct?: Prisma.QuestionBankScalarFieldEnum | Prisma.QuestionBankScalarFieldEnum[]
+}
+
+/**
+ * QuestionBank create
+ */
+export type QuestionBankCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionBankInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a QuestionBank.
+   */
+  data: Prisma.XOR&lt;Prisma.QuestionBankCreateInput, Prisma.QuestionBankUncheckedCreateInput&gt;
+}
+
+/**
+ * QuestionBank createMany
+ */
+export type QuestionBankCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many QuestionBanks.
+   */
+  data: Prisma.QuestionBankCreateManyInput | Prisma.QuestionBankCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * QuestionBank createManyAndReturn
+ */
+export type QuestionBankCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many QuestionBanks.
+   */
+  data: Prisma.QuestionBankCreateManyInput | Prisma.QuestionBankCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * QuestionBank update
+ */
+export type QuestionBankUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionBankInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a QuestionBank.
+   */
+  data: Prisma.XOR&lt;Prisma.QuestionBankUpdateInput, Prisma.QuestionBankUncheckedUpdateInput&gt;
+  /**
+   * Choose, which QuestionBank to update.
+   */
+  where: Prisma.QuestionBankWhereUniqueInput
+}
+
+/**
+ * QuestionBank updateMany
+ */
+export type QuestionBankUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update QuestionBanks.
+   */
+  data: Prisma.XOR&lt;Prisma.QuestionBankUpdateManyMutationInput, Prisma.QuestionBankUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which QuestionBanks to update
+   */
+  where?: Prisma.QuestionBankWhereInput
+  /**
+   * Limit how many QuestionBanks to update.
+   */
+  limit?: number
+}
+
+/**
+ * QuestionBank updateManyAndReturn
+ */
+export type QuestionBankUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update QuestionBanks.
+   */
+  data: Prisma.XOR&lt;Prisma.QuestionBankUpdateManyMutationInput, Prisma.QuestionBankUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which QuestionBanks to update
+   */
+  where?: Prisma.QuestionBankWhereInput
+  /**
+   * Limit how many QuestionBanks to update.
+   */
+  limit?: number
+}
+
+/**
+ * QuestionBank upsert
+ */
+export type QuestionBankUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionBankInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the QuestionBank to update in case it exists.
+   */
+  where: Prisma.QuestionBankWhereUniqueInput
+  /**
+   * In case the QuestionBank found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new QuestionBank with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.QuestionBankCreateInput, Prisma.QuestionBankUncheckedCreateInput&gt;
+  /**
+   * In case the QuestionBank was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.QuestionBankUpdateInput, Prisma.QuestionBankUncheckedUpdateInput&gt;
+}
+
+/**
+ * QuestionBank delete
+ */
+export type QuestionBankDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionBankInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which QuestionBank to delete.
+   */
+  where: Prisma.QuestionBankWhereUniqueInput
+}
+
+/**
+ * QuestionBank deleteMany
+ */
+export type QuestionBankDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which QuestionBanks to delete
+   */
+  where?: Prisma.QuestionBankWhereInput
+  /**
+   * Limit how many QuestionBanks to delete.
+   */
+  limit?: number
+}
+
+/**
+ * QuestionBank.questions
+ */
+export type QuestionBank$questionsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Question
+   */
+  select?: Prisma.QuestionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Question
+   */
+  omit?: Prisma.QuestionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.QuestionWhereInput
+  orderBy?: Prisma.QuestionOrderByWithRelationInput | Prisma.QuestionOrderByWithRelationInput[]
+  cursor?: Prisma.QuestionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuestionScalarFieldEnum | Prisma.QuestionScalarFieldEnum[]
+}
+
+/**
+ * QuestionBank.ApplicationTest
+ */
+export type QuestionBank$ApplicationTestArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the ApplicationTest
+   */
+  select?: Prisma.ApplicationTestSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the ApplicationTest
+   */
+  omit?: Prisma.ApplicationTestOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationTestInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.ApplicationTestWhereInput
+  orderBy?: Prisma.ApplicationTestOrderByWithRelationInput | Prisma.ApplicationTestOrderByWithRelationInput[]
+  cursor?: Prisma.ApplicationTestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApplicationTestScalarFieldEnum | Prisma.ApplicationTestScalarFieldEnum[]
+}
+
+/**
+ * QuestionBank without action
+ */
+export type QuestionBankDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the QuestionBank
+   */
+  select?: Prisma.QuestionBankSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the QuestionBank
+   */
+  omit?: Prisma.QuestionBankOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionBankInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__QuestionBankClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,2110 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__InterviewRecordingClient</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/InterviewRecording.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for InterviewRecording.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise</a></code>
+            </p>
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#catch" 
+>
+                                        catch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#finally" 
+>
+                                        finally
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#interview" 
+>
+                                        interview
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#then" 
+>
+                                        then
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1024"
+                                    class="link-to-prism">generated/prisma/models/InterviewRecording.ts:1024</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1031"
+                                    class="link-to-prism">generated/prisma/models/InterviewRecording.ts:1031</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="interview"></a>
+                    <span class="name">
+                        <span ><b>interview</b></span>
+                        <a href="#interview"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>interview(args?: Prisma.Subset<T | Prisma.InterviewDefaultArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1011"
+                                    class="link-to-prism">generated/prisma/models/InterviewRecording.ts:1011</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__InterviewClient.html" target="_self" >Prisma.Prisma__InterviewClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1018"
+                                    class="link-to-prism">generated/prisma/models/InterviewRecording.ts:1018</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model InterviewRecording
+ * 
+ */
+export type InterviewRecordingModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$InterviewRecordingPayload&gt;
+
+export type AggregateInterviewRecording &#x3D; {
+  _count: InterviewRecordingCountAggregateOutputType | null
+  _avg: InterviewRecordingAvgAggregateOutputType | null
+  _sum: InterviewRecordingSumAggregateOutputType | null
+  _min: InterviewRecordingMinAggregateOutputType | null
+  _max: InterviewRecordingMaxAggregateOutputType | null
+}
+
+export type InterviewRecordingAvgAggregateOutputType &#x3D; {
+  id: number | null
+  interviewId: number | null
+}
+
+export type InterviewRecordingSumAggregateOutputType &#x3D; {
+  id: number | null
+  interviewId: number | null
+}
+
+export type InterviewRecordingMinAggregateOutputType &#x3D; {
+  id: number | null
+  interviewId: number | null
+  provider: $Enums.MeetingProvider | null
+  fileUrl: string | null
+  transcriptUrl: string | null
+  speakerDiarization: boolean | null
+  createdAt: Date | null
+}
+
+export type InterviewRecordingMaxAggregateOutputType &#x3D; {
+  id: number | null
+  interviewId: number | null
+  provider: $Enums.MeetingProvider | null
+  fileUrl: string | null
+  transcriptUrl: string | null
+  speakerDiarization: boolean | null
+  createdAt: Date | null
+}
+
+export type InterviewRecordingCountAggregateOutputType &#x3D; {
+  id: number
+  interviewId: number
+  provider: number
+  fileUrl: number
+  transcriptUrl: number
+  speakerDiarization: number
+  createdAt: number
+  _all: number
+}
+
+
+export type InterviewRecordingAvgAggregateInputType &#x3D; {
+  id?: true
+  interviewId?: true
+}
+
+export type InterviewRecordingSumAggregateInputType &#x3D; {
+  id?: true
+  interviewId?: true
+}
+
+export type InterviewRecordingMinAggregateInputType &#x3D; {
+  id?: true
+  interviewId?: true
+  provider?: true
+  fileUrl?: true
+  transcriptUrl?: true
+  speakerDiarization?: true
+  createdAt?: true
+}
+
+export type InterviewRecordingMaxAggregateInputType &#x3D; {
+  id?: true
+  interviewId?: true
+  provider?: true
+  fileUrl?: true
+  transcriptUrl?: true
+  speakerDiarization?: true
+  createdAt?: true
+}
+
+export type InterviewRecordingCountAggregateInputType &#x3D; {
+  id?: true
+  interviewId?: true
+  provider?: true
+  fileUrl?: true
+  transcriptUrl?: true
+  speakerDiarization?: true
+  createdAt?: true
+  _all?: true
+}
+
+export type InterviewRecordingAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which InterviewRecording to aggregate.
+   */
+  where?: Prisma.InterviewRecordingWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewRecordings to fetch.
+   */
+  orderBy?: Prisma.InterviewRecordingOrderByWithRelationInput | Prisma.InterviewRecordingOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.InterviewRecordingWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewRecordings from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewRecordings.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned InterviewRecordings
+  **/
+  _count?: true | InterviewRecordingCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: InterviewRecordingAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: InterviewRecordingSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: InterviewRecordingMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: InterviewRecordingMaxAggregateInputType
+}
+
+export type GetInterviewRecordingAggregateType&lt;T extends InterviewRecordingAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateInterviewRecording]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateInterviewRecording[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateInterviewRecording[P]&gt;
+}
+
+
+
+
+export type InterviewRecordingGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.InterviewRecordingWhereInput
+  orderBy?: Prisma.InterviewRecordingOrderByWithAggregationInput | Prisma.InterviewRecordingOrderByWithAggregationInput[]
+  by: Prisma.InterviewRecordingScalarFieldEnum[] | Prisma.InterviewRecordingScalarFieldEnum
+  having?: Prisma.InterviewRecordingScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: InterviewRecordingCountAggregateInputType | true
+  _avg?: InterviewRecordingAvgAggregateInputType
+  _sum?: InterviewRecordingSumAggregateInputType
+  _min?: InterviewRecordingMinAggregateInputType
+  _max?: InterviewRecordingMaxAggregateInputType
+}
+
+export type InterviewRecordingGroupByOutputType &#x3D; {
+  id: number
+  interviewId: number
+  provider: $Enums.MeetingProvider
+  fileUrl: string
+  transcriptUrl: string | null
+  speakerDiarization: boolean
+  createdAt: Date
+  _count: InterviewRecordingCountAggregateOutputType | null
+  _avg: InterviewRecordingAvgAggregateOutputType | null
+  _sum: InterviewRecordingSumAggregateOutputType | null
+  _min: InterviewRecordingMinAggregateOutputType | null
+  _max: InterviewRecordingMaxAggregateOutputType | null
+}
+
+type GetInterviewRecordingGroupByPayload&lt;T extends InterviewRecordingGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;InterviewRecordingGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof InterviewRecordingGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], InterviewRecordingGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], InterviewRecordingGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type InterviewRecordingWhereInput &#x3D; {
+  AND?: Prisma.InterviewRecordingWhereInput | Prisma.InterviewRecordingWhereInput[]
+  OR?: Prisma.InterviewRecordingWhereInput[]
+  NOT?: Prisma.InterviewRecordingWhereInput | Prisma.InterviewRecordingWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;InterviewRecording&quot;&gt; | number
+  interviewId?: Prisma.IntFilter&lt;&quot;InterviewRecording&quot;&gt; | number
+  provider?: Prisma.EnumMeetingProviderFilter&lt;&quot;InterviewRecording&quot;&gt; | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringFilter&lt;&quot;InterviewRecording&quot;&gt; | string
+  transcriptUrl?: Prisma.StringNullableFilter&lt;&quot;InterviewRecording&quot;&gt; | string | null
+  speakerDiarization?: Prisma.BoolFilter&lt;&quot;InterviewRecording&quot;&gt; | boolean
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;InterviewRecording&quot;&gt; | Date | string
+  interview?: Prisma.XOR&lt;Prisma.InterviewScalarRelationFilter, Prisma.InterviewWhereInput&gt;
+}
+
+export type InterviewRecordingOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  fileUrl?: Prisma.SortOrder
+  transcriptUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  speakerDiarization?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  interview?: Prisma.InterviewOrderByWithRelationInput
+}
+
+export type InterviewRecordingWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  AND?: Prisma.InterviewRecordingWhereInput | Prisma.InterviewRecordingWhereInput[]
+  OR?: Prisma.InterviewRecordingWhereInput[]
+  NOT?: Prisma.InterviewRecordingWhereInput | Prisma.InterviewRecordingWhereInput[]
+  interviewId?: Prisma.IntFilter&lt;&quot;InterviewRecording&quot;&gt; | number
+  provider?: Prisma.EnumMeetingProviderFilter&lt;&quot;InterviewRecording&quot;&gt; | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringFilter&lt;&quot;InterviewRecording&quot;&gt; | string
+  transcriptUrl?: Prisma.StringNullableFilter&lt;&quot;InterviewRecording&quot;&gt; | string | null
+  speakerDiarization?: Prisma.BoolFilter&lt;&quot;InterviewRecording&quot;&gt; | boolean
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;InterviewRecording&quot;&gt; | Date | string
+  interview?: Prisma.XOR&lt;Prisma.InterviewScalarRelationFilter, Prisma.InterviewWhereInput&gt;
+}, &quot;id&quot;&gt;
+
+export type InterviewRecordingOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  fileUrl?: Prisma.SortOrder
+  transcriptUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  speakerDiarization?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  _count?: Prisma.InterviewRecordingCountOrderByAggregateInput
+  _avg?: Prisma.InterviewRecordingAvgOrderByAggregateInput
+  _max?: Prisma.InterviewRecordingMaxOrderByAggregateInput
+  _min?: Prisma.InterviewRecordingMinOrderByAggregateInput
+  _sum?: Prisma.InterviewRecordingSumOrderByAggregateInput
+}
+
+export type InterviewRecordingScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.InterviewRecordingScalarWhereWithAggregatesInput | Prisma.InterviewRecordingScalarWhereWithAggregatesInput[]
+  OR?: Prisma.InterviewRecordingScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.InterviewRecordingScalarWhereWithAggregatesInput | Prisma.InterviewRecordingScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;InterviewRecording&quot;&gt; | number
+  interviewId?: Prisma.IntWithAggregatesFilter&lt;&quot;InterviewRecording&quot;&gt; | number
+  provider?: Prisma.EnumMeetingProviderWithAggregatesFilter&lt;&quot;InterviewRecording&quot;&gt; | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringWithAggregatesFilter&lt;&quot;InterviewRecording&quot;&gt; | string
+  transcriptUrl?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;InterviewRecording&quot;&gt; | string | null
+  speakerDiarization?: Prisma.BoolWithAggregatesFilter&lt;&quot;InterviewRecording&quot;&gt; | boolean
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;InterviewRecording&quot;&gt; | Date | string
+}
+
+export type InterviewRecordingCreateInput &#x3D; {
+  provider: $Enums.MeetingProvider
+  fileUrl: string
+  transcriptUrl?: string | null
+  speakerDiarization?: boolean
+  createdAt?: Date | string
+  interview: Prisma.InterviewCreateNestedOneWithoutInterviewRecordingInput
+}
+
+export type InterviewRecordingUncheckedCreateInput &#x3D; {
+  id?: number
+  interviewId: number
+  provider: $Enums.MeetingProvider
+  fileUrl: string
+  transcriptUrl?: string | null
+  speakerDiarization?: boolean
+  createdAt?: Date | string
+}
+
+export type InterviewRecordingUpdateInput &#x3D; {
+  provider?: Prisma.EnumMeetingProviderFieldUpdateOperationsInput | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  transcriptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  speakerDiarization?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  interview?: Prisma.InterviewUpdateOneRequiredWithoutInterviewRecordingNestedInput
+}
+
+export type InterviewRecordingUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewId?: Prisma.IntFieldUpdateOperationsInput | number
+  provider?: Prisma.EnumMeetingProviderFieldUpdateOperationsInput | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  transcriptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  speakerDiarization?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InterviewRecordingCreateManyInput &#x3D; {
+  id?: number
+  interviewId: number
+  provider: $Enums.MeetingProvider
+  fileUrl: string
+  transcriptUrl?: string | null
+  speakerDiarization?: boolean
+  createdAt?: Date | string
+}
+
+export type InterviewRecordingUpdateManyMutationInput &#x3D; {
+  provider?: Prisma.EnumMeetingProviderFieldUpdateOperationsInput | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  transcriptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  speakerDiarization?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InterviewRecordingUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  interviewId?: Prisma.IntFieldUpdateOperationsInput | number
+  provider?: Prisma.EnumMeetingProviderFieldUpdateOperationsInput | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  transcriptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  speakerDiarization?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InterviewRecordingListRelationFilter &#x3D; {
+  every?: Prisma.InterviewRecordingWhereInput
+  some?: Prisma.InterviewRecordingWhereInput
+  none?: Prisma.InterviewRecordingWhereInput
+}
+
+export type InterviewRecordingOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type InterviewRecordingCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  fileUrl?: Prisma.SortOrder
+  transcriptUrl?: Prisma.SortOrder
+  speakerDiarization?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type InterviewRecordingAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+}
+
+export type InterviewRecordingMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  fileUrl?: Prisma.SortOrder
+  transcriptUrl?: Prisma.SortOrder
+  speakerDiarization?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type InterviewRecordingMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  fileUrl?: Prisma.SortOrder
+  transcriptUrl?: Prisma.SortOrder
+  speakerDiarization?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type InterviewRecordingSumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  interviewId?: Prisma.SortOrder
+}
+
+export type InterviewRecordingCreateNestedManyWithoutInterviewInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewRecordingCreateWithoutInterviewInput, Prisma.InterviewRecordingUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewRecordingCreateWithoutInterviewInput[] | Prisma.InterviewRecordingUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewRecordingCreateOrConnectWithoutInterviewInput | Prisma.InterviewRecordingCreateOrConnectWithoutInterviewInput[]
+  createMany?: Prisma.InterviewRecordingCreateManyInterviewInputEnvelope
+  connect?: Prisma.InterviewRecordingWhereUniqueInput | Prisma.InterviewRecordingWhereUniqueInput[]
+}
+
+export type InterviewRecordingUncheckedCreateNestedManyWithoutInterviewInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewRecordingCreateWithoutInterviewInput, Prisma.InterviewRecordingUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewRecordingCreateWithoutInterviewInput[] | Prisma.InterviewRecordingUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewRecordingCreateOrConnectWithoutInterviewInput | Prisma.InterviewRecordingCreateOrConnectWithoutInterviewInput[]
+  createMany?: Prisma.InterviewRecordingCreateManyInterviewInputEnvelope
+  connect?: Prisma.InterviewRecordingWhereUniqueInput | Prisma.InterviewRecordingWhereUniqueInput[]
+}
+
+export type InterviewRecordingUpdateManyWithoutInterviewNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewRecordingCreateWithoutInterviewInput, Prisma.InterviewRecordingUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewRecordingCreateWithoutInterviewInput[] | Prisma.InterviewRecordingUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewRecordingCreateOrConnectWithoutInterviewInput | Prisma.InterviewRecordingCreateOrConnectWithoutInterviewInput[]
+  upsert?: Prisma.InterviewRecordingUpsertWithWhereUniqueWithoutInterviewInput | Prisma.InterviewRecordingUpsertWithWhereUniqueWithoutInterviewInput[]
+  createMany?: Prisma.InterviewRecordingCreateManyInterviewInputEnvelope
+  set?: Prisma.InterviewRecordingWhereUniqueInput | Prisma.InterviewRecordingWhereUniqueInput[]
+  disconnect?: Prisma.InterviewRecordingWhereUniqueInput | Prisma.InterviewRecordingWhereUniqueInput[]
+  delete?: Prisma.InterviewRecordingWhereUniqueInput | Prisma.InterviewRecordingWhereUniqueInput[]
+  connect?: Prisma.InterviewRecordingWhereUniqueInput | Prisma.InterviewRecordingWhereUniqueInput[]
+  update?: Prisma.InterviewRecordingUpdateWithWhereUniqueWithoutInterviewInput | Prisma.InterviewRecordingUpdateWithWhereUniqueWithoutInterviewInput[]
+  updateMany?: Prisma.InterviewRecordingUpdateManyWithWhereWithoutInterviewInput | Prisma.InterviewRecordingUpdateManyWithWhereWithoutInterviewInput[]
+  deleteMany?: Prisma.InterviewRecordingScalarWhereInput | Prisma.InterviewRecordingScalarWhereInput[]
+}
+
+export type InterviewRecordingUncheckedUpdateManyWithoutInterviewNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.InterviewRecordingCreateWithoutInterviewInput, Prisma.InterviewRecordingUncheckedCreateWithoutInterviewInput&gt; | Prisma.InterviewRecordingCreateWithoutInterviewInput[] | Prisma.InterviewRecordingUncheckedCreateWithoutInterviewInput[]
+  connectOrCreate?: Prisma.InterviewRecordingCreateOrConnectWithoutInterviewInput | Prisma.InterviewRecordingCreateOrConnectWithoutInterviewInput[]
+  upsert?: Prisma.InterviewRecordingUpsertWithWhereUniqueWithoutInterviewInput | Prisma.InterviewRecordingUpsertWithWhereUniqueWithoutInterviewInput[]
+  createMany?: Prisma.InterviewRecordingCreateManyInterviewInputEnvelope
+  set?: Prisma.InterviewRecordingWhereUniqueInput | Prisma.InterviewRecordingWhereUniqueInput[]
+  disconnect?: Prisma.InterviewRecordingWhereUniqueInput | Prisma.InterviewRecordingWhereUniqueInput[]
+  delete?: Prisma.InterviewRecordingWhereUniqueInput | Prisma.InterviewRecordingWhereUniqueInput[]
+  connect?: Prisma.InterviewRecordingWhereUniqueInput | Prisma.InterviewRecordingWhereUniqueInput[]
+  update?: Prisma.InterviewRecordingUpdateWithWhereUniqueWithoutInterviewInput | Prisma.InterviewRecordingUpdateWithWhereUniqueWithoutInterviewInput[]
+  updateMany?: Prisma.InterviewRecordingUpdateManyWithWhereWithoutInterviewInput | Prisma.InterviewRecordingUpdateManyWithWhereWithoutInterviewInput[]
+  deleteMany?: Prisma.InterviewRecordingScalarWhereInput | Prisma.InterviewRecordingScalarWhereInput[]
+}
+
+export type EnumMeetingProviderFieldUpdateOperationsInput &#x3D; {
+  set?: $Enums.MeetingProvider
+}
+
+export type InterviewRecordingCreateWithoutInterviewInput &#x3D; {
+  provider: $Enums.MeetingProvider
+  fileUrl: string
+  transcriptUrl?: string | null
+  speakerDiarization?: boolean
+  createdAt?: Date | string
+}
+
+export type InterviewRecordingUncheckedCreateWithoutInterviewInput &#x3D; {
+  id?: number
+  provider: $Enums.MeetingProvider
+  fileUrl: string
+  transcriptUrl?: string | null
+  speakerDiarization?: boolean
+  createdAt?: Date | string
+}
+
+export type InterviewRecordingCreateOrConnectWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewRecordingWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.InterviewRecordingCreateWithoutInterviewInput, Prisma.InterviewRecordingUncheckedCreateWithoutInterviewInput&gt;
+}
+
+export type InterviewRecordingCreateManyInterviewInputEnvelope &#x3D; {
+  data: Prisma.InterviewRecordingCreateManyInterviewInput | Prisma.InterviewRecordingCreateManyInterviewInput[]
+  skipDuplicates?: boolean
+}
+
+export type InterviewRecordingUpsertWithWhereUniqueWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewRecordingWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.InterviewRecordingUpdateWithoutInterviewInput, Prisma.InterviewRecordingUncheckedUpdateWithoutInterviewInput&gt;
+  create: Prisma.XOR&lt;Prisma.InterviewRecordingCreateWithoutInterviewInput, Prisma.InterviewRecordingUncheckedCreateWithoutInterviewInput&gt;
+}
+
+export type InterviewRecordingUpdateWithWhereUniqueWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewRecordingWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.InterviewRecordingUpdateWithoutInterviewInput, Prisma.InterviewRecordingUncheckedUpdateWithoutInterviewInput&gt;
+}
+
+export type InterviewRecordingUpdateManyWithWhereWithoutInterviewInput &#x3D; {
+  where: Prisma.InterviewRecordingScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.InterviewRecordingUpdateManyMutationInput, Prisma.InterviewRecordingUncheckedUpdateManyWithoutInterviewInput&gt;
+}
+
+export type InterviewRecordingScalarWhereInput &#x3D; {
+  AND?: Prisma.InterviewRecordingScalarWhereInput | Prisma.InterviewRecordingScalarWhereInput[]
+  OR?: Prisma.InterviewRecordingScalarWhereInput[]
+  NOT?: Prisma.InterviewRecordingScalarWhereInput | Prisma.InterviewRecordingScalarWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;InterviewRecording&quot;&gt; | number
+  interviewId?: Prisma.IntFilter&lt;&quot;InterviewRecording&quot;&gt; | number
+  provider?: Prisma.EnumMeetingProviderFilter&lt;&quot;InterviewRecording&quot;&gt; | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringFilter&lt;&quot;InterviewRecording&quot;&gt; | string
+  transcriptUrl?: Prisma.StringNullableFilter&lt;&quot;InterviewRecording&quot;&gt; | string | null
+  speakerDiarization?: Prisma.BoolFilter&lt;&quot;InterviewRecording&quot;&gt; | boolean
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;InterviewRecording&quot;&gt; | Date | string
+}
+
+export type InterviewRecordingCreateManyInterviewInput &#x3D; {
+  id?: number
+  provider: $Enums.MeetingProvider
+  fileUrl: string
+  transcriptUrl?: string | null
+  speakerDiarization?: boolean
+  createdAt?: Date | string
+}
+
+export type InterviewRecordingUpdateWithoutInterviewInput &#x3D; {
+  provider?: Prisma.EnumMeetingProviderFieldUpdateOperationsInput | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  transcriptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  speakerDiarization?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InterviewRecordingUncheckedUpdateWithoutInterviewInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  provider?: Prisma.EnumMeetingProviderFieldUpdateOperationsInput | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  transcriptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  speakerDiarization?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InterviewRecordingUncheckedUpdateManyWithoutInterviewInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  provider?: Prisma.EnumMeetingProviderFieldUpdateOperationsInput | $Enums.MeetingProvider
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  transcriptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  speakerDiarization?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+
+export type InterviewRecordingSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  interviewId?: boolean
+  provider?: boolean
+  fileUrl?: boolean
+  transcriptUrl?: boolean
+  speakerDiarization?: boolean
+  createdAt?: boolean
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;interviewRecording&quot;]&gt;
+
+export type InterviewRecordingSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  interviewId?: boolean
+  provider?: boolean
+  fileUrl?: boolean
+  transcriptUrl?: boolean
+  speakerDiarization?: boolean
+  createdAt?: boolean
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;interviewRecording&quot;]&gt;
+
+export type InterviewRecordingSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  interviewId?: boolean
+  provider?: boolean
+  fileUrl?: boolean
+  transcriptUrl?: boolean
+  speakerDiarization?: boolean
+  createdAt?: boolean
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;interviewRecording&quot;]&gt;
+
+export type InterviewRecordingSelectScalar &#x3D; {
+  id?: boolean
+  interviewId?: boolean
+  provider?: boolean
+  fileUrl?: boolean
+  transcriptUrl?: boolean
+  speakerDiarization?: boolean
+  createdAt?: boolean
+}
+
+export type InterviewRecordingOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;interviewId&quot; | &quot;provider&quot; | &quot;fileUrl&quot; | &quot;transcriptUrl&quot; | &quot;speakerDiarization&quot; | &quot;createdAt&quot;, ExtArgs[&quot;result&quot;][&quot;interviewRecording&quot;]&gt;
+export type InterviewRecordingInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}
+export type InterviewRecordingIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}
+export type InterviewRecordingIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  interview?: boolean | Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $InterviewRecordingPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;InterviewRecording&quot;
+  objects: {
+    interview: Prisma.$InterviewPayload&lt;ExtArgs&gt;
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    interviewId: number
+    provider: $Enums.MeetingProvider
+    fileUrl: string
+    transcriptUrl: string | null
+    speakerDiarization: boolean
+    createdAt: Date
+  }, ExtArgs[&quot;result&quot;][&quot;interviewRecording&quot;]&gt;
+  composites: {}
+}
+
+export type InterviewRecordingGetPayload&lt;S extends boolean | null | undefined | InterviewRecordingDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload, S&gt;
+
+export type InterviewRecordingCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;InterviewRecordingFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: InterviewRecordingCountAggregateInputType | true
+  }
+
+export interface InterviewRecordingDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;InterviewRecording&#x27;], meta: { name: &#x27;InterviewRecording&#x27; } }
+  /**
+   * Find zero or one InterviewRecording that matches the filter.
+   * @param {InterviewRecordingFindUniqueArgs} args - Arguments to find a InterviewRecording
+   * @example
+   * // Get one InterviewRecording
+   * const interviewRecording &#x3D; await prisma.interviewRecording.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends InterviewRecordingFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewRecordingFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewRecordingClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one InterviewRecording that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {InterviewRecordingFindUniqueOrThrowArgs} args - Arguments to find a InterviewRecording
+   * @example
+   * // Get one InterviewRecording
+   * const interviewRecording &#x3D; await prisma.interviewRecording.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends InterviewRecordingFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewRecordingFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewRecordingClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first InterviewRecording that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewRecordingFindFirstArgs} args - Arguments to find a InterviewRecording
+   * @example
+   * // Get one InterviewRecording
+   * const interviewRecording &#x3D; await prisma.interviewRecording.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends InterviewRecordingFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewRecordingFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewRecordingClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first InterviewRecording that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewRecordingFindFirstOrThrowArgs} args - Arguments to find a InterviewRecording
+   * @example
+   * // Get one InterviewRecording
+   * const interviewRecording &#x3D; await prisma.interviewRecording.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends InterviewRecordingFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewRecordingFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewRecordingClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more InterviewRecordings that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewRecordingFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all InterviewRecordings
+   * const interviewRecordings &#x3D; await prisma.interviewRecording.findMany()
+   * 
+   * // Get first 10 InterviewRecordings
+   * const interviewRecordings &#x3D; await prisma.interviewRecording.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const interviewRecordingWithIdOnly &#x3D; await prisma.interviewRecording.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends InterviewRecordingFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewRecordingFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a InterviewRecording.
+   * @param {InterviewRecordingCreateArgs} args - Arguments to create a InterviewRecording.
+   * @example
+   * // Create one InterviewRecording
+   * const InterviewRecording &#x3D; await prisma.interviewRecording.create({
+   *   data: {
+   *     // ... data to create a InterviewRecording
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends InterviewRecordingCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewRecordingCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewRecordingClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many InterviewRecordings.
+   * @param {InterviewRecordingCreateManyArgs} args - Arguments to create many InterviewRecordings.
+   * @example
+   * // Create many InterviewRecordings
+   * const interviewRecording &#x3D; await prisma.interviewRecording.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends InterviewRecordingCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewRecordingCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many InterviewRecordings and returns the data saved in the database.
+   * @param {InterviewRecordingCreateManyAndReturnArgs} args - Arguments to create many InterviewRecordings.
+   * @example
+   * // Create many InterviewRecordings
+   * const interviewRecording &#x3D; await prisma.interviewRecording.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many InterviewRecordings and only return the &#x60;id&#x60;
+   * const interviewRecordingWithIdOnly &#x3D; await prisma.interviewRecording.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends InterviewRecordingCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewRecordingCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a InterviewRecording.
+   * @param {InterviewRecordingDeleteArgs} args - Arguments to delete one InterviewRecording.
+   * @example
+   * // Delete one InterviewRecording
+   * const InterviewRecording &#x3D; await prisma.interviewRecording.delete({
+   *   where: {
+   *     // ... filter to delete one InterviewRecording
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends InterviewRecordingDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewRecordingDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewRecordingClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one InterviewRecording.
+   * @param {InterviewRecordingUpdateArgs} args - Arguments to update one InterviewRecording.
+   * @example
+   * // Update one InterviewRecording
+   * const interviewRecording &#x3D; await prisma.interviewRecording.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends InterviewRecordingUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewRecordingUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewRecordingClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more InterviewRecordings.
+   * @param {InterviewRecordingDeleteManyArgs} args - Arguments to filter InterviewRecordings to delete.
+   * @example
+   * // Delete a few InterviewRecordings
+   * const { count } &#x3D; await prisma.interviewRecording.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends InterviewRecordingDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, InterviewRecordingDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more InterviewRecordings.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewRecordingUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many InterviewRecordings
+   * const interviewRecording &#x3D; await prisma.interviewRecording.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends InterviewRecordingUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewRecordingUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more InterviewRecordings and returns the data updated in the database.
+   * @param {InterviewRecordingUpdateManyAndReturnArgs} args - Arguments to update many InterviewRecordings.
+   * @example
+   * // Update many InterviewRecordings
+   * const interviewRecording &#x3D; await prisma.interviewRecording.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more InterviewRecordings and only return the &#x60;id&#x60;
+   * const interviewRecordingWithIdOnly &#x3D; await prisma.interviewRecording.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends InterviewRecordingUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewRecordingUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one InterviewRecording.
+   * @param {InterviewRecordingUpsertArgs} args - Arguments to update or create a InterviewRecording.
+   * @example
+   * // Update or create a InterviewRecording
+   * const interviewRecording &#x3D; await prisma.interviewRecording.upsert({
+   *   create: {
+   *     // ... data to create a InterviewRecording
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the InterviewRecording we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends InterviewRecordingUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, InterviewRecordingUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewRecordingClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewRecordingPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of InterviewRecordings.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewRecordingCountArgs} args - Arguments to filter InterviewRecordings to count.
+   * @example
+   * // Count the number of InterviewRecordings
+   * const count &#x3D; await prisma.interviewRecording.count({
+   *   where: {
+   *     // ... the filter for the InterviewRecordings we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends InterviewRecordingCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, InterviewRecordingCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], InterviewRecordingCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a InterviewRecording.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewRecordingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends InterviewRecordingAggregateArgs&gt;(args: Prisma.Subset&lt;T, InterviewRecordingAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetInterviewRecordingAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by InterviewRecording.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {InterviewRecordingGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends InterviewRecordingGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: InterviewRecordingGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: InterviewRecordingGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, InterviewRecordingGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetInterviewRecordingGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the InterviewRecording model
+ */
+readonly fields: InterviewRecordingFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for InterviewRecording.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__InterviewRecordingClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  interview&lt;T extends Prisma.InterviewDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.InterviewDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__InterviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$InterviewPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the InterviewRecording model
+ */
+export interface InterviewRecordingFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;InterviewRecording&quot;, &#x27;Int&#x27;&gt;
+  readonly interviewId: Prisma.FieldRef&lt;&quot;InterviewRecording&quot;, &#x27;Int&#x27;&gt;
+  readonly provider: Prisma.FieldRef&lt;&quot;InterviewRecording&quot;, &#x27;MeetingProvider&#x27;&gt;
+  readonly fileUrl: Prisma.FieldRef&lt;&quot;InterviewRecording&quot;, &#x27;String&#x27;&gt;
+  readonly transcriptUrl: Prisma.FieldRef&lt;&quot;InterviewRecording&quot;, &#x27;String&#x27;&gt;
+  readonly speakerDiarization: Prisma.FieldRef&lt;&quot;InterviewRecording&quot;, &#x27;Boolean&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;InterviewRecording&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * InterviewRecording findUnique
+ */
+export type InterviewRecordingFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewRecording to fetch.
+   */
+  where: Prisma.InterviewRecordingWhereUniqueInput
+}
+
+/**
+ * InterviewRecording findUniqueOrThrow
+ */
+export type InterviewRecordingFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewRecording to fetch.
+   */
+  where: Prisma.InterviewRecordingWhereUniqueInput
+}
+
+/**
+ * InterviewRecording findFirst
+ */
+export type InterviewRecordingFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewRecording to fetch.
+   */
+  where?: Prisma.InterviewRecordingWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewRecordings to fetch.
+   */
+  orderBy?: Prisma.InterviewRecordingOrderByWithRelationInput | Prisma.InterviewRecordingOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for InterviewRecordings.
+   */
+  cursor?: Prisma.InterviewRecordingWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewRecordings from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewRecordings.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of InterviewRecordings.
+   */
+  distinct?: Prisma.InterviewRecordingScalarFieldEnum | Prisma.InterviewRecordingScalarFieldEnum[]
+}
+
+/**
+ * InterviewRecording findFirstOrThrow
+ */
+export type InterviewRecordingFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewRecording to fetch.
+   */
+  where?: Prisma.InterviewRecordingWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewRecordings to fetch.
+   */
+  orderBy?: Prisma.InterviewRecordingOrderByWithRelationInput | Prisma.InterviewRecordingOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for InterviewRecordings.
+   */
+  cursor?: Prisma.InterviewRecordingWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewRecordings from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewRecordings.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of InterviewRecordings.
+   */
+  distinct?: Prisma.InterviewRecordingScalarFieldEnum | Prisma.InterviewRecordingScalarFieldEnum[]
+}
+
+/**
+ * InterviewRecording findMany
+ */
+export type InterviewRecordingFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which InterviewRecordings to fetch.
+   */
+  where?: Prisma.InterviewRecordingWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of InterviewRecordings to fetch.
+   */
+  orderBy?: Prisma.InterviewRecordingOrderByWithRelationInput | Prisma.InterviewRecordingOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing InterviewRecordings.
+   */
+  cursor?: Prisma.InterviewRecordingWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; InterviewRecordings from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; InterviewRecordings.
+   */
+  skip?: number
+  distinct?: Prisma.InterviewRecordingScalarFieldEnum | Prisma.InterviewRecordingScalarFieldEnum[]
+}
+
+/**
+ * InterviewRecording create
+ */
+export type InterviewRecordingCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a InterviewRecording.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewRecordingCreateInput, Prisma.InterviewRecordingUncheckedCreateInput&gt;
+}
+
+/**
+ * InterviewRecording createMany
+ */
+export type InterviewRecordingCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many InterviewRecordings.
+   */
+  data: Prisma.InterviewRecordingCreateManyInput | Prisma.InterviewRecordingCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * InterviewRecording createManyAndReturn
+ */
+export type InterviewRecordingCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many InterviewRecordings.
+   */
+  data: Prisma.InterviewRecordingCreateManyInput | Prisma.InterviewRecordingCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * InterviewRecording update
+ */
+export type InterviewRecordingUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a InterviewRecording.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewRecordingUpdateInput, Prisma.InterviewRecordingUncheckedUpdateInput&gt;
+  /**
+   * Choose, which InterviewRecording to update.
+   */
+  where: Prisma.InterviewRecordingWhereUniqueInput
+}
+
+/**
+ * InterviewRecording updateMany
+ */
+export type InterviewRecordingUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update InterviewRecordings.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewRecordingUpdateManyMutationInput, Prisma.InterviewRecordingUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which InterviewRecordings to update
+   */
+  where?: Prisma.InterviewRecordingWhereInput
+  /**
+   * Limit how many InterviewRecordings to update.
+   */
+  limit?: number
+}
+
+/**
+ * InterviewRecording updateManyAndReturn
+ */
+export type InterviewRecordingUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update InterviewRecordings.
+   */
+  data: Prisma.XOR&lt;Prisma.InterviewRecordingUpdateManyMutationInput, Prisma.InterviewRecordingUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which InterviewRecordings to update
+   */
+  where?: Prisma.InterviewRecordingWhereInput
+  /**
+   * Limit how many InterviewRecordings to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * InterviewRecording upsert
+ */
+export type InterviewRecordingUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the InterviewRecording to update in case it exists.
+   */
+  where: Prisma.InterviewRecordingWhereUniqueInput
+  /**
+   * In case the InterviewRecording found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new InterviewRecording with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.InterviewRecordingCreateInput, Prisma.InterviewRecordingUncheckedCreateInput&gt;
+  /**
+   * In case the InterviewRecording was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.InterviewRecordingUpdateInput, Prisma.InterviewRecordingUncheckedUpdateInput&gt;
+}
+
+/**
+ * InterviewRecording delete
+ */
+export type InterviewRecordingDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which InterviewRecording to delete.
+   */
+  where: Prisma.InterviewRecordingWhereUniqueInput
+}
+
+/**
+ * InterviewRecording deleteMany
+ */
+export type InterviewRecordingDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which InterviewRecordings to delete
+   */
+  where?: Prisma.InterviewRecordingWhereInput
+  /**
+   * Limit how many InterviewRecordings to delete.
+   */
+  limit?: number
+}
+
+/**
+ * InterviewRecording without action
+ */
+export type InterviewRecordingDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the InterviewRecording
+   */
+  select?: Prisma.InterviewRecordingSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the InterviewRecording
+   */
+  omit?: Prisma.InterviewRecordingOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewRecordingInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__InterviewRecordingClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

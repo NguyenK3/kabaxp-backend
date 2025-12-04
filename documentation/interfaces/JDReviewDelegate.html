@@ -1,0 +1,3583 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  JDReviewDelegate</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/JDReview.ts</code>
+        </p>
+
+
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#fields" 
+>
+                                            fields
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#aggregate" 
+>
+                                        aggregate
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#count" 
+>
+                                        count
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#create" 
+>
+                                        create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#createMany" 
+>
+                                        createMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#createManyAndReturn" 
+>
+                                        createManyAndReturn
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#delete" 
+>
+                                        delete
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#deleteMany" 
+>
+                                        deleteMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findFirst" 
+>
+                                        findFirst
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findFirstOrThrow" 
+>
+                                        findFirstOrThrow
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findMany" 
+>
+                                        findMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findUnique" 
+>
+                                        findUnique
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findUniqueOrThrow" 
+>
+                                        findUniqueOrThrow
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#groupBy" 
+>
+                                        groupBy
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#update" 
+>
+                                        update
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#updateMany" 
+>
+                                        updateMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#updateManyAndReturn" 
+>
+                                        updateManyAndReturn
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#upsert" 
+>
+                                        upsert
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="aggregate"></a>
+                    <span class="name">
+                        <span ><b>aggregate</b></span>
+                        <a href="#aggregate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>aggregate(args: Prisma.Subset<T | JDReviewAggregateArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1025"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:1025</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Allows you to perform aggregations operations on a JDReview.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Ordered by age ascending
+// Where email contains prisma.io
+// Limited to the 10 users
+const aggregations = await prisma.user.aggregate({
+  _avg: {
+    age: true,
+  },
+  where: {
+    email: {
+      contains: &quot;prisma.io&quot;,
+    },
+  },
+  orderBy: {
+    age: &quot;asc&quot;,
+  },
+  take: 10,
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | JDReviewAggregateArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Select which aggregations you would like to apply and on what fields.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;GetJDReviewAggregateType&lt;T&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="count"></a>
+                    <span class="name">
+                        <span ><b>count</b></span>
+                        <a href="#count"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>count(args?: Prisma.Subset<T | JDReviewCountArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="991"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:991</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Count the number of JDReviews.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Count the number of JDReviews
+const count = await prisma.jDReview.count({
+  where: {
+    // ... the filter for the JDReviews we want to count
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | JDReviewCountArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter JDReviews to count.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;unknown&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>create(args: Prisma.SelectSubset<T | JDReviewCreateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="824"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:824</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create a JDReview.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create one JDReview
+const JDReview = await prisma.jDReview.create({
+  data: {
+    // ... data to create a JDReview
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewCreateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create a JDReview.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__JDReviewClient.html" target="_self" >Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, create, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createMany"></a>
+                    <span class="name">
+                        <span ><b>createMany</b></span>
+                        <a href="#createMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createMany(args?: Prisma.SelectSubset<T | JDReviewCreateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="838"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:838</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many JDReviews.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many JDReviews
+const jDReview = await prisma.jDReview.createMany({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewCreateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many JDReviews.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>createManyAndReturn</b></span>
+                        <a href="#createManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createManyAndReturn(args?: Prisma.SelectSubset<T | JDReviewCreateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="862"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:862</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many JDReviews and returns the data saved in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many JDReviews
+const jDReview = await prisma.jDReview.createManyAndReturn({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Create many JDReviews and only return the <code>jobDescriptionId</code>
+const jDReviewWithJobDescriptionIdOnly = await prisma.jDReview.createManyAndReturn({
+  select: { jobDescriptionId: true },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many JDReviews.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, createManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="delete"></a>
+                    <span class="name">
+                        <span ><b>delete</b></span>
+                        <a href="#delete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>delete(args: Prisma.SelectSubset<T | JDReviewDeleteArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="876"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:876</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete a JDReview.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete one JDReview
+const JDReview = await prisma.jDReview.delete({
+  where: {
+    // ... filter to delete one JDReview
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewDeleteArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to delete one JDReview.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__JDReviewClient.html" target="_self" >Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, delete, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteMany"></a>
+                    <span class="name">
+                        <span ><b>deleteMany</b></span>
+                        <a href="#deleteMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteMany(args?: Prisma.SelectSubset<T | JDReviewDeleteManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="907"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:907</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete zero or more JDReviews.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete a few JDReviews
+const { count } = await prisma.jDReview.deleteMany({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewDeleteManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter JDReviews to delete.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirst"></a>
+                    <span class="name">
+                        <span ><b>findFirst</b></span>
+                        <a href="#findFirst"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirst(args?: Prisma.SelectSubset<T | JDReviewFindFirstArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="776"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:776</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first JDReview that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one JDReview
+const jDReview = await prisma.jDReview.findFirst({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewFindFirstArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a JDReview</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__JDReviewClient.html" target="_self" >Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirstOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findFirstOrThrow</b></span>
+                        <a href="#findFirstOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirstOrThrow(args?: Prisma.SelectSubset<T | JDReviewFindFirstOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="792"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:792</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first JDReview that matches the filter or
+throw <code>PrismaKnownClientError</code> with <code>P2025</code> code if no matches were found.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one JDReview
+const jDReview = await prisma.jDReview.findFirstOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a JDReview</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__JDReviewClient.html" target="_self" >Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, findFirstOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findMany"></a>
+                    <span class="name">
+                        <span ><b>findMany</b></span>
+                        <a href="#findMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findMany(args?: Prisma.SelectSubset<T | JDReviewFindManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="810"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:810</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or more JDReviews that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get all JDReviews
+const jDReviews = await prisma.jDReview.findMany()</code></pre></div><p>// Get first 10 JDReviews
+const jDReviews = await prisma.jDReview.findMany({ take: 10 })</p>
+<p>// Only select the <code>jobDescriptionId</code>
+const jDReviewWithJobDescriptionIdOnly = await prisma.jDReview.findMany({ select: { jobDescriptionId: true } })</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewFindManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter and select certain fields only.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, findMany, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUnique"></a>
+                    <span class="name">
+                        <span ><b>findUnique</b></span>
+                        <a href="#findUnique"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUnique(args: Prisma.SelectSubset<T | JDReviewFindUniqueArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="747"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:747</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or one JDReview that matches the filter.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one JDReview
+const jDReview = await prisma.jDReview.findUnique({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewFindUniqueArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a JDReview</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__JDReviewClient.html" target="_self" >Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUniqueOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findUniqueOrThrow</b></span>
+                        <a href="#findUniqueOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUniqueOrThrow(args: Prisma.SelectSubset<T | JDReviewFindUniqueOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="761"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:761</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find one JDReview that matches the filter or throw an error with <code>error.code=&#39;P2025&#39;</code>
+if no matches were found.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one JDReview
+const jDReview = await prisma.jDReview.findUniqueOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a JDReview</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__JDReviewClient.html" target="_self" >Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, findUniqueOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupBy"></a>
+                    <span class="name">
+                        <span ><b>groupBy</b></span>
+                        <a href="#groupBy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>groupBy(args: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1045"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:1045</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                                    <li>HasSelectOrTake</li>
+                                    <li>OrderByArg</li>
+                                    <li>OrderFields</li>
+                                    <li>ByFields</li>
+                                    <li>ByValid</li>
+                                    <li>HavingFields</li>
+                                    <li>HavingValid</li>
+                                    <li>ByEmpty</li>
+                                    <li>InputErrors</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Group by JDReview.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Group by city, order by createdAt, get count
+const result = await prisma.user.groupBy({
+  by: [&#39;city&#39;, &#39;createdAt&#39;],
+  orderBy: {
+    createdAt: true
+  },
+  _count: {
+    _all: true
+  },
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Group by arguments.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>update(args: Prisma.SelectSubset<T | JDReviewUpdateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="893"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:893</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update one JDReview.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update one JDReview
+const jDReview = await prisma.jDReview.update({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewUpdateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one JDReview.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__JDReviewClient.html" target="_self" >Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, update, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateMany"></a>
+                    <span class="name">
+                        <span ><b>updateMany</b></span>
+                        <a href="#updateMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateMany(args: Prisma.SelectSubset<T | JDReviewUpdateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="926"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:926</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more JDReviews.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many JDReviews
+const jDReview = await prisma.jDReview.updateMany({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewUpdateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one or more rows.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>updateManyAndReturn</b></span>
+                        <a href="#updateManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateManyAndReturn(args: Prisma.SelectSubset<T | JDReviewUpdateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="956"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:956</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more JDReviews and returns the data updated in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many JDReviews
+const jDReview = await prisma.jDReview.updateManyAndReturn({
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Update zero or more JDReviews and only return the <code>jobDescriptionId</code>
+const jDReviewWithJobDescriptionIdOnly = await prisma.jDReview.updateManyAndReturn({
+  select: { jobDescriptionId: true },
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update many JDReviews.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, updateManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upsert"></a>
+                    <span class="name">
+                        <span ><b>upsert</b></span>
+                        <a href="#upsert"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>upsert(args: Prisma.SelectSubset<T | JDReviewUpsertArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="975"
+                                    class="link-to-prism">generated/prisma/models/JDReview.ts:975</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create or update one JDReview.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update or create a JDReview
+const jDReview = await prisma.jDReview.upsert({
+  create: {
+    // ... data to create a JDReview
+  },
+  update: {
+    // ... in case it already exists, update
+  },
+  where: {
+    // ... the filter for the JDReview we want to update
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | JDReviewUpsertArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update or create a JDReview.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__JDReviewClient.html" target="_self" >Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, upsert, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-indexables">
+    <h3 id="inputs">Indexable</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <code>[K: symbol]:    <code>literal type</code>
+</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="734" class="link-to-prism">generated/prisma/models/JDReview.ts:734</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="fields"></a>
+                                        <span class="name "><b>fields</b>
+                                            <a href="#fields">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>fields:         <code><a href="../interfaces/JDReviewFieldRefs.html" target="_self" >JDReviewFieldRefs</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="../interfaces/JDReviewFieldRefs.html" target="_self" >JDReviewFieldRefs</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Fields of the JDReview model</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model JDReview
+ * 
+ */
+export type JDReviewModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$JDReviewPayload&gt;
+
+export type AggregateJDReview &#x3D; {
+  _count: JDReviewCountAggregateOutputType | null
+  _avg: JDReviewAvgAggregateOutputType | null
+  _sum: JDReviewSumAggregateOutputType | null
+  _min: JDReviewMinAggregateOutputType | null
+  _max: JDReviewMaxAggregateOutputType | null
+}
+
+export type JDReviewAvgAggregateOutputType &#x3D; {
+  jobDescriptionId: number | null
+  reviewerId: number | null
+}
+
+export type JDReviewSumAggregateOutputType &#x3D; {
+  jobDescriptionId: number | null
+  reviewerId: number | null
+}
+
+export type JDReviewMinAggregateOutputType &#x3D; {
+  jobDescriptionId: number | null
+  reviewerId: number | null
+  reviewType: $Enums.JDReviewType | null
+  status: $Enums.JDReviewStatus | null
+  comments: string | null
+  reviewedAt: Date | null
+}
+
+export type JDReviewMaxAggregateOutputType &#x3D; {
+  jobDescriptionId: number | null
+  reviewerId: number | null
+  reviewType: $Enums.JDReviewType | null
+  status: $Enums.JDReviewStatus | null
+  comments: string | null
+  reviewedAt: Date | null
+}
+
+export type JDReviewCountAggregateOutputType &#x3D; {
+  jobDescriptionId: number
+  reviewerId: number
+  reviewType: number
+  status: number
+  comments: number
+  reviewedAt: number
+  _all: number
+}
+
+
+export type JDReviewAvgAggregateInputType &#x3D; {
+  jobDescriptionId?: true
+  reviewerId?: true
+}
+
+export type JDReviewSumAggregateInputType &#x3D; {
+  jobDescriptionId?: true
+  reviewerId?: true
+}
+
+export type JDReviewMinAggregateInputType &#x3D; {
+  jobDescriptionId?: true
+  reviewerId?: true
+  reviewType?: true
+  status?: true
+  comments?: true
+  reviewedAt?: true
+}
+
+export type JDReviewMaxAggregateInputType &#x3D; {
+  jobDescriptionId?: true
+  reviewerId?: true
+  reviewType?: true
+  status?: true
+  comments?: true
+  reviewedAt?: true
+}
+
+export type JDReviewCountAggregateInputType &#x3D; {
+  jobDescriptionId?: true
+  reviewerId?: true
+  reviewType?: true
+  status?: true
+  comments?: true
+  reviewedAt?: true
+  _all?: true
+}
+
+export type JDReviewAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which JDReview to aggregate.
+   */
+  where?: Prisma.JDReviewWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of JDReviews to fetch.
+   */
+  orderBy?: Prisma.JDReviewOrderByWithRelationInput | Prisma.JDReviewOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.JDReviewWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; JDReviews from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; JDReviews.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned JDReviews
+  **/
+  _count?: true | JDReviewCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: JDReviewAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: JDReviewSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: JDReviewMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: JDReviewMaxAggregateInputType
+}
+
+export type GetJDReviewAggregateType&lt;T extends JDReviewAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateJDReview]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateJDReview[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateJDReview[P]&gt;
+}
+
+
+
+
+export type JDReviewGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.JDReviewWhereInput
+  orderBy?: Prisma.JDReviewOrderByWithAggregationInput | Prisma.JDReviewOrderByWithAggregationInput[]
+  by: Prisma.JDReviewScalarFieldEnum[] | Prisma.JDReviewScalarFieldEnum
+  having?: Prisma.JDReviewScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: JDReviewCountAggregateInputType | true
+  _avg?: JDReviewAvgAggregateInputType
+  _sum?: JDReviewSumAggregateInputType
+  _min?: JDReviewMinAggregateInputType
+  _max?: JDReviewMaxAggregateInputType
+}
+
+export type JDReviewGroupByOutputType &#x3D; {
+  jobDescriptionId: number
+  reviewerId: number
+  reviewType: $Enums.JDReviewType | null
+  status: $Enums.JDReviewStatus | null
+  comments: string | null
+  reviewedAt: Date | null
+  _count: JDReviewCountAggregateOutputType | null
+  _avg: JDReviewAvgAggregateOutputType | null
+  _sum: JDReviewSumAggregateOutputType | null
+  _min: JDReviewMinAggregateOutputType | null
+  _max: JDReviewMaxAggregateOutputType | null
+}
+
+type GetJDReviewGroupByPayload&lt;T extends JDReviewGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;JDReviewGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof JDReviewGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], JDReviewGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], JDReviewGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type JDReviewWhereInput &#x3D; {
+  AND?: Prisma.JDReviewWhereInput | Prisma.JDReviewWhereInput[]
+  OR?: Prisma.JDReviewWhereInput[]
+  NOT?: Prisma.JDReviewWhereInput | Prisma.JDReviewWhereInput[]
+  jobDescriptionId?: Prisma.IntFilter&lt;&quot;JDReview&quot;&gt; | number
+  reviewerId?: Prisma.IntFilter&lt;&quot;JDReview&quot;&gt; | number
+  reviewType?: Prisma.EnumJDReviewTypeNullableFilter&lt;&quot;JDReview&quot;&gt; | $Enums.JDReviewType | null
+  status?: Prisma.EnumJDReviewStatusNullableFilter&lt;&quot;JDReview&quot;&gt; | $Enums.JDReviewStatus | null
+  comments?: Prisma.StringNullableFilter&lt;&quot;JDReview&quot;&gt; | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter&lt;&quot;JDReview&quot;&gt; | Date | string | null
+  jobDescription?: Prisma.XOR&lt;Prisma.JobDescriptionScalarRelationFilter, Prisma.JobDescriptionWhereInput&gt;
+  reviewer?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+}
+
+export type JDReviewOrderByWithRelationInput &#x3D; {
+  jobDescriptionId?: Prisma.SortOrder
+  reviewerId?: Prisma.SortOrder
+  reviewType?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrderInput | Prisma.SortOrder
+  comments?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  jobDescription?: Prisma.JobDescriptionOrderByWithRelationInput
+  reviewer?: Prisma.UserOrderByWithRelationInput
+}
+
+export type JDReviewWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  jobDescriptionId_reviewerId?: Prisma.JDReviewJobDescriptionIdReviewerIdCompoundUniqueInput
+  AND?: Prisma.JDReviewWhereInput | Prisma.JDReviewWhereInput[]
+  OR?: Prisma.JDReviewWhereInput[]
+  NOT?: Prisma.JDReviewWhereInput | Prisma.JDReviewWhereInput[]
+  jobDescriptionId?: Prisma.IntFilter&lt;&quot;JDReview&quot;&gt; | number
+  reviewerId?: Prisma.IntFilter&lt;&quot;JDReview&quot;&gt; | number
+  reviewType?: Prisma.EnumJDReviewTypeNullableFilter&lt;&quot;JDReview&quot;&gt; | $Enums.JDReviewType | null
+  status?: Prisma.EnumJDReviewStatusNullableFilter&lt;&quot;JDReview&quot;&gt; | $Enums.JDReviewStatus | null
+  comments?: Prisma.StringNullableFilter&lt;&quot;JDReview&quot;&gt; | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter&lt;&quot;JDReview&quot;&gt; | Date | string | null
+  jobDescription?: Prisma.XOR&lt;Prisma.JobDescriptionScalarRelationFilter, Prisma.JobDescriptionWhereInput&gt;
+  reviewer?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+}, &quot;jobDescriptionId_reviewerId&quot;&gt;
+
+export type JDReviewOrderByWithAggregationInput &#x3D; {
+  jobDescriptionId?: Prisma.SortOrder
+  reviewerId?: Prisma.SortOrder
+  reviewType?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrderInput | Prisma.SortOrder
+  comments?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  _count?: Prisma.JDReviewCountOrderByAggregateInput
+  _avg?: Prisma.JDReviewAvgOrderByAggregateInput
+  _max?: Prisma.JDReviewMaxOrderByAggregateInput
+  _min?: Prisma.JDReviewMinOrderByAggregateInput
+  _sum?: Prisma.JDReviewSumOrderByAggregateInput
+}
+
+export type JDReviewScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.JDReviewScalarWhereWithAggregatesInput | Prisma.JDReviewScalarWhereWithAggregatesInput[]
+  OR?: Prisma.JDReviewScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.JDReviewScalarWhereWithAggregatesInput | Prisma.JDReviewScalarWhereWithAggregatesInput[]
+  jobDescriptionId?: Prisma.IntWithAggregatesFilter&lt;&quot;JDReview&quot;&gt; | number
+  reviewerId?: Prisma.IntWithAggregatesFilter&lt;&quot;JDReview&quot;&gt; | number
+  reviewType?: Prisma.EnumJDReviewTypeNullableWithAggregatesFilter&lt;&quot;JDReview&quot;&gt; | $Enums.JDReviewType | null
+  status?: Prisma.EnumJDReviewStatusNullableWithAggregatesFilter&lt;&quot;JDReview&quot;&gt; | $Enums.JDReviewStatus | null
+  comments?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;JDReview&quot;&gt; | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter&lt;&quot;JDReview&quot;&gt; | Date | string | null
+}
+
+export type JDReviewCreateInput &#x3D; {
+  reviewType?: $Enums.JDReviewType | null
+  status?: $Enums.JDReviewStatus | null
+  comments?: string | null
+  reviewedAt?: Date | string | null
+  jobDescription: Prisma.JobDescriptionCreateNestedOneWithoutJDReviewInput
+  reviewer: Prisma.UserCreateNestedOneWithoutJDReviewInput
+}
+
+export type JDReviewUncheckedCreateInput &#x3D; {
+  jobDescriptionId: number
+  reviewerId: number
+  reviewType?: $Enums.JDReviewType | null
+  status?: $Enums.JDReviewStatus | null
+  comments?: string | null
+  reviewedAt?: Date | string | null
+}
+
+export type JDReviewUpdateInput &#x3D; {
+  reviewType?: Prisma.NullableEnumJDReviewTypeFieldUpdateOperationsInput | $Enums.JDReviewType | null
+  status?: Prisma.NullableEnumJDReviewStatusFieldUpdateOperationsInput | $Enums.JDReviewStatus | null
+  comments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  jobDescription?: Prisma.JobDescriptionUpdateOneRequiredWithoutJDReviewNestedInput
+  reviewer?: Prisma.UserUpdateOneRequiredWithoutJDReviewNestedInput
+}
+
+export type JDReviewUncheckedUpdateInput &#x3D; {
+  jobDescriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewType?: Prisma.NullableEnumJDReviewTypeFieldUpdateOperationsInput | $Enums.JDReviewType | null
+  status?: Prisma.NullableEnumJDReviewStatusFieldUpdateOperationsInput | $Enums.JDReviewStatus | null
+  comments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type JDReviewCreateManyInput &#x3D; {
+  jobDescriptionId: number
+  reviewerId: number
+  reviewType?: $Enums.JDReviewType | null
+  status?: $Enums.JDReviewStatus | null
+  comments?: string | null
+  reviewedAt?: Date | string | null
+}
+
+export type JDReviewUpdateManyMutationInput &#x3D; {
+  reviewType?: Prisma.NullableEnumJDReviewTypeFieldUpdateOperationsInput | $Enums.JDReviewType | null
+  status?: Prisma.NullableEnumJDReviewStatusFieldUpdateOperationsInput | $Enums.JDReviewStatus | null
+  comments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type JDReviewUncheckedUpdateManyInput &#x3D; {
+  jobDescriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewType?: Prisma.NullableEnumJDReviewTypeFieldUpdateOperationsInput | $Enums.JDReviewType | null
+  status?: Prisma.NullableEnumJDReviewStatusFieldUpdateOperationsInput | $Enums.JDReviewStatus | null
+  comments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type JDReviewListRelationFilter &#x3D; {
+  every?: Prisma.JDReviewWhereInput
+  some?: Prisma.JDReviewWhereInput
+  none?: Prisma.JDReviewWhereInput
+}
+
+export type JDReviewOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type JDReviewJobDescriptionIdReviewerIdCompoundUniqueInput &#x3D; {
+  jobDescriptionId: number
+  reviewerId: number
+}
+
+export type JDReviewCountOrderByAggregateInput &#x3D; {
+  jobDescriptionId?: Prisma.SortOrder
+  reviewerId?: Prisma.SortOrder
+  reviewType?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  comments?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+}
+
+export type JDReviewAvgOrderByAggregateInput &#x3D; {
+  jobDescriptionId?: Prisma.SortOrder
+  reviewerId?: Prisma.SortOrder
+}
+
+export type JDReviewMaxOrderByAggregateInput &#x3D; {
+  jobDescriptionId?: Prisma.SortOrder
+  reviewerId?: Prisma.SortOrder
+  reviewType?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  comments?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+}
+
+export type JDReviewMinOrderByAggregateInput &#x3D; {
+  jobDescriptionId?: Prisma.SortOrder
+  reviewerId?: Prisma.SortOrder
+  reviewType?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  comments?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+}
+
+export type JDReviewSumOrderByAggregateInput &#x3D; {
+  jobDescriptionId?: Prisma.SortOrder
+  reviewerId?: Prisma.SortOrder
+}
+
+export type JDReviewCreateNestedManyWithoutReviewerInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutReviewerInput, Prisma.JDReviewUncheckedCreateWithoutReviewerInput&gt; | Prisma.JDReviewCreateWithoutReviewerInput[] | Prisma.JDReviewUncheckedCreateWithoutReviewerInput[]
+  connectOrCreate?: Prisma.JDReviewCreateOrConnectWithoutReviewerInput | Prisma.JDReviewCreateOrConnectWithoutReviewerInput[]
+  createMany?: Prisma.JDReviewCreateManyReviewerInputEnvelope
+  connect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+}
+
+export type JDReviewUncheckedCreateNestedManyWithoutReviewerInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutReviewerInput, Prisma.JDReviewUncheckedCreateWithoutReviewerInput&gt; | Prisma.JDReviewCreateWithoutReviewerInput[] | Prisma.JDReviewUncheckedCreateWithoutReviewerInput[]
+  connectOrCreate?: Prisma.JDReviewCreateOrConnectWithoutReviewerInput | Prisma.JDReviewCreateOrConnectWithoutReviewerInput[]
+  createMany?: Prisma.JDReviewCreateManyReviewerInputEnvelope
+  connect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+}
+
+export type JDReviewUpdateManyWithoutReviewerNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutReviewerInput, Prisma.JDReviewUncheckedCreateWithoutReviewerInput&gt; | Prisma.JDReviewCreateWithoutReviewerInput[] | Prisma.JDReviewUncheckedCreateWithoutReviewerInput[]
+  connectOrCreate?: Prisma.JDReviewCreateOrConnectWithoutReviewerInput | Prisma.JDReviewCreateOrConnectWithoutReviewerInput[]
+  upsert?: Prisma.JDReviewUpsertWithWhereUniqueWithoutReviewerInput | Prisma.JDReviewUpsertWithWhereUniqueWithoutReviewerInput[]
+  createMany?: Prisma.JDReviewCreateManyReviewerInputEnvelope
+  set?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  disconnect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  delete?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  connect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  update?: Prisma.JDReviewUpdateWithWhereUniqueWithoutReviewerInput | Prisma.JDReviewUpdateWithWhereUniqueWithoutReviewerInput[]
+  updateMany?: Prisma.JDReviewUpdateManyWithWhereWithoutReviewerInput | Prisma.JDReviewUpdateManyWithWhereWithoutReviewerInput[]
+  deleteMany?: Prisma.JDReviewScalarWhereInput | Prisma.JDReviewScalarWhereInput[]
+}
+
+export type JDReviewUncheckedUpdateManyWithoutReviewerNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutReviewerInput, Prisma.JDReviewUncheckedCreateWithoutReviewerInput&gt; | Prisma.JDReviewCreateWithoutReviewerInput[] | Prisma.JDReviewUncheckedCreateWithoutReviewerInput[]
+  connectOrCreate?: Prisma.JDReviewCreateOrConnectWithoutReviewerInput | Prisma.JDReviewCreateOrConnectWithoutReviewerInput[]
+  upsert?: Prisma.JDReviewUpsertWithWhereUniqueWithoutReviewerInput | Prisma.JDReviewUpsertWithWhereUniqueWithoutReviewerInput[]
+  createMany?: Prisma.JDReviewCreateManyReviewerInputEnvelope
+  set?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  disconnect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  delete?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  connect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  update?: Prisma.JDReviewUpdateWithWhereUniqueWithoutReviewerInput | Prisma.JDReviewUpdateWithWhereUniqueWithoutReviewerInput[]
+  updateMany?: Prisma.JDReviewUpdateManyWithWhereWithoutReviewerInput | Prisma.JDReviewUpdateManyWithWhereWithoutReviewerInput[]
+  deleteMany?: Prisma.JDReviewScalarWhereInput | Prisma.JDReviewScalarWhereInput[]
+}
+
+export type JDReviewCreateNestedManyWithoutJobDescriptionInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutJobDescriptionInput, Prisma.JDReviewUncheckedCreateWithoutJobDescriptionInput&gt; | Prisma.JDReviewCreateWithoutJobDescriptionInput[] | Prisma.JDReviewUncheckedCreateWithoutJobDescriptionInput[]
+  connectOrCreate?: Prisma.JDReviewCreateOrConnectWithoutJobDescriptionInput | Prisma.JDReviewCreateOrConnectWithoutJobDescriptionInput[]
+  createMany?: Prisma.JDReviewCreateManyJobDescriptionInputEnvelope
+  connect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+}
+
+export type JDReviewUncheckedCreateNestedManyWithoutJobDescriptionInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutJobDescriptionInput, Prisma.JDReviewUncheckedCreateWithoutJobDescriptionInput&gt; | Prisma.JDReviewCreateWithoutJobDescriptionInput[] | Prisma.JDReviewUncheckedCreateWithoutJobDescriptionInput[]
+  connectOrCreate?: Prisma.JDReviewCreateOrConnectWithoutJobDescriptionInput | Prisma.JDReviewCreateOrConnectWithoutJobDescriptionInput[]
+  createMany?: Prisma.JDReviewCreateManyJobDescriptionInputEnvelope
+  connect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+}
+
+export type JDReviewUpdateManyWithoutJobDescriptionNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutJobDescriptionInput, Prisma.JDReviewUncheckedCreateWithoutJobDescriptionInput&gt; | Prisma.JDReviewCreateWithoutJobDescriptionInput[] | Prisma.JDReviewUncheckedCreateWithoutJobDescriptionInput[]
+  connectOrCreate?: Prisma.JDReviewCreateOrConnectWithoutJobDescriptionInput | Prisma.JDReviewCreateOrConnectWithoutJobDescriptionInput[]
+  upsert?: Prisma.JDReviewUpsertWithWhereUniqueWithoutJobDescriptionInput | Prisma.JDReviewUpsertWithWhereUniqueWithoutJobDescriptionInput[]
+  createMany?: Prisma.JDReviewCreateManyJobDescriptionInputEnvelope
+  set?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  disconnect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  delete?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  connect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  update?: Prisma.JDReviewUpdateWithWhereUniqueWithoutJobDescriptionInput | Prisma.JDReviewUpdateWithWhereUniqueWithoutJobDescriptionInput[]
+  updateMany?: Prisma.JDReviewUpdateManyWithWhereWithoutJobDescriptionInput | Prisma.JDReviewUpdateManyWithWhereWithoutJobDescriptionInput[]
+  deleteMany?: Prisma.JDReviewScalarWhereInput | Prisma.JDReviewScalarWhereInput[]
+}
+
+export type JDReviewUncheckedUpdateManyWithoutJobDescriptionNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutJobDescriptionInput, Prisma.JDReviewUncheckedCreateWithoutJobDescriptionInput&gt; | Prisma.JDReviewCreateWithoutJobDescriptionInput[] | Prisma.JDReviewUncheckedCreateWithoutJobDescriptionInput[]
+  connectOrCreate?: Prisma.JDReviewCreateOrConnectWithoutJobDescriptionInput | Prisma.JDReviewCreateOrConnectWithoutJobDescriptionInput[]
+  upsert?: Prisma.JDReviewUpsertWithWhereUniqueWithoutJobDescriptionInput | Prisma.JDReviewUpsertWithWhereUniqueWithoutJobDescriptionInput[]
+  createMany?: Prisma.JDReviewCreateManyJobDescriptionInputEnvelope
+  set?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  disconnect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  delete?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  connect?: Prisma.JDReviewWhereUniqueInput | Prisma.JDReviewWhereUniqueInput[]
+  update?: Prisma.JDReviewUpdateWithWhereUniqueWithoutJobDescriptionInput | Prisma.JDReviewUpdateWithWhereUniqueWithoutJobDescriptionInput[]
+  updateMany?: Prisma.JDReviewUpdateManyWithWhereWithoutJobDescriptionInput | Prisma.JDReviewUpdateManyWithWhereWithoutJobDescriptionInput[]
+  deleteMany?: Prisma.JDReviewScalarWhereInput | Prisma.JDReviewScalarWhereInput[]
+}
+
+export type NullableEnumJDReviewTypeFieldUpdateOperationsInput &#x3D; {
+  set?: $Enums.JDReviewType | null
+}
+
+export type NullableEnumJDReviewStatusFieldUpdateOperationsInput &#x3D; {
+  set?: $Enums.JDReviewStatus | null
+}
+
+export type JDReviewCreateWithoutReviewerInput &#x3D; {
+  reviewType?: $Enums.JDReviewType | null
+  status?: $Enums.JDReviewStatus | null
+  comments?: string | null
+  reviewedAt?: Date | string | null
+  jobDescription: Prisma.JobDescriptionCreateNestedOneWithoutJDReviewInput
+}
+
+export type JDReviewUncheckedCreateWithoutReviewerInput &#x3D; {
+  jobDescriptionId: number
+  reviewType?: $Enums.JDReviewType | null
+  status?: $Enums.JDReviewStatus | null
+  comments?: string | null
+  reviewedAt?: Date | string | null
+}
+
+export type JDReviewCreateOrConnectWithoutReviewerInput &#x3D; {
+  where: Prisma.JDReviewWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutReviewerInput, Prisma.JDReviewUncheckedCreateWithoutReviewerInput&gt;
+}
+
+export type JDReviewCreateManyReviewerInputEnvelope &#x3D; {
+  data: Prisma.JDReviewCreateManyReviewerInput | Prisma.JDReviewCreateManyReviewerInput[]
+  skipDuplicates?: boolean
+}
+
+export type JDReviewUpsertWithWhereUniqueWithoutReviewerInput &#x3D; {
+  where: Prisma.JDReviewWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.JDReviewUpdateWithoutReviewerInput, Prisma.JDReviewUncheckedUpdateWithoutReviewerInput&gt;
+  create: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutReviewerInput, Prisma.JDReviewUncheckedCreateWithoutReviewerInput&gt;
+}
+
+export type JDReviewUpdateWithWhereUniqueWithoutReviewerInput &#x3D; {
+  where: Prisma.JDReviewWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.JDReviewUpdateWithoutReviewerInput, Prisma.JDReviewUncheckedUpdateWithoutReviewerInput&gt;
+}
+
+export type JDReviewUpdateManyWithWhereWithoutReviewerInput &#x3D; {
+  where: Prisma.JDReviewScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.JDReviewUpdateManyMutationInput, Prisma.JDReviewUncheckedUpdateManyWithoutReviewerInput&gt;
+}
+
+export type JDReviewScalarWhereInput &#x3D; {
+  AND?: Prisma.JDReviewScalarWhereInput | Prisma.JDReviewScalarWhereInput[]
+  OR?: Prisma.JDReviewScalarWhereInput[]
+  NOT?: Prisma.JDReviewScalarWhereInput | Prisma.JDReviewScalarWhereInput[]
+  jobDescriptionId?: Prisma.IntFilter&lt;&quot;JDReview&quot;&gt; | number
+  reviewerId?: Prisma.IntFilter&lt;&quot;JDReview&quot;&gt; | number
+  reviewType?: Prisma.EnumJDReviewTypeNullableFilter&lt;&quot;JDReview&quot;&gt; | $Enums.JDReviewType | null
+  status?: Prisma.EnumJDReviewStatusNullableFilter&lt;&quot;JDReview&quot;&gt; | $Enums.JDReviewStatus | null
+  comments?: Prisma.StringNullableFilter&lt;&quot;JDReview&quot;&gt; | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter&lt;&quot;JDReview&quot;&gt; | Date | string | null
+}
+
+export type JDReviewCreateWithoutJobDescriptionInput &#x3D; {
+  reviewType?: $Enums.JDReviewType | null
+  status?: $Enums.JDReviewStatus | null
+  comments?: string | null
+  reviewedAt?: Date | string | null
+  reviewer: Prisma.UserCreateNestedOneWithoutJDReviewInput
+}
+
+export type JDReviewUncheckedCreateWithoutJobDescriptionInput &#x3D; {
+  reviewerId: number
+  reviewType?: $Enums.JDReviewType | null
+  status?: $Enums.JDReviewStatus | null
+  comments?: string | null
+  reviewedAt?: Date | string | null
+}
+
+export type JDReviewCreateOrConnectWithoutJobDescriptionInput &#x3D; {
+  where: Prisma.JDReviewWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutJobDescriptionInput, Prisma.JDReviewUncheckedCreateWithoutJobDescriptionInput&gt;
+}
+
+export type JDReviewCreateManyJobDescriptionInputEnvelope &#x3D; {
+  data: Prisma.JDReviewCreateManyJobDescriptionInput | Prisma.JDReviewCreateManyJobDescriptionInput[]
+  skipDuplicates?: boolean
+}
+
+export type JDReviewUpsertWithWhereUniqueWithoutJobDescriptionInput &#x3D; {
+  where: Prisma.JDReviewWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.JDReviewUpdateWithoutJobDescriptionInput, Prisma.JDReviewUncheckedUpdateWithoutJobDescriptionInput&gt;
+  create: Prisma.XOR&lt;Prisma.JDReviewCreateWithoutJobDescriptionInput, Prisma.JDReviewUncheckedCreateWithoutJobDescriptionInput&gt;
+}
+
+export type JDReviewUpdateWithWhereUniqueWithoutJobDescriptionInput &#x3D; {
+  where: Prisma.JDReviewWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.JDReviewUpdateWithoutJobDescriptionInput, Prisma.JDReviewUncheckedUpdateWithoutJobDescriptionInput&gt;
+}
+
+export type JDReviewUpdateManyWithWhereWithoutJobDescriptionInput &#x3D; {
+  where: Prisma.JDReviewScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.JDReviewUpdateManyMutationInput, Prisma.JDReviewUncheckedUpdateManyWithoutJobDescriptionInput&gt;
+}
+
+export type JDReviewCreateManyReviewerInput &#x3D; {
+  jobDescriptionId: number
+  reviewType?: $Enums.JDReviewType | null
+  status?: $Enums.JDReviewStatus | null
+  comments?: string | null
+  reviewedAt?: Date | string | null
+}
+
+export type JDReviewUpdateWithoutReviewerInput &#x3D; {
+  reviewType?: Prisma.NullableEnumJDReviewTypeFieldUpdateOperationsInput | $Enums.JDReviewType | null
+  status?: Prisma.NullableEnumJDReviewStatusFieldUpdateOperationsInput | $Enums.JDReviewStatus | null
+  comments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  jobDescription?: Prisma.JobDescriptionUpdateOneRequiredWithoutJDReviewNestedInput
+}
+
+export type JDReviewUncheckedUpdateWithoutReviewerInput &#x3D; {
+  jobDescriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewType?: Prisma.NullableEnumJDReviewTypeFieldUpdateOperationsInput | $Enums.JDReviewType | null
+  status?: Prisma.NullableEnumJDReviewStatusFieldUpdateOperationsInput | $Enums.JDReviewStatus | null
+  comments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type JDReviewUncheckedUpdateManyWithoutReviewerInput &#x3D; {
+  jobDescriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewType?: Prisma.NullableEnumJDReviewTypeFieldUpdateOperationsInput | $Enums.JDReviewType | null
+  status?: Prisma.NullableEnumJDReviewStatusFieldUpdateOperationsInput | $Enums.JDReviewStatus | null
+  comments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type JDReviewCreateManyJobDescriptionInput &#x3D; {
+  reviewerId: number
+  reviewType?: $Enums.JDReviewType | null
+  status?: $Enums.JDReviewStatus | null
+  comments?: string | null
+  reviewedAt?: Date | string | null
+}
+
+export type JDReviewUpdateWithoutJobDescriptionInput &#x3D; {
+  reviewType?: Prisma.NullableEnumJDReviewTypeFieldUpdateOperationsInput | $Enums.JDReviewType | null
+  status?: Prisma.NullableEnumJDReviewStatusFieldUpdateOperationsInput | $Enums.JDReviewStatus | null
+  comments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewer?: Prisma.UserUpdateOneRequiredWithoutJDReviewNestedInput
+}
+
+export type JDReviewUncheckedUpdateWithoutJobDescriptionInput &#x3D; {
+  reviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewType?: Prisma.NullableEnumJDReviewTypeFieldUpdateOperationsInput | $Enums.JDReviewType | null
+  status?: Prisma.NullableEnumJDReviewStatusFieldUpdateOperationsInput | $Enums.JDReviewStatus | null
+  comments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type JDReviewUncheckedUpdateManyWithoutJobDescriptionInput &#x3D; {
+  reviewerId?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewType?: Prisma.NullableEnumJDReviewTypeFieldUpdateOperationsInput | $Enums.JDReviewType | null
+  status?: Prisma.NullableEnumJDReviewStatusFieldUpdateOperationsInput | $Enums.JDReviewStatus | null
+  comments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+
+
+export type JDReviewSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  jobDescriptionId?: boolean
+  reviewerId?: boolean
+  reviewType?: boolean
+  status?: boolean
+  comments?: boolean
+  reviewedAt?: boolean
+  jobDescription?: boolean | Prisma.JobDescriptionDefaultArgs&lt;ExtArgs&gt;
+  reviewer?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;jDReview&quot;]&gt;
+
+export type JDReviewSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  jobDescriptionId?: boolean
+  reviewerId?: boolean
+  reviewType?: boolean
+  status?: boolean
+  comments?: boolean
+  reviewedAt?: boolean
+  jobDescription?: boolean | Prisma.JobDescriptionDefaultArgs&lt;ExtArgs&gt;
+  reviewer?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;jDReview&quot;]&gt;
+
+export type JDReviewSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  jobDescriptionId?: boolean
+  reviewerId?: boolean
+  reviewType?: boolean
+  status?: boolean
+  comments?: boolean
+  reviewedAt?: boolean
+  jobDescription?: boolean | Prisma.JobDescriptionDefaultArgs&lt;ExtArgs&gt;
+  reviewer?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;jDReview&quot;]&gt;
+
+export type JDReviewSelectScalar &#x3D; {
+  jobDescriptionId?: boolean
+  reviewerId?: boolean
+  reviewType?: boolean
+  status?: boolean
+  comments?: boolean
+  reviewedAt?: boolean
+}
+
+export type JDReviewOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;jobDescriptionId&quot; | &quot;reviewerId&quot; | &quot;reviewType&quot; | &quot;status&quot; | &quot;comments&quot; | &quot;reviewedAt&quot;, ExtArgs[&quot;result&quot;][&quot;jDReview&quot;]&gt;
+export type JDReviewInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  jobDescription?: boolean | Prisma.JobDescriptionDefaultArgs&lt;ExtArgs&gt;
+  reviewer?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+export type JDReviewIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  jobDescription?: boolean | Prisma.JobDescriptionDefaultArgs&lt;ExtArgs&gt;
+  reviewer?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+export type JDReviewIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  jobDescription?: boolean | Prisma.JobDescriptionDefaultArgs&lt;ExtArgs&gt;
+  reviewer?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $JDReviewPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;JDReview&quot;
+  objects: {
+    jobDescription: Prisma.$JobDescriptionPayload&lt;ExtArgs&gt;
+    reviewer: Prisma.$UserPayload&lt;ExtArgs&gt;
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    jobDescriptionId: number
+    reviewerId: number
+    reviewType: $Enums.JDReviewType | null
+    status: $Enums.JDReviewStatus | null
+    comments: string | null
+    reviewedAt: Date | null
+  }, ExtArgs[&quot;result&quot;][&quot;jDReview&quot;]&gt;
+  composites: {}
+}
+
+export type JDReviewGetPayload&lt;S extends boolean | null | undefined | JDReviewDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload, S&gt;
+
+export type JDReviewCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;JDReviewFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: JDReviewCountAggregateInputType | true
+  }
+
+export interface JDReviewDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;JDReview&#x27;], meta: { name: &#x27;JDReview&#x27; } }
+  /**
+   * Find zero or one JDReview that matches the filter.
+   * @param {JDReviewFindUniqueArgs} args - Arguments to find a JDReview
+   * @example
+   * // Get one JDReview
+   * const jDReview &#x3D; await prisma.jDReview.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends JDReviewFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, JDReviewFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one JDReview that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {JDReviewFindUniqueOrThrowArgs} args - Arguments to find a JDReview
+   * @example
+   * // Get one JDReview
+   * const jDReview &#x3D; await prisma.jDReview.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends JDReviewFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, JDReviewFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first JDReview that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JDReviewFindFirstArgs} args - Arguments to find a JDReview
+   * @example
+   * // Get one JDReview
+   * const jDReview &#x3D; await prisma.jDReview.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends JDReviewFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, JDReviewFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first JDReview that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JDReviewFindFirstOrThrowArgs} args - Arguments to find a JDReview
+   * @example
+   * // Get one JDReview
+   * const jDReview &#x3D; await prisma.jDReview.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends JDReviewFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, JDReviewFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more JDReviews that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JDReviewFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all JDReviews
+   * const jDReviews &#x3D; await prisma.jDReview.findMany()
+   * 
+   * // Get first 10 JDReviews
+   * const jDReviews &#x3D; await prisma.jDReview.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;jobDescriptionId&#x60;
+   * const jDReviewWithJobDescriptionIdOnly &#x3D; await prisma.jDReview.findMany({ select: { jobDescriptionId: true } })
+   * 
+   */
+  findMany&lt;T extends JDReviewFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, JDReviewFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a JDReview.
+   * @param {JDReviewCreateArgs} args - Arguments to create a JDReview.
+   * @example
+   * // Create one JDReview
+   * const JDReview &#x3D; await prisma.jDReview.create({
+   *   data: {
+   *     // ... data to create a JDReview
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends JDReviewCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, JDReviewCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many JDReviews.
+   * @param {JDReviewCreateManyArgs} args - Arguments to create many JDReviews.
+   * @example
+   * // Create many JDReviews
+   * const jDReview &#x3D; await prisma.jDReview.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends JDReviewCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, JDReviewCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many JDReviews and returns the data saved in the database.
+   * @param {JDReviewCreateManyAndReturnArgs} args - Arguments to create many JDReviews.
+   * @example
+   * // Create many JDReviews
+   * const jDReview &#x3D; await prisma.jDReview.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many JDReviews and only return the &#x60;jobDescriptionId&#x60;
+   * const jDReviewWithJobDescriptionIdOnly &#x3D; await prisma.jDReview.createManyAndReturn({
+   *   select: { jobDescriptionId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends JDReviewCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, JDReviewCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a JDReview.
+   * @param {JDReviewDeleteArgs} args - Arguments to delete one JDReview.
+   * @example
+   * // Delete one JDReview
+   * const JDReview &#x3D; await prisma.jDReview.delete({
+   *   where: {
+   *     // ... filter to delete one JDReview
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends JDReviewDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, JDReviewDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one JDReview.
+   * @param {JDReviewUpdateArgs} args - Arguments to update one JDReview.
+   * @example
+   * // Update one JDReview
+   * const jDReview &#x3D; await prisma.jDReview.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends JDReviewUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, JDReviewUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more JDReviews.
+   * @param {JDReviewDeleteManyArgs} args - Arguments to filter JDReviews to delete.
+   * @example
+   * // Delete a few JDReviews
+   * const { count } &#x3D; await prisma.jDReview.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends JDReviewDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, JDReviewDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more JDReviews.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JDReviewUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many JDReviews
+   * const jDReview &#x3D; await prisma.jDReview.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends JDReviewUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, JDReviewUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more JDReviews and returns the data updated in the database.
+   * @param {JDReviewUpdateManyAndReturnArgs} args - Arguments to update many JDReviews.
+   * @example
+   * // Update many JDReviews
+   * const jDReview &#x3D; await prisma.jDReview.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more JDReviews and only return the &#x60;jobDescriptionId&#x60;
+   * const jDReviewWithJobDescriptionIdOnly &#x3D; await prisma.jDReview.updateManyAndReturn({
+   *   select: { jobDescriptionId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends JDReviewUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, JDReviewUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one JDReview.
+   * @param {JDReviewUpsertArgs} args - Arguments to update or create a JDReview.
+   * @example
+   * // Update or create a JDReview
+   * const jDReview &#x3D; await prisma.jDReview.upsert({
+   *   create: {
+   *     // ... data to create a JDReview
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the JDReview we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends JDReviewUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, JDReviewUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JDReviewClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JDReviewPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of JDReviews.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JDReviewCountArgs} args - Arguments to filter JDReviews to count.
+   * @example
+   * // Count the number of JDReviews
+   * const count &#x3D; await prisma.jDReview.count({
+   *   where: {
+   *     // ... the filter for the JDReviews we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends JDReviewCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, JDReviewCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], JDReviewCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a JDReview.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JDReviewAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends JDReviewAggregateArgs&gt;(args: Prisma.Subset&lt;T, JDReviewAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetJDReviewAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by JDReview.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JDReviewGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends JDReviewGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: JDReviewGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: JDReviewGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, JDReviewGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetJDReviewGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the JDReview model
+ */
+readonly fields: JDReviewFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for JDReview.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__JDReviewClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  jobDescription&lt;T extends Prisma.JobDescriptionDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.JobDescriptionDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JobDescriptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobDescriptionPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  reviewer&lt;T extends Prisma.UserDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the JDReview model
+ */
+export interface JDReviewFieldRefs {
+  readonly jobDescriptionId: Prisma.FieldRef&lt;&quot;JDReview&quot;, &#x27;Int&#x27;&gt;
+  readonly reviewerId: Prisma.FieldRef&lt;&quot;JDReview&quot;, &#x27;Int&#x27;&gt;
+  readonly reviewType: Prisma.FieldRef&lt;&quot;JDReview&quot;, &#x27;JDReviewType&#x27;&gt;
+  readonly status: Prisma.FieldRef&lt;&quot;JDReview&quot;, &#x27;JDReviewStatus&#x27;&gt;
+  readonly comments: Prisma.FieldRef&lt;&quot;JDReview&quot;, &#x27;String&#x27;&gt;
+  readonly reviewedAt: Prisma.FieldRef&lt;&quot;JDReview&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * JDReview findUnique
+ */
+export type JDReviewFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which JDReview to fetch.
+   */
+  where: Prisma.JDReviewWhereUniqueInput
+}
+
+/**
+ * JDReview findUniqueOrThrow
+ */
+export type JDReviewFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which JDReview to fetch.
+   */
+  where: Prisma.JDReviewWhereUniqueInput
+}
+
+/**
+ * JDReview findFirst
+ */
+export type JDReviewFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which JDReview to fetch.
+   */
+  where?: Prisma.JDReviewWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of JDReviews to fetch.
+   */
+  orderBy?: Prisma.JDReviewOrderByWithRelationInput | Prisma.JDReviewOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for JDReviews.
+   */
+  cursor?: Prisma.JDReviewWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; JDReviews from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; JDReviews.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of JDReviews.
+   */
+  distinct?: Prisma.JDReviewScalarFieldEnum | Prisma.JDReviewScalarFieldEnum[]
+}
+
+/**
+ * JDReview findFirstOrThrow
+ */
+export type JDReviewFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which JDReview to fetch.
+   */
+  where?: Prisma.JDReviewWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of JDReviews to fetch.
+   */
+  orderBy?: Prisma.JDReviewOrderByWithRelationInput | Prisma.JDReviewOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for JDReviews.
+   */
+  cursor?: Prisma.JDReviewWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; JDReviews from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; JDReviews.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of JDReviews.
+   */
+  distinct?: Prisma.JDReviewScalarFieldEnum | Prisma.JDReviewScalarFieldEnum[]
+}
+
+/**
+ * JDReview findMany
+ */
+export type JDReviewFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which JDReviews to fetch.
+   */
+  where?: Prisma.JDReviewWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of JDReviews to fetch.
+   */
+  orderBy?: Prisma.JDReviewOrderByWithRelationInput | Prisma.JDReviewOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing JDReviews.
+   */
+  cursor?: Prisma.JDReviewWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; JDReviews from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; JDReviews.
+   */
+  skip?: number
+  distinct?: Prisma.JDReviewScalarFieldEnum | Prisma.JDReviewScalarFieldEnum[]
+}
+
+/**
+ * JDReview create
+ */
+export type JDReviewCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a JDReview.
+   */
+  data: Prisma.XOR&lt;Prisma.JDReviewCreateInput, Prisma.JDReviewUncheckedCreateInput&gt;
+}
+
+/**
+ * JDReview createMany
+ */
+export type JDReviewCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many JDReviews.
+   */
+  data: Prisma.JDReviewCreateManyInput | Prisma.JDReviewCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * JDReview createManyAndReturn
+ */
+export type JDReviewCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many JDReviews.
+   */
+  data: Prisma.JDReviewCreateManyInput | Prisma.JDReviewCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * JDReview update
+ */
+export type JDReviewUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a JDReview.
+   */
+  data: Prisma.XOR&lt;Prisma.JDReviewUpdateInput, Prisma.JDReviewUncheckedUpdateInput&gt;
+  /**
+   * Choose, which JDReview to update.
+   */
+  where: Prisma.JDReviewWhereUniqueInput
+}
+
+/**
+ * JDReview updateMany
+ */
+export type JDReviewUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update JDReviews.
+   */
+  data: Prisma.XOR&lt;Prisma.JDReviewUpdateManyMutationInput, Prisma.JDReviewUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which JDReviews to update
+   */
+  where?: Prisma.JDReviewWhereInput
+  /**
+   * Limit how many JDReviews to update.
+   */
+  limit?: number
+}
+
+/**
+ * JDReview updateManyAndReturn
+ */
+export type JDReviewUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update JDReviews.
+   */
+  data: Prisma.XOR&lt;Prisma.JDReviewUpdateManyMutationInput, Prisma.JDReviewUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which JDReviews to update
+   */
+  where?: Prisma.JDReviewWhereInput
+  /**
+   * Limit how many JDReviews to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * JDReview upsert
+ */
+export type JDReviewUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the JDReview to update in case it exists.
+   */
+  where: Prisma.JDReviewWhereUniqueInput
+  /**
+   * In case the JDReview found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new JDReview with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.JDReviewCreateInput, Prisma.JDReviewUncheckedCreateInput&gt;
+  /**
+   * In case the JDReview was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.JDReviewUpdateInput, Prisma.JDReviewUncheckedUpdateInput&gt;
+}
+
+/**
+ * JDReview delete
+ */
+export type JDReviewDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which JDReview to delete.
+   */
+  where: Prisma.JDReviewWhereUniqueInput
+}
+
+/**
+ * JDReview deleteMany
+ */
+export type JDReviewDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which JDReviews to delete
+   */
+  where?: Prisma.JDReviewWhereInput
+  /**
+   * Limit how many JDReviews to delete.
+   */
+  limit?: number
+}
+
+/**
+ * JDReview without action
+ */
+export type JDReviewDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JDReview
+   */
+  select?: Prisma.JDReviewSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JDReview
+   */
+  omit?: Prisma.JDReviewOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JDReviewInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'JDReviewDelegate.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

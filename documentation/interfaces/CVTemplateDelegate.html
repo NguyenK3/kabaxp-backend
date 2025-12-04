@@ -1,0 +1,3577 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  CVTemplateDelegate</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/CVTemplate.ts</code>
+        </p>
+
+
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#fields" 
+>
+                                            fields
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#aggregate" 
+>
+                                        aggregate
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#count" 
+>
+                                        count
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#create" 
+>
+                                        create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#createMany" 
+>
+                                        createMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#createManyAndReturn" 
+>
+                                        createManyAndReturn
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#delete" 
+>
+                                        delete
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#deleteMany" 
+>
+                                        deleteMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findFirst" 
+>
+                                        findFirst
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findFirstOrThrow" 
+>
+                                        findFirstOrThrow
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findMany" 
+>
+                                        findMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findUnique" 
+>
+                                        findUnique
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#findUniqueOrThrow" 
+>
+                                        findUniqueOrThrow
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#groupBy" 
+>
+                                        groupBy
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#update" 
+>
+                                        update
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#updateMany" 
+>
+                                        updateMany
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#updateManyAndReturn" 
+>
+                                        updateManyAndReturn
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#upsert" 
+>
+                                        upsert
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="aggregate"></a>
+                    <span class="name">
+                        <span ><b>aggregate</b></span>
+                        <a href="#aggregate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>aggregate(args: Prisma.Subset<T | CVTemplateAggregateArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="995"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:995</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Allows you to perform aggregations operations on a CVTemplate.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Ordered by age ascending
+// Where email contains prisma.io
+// Limited to the 10 users
+const aggregations = await prisma.user.aggregate({
+  _avg: {
+    age: true,
+  },
+  where: {
+    email: {
+      contains: &quot;prisma.io&quot;,
+    },
+  },
+  orderBy: {
+    age: &quot;asc&quot;,
+  },
+  take: 10,
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | CVTemplateAggregateArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Select which aggregations you would like to apply and on what fields.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;GetCVTemplateAggregateType&lt;T&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="count"></a>
+                    <span class="name">
+                        <span ><b>count</b></span>
+                        <a href="#count"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>count(args?: Prisma.Subset<T | CVTemplateCountArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="961"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:961</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Count the number of CVTemplates.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Count the number of CVTemplates
+const count = await prisma.cVTemplate.count({
+  where: {
+    // ... the filter for the CVTemplates we want to count
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | CVTemplateCountArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter CVTemplates to count.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;unknown&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>create(args: Prisma.SelectSubset<T | CVTemplateCreateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="794"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:794</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create a CVTemplate.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create one CVTemplate
+const CVTemplate = await prisma.cVTemplate.create({
+  data: {
+    // ... data to create a CVTemplate
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateCreateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create a CVTemplate.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CVTemplateClient.html" target="_self" >Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, create, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createMany"></a>
+                    <span class="name">
+                        <span ><b>createMany</b></span>
+                        <a href="#createMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createMany(args?: Prisma.SelectSubset<T | CVTemplateCreateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="808"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:808</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many CVTemplates.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many CVTemplates
+const cVTemplate = await prisma.cVTemplate.createMany({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateCreateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many CVTemplates.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>createManyAndReturn</b></span>
+                        <a href="#createManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createManyAndReturn(args?: Prisma.SelectSubset<T | CVTemplateCreateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="832"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:832</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many CVTemplates and returns the data saved in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many CVTemplates
+const cVTemplate = await prisma.cVTemplate.createManyAndReturn({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Create many CVTemplates and only return the <code>id</code>
+const cVTemplateWithIdOnly = await prisma.cVTemplate.createManyAndReturn({
+  select: { id: true },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many CVTemplates.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, createManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="delete"></a>
+                    <span class="name">
+                        <span ><b>delete</b></span>
+                        <a href="#delete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>delete(args: Prisma.SelectSubset<T | CVTemplateDeleteArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="846"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:846</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete a CVTemplate.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete one CVTemplate
+const CVTemplate = await prisma.cVTemplate.delete({
+  where: {
+    // ... filter to delete one CVTemplate
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateDeleteArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to delete one CVTemplate.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CVTemplateClient.html" target="_self" >Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, delete, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteMany"></a>
+                    <span class="name">
+                        <span ><b>deleteMany</b></span>
+                        <a href="#deleteMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteMany(args?: Prisma.SelectSubset<T | CVTemplateDeleteManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="877"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:877</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete zero or more CVTemplates.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete a few CVTemplates
+const { count } = await prisma.cVTemplate.deleteMany({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateDeleteManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter CVTemplates to delete.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirst"></a>
+                    <span class="name">
+                        <span ><b>findFirst</b></span>
+                        <a href="#findFirst"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirst(args?: Prisma.SelectSubset<T | CVTemplateFindFirstArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="746"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:746</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first CVTemplate that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one CVTemplate
+const cVTemplate = await prisma.cVTemplate.findFirst({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateFindFirstArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a CVTemplate</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CVTemplateClient.html" target="_self" >Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirstOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findFirstOrThrow</b></span>
+                        <a href="#findFirstOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirstOrThrow(args?: Prisma.SelectSubset<T | CVTemplateFindFirstOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="762"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:762</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first CVTemplate that matches the filter or
+throw <code>PrismaKnownClientError</code> with <code>P2025</code> code if no matches were found.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one CVTemplate
+const cVTemplate = await prisma.cVTemplate.findFirstOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a CVTemplate</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CVTemplateClient.html" target="_self" >Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, findFirstOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findMany"></a>
+                    <span class="name">
+                        <span ><b>findMany</b></span>
+                        <a href="#findMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findMany(args?: Prisma.SelectSubset<T | CVTemplateFindManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="780"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:780</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or more CVTemplates that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get all CVTemplates
+const cVTemplates = await prisma.cVTemplate.findMany()</code></pre></div><p>// Get first 10 CVTemplates
+const cVTemplates = await prisma.cVTemplate.findMany({ take: 10 })</p>
+<p>// Only select the <code>id</code>
+const cVTemplateWithIdOnly = await prisma.cVTemplate.findMany({ select: { id: true } })</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateFindManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter and select certain fields only.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, findMany, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUnique"></a>
+                    <span class="name">
+                        <span ><b>findUnique</b></span>
+                        <a href="#findUnique"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUnique(args: Prisma.SelectSubset<T | CVTemplateFindUniqueArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="717"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:717</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or one CVTemplate that matches the filter.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one CVTemplate
+const cVTemplate = await prisma.cVTemplate.findUnique({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateFindUniqueArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a CVTemplate</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CVTemplateClient.html" target="_self" >Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUniqueOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findUniqueOrThrow</b></span>
+                        <a href="#findUniqueOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUniqueOrThrow(args: Prisma.SelectSubset<T | CVTemplateFindUniqueOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="731"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:731</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find one CVTemplate that matches the filter or throw an error with <code>error.code=&#39;P2025&#39;</code>
+if no matches were found.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one CVTemplate
+const cVTemplate = await prisma.cVTemplate.findUniqueOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a CVTemplate</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CVTemplateClient.html" target="_self" >Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, findUniqueOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupBy"></a>
+                    <span class="name">
+                        <span ><b>groupBy</b></span>
+                        <a href="#groupBy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>groupBy(args: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1015"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:1015</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                                    <li>HasSelectOrTake</li>
+                                    <li>OrderByArg</li>
+                                    <li>OrderFields</li>
+                                    <li>ByFields</li>
+                                    <li>ByValid</li>
+                                    <li>HavingFields</li>
+                                    <li>HavingValid</li>
+                                    <li>ByEmpty</li>
+                                    <li>InputErrors</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Group by CVTemplate.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Group by city, order by createdAt, get count
+const result = await prisma.user.groupBy({
+  by: [&#39;city&#39;, &#39;createdAt&#39;],
+  orderBy: {
+    createdAt: true
+  },
+  _count: {
+    _all: true
+  },
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Group by arguments.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>update(args: Prisma.SelectSubset<T | CVTemplateUpdateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="863"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:863</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update one CVTemplate.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update one CVTemplate
+const cVTemplate = await prisma.cVTemplate.update({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateUpdateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one CVTemplate.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CVTemplateClient.html" target="_self" >Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, update, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateMany"></a>
+                    <span class="name">
+                        <span ><b>updateMany</b></span>
+                        <a href="#updateMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateMany(args: Prisma.SelectSubset<T | CVTemplateUpdateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="896"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:896</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more CVTemplates.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many CVTemplates
+const cVTemplate = await prisma.cVTemplate.updateMany({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateUpdateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one or more rows.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>updateManyAndReturn</b></span>
+                        <a href="#updateManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateManyAndReturn(args: Prisma.SelectSubset<T | CVTemplateUpdateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="926"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:926</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more CVTemplates and returns the data updated in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many CVTemplates
+const cVTemplate = await prisma.cVTemplate.updateManyAndReturn({
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Update zero or more CVTemplates and only return the <code>id</code>
+const cVTemplateWithIdOnly = await prisma.cVTemplate.updateManyAndReturn({
+  select: { id: true },
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update many CVTemplates.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, updateManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upsert"></a>
+                    <span class="name">
+                        <span ><b>upsert</b></span>
+                        <a href="#upsert"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>upsert(args: Prisma.SelectSubset<T | CVTemplateUpsertArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="945"
+                                    class="link-to-prism">generated/prisma/models/CVTemplate.ts:945</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create or update one CVTemplate.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update or create a CVTemplate
+const cVTemplate = await prisma.cVTemplate.upsert({
+  create: {
+    // ... data to create a CVTemplate
+  },
+  update: {
+    // ... in case it already exists, update
+  },
+  where: {
+    // ... the filter for the CVTemplate we want to update
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CVTemplateUpsertArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update or create a CVTemplate.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CVTemplateClient.html" target="_self" >Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, upsert, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-indexables">
+    <h3 id="inputs">Indexable</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <code>[K: symbol]:    <code>literal type</code>
+</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="704" class="link-to-prism">generated/prisma/models/CVTemplate.ts:704</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="fields"></a>
+                                        <span class="name "><b>fields</b>
+                                            <a href="#fields">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>fields:         <code><a href="../interfaces/CVTemplateFieldRefs.html" target="_self" >CVTemplateFieldRefs</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="../interfaces/CVTemplateFieldRefs.html" target="_self" >CVTemplateFieldRefs</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Fields of the CVTemplate model</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model CVTemplate
+ * 
+ */
+export type CVTemplateModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$CVTemplatePayload&gt;
+
+export type AggregateCVTemplate &#x3D; {
+  _count: CVTemplateCountAggregateOutputType | null
+  _avg: CVTemplateAvgAggregateOutputType | null
+  _sum: CVTemplateSumAggregateOutputType | null
+  _min: CVTemplateMinAggregateOutputType | null
+  _max: CVTemplateMaxAggregateOutputType | null
+}
+
+export type CVTemplateAvgAggregateOutputType &#x3D; {
+  id: number | null
+  createdBy: number | null
+}
+
+export type CVTemplateSumAggregateOutputType &#x3D; {
+  id: number | null
+  createdBy: number | null
+}
+
+export type CVTemplateMinAggregateOutputType &#x3D; {
+  id: number | null
+  name: string | null
+  templateFile: string | null
+  createdBy: number | null
+  createdAt: Date | null
+  deletedAt: Date | null
+}
+
+export type CVTemplateMaxAggregateOutputType &#x3D; {
+  id: number | null
+  name: string | null
+  templateFile: string | null
+  createdBy: number | null
+  createdAt: Date | null
+  deletedAt: Date | null
+}
+
+export type CVTemplateCountAggregateOutputType &#x3D; {
+  id: number
+  name: number
+  templateFile: number
+  createdBy: number
+  createdAt: number
+  deletedAt: number
+  _all: number
+}
+
+
+export type CVTemplateAvgAggregateInputType &#x3D; {
+  id?: true
+  createdBy?: true
+}
+
+export type CVTemplateSumAggregateInputType &#x3D; {
+  id?: true
+  createdBy?: true
+}
+
+export type CVTemplateMinAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  templateFile?: true
+  createdBy?: true
+  createdAt?: true
+  deletedAt?: true
+}
+
+export type CVTemplateMaxAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  templateFile?: true
+  createdBy?: true
+  createdAt?: true
+  deletedAt?: true
+}
+
+export type CVTemplateCountAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  templateFile?: true
+  createdBy?: true
+  createdAt?: true
+  deletedAt?: true
+  _all?: true
+}
+
+export type CVTemplateAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which CVTemplate to aggregate.
+   */
+  where?: Prisma.CVTemplateWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CVTemplates to fetch.
+   */
+  orderBy?: Prisma.CVTemplateOrderByWithRelationInput | Prisma.CVTemplateOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.CVTemplateWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CVTemplates from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CVTemplates.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned CVTemplates
+  **/
+  _count?: true | CVTemplateCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: CVTemplateAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CVTemplateSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: CVTemplateMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: CVTemplateMaxAggregateInputType
+}
+
+export type GetCVTemplateAggregateType&lt;T extends CVTemplateAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateCVTemplate]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateCVTemplate[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateCVTemplate[P]&gt;
+}
+
+
+
+
+export type CVTemplateGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CVTemplateWhereInput
+  orderBy?: Prisma.CVTemplateOrderByWithAggregationInput | Prisma.CVTemplateOrderByWithAggregationInput[]
+  by: Prisma.CVTemplateScalarFieldEnum[] | Prisma.CVTemplateScalarFieldEnum
+  having?: Prisma.CVTemplateScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: CVTemplateCountAggregateInputType | true
+  _avg?: CVTemplateAvgAggregateInputType
+  _sum?: CVTemplateSumAggregateInputType
+  _min?: CVTemplateMinAggregateInputType
+  _max?: CVTemplateMaxAggregateInputType
+}
+
+export type CVTemplateGroupByOutputType &#x3D; {
+  id: number
+  name: string | null
+  templateFile: string | null
+  createdBy: number
+  createdAt: Date
+  deletedAt: Date | null
+  _count: CVTemplateCountAggregateOutputType | null
+  _avg: CVTemplateAvgAggregateOutputType | null
+  _sum: CVTemplateSumAggregateOutputType | null
+  _min: CVTemplateMinAggregateOutputType | null
+  _max: CVTemplateMaxAggregateOutputType | null
+}
+
+type GetCVTemplateGroupByPayload&lt;T extends CVTemplateGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;CVTemplateGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof CVTemplateGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], CVTemplateGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], CVTemplateGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type CVTemplateWhereInput &#x3D; {
+  AND?: Prisma.CVTemplateWhereInput | Prisma.CVTemplateWhereInput[]
+  OR?: Prisma.CVTemplateWhereInput[]
+  NOT?: Prisma.CVTemplateWhereInput | Prisma.CVTemplateWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;CVTemplate&quot;&gt; | number
+  name?: Prisma.StringNullableFilter&lt;&quot;CVTemplate&quot;&gt; | string | null
+  templateFile?: Prisma.StringNullableFilter&lt;&quot;CVTemplate&quot;&gt; | string | null
+  createdBy?: Prisma.IntFilter&lt;&quot;CVTemplate&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CVTemplate&quot;&gt; | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter&lt;&quot;CVTemplate&quot;&gt; | Date | string | null
+  author?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  GeneratedCV?: Prisma.GeneratedCVListRelationFilter
+}
+
+export type CVTemplateOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  templateFile?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  author?: Prisma.UserOrderByWithRelationInput
+  GeneratedCV?: Prisma.GeneratedCVOrderByRelationAggregateInput
+}
+
+export type CVTemplateWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  AND?: Prisma.CVTemplateWhereInput | Prisma.CVTemplateWhereInput[]
+  OR?: Prisma.CVTemplateWhereInput[]
+  NOT?: Prisma.CVTemplateWhereInput | Prisma.CVTemplateWhereInput[]
+  name?: Prisma.StringNullableFilter&lt;&quot;CVTemplate&quot;&gt; | string | null
+  templateFile?: Prisma.StringNullableFilter&lt;&quot;CVTemplate&quot;&gt; | string | null
+  createdBy?: Prisma.IntFilter&lt;&quot;CVTemplate&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CVTemplate&quot;&gt; | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter&lt;&quot;CVTemplate&quot;&gt; | Date | string | null
+  author?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  GeneratedCV?: Prisma.GeneratedCVListRelationFilter
+}, &quot;id&quot;&gt;
+
+export type CVTemplateOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  templateFile?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  _count?: Prisma.CVTemplateCountOrderByAggregateInput
+  _avg?: Prisma.CVTemplateAvgOrderByAggregateInput
+  _max?: Prisma.CVTemplateMaxOrderByAggregateInput
+  _min?: Prisma.CVTemplateMinOrderByAggregateInput
+  _sum?: Prisma.CVTemplateSumOrderByAggregateInput
+}
+
+export type CVTemplateScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.CVTemplateScalarWhereWithAggregatesInput | Prisma.CVTemplateScalarWhereWithAggregatesInput[]
+  OR?: Prisma.CVTemplateScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.CVTemplateScalarWhereWithAggregatesInput | Prisma.CVTemplateScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;CVTemplate&quot;&gt; | number
+  name?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;CVTemplate&quot;&gt; | string | null
+  templateFile?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;CVTemplate&quot;&gt; | string | null
+  createdBy?: Prisma.IntWithAggregatesFilter&lt;&quot;CVTemplate&quot;&gt; | number
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;CVTemplate&quot;&gt; | Date | string
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter&lt;&quot;CVTemplate&quot;&gt; | Date | string | null
+}
+
+export type CVTemplateCreateInput &#x3D; {
+  name?: string | null
+  templateFile?: string | null
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+  author: Prisma.UserCreateNestedOneWithoutCVTemplateInput
+  GeneratedCV?: Prisma.GeneratedCVCreateNestedManyWithoutTemplateInput
+}
+
+export type CVTemplateUncheckedCreateInput &#x3D; {
+  id?: number
+  name?: string | null
+  templateFile?: string | null
+  createdBy: number
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+  GeneratedCV?: Prisma.GeneratedCVUncheckedCreateNestedManyWithoutTemplateInput
+}
+
+export type CVTemplateUpdateInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  author?: Prisma.UserUpdateOneRequiredWithoutCVTemplateNestedInput
+  GeneratedCV?: Prisma.GeneratedCVUpdateManyWithoutTemplateNestedInput
+}
+
+export type CVTemplateUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdBy?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  GeneratedCV?: Prisma.GeneratedCVUncheckedUpdateManyWithoutTemplateNestedInput
+}
+
+export type CVTemplateCreateManyInput &#x3D; {
+  id?: number
+  name?: string | null
+  templateFile?: string | null
+  createdBy: number
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type CVTemplateUpdateManyMutationInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CVTemplateUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdBy?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CVTemplateListRelationFilter &#x3D; {
+  every?: Prisma.CVTemplateWhereInput
+  some?: Prisma.CVTemplateWhereInput
+  none?: Prisma.CVTemplateWhereInput
+}
+
+export type CVTemplateOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type CVTemplateCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  templateFile?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+}
+
+export type CVTemplateAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+}
+
+export type CVTemplateMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  templateFile?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+}
+
+export type CVTemplateMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  templateFile?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+}
+
+export type CVTemplateSumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrder
+}
+
+export type CVTemplateScalarRelationFilter &#x3D; {
+  is?: Prisma.CVTemplateWhereInput
+  isNot?: Prisma.CVTemplateWhereInput
+}
+
+export type CVTemplateCreateNestedManyWithoutAuthorInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CVTemplateCreateWithoutAuthorInput, Prisma.CVTemplateUncheckedCreateWithoutAuthorInput&gt; | Prisma.CVTemplateCreateWithoutAuthorInput[] | Prisma.CVTemplateUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.CVTemplateCreateOrConnectWithoutAuthorInput | Prisma.CVTemplateCreateOrConnectWithoutAuthorInput[]
+  createMany?: Prisma.CVTemplateCreateManyAuthorInputEnvelope
+  connect?: Prisma.CVTemplateWhereUniqueInput | Prisma.CVTemplateWhereUniqueInput[]
+}
+
+export type CVTemplateUncheckedCreateNestedManyWithoutAuthorInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CVTemplateCreateWithoutAuthorInput, Prisma.CVTemplateUncheckedCreateWithoutAuthorInput&gt; | Prisma.CVTemplateCreateWithoutAuthorInput[] | Prisma.CVTemplateUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.CVTemplateCreateOrConnectWithoutAuthorInput | Prisma.CVTemplateCreateOrConnectWithoutAuthorInput[]
+  createMany?: Prisma.CVTemplateCreateManyAuthorInputEnvelope
+  connect?: Prisma.CVTemplateWhereUniqueInput | Prisma.CVTemplateWhereUniqueInput[]
+}
+
+export type CVTemplateUpdateManyWithoutAuthorNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CVTemplateCreateWithoutAuthorInput, Prisma.CVTemplateUncheckedCreateWithoutAuthorInput&gt; | Prisma.CVTemplateCreateWithoutAuthorInput[] | Prisma.CVTemplateUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.CVTemplateCreateOrConnectWithoutAuthorInput | Prisma.CVTemplateCreateOrConnectWithoutAuthorInput[]
+  upsert?: Prisma.CVTemplateUpsertWithWhereUniqueWithoutAuthorInput | Prisma.CVTemplateUpsertWithWhereUniqueWithoutAuthorInput[]
+  createMany?: Prisma.CVTemplateCreateManyAuthorInputEnvelope
+  set?: Prisma.CVTemplateWhereUniqueInput | Prisma.CVTemplateWhereUniqueInput[]
+  disconnect?: Prisma.CVTemplateWhereUniqueInput | Prisma.CVTemplateWhereUniqueInput[]
+  delete?: Prisma.CVTemplateWhereUniqueInput | Prisma.CVTemplateWhereUniqueInput[]
+  connect?: Prisma.CVTemplateWhereUniqueInput | Prisma.CVTemplateWhereUniqueInput[]
+  update?: Prisma.CVTemplateUpdateWithWhereUniqueWithoutAuthorInput | Prisma.CVTemplateUpdateWithWhereUniqueWithoutAuthorInput[]
+  updateMany?: Prisma.CVTemplateUpdateManyWithWhereWithoutAuthorInput | Prisma.CVTemplateUpdateManyWithWhereWithoutAuthorInput[]
+  deleteMany?: Prisma.CVTemplateScalarWhereInput | Prisma.CVTemplateScalarWhereInput[]
+}
+
+export type CVTemplateUncheckedUpdateManyWithoutAuthorNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CVTemplateCreateWithoutAuthorInput, Prisma.CVTemplateUncheckedCreateWithoutAuthorInput&gt; | Prisma.CVTemplateCreateWithoutAuthorInput[] | Prisma.CVTemplateUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.CVTemplateCreateOrConnectWithoutAuthorInput | Prisma.CVTemplateCreateOrConnectWithoutAuthorInput[]
+  upsert?: Prisma.CVTemplateUpsertWithWhereUniqueWithoutAuthorInput | Prisma.CVTemplateUpsertWithWhereUniqueWithoutAuthorInput[]
+  createMany?: Prisma.CVTemplateCreateManyAuthorInputEnvelope
+  set?: Prisma.CVTemplateWhereUniqueInput | Prisma.CVTemplateWhereUniqueInput[]
+  disconnect?: Prisma.CVTemplateWhereUniqueInput | Prisma.CVTemplateWhereUniqueInput[]
+  delete?: Prisma.CVTemplateWhereUniqueInput | Prisma.CVTemplateWhereUniqueInput[]
+  connect?: Prisma.CVTemplateWhereUniqueInput | Prisma.CVTemplateWhereUniqueInput[]
+  update?: Prisma.CVTemplateUpdateWithWhereUniqueWithoutAuthorInput | Prisma.CVTemplateUpdateWithWhereUniqueWithoutAuthorInput[]
+  updateMany?: Prisma.CVTemplateUpdateManyWithWhereWithoutAuthorInput | Prisma.CVTemplateUpdateManyWithWhereWithoutAuthorInput[]
+  deleteMany?: Prisma.CVTemplateScalarWhereInput | Prisma.CVTemplateScalarWhereInput[]
+}
+
+export type CVTemplateCreateNestedOneWithoutGeneratedCVInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CVTemplateCreateWithoutGeneratedCVInput, Prisma.CVTemplateUncheckedCreateWithoutGeneratedCVInput&gt;
+  connectOrCreate?: Prisma.CVTemplateCreateOrConnectWithoutGeneratedCVInput
+  connect?: Prisma.CVTemplateWhereUniqueInput
+}
+
+export type CVTemplateUpdateOneRequiredWithoutGeneratedCVNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CVTemplateCreateWithoutGeneratedCVInput, Prisma.CVTemplateUncheckedCreateWithoutGeneratedCVInput&gt;
+  connectOrCreate?: Prisma.CVTemplateCreateOrConnectWithoutGeneratedCVInput
+  upsert?: Prisma.CVTemplateUpsertWithoutGeneratedCVInput
+  connect?: Prisma.CVTemplateWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.CVTemplateUpdateToOneWithWhereWithoutGeneratedCVInput, Prisma.CVTemplateUpdateWithoutGeneratedCVInput&gt;, Prisma.CVTemplateUncheckedUpdateWithoutGeneratedCVInput&gt;
+}
+
+export type CVTemplateCreateWithoutAuthorInput &#x3D; {
+  name?: string | null
+  templateFile?: string | null
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+  GeneratedCV?: Prisma.GeneratedCVCreateNestedManyWithoutTemplateInput
+}
+
+export type CVTemplateUncheckedCreateWithoutAuthorInput &#x3D; {
+  id?: number
+  name?: string | null
+  templateFile?: string | null
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+  GeneratedCV?: Prisma.GeneratedCVUncheckedCreateNestedManyWithoutTemplateInput
+}
+
+export type CVTemplateCreateOrConnectWithoutAuthorInput &#x3D; {
+  where: Prisma.CVTemplateWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CVTemplateCreateWithoutAuthorInput, Prisma.CVTemplateUncheckedCreateWithoutAuthorInput&gt;
+}
+
+export type CVTemplateCreateManyAuthorInputEnvelope &#x3D; {
+  data: Prisma.CVTemplateCreateManyAuthorInput | Prisma.CVTemplateCreateManyAuthorInput[]
+  skipDuplicates?: boolean
+}
+
+export type CVTemplateUpsertWithWhereUniqueWithoutAuthorInput &#x3D; {
+  where: Prisma.CVTemplateWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.CVTemplateUpdateWithoutAuthorInput, Prisma.CVTemplateUncheckedUpdateWithoutAuthorInput&gt;
+  create: Prisma.XOR&lt;Prisma.CVTemplateCreateWithoutAuthorInput, Prisma.CVTemplateUncheckedCreateWithoutAuthorInput&gt;
+}
+
+export type CVTemplateUpdateWithWhereUniqueWithoutAuthorInput &#x3D; {
+  where: Prisma.CVTemplateWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.CVTemplateUpdateWithoutAuthorInput, Prisma.CVTemplateUncheckedUpdateWithoutAuthorInput&gt;
+}
+
+export type CVTemplateUpdateManyWithWhereWithoutAuthorInput &#x3D; {
+  where: Prisma.CVTemplateScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.CVTemplateUpdateManyMutationInput, Prisma.CVTemplateUncheckedUpdateManyWithoutAuthorInput&gt;
+}
+
+export type CVTemplateScalarWhereInput &#x3D; {
+  AND?: Prisma.CVTemplateScalarWhereInput | Prisma.CVTemplateScalarWhereInput[]
+  OR?: Prisma.CVTemplateScalarWhereInput[]
+  NOT?: Prisma.CVTemplateScalarWhereInput | Prisma.CVTemplateScalarWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;CVTemplate&quot;&gt; | number
+  name?: Prisma.StringNullableFilter&lt;&quot;CVTemplate&quot;&gt; | string | null
+  templateFile?: Prisma.StringNullableFilter&lt;&quot;CVTemplate&quot;&gt; | string | null
+  createdBy?: Prisma.IntFilter&lt;&quot;CVTemplate&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CVTemplate&quot;&gt; | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter&lt;&quot;CVTemplate&quot;&gt; | Date | string | null
+}
+
+export type CVTemplateCreateWithoutGeneratedCVInput &#x3D; {
+  name?: string | null
+  templateFile?: string | null
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+  author: Prisma.UserCreateNestedOneWithoutCVTemplateInput
+}
+
+export type CVTemplateUncheckedCreateWithoutGeneratedCVInput &#x3D; {
+  id?: number
+  name?: string | null
+  templateFile?: string | null
+  createdBy: number
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type CVTemplateCreateOrConnectWithoutGeneratedCVInput &#x3D; {
+  where: Prisma.CVTemplateWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CVTemplateCreateWithoutGeneratedCVInput, Prisma.CVTemplateUncheckedCreateWithoutGeneratedCVInput&gt;
+}
+
+export type CVTemplateUpsertWithoutGeneratedCVInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.CVTemplateUpdateWithoutGeneratedCVInput, Prisma.CVTemplateUncheckedUpdateWithoutGeneratedCVInput&gt;
+  create: Prisma.XOR&lt;Prisma.CVTemplateCreateWithoutGeneratedCVInput, Prisma.CVTemplateUncheckedCreateWithoutGeneratedCVInput&gt;
+  where?: Prisma.CVTemplateWhereInput
+}
+
+export type CVTemplateUpdateToOneWithWhereWithoutGeneratedCVInput &#x3D; {
+  where?: Prisma.CVTemplateWhereInput
+  data: Prisma.XOR&lt;Prisma.CVTemplateUpdateWithoutGeneratedCVInput, Prisma.CVTemplateUncheckedUpdateWithoutGeneratedCVInput&gt;
+}
+
+export type CVTemplateUpdateWithoutGeneratedCVInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  author?: Prisma.UserUpdateOneRequiredWithoutCVTemplateNestedInput
+}
+
+export type CVTemplateUncheckedUpdateWithoutGeneratedCVInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdBy?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CVTemplateCreateManyAuthorInput &#x3D; {
+  id?: number
+  name?: string | null
+  templateFile?: string | null
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type CVTemplateUpdateWithoutAuthorInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  GeneratedCV?: Prisma.GeneratedCVUpdateManyWithoutTemplateNestedInput
+}
+
+export type CVTemplateUncheckedUpdateWithoutAuthorInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  GeneratedCV?: Prisma.GeneratedCVUncheckedUpdateManyWithoutTemplateNestedInput
+}
+
+export type CVTemplateUncheckedUpdateManyWithoutAuthorInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+
+/**
+ * Count Type CVTemplateCountOutputType
+ */
+
+export type CVTemplateCountOutputType &#x3D; {
+  GeneratedCV: number
+}
+
+export type CVTemplateCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  GeneratedCV?: boolean | CVTemplateCountOutputTypeCountGeneratedCVArgs
+}
+
+/**
+ * CVTemplateCountOutputType without action
+ */
+export type CVTemplateCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplateCountOutputType
+   */
+  select?: Prisma.CVTemplateCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CVTemplateCountOutputType without action
+ */
+export type CVTemplateCountOutputTypeCountGeneratedCVArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.GeneratedCVWhereInput
+}
+
+
+export type CVTemplateSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  templateFile?: boolean
+  createdBy?: boolean
+  createdAt?: boolean
+  deletedAt?: boolean
+  author?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  GeneratedCV?: boolean | Prisma.CVTemplate$GeneratedCVArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.CVTemplateCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;cVTemplate&quot;]&gt;
+
+export type CVTemplateSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  templateFile?: boolean
+  createdBy?: boolean
+  createdAt?: boolean
+  deletedAt?: boolean
+  author?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;cVTemplate&quot;]&gt;
+
+export type CVTemplateSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  templateFile?: boolean
+  createdBy?: boolean
+  createdAt?: boolean
+  deletedAt?: boolean
+  author?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;cVTemplate&quot;]&gt;
+
+export type CVTemplateSelectScalar &#x3D; {
+  id?: boolean
+  name?: boolean
+  templateFile?: boolean
+  createdBy?: boolean
+  createdAt?: boolean
+  deletedAt?: boolean
+}
+
+export type CVTemplateOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;name&quot; | &quot;templateFile&quot; | &quot;createdBy&quot; | &quot;createdAt&quot; | &quot;deletedAt&quot;, ExtArgs[&quot;result&quot;][&quot;cVTemplate&quot;]&gt;
+export type CVTemplateInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  author?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  GeneratedCV?: boolean | Prisma.CVTemplate$GeneratedCVArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.CVTemplateCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type CVTemplateIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  author?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+export type CVTemplateIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  author?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $CVTemplatePayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;CVTemplate&quot;
+  objects: {
+    author: Prisma.$UserPayload&lt;ExtArgs&gt;
+    GeneratedCV: Prisma.$GeneratedCVPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    name: string | null
+    templateFile: string | null
+    createdBy: number
+    createdAt: Date
+    deletedAt: Date | null
+  }, ExtArgs[&quot;result&quot;][&quot;cVTemplate&quot;]&gt;
+  composites: {}
+}
+
+export type CVTemplateGetPayload&lt;S extends boolean | null | undefined | CVTemplateDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload, S&gt;
+
+export type CVTemplateCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;CVTemplateFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: CVTemplateCountAggregateInputType | true
+  }
+
+export interface CVTemplateDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;CVTemplate&#x27;], meta: { name: &#x27;CVTemplate&#x27; } }
+  /**
+   * Find zero or one CVTemplate that matches the filter.
+   * @param {CVTemplateFindUniqueArgs} args - Arguments to find a CVTemplate
+   * @example
+   * // Get one CVTemplate
+   * const cVTemplate &#x3D; await prisma.cVTemplate.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends CVTemplateFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, CVTemplateFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one CVTemplate that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {CVTemplateFindUniqueOrThrowArgs} args - Arguments to find a CVTemplate
+   * @example
+   * // Get one CVTemplate
+   * const cVTemplate &#x3D; await prisma.cVTemplate.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends CVTemplateFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, CVTemplateFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first CVTemplate that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CVTemplateFindFirstArgs} args - Arguments to find a CVTemplate
+   * @example
+   * // Get one CVTemplate
+   * const cVTemplate &#x3D; await prisma.cVTemplate.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends CVTemplateFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, CVTemplateFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first CVTemplate that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CVTemplateFindFirstOrThrowArgs} args - Arguments to find a CVTemplate
+   * @example
+   * // Get one CVTemplate
+   * const cVTemplate &#x3D; await prisma.cVTemplate.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends CVTemplateFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, CVTemplateFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more CVTemplates that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CVTemplateFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all CVTemplates
+   * const cVTemplates &#x3D; await prisma.cVTemplate.findMany()
+   * 
+   * // Get first 10 CVTemplates
+   * const cVTemplates &#x3D; await prisma.cVTemplate.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const cVTemplateWithIdOnly &#x3D; await prisma.cVTemplate.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends CVTemplateFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CVTemplateFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a CVTemplate.
+   * @param {CVTemplateCreateArgs} args - Arguments to create a CVTemplate.
+   * @example
+   * // Create one CVTemplate
+   * const CVTemplate &#x3D; await prisma.cVTemplate.create({
+   *   data: {
+   *     // ... data to create a CVTemplate
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends CVTemplateCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, CVTemplateCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many CVTemplates.
+   * @param {CVTemplateCreateManyArgs} args - Arguments to create many CVTemplates.
+   * @example
+   * // Create many CVTemplates
+   * const cVTemplate &#x3D; await prisma.cVTemplate.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends CVTemplateCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CVTemplateCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many CVTemplates and returns the data saved in the database.
+   * @param {CVTemplateCreateManyAndReturnArgs} args - Arguments to create many CVTemplates.
+   * @example
+   * // Create many CVTemplates
+   * const cVTemplate &#x3D; await prisma.cVTemplate.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many CVTemplates and only return the &#x60;id&#x60;
+   * const cVTemplateWithIdOnly &#x3D; await prisma.cVTemplate.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends CVTemplateCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, CVTemplateCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a CVTemplate.
+   * @param {CVTemplateDeleteArgs} args - Arguments to delete one CVTemplate.
+   * @example
+   * // Delete one CVTemplate
+   * const CVTemplate &#x3D; await prisma.cVTemplate.delete({
+   *   where: {
+   *     // ... filter to delete one CVTemplate
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends CVTemplateDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, CVTemplateDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one CVTemplate.
+   * @param {CVTemplateUpdateArgs} args - Arguments to update one CVTemplate.
+   * @example
+   * // Update one CVTemplate
+   * const cVTemplate &#x3D; await prisma.cVTemplate.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends CVTemplateUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, CVTemplateUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more CVTemplates.
+   * @param {CVTemplateDeleteManyArgs} args - Arguments to filter CVTemplates to delete.
+   * @example
+   * // Delete a few CVTemplates
+   * const { count } &#x3D; await prisma.cVTemplate.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends CVTemplateDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CVTemplateDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more CVTemplates.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CVTemplateUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many CVTemplates
+   * const cVTemplate &#x3D; await prisma.cVTemplate.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends CVTemplateUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, CVTemplateUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more CVTemplates and returns the data updated in the database.
+   * @param {CVTemplateUpdateManyAndReturnArgs} args - Arguments to update many CVTemplates.
+   * @example
+   * // Update many CVTemplates
+   * const cVTemplate &#x3D; await prisma.cVTemplate.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more CVTemplates and only return the &#x60;id&#x60;
+   * const cVTemplateWithIdOnly &#x3D; await prisma.cVTemplate.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends CVTemplateUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, CVTemplateUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one CVTemplate.
+   * @param {CVTemplateUpsertArgs} args - Arguments to update or create a CVTemplate.
+   * @example
+   * // Update or create a CVTemplate
+   * const cVTemplate &#x3D; await prisma.cVTemplate.upsert({
+   *   create: {
+   *     // ... data to create a CVTemplate
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the CVTemplate we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends CVTemplateUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, CVTemplateUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CVTemplateClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CVTemplatePayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of CVTemplates.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CVTemplateCountArgs} args - Arguments to filter CVTemplates to count.
+   * @example
+   * // Count the number of CVTemplates
+   * const count &#x3D; await prisma.cVTemplate.count({
+   *   where: {
+   *     // ... the filter for the CVTemplates we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends CVTemplateCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, CVTemplateCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], CVTemplateCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a CVTemplate.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CVTemplateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends CVTemplateAggregateArgs&gt;(args: Prisma.Subset&lt;T, CVTemplateAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetCVTemplateAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by CVTemplate.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CVTemplateGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends CVTemplateGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: CVTemplateGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: CVTemplateGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, CVTemplateGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetCVTemplateGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the CVTemplate model
+ */
+readonly fields: CVTemplateFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for CVTemplate.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__CVTemplateClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  author&lt;T extends Prisma.UserDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  GeneratedCV&lt;T extends Prisma.CVTemplate$GeneratedCVArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.CVTemplate$GeneratedCVArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$GeneratedCVPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the CVTemplate model
+ */
+export interface CVTemplateFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;CVTemplate&quot;, &#x27;Int&#x27;&gt;
+  readonly name: Prisma.FieldRef&lt;&quot;CVTemplate&quot;, &#x27;String&#x27;&gt;
+  readonly templateFile: Prisma.FieldRef&lt;&quot;CVTemplate&quot;, &#x27;String&#x27;&gt;
+  readonly createdBy: Prisma.FieldRef&lt;&quot;CVTemplate&quot;, &#x27;Int&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;CVTemplate&quot;, &#x27;DateTime&#x27;&gt;
+  readonly deletedAt: Prisma.FieldRef&lt;&quot;CVTemplate&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * CVTemplate findUnique
+ */
+export type CVTemplateFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CVTemplate to fetch.
+   */
+  where: Prisma.CVTemplateWhereUniqueInput
+}
+
+/**
+ * CVTemplate findUniqueOrThrow
+ */
+export type CVTemplateFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CVTemplate to fetch.
+   */
+  where: Prisma.CVTemplateWhereUniqueInput
+}
+
+/**
+ * CVTemplate findFirst
+ */
+export type CVTemplateFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CVTemplate to fetch.
+   */
+  where?: Prisma.CVTemplateWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CVTemplates to fetch.
+   */
+  orderBy?: Prisma.CVTemplateOrderByWithRelationInput | Prisma.CVTemplateOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for CVTemplates.
+   */
+  cursor?: Prisma.CVTemplateWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CVTemplates from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CVTemplates.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CVTemplates.
+   */
+  distinct?: Prisma.CVTemplateScalarFieldEnum | Prisma.CVTemplateScalarFieldEnum[]
+}
+
+/**
+ * CVTemplate findFirstOrThrow
+ */
+export type CVTemplateFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CVTemplate to fetch.
+   */
+  where?: Prisma.CVTemplateWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CVTemplates to fetch.
+   */
+  orderBy?: Prisma.CVTemplateOrderByWithRelationInput | Prisma.CVTemplateOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for CVTemplates.
+   */
+  cursor?: Prisma.CVTemplateWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CVTemplates from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CVTemplates.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CVTemplates.
+   */
+  distinct?: Prisma.CVTemplateScalarFieldEnum | Prisma.CVTemplateScalarFieldEnum[]
+}
+
+/**
+ * CVTemplate findMany
+ */
+export type CVTemplateFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CVTemplates to fetch.
+   */
+  where?: Prisma.CVTemplateWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CVTemplates to fetch.
+   */
+  orderBy?: Prisma.CVTemplateOrderByWithRelationInput | Prisma.CVTemplateOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing CVTemplates.
+   */
+  cursor?: Prisma.CVTemplateWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CVTemplates from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CVTemplates.
+   */
+  skip?: number
+  distinct?: Prisma.CVTemplateScalarFieldEnum | Prisma.CVTemplateScalarFieldEnum[]
+}
+
+/**
+ * CVTemplate create
+ */
+export type CVTemplateCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a CVTemplate.
+   */
+  data: Prisma.XOR&lt;Prisma.CVTemplateCreateInput, Prisma.CVTemplateUncheckedCreateInput&gt;
+}
+
+/**
+ * CVTemplate createMany
+ */
+export type CVTemplateCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many CVTemplates.
+   */
+  data: Prisma.CVTemplateCreateManyInput | Prisma.CVTemplateCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * CVTemplate createManyAndReturn
+ */
+export type CVTemplateCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many CVTemplates.
+   */
+  data: Prisma.CVTemplateCreateManyInput | Prisma.CVTemplateCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CVTemplate update
+ */
+export type CVTemplateUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a CVTemplate.
+   */
+  data: Prisma.XOR&lt;Prisma.CVTemplateUpdateInput, Prisma.CVTemplateUncheckedUpdateInput&gt;
+  /**
+   * Choose, which CVTemplate to update.
+   */
+  where: Prisma.CVTemplateWhereUniqueInput
+}
+
+/**
+ * CVTemplate updateMany
+ */
+export type CVTemplateUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update CVTemplates.
+   */
+  data: Prisma.XOR&lt;Prisma.CVTemplateUpdateManyMutationInput, Prisma.CVTemplateUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which CVTemplates to update
+   */
+  where?: Prisma.CVTemplateWhereInput
+  /**
+   * Limit how many CVTemplates to update.
+   */
+  limit?: number
+}
+
+/**
+ * CVTemplate updateManyAndReturn
+ */
+export type CVTemplateUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update CVTemplates.
+   */
+  data: Prisma.XOR&lt;Prisma.CVTemplateUpdateManyMutationInput, Prisma.CVTemplateUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which CVTemplates to update
+   */
+  where?: Prisma.CVTemplateWhereInput
+  /**
+   * Limit how many CVTemplates to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CVTemplate upsert
+ */
+export type CVTemplateUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the CVTemplate to update in case it exists.
+   */
+  where: Prisma.CVTemplateWhereUniqueInput
+  /**
+   * In case the CVTemplate found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new CVTemplate with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.CVTemplateCreateInput, Prisma.CVTemplateUncheckedCreateInput&gt;
+  /**
+   * In case the CVTemplate was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.CVTemplateUpdateInput, Prisma.CVTemplateUncheckedUpdateInput&gt;
+}
+
+/**
+ * CVTemplate delete
+ */
+export type CVTemplateDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which CVTemplate to delete.
+   */
+  where: Prisma.CVTemplateWhereUniqueInput
+}
+
+/**
+ * CVTemplate deleteMany
+ */
+export type CVTemplateDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which CVTemplates to delete
+   */
+  where?: Prisma.CVTemplateWhereInput
+  /**
+   * Limit how many CVTemplates to delete.
+   */
+  limit?: number
+}
+
+/**
+ * CVTemplate.GeneratedCV
+ */
+export type CVTemplate$GeneratedCVArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the GeneratedCV
+   */
+  select?: Prisma.GeneratedCVSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the GeneratedCV
+   */
+  omit?: Prisma.GeneratedCVOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GeneratedCVInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.GeneratedCVWhereInput
+  orderBy?: Prisma.GeneratedCVOrderByWithRelationInput | Prisma.GeneratedCVOrderByWithRelationInput[]
+  cursor?: Prisma.GeneratedCVWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GeneratedCVScalarFieldEnum | Prisma.GeneratedCVScalarFieldEnum[]
+}
+
+/**
+ * CVTemplate without action
+ */
+export type CVTemplateDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CVTemplate
+   */
+  select?: Prisma.CVTemplateSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CVTemplate
+   */
+  omit?: Prisma.CVTemplateOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CVTemplateInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'CVTemplateDelegate.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

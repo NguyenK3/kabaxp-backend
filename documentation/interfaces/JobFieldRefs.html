@@ -1,0 +1,3135 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  JobFieldRefs</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/Job.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Fields of the Job model</p>
+
+            </p>
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#addedDate" 
+>
+                                            addedDate
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#currency" 
+>
+                                            currency
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#deletedDate" 
+>
+                                            deletedDate
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#domain" 
+>
+                                            domain
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#experienceYearsMax" 
+>
+                                            experienceYearsMax
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#experienceYearsMin" 
+>
+                                            experienceYearsMin
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#expiredDate" 
+>
+                                            expiredDate
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#id" 
+>
+                                            id
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#major" 
+>
+                                            major
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#nameJob" 
+>
+                                            nameJob
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#numberOfHires" 
+>
+                                            numberOfHires
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#salaryFrom" 
+>
+                                            salaryFrom
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#salaryTo" 
+>
+                                            salaryTo
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#schedule" 
+>
+                                            schedule
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#shiftDates" 
+>
+                                            shiftDates
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#shiftHours" 
+>
+                                            shiftHours
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#skills" 
+>
+                                            skills
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#startedDate" 
+>
+                                            startedDate
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#summaryJob" 
+>
+                                            summaryJob
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#typeJob" 
+>
+                                            typeJob
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#updatedDate" 
+>
+                                            updatedDate
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="addedDate"></a>
+                                        <span class="name "><b>addedDate</b>
+                                            <a href="#addedDate">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>addedDate:     <code>Prisma.FieldRef&lt;Job | DateTime&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | DateTime&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="currency"></a>
+                                        <span class="name "><b>currency</b>
+                                            <a href="#currency">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>currency:     <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="deletedDate"></a>
+                                        <span class="name "><b>deletedDate</b>
+                                            <a href="#deletedDate">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>deletedDate:     <code>Prisma.FieldRef&lt;Job | DateTime&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | DateTime&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="domain"></a>
+                                        <span class="name "><b>domain</b>
+                                            <a href="#domain">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>domain:     <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="experienceYearsMax"></a>
+                                        <span class="name "><b>experienceYearsMax</b>
+                                            <a href="#experienceYearsMax">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>experienceYearsMax:     <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="experienceYearsMin"></a>
+                                        <span class="name "><b>experienceYearsMin</b>
+                                            <a href="#experienceYearsMin">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>experienceYearsMin:     <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="expiredDate"></a>
+                                        <span class="name "><b>expiredDate</b>
+                                            <a href="#expiredDate">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>expiredDate:     <code>Prisma.FieldRef&lt;Job | DateTime&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | DateTime&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="id"></a>
+                                        <span class="name "><b>id</b>
+                                            <a href="#id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>id:     <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="major"></a>
+                                        <span class="name "><b>major</b>
+                                            <a href="#major">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>major:     <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="nameJob"></a>
+                                        <span class="name "><b>nameJob</b>
+                                            <a href="#nameJob">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>nameJob:     <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="numberOfHires"></a>
+                                        <span class="name "><b>numberOfHires</b>
+                                            <a href="#numberOfHires">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>numberOfHires:     <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="salaryFrom"></a>
+                                        <span class="name "><b>salaryFrom</b>
+                                            <a href="#salaryFrom">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>salaryFrom:     <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="salaryTo"></a>
+                                        <span class="name "><b>salaryTo</b>
+                                            <a href="#salaryTo">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>salaryTo:     <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | Int&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="schedule"></a>
+                                        <span class="name "><b>schedule</b>
+                                            <a href="#schedule">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>schedule:     <code>Prisma.FieldRef&lt;Job | Json&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | Json&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="shiftDates"></a>
+                                        <span class="name "><b>shiftDates</b>
+                                            <a href="#shiftDates">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>shiftDates:     <code>Prisma.FieldRef&lt;Job | Json&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | Json&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="shiftHours"></a>
+                                        <span class="name "><b>shiftHours</b>
+                                            <a href="#shiftHours">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>shiftHours:     <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="skills"></a>
+                                        <span class="name "><b>skills</b>
+                                            <a href="#skills">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>skills:     <code>Prisma.FieldRef&lt;Job | Json&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | Json&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="startedDate"></a>
+                                        <span class="name "><b>startedDate</b>
+                                            <a href="#startedDate">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>startedDate:     <code>Prisma.FieldRef&lt;Job | DateTime&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | DateTime&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="summaryJob"></a>
+                                        <span class="name "><b>summaryJob</b>
+                                            <a href="#summaryJob">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>summaryJob:     <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="typeJob"></a>
+                                        <span class="name "><b>typeJob</b>
+                                            <a href="#typeJob">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>typeJob:     <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | String&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="updatedDate"></a>
+                                        <span class="name "><b>updatedDate</b>
+                                            <a href="#updatedDate">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>updatedDate:     <code>Prisma.FieldRef&lt;Job | DateTime&gt;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>Prisma.FieldRef&lt;Job | DateTime&gt;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model Job
+ * 
+ */
+export type JobModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$JobPayload&gt;
+
+export type AggregateJob &#x3D; {
+  _count: JobCountAggregateOutputType | null
+  _avg: JobAvgAggregateOutputType | null
+  _sum: JobSumAggregateOutputType | null
+  _min: JobMinAggregateOutputType | null
+  _max: JobMaxAggregateOutputType | null
+}
+
+export type JobAvgAggregateOutputType &#x3D; {
+  id: number | null
+  experienceYearsMin: number | null
+  experienceYearsMax: number | null
+  salaryFrom: number | null
+  salaryTo: number | null
+  numberOfHires: number | null
+}
+
+export type JobSumAggregateOutputType &#x3D; {
+  id: number | null
+  experienceYearsMin: number | null
+  experienceYearsMax: number | null
+  salaryFrom: number | null
+  salaryTo: number | null
+  numberOfHires: number | null
+}
+
+export type JobMinAggregateOutputType &#x3D; {
+  id: number | null
+  nameJob: string | null
+  typeJob: string | null
+  domain: string | null
+  major: string | null
+  experienceYearsMin: number | null
+  experienceYearsMax: number | null
+  salaryFrom: number | null
+  salaryTo: number | null
+  currency: string | null
+  summaryJob: string | null
+  shiftHours: string | null
+  numberOfHires: number | null
+  startedDate: Date | null
+  expiredDate: Date | null
+  addedDate: Date | null
+  updatedDate: Date | null
+  deletedDate: Date | null
+}
+
+export type JobMaxAggregateOutputType &#x3D; {
+  id: number | null
+  nameJob: string | null
+  typeJob: string | null
+  domain: string | null
+  major: string | null
+  experienceYearsMin: number | null
+  experienceYearsMax: number | null
+  salaryFrom: number | null
+  salaryTo: number | null
+  currency: string | null
+  summaryJob: string | null
+  shiftHours: string | null
+  numberOfHires: number | null
+  startedDate: Date | null
+  expiredDate: Date | null
+  addedDate: Date | null
+  updatedDate: Date | null
+  deletedDate: Date | null
+}
+
+export type JobCountAggregateOutputType &#x3D; {
+  id: number
+  nameJob: number
+  typeJob: number
+  schedule: number
+  skills: number
+  domain: number
+  major: number
+  experienceYearsMin: number
+  experienceYearsMax: number
+  salaryFrom: number
+  salaryTo: number
+  currency: number
+  summaryJob: number
+  shiftHours: number
+  shiftDates: number
+  numberOfHires: number
+  startedDate: number
+  expiredDate: number
+  addedDate: number
+  updatedDate: number
+  deletedDate: number
+  _all: number
+}
+
+
+export type JobAvgAggregateInputType &#x3D; {
+  id?: true
+  experienceYearsMin?: true
+  experienceYearsMax?: true
+  salaryFrom?: true
+  salaryTo?: true
+  numberOfHires?: true
+}
+
+export type JobSumAggregateInputType &#x3D; {
+  id?: true
+  experienceYearsMin?: true
+  experienceYearsMax?: true
+  salaryFrom?: true
+  salaryTo?: true
+  numberOfHires?: true
+}
+
+export type JobMinAggregateInputType &#x3D; {
+  id?: true
+  nameJob?: true
+  typeJob?: true
+  domain?: true
+  major?: true
+  experienceYearsMin?: true
+  experienceYearsMax?: true
+  salaryFrom?: true
+  salaryTo?: true
+  currency?: true
+  summaryJob?: true
+  shiftHours?: true
+  numberOfHires?: true
+  startedDate?: true
+  expiredDate?: true
+  addedDate?: true
+  updatedDate?: true
+  deletedDate?: true
+}
+
+export type JobMaxAggregateInputType &#x3D; {
+  id?: true
+  nameJob?: true
+  typeJob?: true
+  domain?: true
+  major?: true
+  experienceYearsMin?: true
+  experienceYearsMax?: true
+  salaryFrom?: true
+  salaryTo?: true
+  currency?: true
+  summaryJob?: true
+  shiftHours?: true
+  numberOfHires?: true
+  startedDate?: true
+  expiredDate?: true
+  addedDate?: true
+  updatedDate?: true
+  deletedDate?: true
+}
+
+export type JobCountAggregateInputType &#x3D; {
+  id?: true
+  nameJob?: true
+  typeJob?: true
+  schedule?: true
+  skills?: true
+  domain?: true
+  major?: true
+  experienceYearsMin?: true
+  experienceYearsMax?: true
+  salaryFrom?: true
+  salaryTo?: true
+  currency?: true
+  summaryJob?: true
+  shiftHours?: true
+  shiftDates?: true
+  numberOfHires?: true
+  startedDate?: true
+  expiredDate?: true
+  addedDate?: true
+  updatedDate?: true
+  deletedDate?: true
+  _all?: true
+}
+
+export type JobAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Job to aggregate.
+   */
+  where?: Prisma.JobWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Jobs to fetch.
+   */
+  orderBy?: Prisma.JobOrderByWithRelationInput | Prisma.JobOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.JobWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Jobs from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Jobs.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Jobs
+  **/
+  _count?: true | JobCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: JobAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: JobSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: JobMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: JobMaxAggregateInputType
+}
+
+export type GetJobAggregateType&lt;T extends JobAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateJob]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateJob[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateJob[P]&gt;
+}
+
+
+
+
+export type JobGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.JobWhereInput
+  orderBy?: Prisma.JobOrderByWithAggregationInput | Prisma.JobOrderByWithAggregationInput[]
+  by: Prisma.JobScalarFieldEnum[] | Prisma.JobScalarFieldEnum
+  having?: Prisma.JobScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: JobCountAggregateInputType | true
+  _avg?: JobAvgAggregateInputType
+  _sum?: JobSumAggregateInputType
+  _min?: JobMinAggregateInputType
+  _max?: JobMaxAggregateInputType
+}
+
+export type JobGroupByOutputType &#x3D; {
+  id: number
+  nameJob: string | null
+  typeJob: string | null
+  schedule: runtime.JsonValue | null
+  skills: runtime.JsonValue | null
+  domain: string | null
+  major: string | null
+  experienceYearsMin: number | null
+  experienceYearsMax: number | null
+  salaryFrom: number | null
+  salaryTo: number | null
+  currency: string | null
+  summaryJob: string | null
+  shiftHours: string | null
+  shiftDates: runtime.JsonValue | null
+  numberOfHires: number | null
+  startedDate: Date | null
+  expiredDate: Date | null
+  addedDate: Date
+  updatedDate: Date
+  deletedDate: Date | null
+  _count: JobCountAggregateOutputType | null
+  _avg: JobAvgAggregateOutputType | null
+  _sum: JobSumAggregateOutputType | null
+  _min: JobMinAggregateOutputType | null
+  _max: JobMaxAggregateOutputType | null
+}
+
+type GetJobGroupByPayload&lt;T extends JobGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;JobGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof JobGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], JobGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], JobGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type JobWhereInput &#x3D; {
+  AND?: Prisma.JobWhereInput | Prisma.JobWhereInput[]
+  OR?: Prisma.JobWhereInput[]
+  NOT?: Prisma.JobWhereInput | Prisma.JobWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;Job&quot;&gt; | number
+  nameJob?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  typeJob?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  schedule?: Prisma.JsonNullableFilter&lt;&quot;Job&quot;&gt;
+  skills?: Prisma.JsonNullableFilter&lt;&quot;Job&quot;&gt;
+  domain?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  major?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  experienceYearsMin?: Prisma.IntNullableFilter&lt;&quot;Job&quot;&gt; | number | null
+  experienceYearsMax?: Prisma.IntNullableFilter&lt;&quot;Job&quot;&gt; | number | null
+  salaryFrom?: Prisma.IntNullableFilter&lt;&quot;Job&quot;&gt; | number | null
+  salaryTo?: Prisma.IntNullableFilter&lt;&quot;Job&quot;&gt; | number | null
+  currency?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  summaryJob?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  shiftHours?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  shiftDates?: Prisma.JsonNullableFilter&lt;&quot;Job&quot;&gt;
+  numberOfHires?: Prisma.IntNullableFilter&lt;&quot;Job&quot;&gt; | number | null
+  startedDate?: Prisma.DateTimeNullableFilter&lt;&quot;Job&quot;&gt; | Date | string | null
+  expiredDate?: Prisma.DateTimeNullableFilter&lt;&quot;Job&quot;&gt; | Date | string | null
+  addedDate?: Prisma.DateTimeFilter&lt;&quot;Job&quot;&gt; | Date | string
+  updatedDate?: Prisma.DateTimeFilter&lt;&quot;Job&quot;&gt; | Date | string
+  deletedDate?: Prisma.DateTimeNullableFilter&lt;&quot;Job&quot;&gt; | Date | string | null
+  JobDescription?: Prisma.JobDescriptionListRelationFilter
+  JobBenefit?: Prisma.JobBenefitListRelationFilter
+}
+
+export type JobOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  nameJob?: Prisma.SortOrderInput | Prisma.SortOrder
+  typeJob?: Prisma.SortOrderInput | Prisma.SortOrder
+  schedule?: Prisma.SortOrderInput | Prisma.SortOrder
+  skills?: Prisma.SortOrderInput | Prisma.SortOrder
+  domain?: Prisma.SortOrderInput | Prisma.SortOrder
+  major?: Prisma.SortOrderInput | Prisma.SortOrder
+  experienceYearsMin?: Prisma.SortOrderInput | Prisma.SortOrder
+  experienceYearsMax?: Prisma.SortOrderInput | Prisma.SortOrder
+  salaryFrom?: Prisma.SortOrderInput | Prisma.SortOrder
+  salaryTo?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrderInput | Prisma.SortOrder
+  summaryJob?: Prisma.SortOrderInput | Prisma.SortOrder
+  shiftHours?: Prisma.SortOrderInput | Prisma.SortOrder
+  shiftDates?: Prisma.SortOrderInput | Prisma.SortOrder
+  numberOfHires?: Prisma.SortOrderInput | Prisma.SortOrder
+  startedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  expiredDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  addedDate?: Prisma.SortOrder
+  updatedDate?: Prisma.SortOrder
+  deletedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  JobDescription?: Prisma.JobDescriptionOrderByRelationAggregateInput
+  JobBenefit?: Prisma.JobBenefitOrderByRelationAggregateInput
+}
+
+export type JobWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  AND?: Prisma.JobWhereInput | Prisma.JobWhereInput[]
+  OR?: Prisma.JobWhereInput[]
+  NOT?: Prisma.JobWhereInput | Prisma.JobWhereInput[]
+  nameJob?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  typeJob?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  schedule?: Prisma.JsonNullableFilter&lt;&quot;Job&quot;&gt;
+  skills?: Prisma.JsonNullableFilter&lt;&quot;Job&quot;&gt;
+  domain?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  major?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  experienceYearsMin?: Prisma.IntNullableFilter&lt;&quot;Job&quot;&gt; | number | null
+  experienceYearsMax?: Prisma.IntNullableFilter&lt;&quot;Job&quot;&gt; | number | null
+  salaryFrom?: Prisma.IntNullableFilter&lt;&quot;Job&quot;&gt; | number | null
+  salaryTo?: Prisma.IntNullableFilter&lt;&quot;Job&quot;&gt; | number | null
+  currency?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  summaryJob?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  shiftHours?: Prisma.StringNullableFilter&lt;&quot;Job&quot;&gt; | string | null
+  shiftDates?: Prisma.JsonNullableFilter&lt;&quot;Job&quot;&gt;
+  numberOfHires?: Prisma.IntNullableFilter&lt;&quot;Job&quot;&gt; | number | null
+  startedDate?: Prisma.DateTimeNullableFilter&lt;&quot;Job&quot;&gt; | Date | string | null
+  expiredDate?: Prisma.DateTimeNullableFilter&lt;&quot;Job&quot;&gt; | Date | string | null
+  addedDate?: Prisma.DateTimeFilter&lt;&quot;Job&quot;&gt; | Date | string
+  updatedDate?: Prisma.DateTimeFilter&lt;&quot;Job&quot;&gt; | Date | string
+  deletedDate?: Prisma.DateTimeNullableFilter&lt;&quot;Job&quot;&gt; | Date | string | null
+  JobDescription?: Prisma.JobDescriptionListRelationFilter
+  JobBenefit?: Prisma.JobBenefitListRelationFilter
+}, &quot;id&quot;&gt;
+
+export type JobOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  nameJob?: Prisma.SortOrderInput | Prisma.SortOrder
+  typeJob?: Prisma.SortOrderInput | Prisma.SortOrder
+  schedule?: Prisma.SortOrderInput | Prisma.SortOrder
+  skills?: Prisma.SortOrderInput | Prisma.SortOrder
+  domain?: Prisma.SortOrderInput | Prisma.SortOrder
+  major?: Prisma.SortOrderInput | Prisma.SortOrder
+  experienceYearsMin?: Prisma.SortOrderInput | Prisma.SortOrder
+  experienceYearsMax?: Prisma.SortOrderInput | Prisma.SortOrder
+  salaryFrom?: Prisma.SortOrderInput | Prisma.SortOrder
+  salaryTo?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrderInput | Prisma.SortOrder
+  summaryJob?: Prisma.SortOrderInput | Prisma.SortOrder
+  shiftHours?: Prisma.SortOrderInput | Prisma.SortOrder
+  shiftDates?: Prisma.SortOrderInput | Prisma.SortOrder
+  numberOfHires?: Prisma.SortOrderInput | Prisma.SortOrder
+  startedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  expiredDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  addedDate?: Prisma.SortOrder
+  updatedDate?: Prisma.SortOrder
+  deletedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  _count?: Prisma.JobCountOrderByAggregateInput
+  _avg?: Prisma.JobAvgOrderByAggregateInput
+  _max?: Prisma.JobMaxOrderByAggregateInput
+  _min?: Prisma.JobMinOrderByAggregateInput
+  _sum?: Prisma.JobSumOrderByAggregateInput
+}
+
+export type JobScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.JobScalarWhereWithAggregatesInput | Prisma.JobScalarWhereWithAggregatesInput[]
+  OR?: Prisma.JobScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.JobScalarWhereWithAggregatesInput | Prisma.JobScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;Job&quot;&gt; | number
+  nameJob?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | string | null
+  typeJob?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | string | null
+  schedule?: Prisma.JsonNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt;
+  skills?: Prisma.JsonNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt;
+  domain?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | string | null
+  major?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | string | null
+  experienceYearsMin?: Prisma.IntNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | number | null
+  experienceYearsMax?: Prisma.IntNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | number | null
+  salaryFrom?: Prisma.IntNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | number | null
+  salaryTo?: Prisma.IntNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | number | null
+  currency?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | string | null
+  summaryJob?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | string | null
+  shiftHours?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | string | null
+  shiftDates?: Prisma.JsonNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt;
+  numberOfHires?: Prisma.IntNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | number | null
+  startedDate?: Prisma.DateTimeNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | Date | string | null
+  expiredDate?: Prisma.DateTimeNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | Date | string | null
+  addedDate?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;Job&quot;&gt; | Date | string
+  updatedDate?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;Job&quot;&gt; | Date | string
+  deletedDate?: Prisma.DateTimeNullableWithAggregatesFilter&lt;&quot;Job&quot;&gt; | Date | string | null
+}
+
+export type JobCreateInput &#x3D; {
+  nameJob?: string | null
+  typeJob?: string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: string | null
+  major?: string | null
+  experienceYearsMin?: number | null
+  experienceYearsMax?: number | null
+  salaryFrom?: number | null
+  salaryTo?: number | null
+  currency?: string | null
+  summaryJob?: string | null
+  shiftHours?: string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: number | null
+  startedDate?: Date | string | null
+  expiredDate?: Date | string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  JobDescription?: Prisma.JobDescriptionCreateNestedManyWithoutJobInput
+  JobBenefit?: Prisma.JobBenefitCreateNestedManyWithoutJobInput
+}
+
+export type JobUncheckedCreateInput &#x3D; {
+  id?: number
+  nameJob?: string | null
+  typeJob?: string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: string | null
+  major?: string | null
+  experienceYearsMin?: number | null
+  experienceYearsMax?: number | null
+  salaryFrom?: number | null
+  salaryTo?: number | null
+  currency?: string | null
+  summaryJob?: string | null
+  shiftHours?: string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: number | null
+  startedDate?: Date | string | null
+  expiredDate?: Date | string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  JobDescription?: Prisma.JobDescriptionUncheckedCreateNestedManyWithoutJobInput
+  JobBenefit?: Prisma.JobBenefitUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobUpdateInput &#x3D; {
+  nameJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  major?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYearsMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  experienceYearsMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  JobDescription?: Prisma.JobDescriptionUpdateManyWithoutJobNestedInput
+  JobBenefit?: Prisma.JobBenefitUpdateManyWithoutJobNestedInput
+}
+
+export type JobUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nameJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  major?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYearsMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  experienceYearsMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  JobDescription?: Prisma.JobDescriptionUncheckedUpdateManyWithoutJobNestedInput
+  JobBenefit?: Prisma.JobBenefitUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobCreateManyInput &#x3D; {
+  id?: number
+  nameJob?: string | null
+  typeJob?: string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: string | null
+  major?: string | null
+  experienceYearsMin?: number | null
+  experienceYearsMax?: number | null
+  salaryFrom?: number | null
+  salaryTo?: number | null
+  currency?: string | null
+  summaryJob?: string | null
+  shiftHours?: string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: number | null
+  startedDate?: Date | string | null
+  expiredDate?: Date | string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+}
+
+export type JobUpdateManyMutationInput &#x3D; {
+  nameJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  major?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYearsMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  experienceYearsMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type JobUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nameJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  major?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYearsMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  experienceYearsMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type JobCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  nameJob?: Prisma.SortOrder
+  typeJob?: Prisma.SortOrder
+  schedule?: Prisma.SortOrder
+  skills?: Prisma.SortOrder
+  domain?: Prisma.SortOrder
+  major?: Prisma.SortOrder
+  experienceYearsMin?: Prisma.SortOrder
+  experienceYearsMax?: Prisma.SortOrder
+  salaryFrom?: Prisma.SortOrder
+  salaryTo?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  summaryJob?: Prisma.SortOrder
+  shiftHours?: Prisma.SortOrder
+  shiftDates?: Prisma.SortOrder
+  numberOfHires?: Prisma.SortOrder
+  startedDate?: Prisma.SortOrder
+  expiredDate?: Prisma.SortOrder
+  addedDate?: Prisma.SortOrder
+  updatedDate?: Prisma.SortOrder
+  deletedDate?: Prisma.SortOrder
+}
+
+export type JobAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  experienceYearsMin?: Prisma.SortOrder
+  experienceYearsMax?: Prisma.SortOrder
+  salaryFrom?: Prisma.SortOrder
+  salaryTo?: Prisma.SortOrder
+  numberOfHires?: Prisma.SortOrder
+}
+
+export type JobMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  nameJob?: Prisma.SortOrder
+  typeJob?: Prisma.SortOrder
+  domain?: Prisma.SortOrder
+  major?: Prisma.SortOrder
+  experienceYearsMin?: Prisma.SortOrder
+  experienceYearsMax?: Prisma.SortOrder
+  salaryFrom?: Prisma.SortOrder
+  salaryTo?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  summaryJob?: Prisma.SortOrder
+  shiftHours?: Prisma.SortOrder
+  numberOfHires?: Prisma.SortOrder
+  startedDate?: Prisma.SortOrder
+  expiredDate?: Prisma.SortOrder
+  addedDate?: Prisma.SortOrder
+  updatedDate?: Prisma.SortOrder
+  deletedDate?: Prisma.SortOrder
+}
+
+export type JobMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  nameJob?: Prisma.SortOrder
+  typeJob?: Prisma.SortOrder
+  domain?: Prisma.SortOrder
+  major?: Prisma.SortOrder
+  experienceYearsMin?: Prisma.SortOrder
+  experienceYearsMax?: Prisma.SortOrder
+  salaryFrom?: Prisma.SortOrder
+  salaryTo?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  summaryJob?: Prisma.SortOrder
+  shiftHours?: Prisma.SortOrder
+  numberOfHires?: Prisma.SortOrder
+  startedDate?: Prisma.SortOrder
+  expiredDate?: Prisma.SortOrder
+  addedDate?: Prisma.SortOrder
+  updatedDate?: Prisma.SortOrder
+  deletedDate?: Prisma.SortOrder
+}
+
+export type JobSumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  experienceYearsMin?: Prisma.SortOrder
+  experienceYearsMax?: Prisma.SortOrder
+  salaryFrom?: Prisma.SortOrder
+  salaryTo?: Prisma.SortOrder
+  numberOfHires?: Prisma.SortOrder
+}
+
+export type JobScalarRelationFilter &#x3D; {
+  is?: Prisma.JobWhereInput
+  isNot?: Prisma.JobWhereInput
+}
+
+export type JobCreateNestedOneWithoutJobBenefitInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JobCreateWithoutJobBenefitInput, Prisma.JobUncheckedCreateWithoutJobBenefitInput&gt;
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutJobBenefitInput
+  connect?: Prisma.JobWhereUniqueInput
+}
+
+export type JobUpdateOneRequiredWithoutJobBenefitNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JobCreateWithoutJobBenefitInput, Prisma.JobUncheckedCreateWithoutJobBenefitInput&gt;
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutJobBenefitInput
+  upsert?: Prisma.JobUpsertWithoutJobBenefitInput
+  connect?: Prisma.JobWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.JobUpdateToOneWithWhereWithoutJobBenefitInput, Prisma.JobUpdateWithoutJobBenefitInput&gt;, Prisma.JobUncheckedUpdateWithoutJobBenefitInput&gt;
+}
+
+export type JobCreateNestedOneWithoutJobDescriptionInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JobCreateWithoutJobDescriptionInput, Prisma.JobUncheckedCreateWithoutJobDescriptionInput&gt;
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutJobDescriptionInput
+  connect?: Prisma.JobWhereUniqueInput
+}
+
+export type JobUpdateOneRequiredWithoutJobDescriptionNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.JobCreateWithoutJobDescriptionInput, Prisma.JobUncheckedCreateWithoutJobDescriptionInput&gt;
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutJobDescriptionInput
+  upsert?: Prisma.JobUpsertWithoutJobDescriptionInput
+  connect?: Prisma.JobWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.JobUpdateToOneWithWhereWithoutJobDescriptionInput, Prisma.JobUpdateWithoutJobDescriptionInput&gt;, Prisma.JobUncheckedUpdateWithoutJobDescriptionInput&gt;
+}
+
+export type JobCreateWithoutJobBenefitInput &#x3D; {
+  nameJob?: string | null
+  typeJob?: string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: string | null
+  major?: string | null
+  experienceYearsMin?: number | null
+  experienceYearsMax?: number | null
+  salaryFrom?: number | null
+  salaryTo?: number | null
+  currency?: string | null
+  summaryJob?: string | null
+  shiftHours?: string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: number | null
+  startedDate?: Date | string | null
+  expiredDate?: Date | string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  JobDescription?: Prisma.JobDescriptionCreateNestedManyWithoutJobInput
+}
+
+export type JobUncheckedCreateWithoutJobBenefitInput &#x3D; {
+  id?: number
+  nameJob?: string | null
+  typeJob?: string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: string | null
+  major?: string | null
+  experienceYearsMin?: number | null
+  experienceYearsMax?: number | null
+  salaryFrom?: number | null
+  salaryTo?: number | null
+  currency?: string | null
+  summaryJob?: string | null
+  shiftHours?: string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: number | null
+  startedDate?: Date | string | null
+  expiredDate?: Date | string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  JobDescription?: Prisma.JobDescriptionUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobCreateOrConnectWithoutJobBenefitInput &#x3D; {
+  where: Prisma.JobWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.JobCreateWithoutJobBenefitInput, Prisma.JobUncheckedCreateWithoutJobBenefitInput&gt;
+}
+
+export type JobUpsertWithoutJobBenefitInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.JobUpdateWithoutJobBenefitInput, Prisma.JobUncheckedUpdateWithoutJobBenefitInput&gt;
+  create: Prisma.XOR&lt;Prisma.JobCreateWithoutJobBenefitInput, Prisma.JobUncheckedCreateWithoutJobBenefitInput&gt;
+  where?: Prisma.JobWhereInput
+}
+
+export type JobUpdateToOneWithWhereWithoutJobBenefitInput &#x3D; {
+  where?: Prisma.JobWhereInput
+  data: Prisma.XOR&lt;Prisma.JobUpdateWithoutJobBenefitInput, Prisma.JobUncheckedUpdateWithoutJobBenefitInput&gt;
+}
+
+export type JobUpdateWithoutJobBenefitInput &#x3D; {
+  nameJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  major?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYearsMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  experienceYearsMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  JobDescription?: Prisma.JobDescriptionUpdateManyWithoutJobNestedInput
+}
+
+export type JobUncheckedUpdateWithoutJobBenefitInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nameJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  major?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYearsMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  experienceYearsMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  JobDescription?: Prisma.JobDescriptionUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobCreateWithoutJobDescriptionInput &#x3D; {
+  nameJob?: string | null
+  typeJob?: string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: string | null
+  major?: string | null
+  experienceYearsMin?: number | null
+  experienceYearsMax?: number | null
+  salaryFrom?: number | null
+  salaryTo?: number | null
+  currency?: string | null
+  summaryJob?: string | null
+  shiftHours?: string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: number | null
+  startedDate?: Date | string | null
+  expiredDate?: Date | string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  JobBenefit?: Prisma.JobBenefitCreateNestedManyWithoutJobInput
+}
+
+export type JobUncheckedCreateWithoutJobDescriptionInput &#x3D; {
+  id?: number
+  nameJob?: string | null
+  typeJob?: string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: string | null
+  major?: string | null
+  experienceYearsMin?: number | null
+  experienceYearsMax?: number | null
+  salaryFrom?: number | null
+  salaryTo?: number | null
+  currency?: string | null
+  summaryJob?: string | null
+  shiftHours?: string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: number | null
+  startedDate?: Date | string | null
+  expiredDate?: Date | string | null
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  JobBenefit?: Prisma.JobBenefitUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobCreateOrConnectWithoutJobDescriptionInput &#x3D; {
+  where: Prisma.JobWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.JobCreateWithoutJobDescriptionInput, Prisma.JobUncheckedCreateWithoutJobDescriptionInput&gt;
+}
+
+export type JobUpsertWithoutJobDescriptionInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.JobUpdateWithoutJobDescriptionInput, Prisma.JobUncheckedUpdateWithoutJobDescriptionInput&gt;
+  create: Prisma.XOR&lt;Prisma.JobCreateWithoutJobDescriptionInput, Prisma.JobUncheckedCreateWithoutJobDescriptionInput&gt;
+  where?: Prisma.JobWhereInput
+}
+
+export type JobUpdateToOneWithWhereWithoutJobDescriptionInput &#x3D; {
+  where?: Prisma.JobWhereInput
+  data: Prisma.XOR&lt;Prisma.JobUpdateWithoutJobDescriptionInput, Prisma.JobUncheckedUpdateWithoutJobDescriptionInput&gt;
+}
+
+export type JobUpdateWithoutJobDescriptionInput &#x3D; {
+  nameJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  major?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYearsMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  experienceYearsMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  JobBenefit?: Prisma.JobBenefitUpdateManyWithoutJobNestedInput
+}
+
+export type JobUncheckedUpdateWithoutJobDescriptionInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nameJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  typeJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  major?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYearsMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  experienceYearsMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryJob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  numberOfHires?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  JobBenefit?: Prisma.JobBenefitUncheckedUpdateManyWithoutJobNestedInput
+}
+
+
+/**
+ * Count Type JobCountOutputType
+ */
+
+export type JobCountOutputType &#x3D; {
+  JobDescription: number
+  JobBenefit: number
+}
+
+export type JobCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  JobDescription?: boolean | JobCountOutputTypeCountJobDescriptionArgs
+  JobBenefit?: boolean | JobCountOutputTypeCountJobBenefitArgs
+}
+
+/**
+ * JobCountOutputType without action
+ */
+export type JobCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JobCountOutputType
+   */
+  select?: Prisma.JobCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * JobCountOutputType without action
+ */
+export type JobCountOutputTypeCountJobDescriptionArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.JobDescriptionWhereInput
+}
+
+/**
+ * JobCountOutputType without action
+ */
+export type JobCountOutputTypeCountJobBenefitArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.JobBenefitWhereInput
+}
+
+
+export type JobSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  nameJob?: boolean
+  typeJob?: boolean
+  schedule?: boolean
+  skills?: boolean
+  domain?: boolean
+  major?: boolean
+  experienceYearsMin?: boolean
+  experienceYearsMax?: boolean
+  salaryFrom?: boolean
+  salaryTo?: boolean
+  currency?: boolean
+  summaryJob?: boolean
+  shiftHours?: boolean
+  shiftDates?: boolean
+  numberOfHires?: boolean
+  startedDate?: boolean
+  expiredDate?: boolean
+  addedDate?: boolean
+  updatedDate?: boolean
+  deletedDate?: boolean
+  JobDescription?: boolean | Prisma.Job$JobDescriptionArgs&lt;ExtArgs&gt;
+  JobBenefit?: boolean | Prisma.Job$JobBenefitArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;job&quot;]&gt;
+
+export type JobSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  nameJob?: boolean
+  typeJob?: boolean
+  schedule?: boolean
+  skills?: boolean
+  domain?: boolean
+  major?: boolean
+  experienceYearsMin?: boolean
+  experienceYearsMax?: boolean
+  salaryFrom?: boolean
+  salaryTo?: boolean
+  currency?: boolean
+  summaryJob?: boolean
+  shiftHours?: boolean
+  shiftDates?: boolean
+  numberOfHires?: boolean
+  startedDate?: boolean
+  expiredDate?: boolean
+  addedDate?: boolean
+  updatedDate?: boolean
+  deletedDate?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;job&quot;]&gt;
+
+export type JobSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  nameJob?: boolean
+  typeJob?: boolean
+  schedule?: boolean
+  skills?: boolean
+  domain?: boolean
+  major?: boolean
+  experienceYearsMin?: boolean
+  experienceYearsMax?: boolean
+  salaryFrom?: boolean
+  salaryTo?: boolean
+  currency?: boolean
+  summaryJob?: boolean
+  shiftHours?: boolean
+  shiftDates?: boolean
+  numberOfHires?: boolean
+  startedDate?: boolean
+  expiredDate?: boolean
+  addedDate?: boolean
+  updatedDate?: boolean
+  deletedDate?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;job&quot;]&gt;
+
+export type JobSelectScalar &#x3D; {
+  id?: boolean
+  nameJob?: boolean
+  typeJob?: boolean
+  schedule?: boolean
+  skills?: boolean
+  domain?: boolean
+  major?: boolean
+  experienceYearsMin?: boolean
+  experienceYearsMax?: boolean
+  salaryFrom?: boolean
+  salaryTo?: boolean
+  currency?: boolean
+  summaryJob?: boolean
+  shiftHours?: boolean
+  shiftDates?: boolean
+  numberOfHires?: boolean
+  startedDate?: boolean
+  expiredDate?: boolean
+  addedDate?: boolean
+  updatedDate?: boolean
+  deletedDate?: boolean
+}
+
+export type JobOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;nameJob&quot; | &quot;typeJob&quot; | &quot;schedule&quot; | &quot;skills&quot; | &quot;domain&quot; | &quot;major&quot; | &quot;experienceYearsMin&quot; | &quot;experienceYearsMax&quot; | &quot;salaryFrom&quot; | &quot;salaryTo&quot; | &quot;currency&quot; | &quot;summaryJob&quot; | &quot;shiftHours&quot; | &quot;shiftDates&quot; | &quot;numberOfHires&quot; | &quot;startedDate&quot; | &quot;expiredDate&quot; | &quot;addedDate&quot; | &quot;updatedDate&quot; | &quot;deletedDate&quot;, ExtArgs[&quot;result&quot;][&quot;job&quot;]&gt;
+export type JobInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  JobDescription?: boolean | Prisma.Job$JobDescriptionArgs&lt;ExtArgs&gt;
+  JobBenefit?: boolean | Prisma.Job$JobBenefitArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type JobIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+export type JobIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+
+export type $JobPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Job&quot;
+  objects: {
+    JobDescription: Prisma.$JobDescriptionPayload&lt;ExtArgs&gt;[]
+    JobBenefit: Prisma.$JobBenefitPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    nameJob: string | null
+    typeJob: string | null
+    schedule: runtime.JsonValue | null
+    skills: runtime.JsonValue | null
+    domain: string | null
+    major: string | null
+    experienceYearsMin: number | null
+    experienceYearsMax: number | null
+    salaryFrom: number | null
+    salaryTo: number | null
+    currency: string | null
+    summaryJob: string | null
+    shiftHours: string | null
+    shiftDates: runtime.JsonValue | null
+    numberOfHires: number | null
+    startedDate: Date | null
+    expiredDate: Date | null
+    addedDate: Date
+    updatedDate: Date
+    deletedDate: Date | null
+  }, ExtArgs[&quot;result&quot;][&quot;job&quot;]&gt;
+  composites: {}
+}
+
+export type JobGetPayload&lt;S extends boolean | null | undefined | JobDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$JobPayload, S&gt;
+
+export type JobCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;JobFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: JobCountAggregateInputType | true
+  }
+
+export interface JobDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Job&#x27;], meta: { name: &#x27;Job&#x27; } }
+  /**
+   * Find zero or one Job that matches the filter.
+   * @param {JobFindUniqueArgs} args - Arguments to find a Job
+   * @example
+   * // Get one Job
+   * const job &#x3D; await prisma.job.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends JobFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, JobFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JobClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Job that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {JobFindUniqueOrThrowArgs} args - Arguments to find a Job
+   * @example
+   * // Get one Job
+   * const job &#x3D; await prisma.job.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends JobFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, JobFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JobClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Job that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JobFindFirstArgs} args - Arguments to find a Job
+   * @example
+   * // Get one Job
+   * const job &#x3D; await prisma.job.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends JobFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, JobFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JobClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Job that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JobFindFirstOrThrowArgs} args - Arguments to find a Job
+   * @example
+   * // Get one Job
+   * const job &#x3D; await prisma.job.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends JobFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, JobFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JobClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Jobs that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JobFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Jobs
+   * const jobs &#x3D; await prisma.job.findMany()
+   * 
+   * // Get first 10 Jobs
+   * const jobs &#x3D; await prisma.job.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const jobWithIdOnly &#x3D; await prisma.job.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends JobFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, JobFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Job.
+   * @param {JobCreateArgs} args - Arguments to create a Job.
+   * @example
+   * // Create one Job
+   * const Job &#x3D; await prisma.job.create({
+   *   data: {
+   *     // ... data to create a Job
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends JobCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, JobCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JobClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Jobs.
+   * @param {JobCreateManyArgs} args - Arguments to create many Jobs.
+   * @example
+   * // Create many Jobs
+   * const job &#x3D; await prisma.job.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends JobCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, JobCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Jobs and returns the data saved in the database.
+   * @param {JobCreateManyAndReturnArgs} args - Arguments to create many Jobs.
+   * @example
+   * // Create many Jobs
+   * const job &#x3D; await prisma.job.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Jobs and only return the &#x60;id&#x60;
+   * const jobWithIdOnly &#x3D; await prisma.job.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends JobCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, JobCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Job.
+   * @param {JobDeleteArgs} args - Arguments to delete one Job.
+   * @example
+   * // Delete one Job
+   * const Job &#x3D; await prisma.job.delete({
+   *   where: {
+   *     // ... filter to delete one Job
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends JobDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, JobDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JobClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Job.
+   * @param {JobUpdateArgs} args - Arguments to update one Job.
+   * @example
+   * // Update one Job
+   * const job &#x3D; await prisma.job.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends JobUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, JobUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JobClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Jobs.
+   * @param {JobDeleteManyArgs} args - Arguments to filter Jobs to delete.
+   * @example
+   * // Delete a few Jobs
+   * const { count } &#x3D; await prisma.job.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends JobDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, JobDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Jobs.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JobUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Jobs
+   * const job &#x3D; await prisma.job.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends JobUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, JobUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Jobs and returns the data updated in the database.
+   * @param {JobUpdateManyAndReturnArgs} args - Arguments to update many Jobs.
+   * @example
+   * // Update many Jobs
+   * const job &#x3D; await prisma.job.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Jobs and only return the &#x60;id&#x60;
+   * const jobWithIdOnly &#x3D; await prisma.job.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends JobUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, JobUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Job.
+   * @param {JobUpsertArgs} args - Arguments to update or create a Job.
+   * @example
+   * // Update or create a Job
+   * const job &#x3D; await prisma.job.upsert({
+   *   create: {
+   *     // ... data to create a Job
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Job we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends JobUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, JobUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__JobClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Jobs.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JobCountArgs} args - Arguments to filter Jobs to count.
+   * @example
+   * // Count the number of Jobs
+   * const count &#x3D; await prisma.job.count({
+   *   where: {
+   *     // ... the filter for the Jobs we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends JobCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, JobCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], JobCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Job.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JobAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends JobAggregateArgs&gt;(args: Prisma.Subset&lt;T, JobAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetJobAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Job.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {JobGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends JobGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: JobGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: JobGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, JobGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetJobGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Job model
+ */
+readonly fields: JobFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Job.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__JobClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  JobDescription&lt;T extends Prisma.Job$JobDescriptionArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Job$JobDescriptionArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobDescriptionPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  JobBenefit&lt;T extends Prisma.Job$JobBenefitArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Job$JobBenefitArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$JobBenefitPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Job model
+ */
+export interface JobFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;Int&#x27;&gt;
+  readonly nameJob: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;String&#x27;&gt;
+  readonly typeJob: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;String&#x27;&gt;
+  readonly schedule: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;Json&#x27;&gt;
+  readonly skills: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;Json&#x27;&gt;
+  readonly domain: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;String&#x27;&gt;
+  readonly major: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;String&#x27;&gt;
+  readonly experienceYearsMin: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;Int&#x27;&gt;
+  readonly experienceYearsMax: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;Int&#x27;&gt;
+  readonly salaryFrom: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;Int&#x27;&gt;
+  readonly salaryTo: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;Int&#x27;&gt;
+  readonly currency: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;String&#x27;&gt;
+  readonly summaryJob: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;String&#x27;&gt;
+  readonly shiftHours: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;String&#x27;&gt;
+  readonly shiftDates: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;Json&#x27;&gt;
+  readonly numberOfHires: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;Int&#x27;&gt;
+  readonly startedDate: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;DateTime&#x27;&gt;
+  readonly expiredDate: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;DateTime&#x27;&gt;
+  readonly addedDate: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;DateTime&#x27;&gt;
+  readonly updatedDate: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;DateTime&#x27;&gt;
+  readonly deletedDate: Prisma.FieldRef&lt;&quot;Job&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Job findUnique
+ */
+export type JobFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Job to fetch.
+   */
+  where: Prisma.JobWhereUniqueInput
+}
+
+/**
+ * Job findUniqueOrThrow
+ */
+export type JobFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Job to fetch.
+   */
+  where: Prisma.JobWhereUniqueInput
+}
+
+/**
+ * Job findFirst
+ */
+export type JobFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Job to fetch.
+   */
+  where?: Prisma.JobWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Jobs to fetch.
+   */
+  orderBy?: Prisma.JobOrderByWithRelationInput | Prisma.JobOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Jobs.
+   */
+  cursor?: Prisma.JobWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Jobs from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Jobs.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Jobs.
+   */
+  distinct?: Prisma.JobScalarFieldEnum | Prisma.JobScalarFieldEnum[]
+}
+
+/**
+ * Job findFirstOrThrow
+ */
+export type JobFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Job to fetch.
+   */
+  where?: Prisma.JobWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Jobs to fetch.
+   */
+  orderBy?: Prisma.JobOrderByWithRelationInput | Prisma.JobOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Jobs.
+   */
+  cursor?: Prisma.JobWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Jobs from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Jobs.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Jobs.
+   */
+  distinct?: Prisma.JobScalarFieldEnum | Prisma.JobScalarFieldEnum[]
+}
+
+/**
+ * Job findMany
+ */
+export type JobFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Jobs to fetch.
+   */
+  where?: Prisma.JobWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Jobs to fetch.
+   */
+  orderBy?: Prisma.JobOrderByWithRelationInput | Prisma.JobOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Jobs.
+   */
+  cursor?: Prisma.JobWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Jobs from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Jobs.
+   */
+  skip?: number
+  distinct?: Prisma.JobScalarFieldEnum | Prisma.JobScalarFieldEnum[]
+}
+
+/**
+ * Job create
+ */
+export type JobCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Job.
+   */
+  data: Prisma.XOR&lt;Prisma.JobCreateInput, Prisma.JobUncheckedCreateInput&gt;
+}
+
+/**
+ * Job createMany
+ */
+export type JobCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Jobs.
+   */
+  data: Prisma.JobCreateManyInput | Prisma.JobCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Job createManyAndReturn
+ */
+export type JobCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Jobs.
+   */
+  data: Prisma.JobCreateManyInput | Prisma.JobCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Job update
+ */
+export type JobUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Job.
+   */
+  data: Prisma.XOR&lt;Prisma.JobUpdateInput, Prisma.JobUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Job to update.
+   */
+  where: Prisma.JobWhereUniqueInput
+}
+
+/**
+ * Job updateMany
+ */
+export type JobUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Jobs.
+   */
+  data: Prisma.XOR&lt;Prisma.JobUpdateManyMutationInput, Prisma.JobUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Jobs to update
+   */
+  where?: Prisma.JobWhereInput
+  /**
+   * Limit how many Jobs to update.
+   */
+  limit?: number
+}
+
+/**
+ * Job updateManyAndReturn
+ */
+export type JobUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Jobs.
+   */
+  data: Prisma.XOR&lt;Prisma.JobUpdateManyMutationInput, Prisma.JobUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Jobs to update
+   */
+  where?: Prisma.JobWhereInput
+  /**
+   * Limit how many Jobs to update.
+   */
+  limit?: number
+}
+
+/**
+ * Job upsert
+ */
+export type JobUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Job to update in case it exists.
+   */
+  where: Prisma.JobWhereUniqueInput
+  /**
+   * In case the Job found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Job with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.JobCreateInput, Prisma.JobUncheckedCreateInput&gt;
+  /**
+   * In case the Job was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.JobUpdateInput, Prisma.JobUncheckedUpdateInput&gt;
+}
+
+/**
+ * Job delete
+ */
+export type JobDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Job to delete.
+   */
+  where: Prisma.JobWhereUniqueInput
+}
+
+/**
+ * Job deleteMany
+ */
+export type JobDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Jobs to delete
+   */
+  where?: Prisma.JobWhereInput
+  /**
+   * Limit how many Jobs to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Job.JobDescription
+ */
+export type Job$JobDescriptionArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JobDescription
+   */
+  select?: Prisma.JobDescriptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JobDescription
+   */
+  omit?: Prisma.JobDescriptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobDescriptionInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.JobDescriptionWhereInput
+  orderBy?: Prisma.JobDescriptionOrderByWithRelationInput | Prisma.JobDescriptionOrderByWithRelationInput[]
+  cursor?: Prisma.JobDescriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobDescriptionScalarFieldEnum | Prisma.JobDescriptionScalarFieldEnum[]
+}
+
+/**
+ * Job.JobBenefit
+ */
+export type Job$JobBenefitArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the JobBenefit
+   */
+  select?: Prisma.JobBenefitSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the JobBenefit
+   */
+  omit?: Prisma.JobBenefitOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobBenefitInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.JobBenefitWhereInput
+  orderBy?: Prisma.JobBenefitOrderByWithRelationInput | Prisma.JobBenefitOrderByWithRelationInput[]
+  cursor?: Prisma.JobBenefitWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobBenefitScalarFieldEnum | Prisma.JobBenefitScalarFieldEnum[]
+}
+
+/**
+ * Job without action
+ */
+export type JobDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'JobFieldRefs.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

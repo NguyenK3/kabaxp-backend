@@ -1,0 +1,1948 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__PermissionClient</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/Permission.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for Permission.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise</a></code>
+            </p>
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#catch" 
+>
+                                        catch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#finally" 
+>
+                                        finally
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#RolePermission" 
+>
+                                        RolePermission
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#then" 
+>
+                                        then
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="850"
+                                    class="link-to-prism">generated/prisma/models/Permission.ts:850</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="857"
+                                    class="link-to-prism">generated/prisma/models/Permission.ts:857</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="RolePermission"></a>
+                    <span class="name">
+                        <span ><b>RolePermission</b></span>
+                        <a href="#RolePermission"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>RolePermission(args?: Prisma.Subset<T | Prisma.Permission$RolePermissionArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="837"
+                                    class="link-to-prism">generated/prisma/models/Permission.ts:837</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.Permission$RolePermissionArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="844"
+                                    class="link-to-prism">generated/prisma/models/Permission.ts:844</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model Permission
+ * 
+ */
+export type PermissionModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$PermissionPayload&gt;
+
+export type AggregatePermission &#x3D; {
+  _count: PermissionCountAggregateOutputType | null
+  _avg: PermissionAvgAggregateOutputType | null
+  _sum: PermissionSumAggregateOutputType | null
+  _min: PermissionMinAggregateOutputType | null
+  _max: PermissionMaxAggregateOutputType | null
+}
+
+export type PermissionAvgAggregateOutputType &#x3D; {
+  id: number | null
+}
+
+export type PermissionSumAggregateOutputType &#x3D; {
+  id: number | null
+}
+
+export type PermissionMinAggregateOutputType &#x3D; {
+  id: number | null
+  name: string | null
+  description: string | null
+}
+
+export type PermissionMaxAggregateOutputType &#x3D; {
+  id: number | null
+  name: string | null
+  description: string | null
+}
+
+export type PermissionCountAggregateOutputType &#x3D; {
+  id: number
+  name: number
+  description: number
+  _all: number
+}
+
+
+export type PermissionAvgAggregateInputType &#x3D; {
+  id?: true
+}
+
+export type PermissionSumAggregateInputType &#x3D; {
+  id?: true
+}
+
+export type PermissionMinAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  description?: true
+}
+
+export type PermissionMaxAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  description?: true
+}
+
+export type PermissionCountAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  description?: true
+  _all?: true
+}
+
+export type PermissionAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Permission to aggregate.
+   */
+  where?: Prisma.PermissionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Permissions to fetch.
+   */
+  orderBy?: Prisma.PermissionOrderByWithRelationInput | Prisma.PermissionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.PermissionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Permissions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Permissions.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Permissions
+  **/
+  _count?: true | PermissionCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: PermissionAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PermissionSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: PermissionMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: PermissionMaxAggregateInputType
+}
+
+export type GetPermissionAggregateType&lt;T extends PermissionAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregatePermission]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregatePermission[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregatePermission[P]&gt;
+}
+
+
+
+
+export type PermissionGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.PermissionWhereInput
+  orderBy?: Prisma.PermissionOrderByWithAggregationInput | Prisma.PermissionOrderByWithAggregationInput[]
+  by: Prisma.PermissionScalarFieldEnum[] | Prisma.PermissionScalarFieldEnum
+  having?: Prisma.PermissionScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: PermissionCountAggregateInputType | true
+  _avg?: PermissionAvgAggregateInputType
+  _sum?: PermissionSumAggregateInputType
+  _min?: PermissionMinAggregateInputType
+  _max?: PermissionMaxAggregateInputType
+}
+
+export type PermissionGroupByOutputType &#x3D; {
+  id: number
+  name: string | null
+  description: string | null
+  _count: PermissionCountAggregateOutputType | null
+  _avg: PermissionAvgAggregateOutputType | null
+  _sum: PermissionSumAggregateOutputType | null
+  _min: PermissionMinAggregateOutputType | null
+  _max: PermissionMaxAggregateOutputType | null
+}
+
+type GetPermissionGroupByPayload&lt;T extends PermissionGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;PermissionGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof PermissionGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], PermissionGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], PermissionGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type PermissionWhereInput &#x3D; {
+  AND?: Prisma.PermissionWhereInput | Prisma.PermissionWhereInput[]
+  OR?: Prisma.PermissionWhereInput[]
+  NOT?: Prisma.PermissionWhereInput | Prisma.PermissionWhereInput[]
+  id?: Prisma.IntFilter&lt;&quot;Permission&quot;&gt; | number
+  name?: Prisma.StringNullableFilter&lt;&quot;Permission&quot;&gt; | string | null
+  description?: Prisma.StringNullableFilter&lt;&quot;Permission&quot;&gt; | string | null
+  RolePermission?: Prisma.RolePermissionListRelationFilter
+}
+
+export type PermissionOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  RolePermission?: Prisma.RolePermissionOrderByRelationAggregateInput
+}
+
+export type PermissionWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: number
+  name?: string
+  AND?: Prisma.PermissionWhereInput | Prisma.PermissionWhereInput[]
+  OR?: Prisma.PermissionWhereInput[]
+  NOT?: Prisma.PermissionWhereInput | Prisma.PermissionWhereInput[]
+  description?: Prisma.StringNullableFilter&lt;&quot;Permission&quot;&gt; | string | null
+  RolePermission?: Prisma.RolePermissionListRelationFilter
+}, &quot;id&quot; | &quot;name&quot;&gt;
+
+export type PermissionOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  _count?: Prisma.PermissionCountOrderByAggregateInput
+  _avg?: Prisma.PermissionAvgOrderByAggregateInput
+  _max?: Prisma.PermissionMaxOrderByAggregateInput
+  _min?: Prisma.PermissionMinOrderByAggregateInput
+  _sum?: Prisma.PermissionSumOrderByAggregateInput
+}
+
+export type PermissionScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.PermissionScalarWhereWithAggregatesInput | Prisma.PermissionScalarWhereWithAggregatesInput[]
+  OR?: Prisma.PermissionScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.PermissionScalarWhereWithAggregatesInput | Prisma.PermissionScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter&lt;&quot;Permission&quot;&gt; | number
+  name?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Permission&quot;&gt; | string | null
+  description?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Permission&quot;&gt; | string | null
+}
+
+export type PermissionCreateInput &#x3D; {
+  name?: string | null
+  description?: string | null
+  RolePermission?: Prisma.RolePermissionCreateNestedManyWithoutPermissionInput
+}
+
+export type PermissionUncheckedCreateInput &#x3D; {
+  id?: number
+  name?: string | null
+  description?: string | null
+  RolePermission?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
+}
+
+export type PermissionUpdateInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  RolePermission?: Prisma.RolePermissionUpdateManyWithoutPermissionNestedInput
+}
+
+export type PermissionUncheckedUpdateInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  RolePermission?: Prisma.RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
+}
+
+export type PermissionCreateManyInput &#x3D; {
+  id?: number
+  name?: string | null
+  description?: string | null
+}
+
+export type PermissionUpdateManyMutationInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type PermissionUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type PermissionCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+}
+
+export type PermissionAvgOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+}
+
+export type PermissionMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+}
+
+export type PermissionMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+}
+
+export type PermissionSumOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+}
+
+export type PermissionScalarRelationFilter &#x3D; {
+  is?: Prisma.PermissionWhereInput
+  isNot?: Prisma.PermissionWhereInput
+}
+
+export type PermissionCreateNestedOneWithoutRolePermissionInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PermissionCreateWithoutRolePermissionInput, Prisma.PermissionUncheckedCreateWithoutRolePermissionInput&gt;
+  connectOrCreate?: Prisma.PermissionCreateOrConnectWithoutRolePermissionInput
+  connect?: Prisma.PermissionWhereUniqueInput
+}
+
+export type PermissionUpdateOneRequiredWithoutRolePermissionNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PermissionCreateWithoutRolePermissionInput, Prisma.PermissionUncheckedCreateWithoutRolePermissionInput&gt;
+  connectOrCreate?: Prisma.PermissionCreateOrConnectWithoutRolePermissionInput
+  upsert?: Prisma.PermissionUpsertWithoutRolePermissionInput
+  connect?: Prisma.PermissionWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.PermissionUpdateToOneWithWhereWithoutRolePermissionInput, Prisma.PermissionUpdateWithoutRolePermissionInput&gt;, Prisma.PermissionUncheckedUpdateWithoutRolePermissionInput&gt;
+}
+
+export type PermissionCreateWithoutRolePermissionInput &#x3D; {
+  name?: string | null
+  description?: string | null
+}
+
+export type PermissionUncheckedCreateWithoutRolePermissionInput &#x3D; {
+  id?: number
+  name?: string | null
+  description?: string | null
+}
+
+export type PermissionCreateOrConnectWithoutRolePermissionInput &#x3D; {
+  where: Prisma.PermissionWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.PermissionCreateWithoutRolePermissionInput, Prisma.PermissionUncheckedCreateWithoutRolePermissionInput&gt;
+}
+
+export type PermissionUpsertWithoutRolePermissionInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.PermissionUpdateWithoutRolePermissionInput, Prisma.PermissionUncheckedUpdateWithoutRolePermissionInput&gt;
+  create: Prisma.XOR&lt;Prisma.PermissionCreateWithoutRolePermissionInput, Prisma.PermissionUncheckedCreateWithoutRolePermissionInput&gt;
+  where?: Prisma.PermissionWhereInput
+}
+
+export type PermissionUpdateToOneWithWhereWithoutRolePermissionInput &#x3D; {
+  where?: Prisma.PermissionWhereInput
+  data: Prisma.XOR&lt;Prisma.PermissionUpdateWithoutRolePermissionInput, Prisma.PermissionUncheckedUpdateWithoutRolePermissionInput&gt;
+}
+
+export type PermissionUpdateWithoutRolePermissionInput &#x3D; {
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type PermissionUncheckedUpdateWithoutRolePermissionInput &#x3D; {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+
+/**
+ * Count Type PermissionCountOutputType
+ */
+
+export type PermissionCountOutputType &#x3D; {
+  RolePermission: number
+}
+
+export type PermissionCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  RolePermission?: boolean | PermissionCountOutputTypeCountRolePermissionArgs
+}
+
+/**
+ * PermissionCountOutputType without action
+ */
+export type PermissionCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the PermissionCountOutputType
+   */
+  select?: Prisma.PermissionCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * PermissionCountOutputType without action
+ */
+export type PermissionCountOutputTypeCountRolePermissionArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.RolePermissionWhereInput
+}
+
+
+export type PermissionSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  description?: boolean
+  RolePermission?: boolean | Prisma.Permission$RolePermissionArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.PermissionCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;permission&quot;]&gt;
+
+export type PermissionSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  description?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;permission&quot;]&gt;
+
+export type PermissionSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  description?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;permission&quot;]&gt;
+
+export type PermissionSelectScalar &#x3D; {
+  id?: boolean
+  name?: boolean
+  description?: boolean
+}
+
+export type PermissionOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;name&quot; | &quot;description&quot;, ExtArgs[&quot;result&quot;][&quot;permission&quot;]&gt;
+export type PermissionInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  RolePermission?: boolean | Prisma.Permission$RolePermissionArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.PermissionCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type PermissionIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+export type PermissionIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+
+export type $PermissionPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Permission&quot;
+  objects: {
+    RolePermission: Prisma.$RolePermissionPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: number
+    name: string | null
+    description: string | null
+  }, ExtArgs[&quot;result&quot;][&quot;permission&quot;]&gt;
+  composites: {}
+}
+
+export type PermissionGetPayload&lt;S extends boolean | null | undefined | PermissionDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload, S&gt;
+
+export type PermissionCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;PermissionFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: PermissionCountAggregateInputType | true
+  }
+
+export interface PermissionDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Permission&#x27;], meta: { name: &#x27;Permission&#x27; } }
+  /**
+   * Find zero or one Permission that matches the filter.
+   * @param {PermissionFindUniqueArgs} args - Arguments to find a Permission
+   * @example
+   * // Get one Permission
+   * const permission &#x3D; await prisma.permission.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends PermissionFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, PermissionFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PermissionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Permission that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {PermissionFindUniqueOrThrowArgs} args - Arguments to find a Permission
+   * @example
+   * // Get one Permission
+   * const permission &#x3D; await prisma.permission.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends PermissionFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, PermissionFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PermissionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Permission that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PermissionFindFirstArgs} args - Arguments to find a Permission
+   * @example
+   * // Get one Permission
+   * const permission &#x3D; await prisma.permission.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends PermissionFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, PermissionFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PermissionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Permission that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PermissionFindFirstOrThrowArgs} args - Arguments to find a Permission
+   * @example
+   * // Get one Permission
+   * const permission &#x3D; await prisma.permission.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends PermissionFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, PermissionFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PermissionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Permissions that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PermissionFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Permissions
+   * const permissions &#x3D; await prisma.permission.findMany()
+   * 
+   * // Get first 10 Permissions
+   * const permissions &#x3D; await prisma.permission.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const permissionWithIdOnly &#x3D; await prisma.permission.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends PermissionFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, PermissionFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Permission.
+   * @param {PermissionCreateArgs} args - Arguments to create a Permission.
+   * @example
+   * // Create one Permission
+   * const Permission &#x3D; await prisma.permission.create({
+   *   data: {
+   *     // ... data to create a Permission
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends PermissionCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, PermissionCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PermissionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Permissions.
+   * @param {PermissionCreateManyArgs} args - Arguments to create many Permissions.
+   * @example
+   * // Create many Permissions
+   * const permission &#x3D; await prisma.permission.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends PermissionCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, PermissionCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Permissions and returns the data saved in the database.
+   * @param {PermissionCreateManyAndReturnArgs} args - Arguments to create many Permissions.
+   * @example
+   * // Create many Permissions
+   * const permission &#x3D; await prisma.permission.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Permissions and only return the &#x60;id&#x60;
+   * const permissionWithIdOnly &#x3D; await prisma.permission.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends PermissionCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, PermissionCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Permission.
+   * @param {PermissionDeleteArgs} args - Arguments to delete one Permission.
+   * @example
+   * // Delete one Permission
+   * const Permission &#x3D; await prisma.permission.delete({
+   *   where: {
+   *     // ... filter to delete one Permission
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends PermissionDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, PermissionDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PermissionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Permission.
+   * @param {PermissionUpdateArgs} args - Arguments to update one Permission.
+   * @example
+   * // Update one Permission
+   * const permission &#x3D; await prisma.permission.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends PermissionUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, PermissionUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PermissionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Permissions.
+   * @param {PermissionDeleteManyArgs} args - Arguments to filter Permissions to delete.
+   * @example
+   * // Delete a few Permissions
+   * const { count } &#x3D; await prisma.permission.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends PermissionDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, PermissionDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Permissions.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PermissionUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Permissions
+   * const permission &#x3D; await prisma.permission.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends PermissionUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, PermissionUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Permissions and returns the data updated in the database.
+   * @param {PermissionUpdateManyAndReturnArgs} args - Arguments to update many Permissions.
+   * @example
+   * // Update many Permissions
+   * const permission &#x3D; await prisma.permission.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Permissions and only return the &#x60;id&#x60;
+   * const permissionWithIdOnly &#x3D; await prisma.permission.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends PermissionUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, PermissionUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Permission.
+   * @param {PermissionUpsertArgs} args - Arguments to update or create a Permission.
+   * @example
+   * // Update or create a Permission
+   * const permission &#x3D; await prisma.permission.upsert({
+   *   create: {
+   *     // ... data to create a Permission
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Permission we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends PermissionUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, PermissionUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PermissionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PermissionPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Permissions.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PermissionCountArgs} args - Arguments to filter Permissions to count.
+   * @example
+   * // Count the number of Permissions
+   * const count &#x3D; await prisma.permission.count({
+   *   where: {
+   *     // ... the filter for the Permissions we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends PermissionCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, PermissionCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], PermissionCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Permission.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PermissionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends PermissionAggregateArgs&gt;(args: Prisma.Subset&lt;T, PermissionAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetPermissionAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Permission.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PermissionGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends PermissionGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: PermissionGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: PermissionGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, PermissionGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetPermissionGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Permission model
+ */
+readonly fields: PermissionFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Permission.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__PermissionClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  RolePermission&lt;T extends Prisma.Permission$RolePermissionArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Permission$RolePermissionArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RolePermissionPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Permission model
+ */
+export interface PermissionFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Permission&quot;, &#x27;Int&#x27;&gt;
+  readonly name: Prisma.FieldRef&lt;&quot;Permission&quot;, &#x27;String&#x27;&gt;
+  readonly description: Prisma.FieldRef&lt;&quot;Permission&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Permission findUnique
+ */
+export type PermissionFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Permission to fetch.
+   */
+  where: Prisma.PermissionWhereUniqueInput
+}
+
+/**
+ * Permission findUniqueOrThrow
+ */
+export type PermissionFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Permission to fetch.
+   */
+  where: Prisma.PermissionWhereUniqueInput
+}
+
+/**
+ * Permission findFirst
+ */
+export type PermissionFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Permission to fetch.
+   */
+  where?: Prisma.PermissionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Permissions to fetch.
+   */
+  orderBy?: Prisma.PermissionOrderByWithRelationInput | Prisma.PermissionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Permissions.
+   */
+  cursor?: Prisma.PermissionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Permissions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Permissions.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Permissions.
+   */
+  distinct?: Prisma.PermissionScalarFieldEnum | Prisma.PermissionScalarFieldEnum[]
+}
+
+/**
+ * Permission findFirstOrThrow
+ */
+export type PermissionFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Permission to fetch.
+   */
+  where?: Prisma.PermissionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Permissions to fetch.
+   */
+  orderBy?: Prisma.PermissionOrderByWithRelationInput | Prisma.PermissionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Permissions.
+   */
+  cursor?: Prisma.PermissionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Permissions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Permissions.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Permissions.
+   */
+  distinct?: Prisma.PermissionScalarFieldEnum | Prisma.PermissionScalarFieldEnum[]
+}
+
+/**
+ * Permission findMany
+ */
+export type PermissionFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Permissions to fetch.
+   */
+  where?: Prisma.PermissionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Permissions to fetch.
+   */
+  orderBy?: Prisma.PermissionOrderByWithRelationInput | Prisma.PermissionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Permissions.
+   */
+  cursor?: Prisma.PermissionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Permissions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Permissions.
+   */
+  skip?: number
+  distinct?: Prisma.PermissionScalarFieldEnum | Prisma.PermissionScalarFieldEnum[]
+}
+
+/**
+ * Permission create
+ */
+export type PermissionCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissionInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Permission.
+   */
+  data?: Prisma.XOR&lt;Prisma.PermissionCreateInput, Prisma.PermissionUncheckedCreateInput&gt;
+}
+
+/**
+ * Permission createMany
+ */
+export type PermissionCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Permissions.
+   */
+  data: Prisma.PermissionCreateManyInput | Prisma.PermissionCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Permission createManyAndReturn
+ */
+export type PermissionCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Permissions.
+   */
+  data: Prisma.PermissionCreateManyInput | Prisma.PermissionCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Permission update
+ */
+export type PermissionUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissionInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Permission.
+   */
+  data: Prisma.XOR&lt;Prisma.PermissionUpdateInput, Prisma.PermissionUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Permission to update.
+   */
+  where: Prisma.PermissionWhereUniqueInput
+}
+
+/**
+ * Permission updateMany
+ */
+export type PermissionUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Permissions.
+   */
+  data: Prisma.XOR&lt;Prisma.PermissionUpdateManyMutationInput, Prisma.PermissionUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Permissions to update
+   */
+  where?: Prisma.PermissionWhereInput
+  /**
+   * Limit how many Permissions to update.
+   */
+  limit?: number
+}
+
+/**
+ * Permission updateManyAndReturn
+ */
+export type PermissionUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Permissions.
+   */
+  data: Prisma.XOR&lt;Prisma.PermissionUpdateManyMutationInput, Prisma.PermissionUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Permissions to update
+   */
+  where?: Prisma.PermissionWhereInput
+  /**
+   * Limit how many Permissions to update.
+   */
+  limit?: number
+}
+
+/**
+ * Permission upsert
+ */
+export type PermissionUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissionInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Permission to update in case it exists.
+   */
+  where: Prisma.PermissionWhereUniqueInput
+  /**
+   * In case the Permission found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Permission with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.PermissionCreateInput, Prisma.PermissionUncheckedCreateInput&gt;
+  /**
+   * In case the Permission was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.PermissionUpdateInput, Prisma.PermissionUncheckedUpdateInput&gt;
+}
+
+/**
+ * Permission delete
+ */
+export type PermissionDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Permission to delete.
+   */
+  where: Prisma.PermissionWhereUniqueInput
+}
+
+/**
+ * Permission deleteMany
+ */
+export type PermissionDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Permissions to delete
+   */
+  where?: Prisma.PermissionWhereInput
+  /**
+   * Limit how many Permissions to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Permission.RolePermission
+ */
+export type Permission$RolePermissionArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RolePermission
+   */
+  select?: Prisma.RolePermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RolePermission
+   */
+  omit?: Prisma.RolePermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RolePermissionInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.RolePermissionWhereInput
+  orderBy?: Prisma.RolePermissionOrderByWithRelationInput | Prisma.RolePermissionOrderByWithRelationInput[]
+  cursor?: Prisma.RolePermissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RolePermissionScalarFieldEnum | Prisma.RolePermissionScalarFieldEnum[]
+}
+
+/**
+ * Permission without action
+ */
+export type PermissionDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Permission
+   */
+  select?: Prisma.PermissionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Permission
+   */
+  omit?: Prisma.PermissionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissionInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__PermissionClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

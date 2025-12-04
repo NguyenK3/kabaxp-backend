@@ -1,0 +1,1530 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >InterviewService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/interview/interview.service.ts</code>
+        </p>
+
+
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#addNote" >addNote</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#create" >create</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#currentUserId" >currentUserId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#injectRubricSnapshot" >injectRubricSnapshot</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#list" >list</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#listFeedback" >listFeedback</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#proposeSlots" >proposeSlots</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#schedule" >schedule</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#seedFromQuestionBank" >seedFromQuestionBank</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#submitFeedback" >submitFeedback</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#updateConsent" >updateConsent</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(prisma: <a href="../injectables/PrismaService.html" target="_self">PrismaService</a>, calendar: <a href="../injectables/CalendarService.html" target="_self">CalendarService</a>, queue: <a href="../injectables/InterviewQueue.html" target="_self">InterviewQueue</a>, kit: <a href="../injectables/InterviewKitService.html" target="_self">InterviewKitService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/interview/interview.service.ts:29</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>prisma</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PrismaService.html" target="_self" >PrismaService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>calendar</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CalendarService.html" target="_self" >CalendarService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>queue</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/InterviewQueue.html" target="_self" >InterviewQueue</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>kit</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/InterviewKitService.html" target="_self" >InterviewKitService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addNote"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>addNote</b></span>
+                        <a href="#addNote"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>addNote(interviewId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, dto: <a href="../undefineds/TNote.html" target="_self">TNote</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="217"
+                                    class="link-to-prism">src/interview/interview.service.ts:217</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>interviewId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#TNote" target="_self" >TNote</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>create(dto: <a href="../undefineds/TCreateInterview.html" target="_self">TCreateInterview</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="66"
+                                    class="link-to-prism">src/interview/interview.service.ts:66</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#TCreateInterview" target="_self" >TCreateInterview</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentUserId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>currentUserId</b></span>
+                        <a href="#currentUserId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>currentUserId()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="37"
+                                    class="link-to-prism">src/interview/interview.service.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="injectRubricSnapshot"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>injectRubricSnapshot</b></span>
+                        <a href="#injectRubricSnapshot"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>injectRubricSnapshot(ivId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, rubricTemplateId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="292"
+                                    class="link-to-prism">src/interview/interview.service.ts:292</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>ivId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>rubricTemplateId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="list"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>list</b></span>
+                        <a href="#list"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>list(q: <a href="../undefineds/TListQuery.html" target="_self">TListQuery</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="236"
+                                    class="link-to-prism">src/interview/interview.service.ts:236</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>q</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#TListQuery" target="_self" >TListQuery</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listFeedback"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>listFeedback</b></span>
+                        <a href="#listFeedback"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>listFeedback(interviewId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="202"
+                                    class="link-to-prism">src/interview/interview.service.ts:202</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>interviewId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="proposeSlots"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>proposeSlots</b></span>
+                        <a href="#proposeSlots"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>proposeSlots(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, body: <a href="../undefineds/TProposeSlots.html" target="_self">TProposeSlots</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="253"
+                                    class="link-to-prism">src/interview/interview.service.ts:253</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>body</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#TProposeSlots" target="_self" >TProposeSlots</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="schedule"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>schedule</b></span>
+                        <a href="#schedule"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>schedule(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, body: <a href="../undefineds/TScheduleInterview.html" target="_self">TScheduleInterview</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/interview/interview.service.ts:137</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>body</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#TScheduleInterview" target="_self" >TScheduleInterview</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="seedFromQuestionBank"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>seedFromQuestionBank</b></span>
+                        <a href="#seedFromQuestionBank"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>seedFromQuestionBank(ivId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, bankId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="268"
+                                    class="link-to-prism">src/interview/interview.service.ts:268</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>ivId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>bankId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitFeedback"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>submitFeedback</b></span>
+                        <a href="#submitFeedback"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>submitFeedback(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, dto: <a href="../undefineds/TSubmitFeedback.html" target="_self">TSubmitFeedback</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="175"
+                                    class="link-to-prism">src/interview/interview.service.ts:175</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#TSubmitFeedback" target="_self" >TSubmitFeedback</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateConsent"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>updateConsent</b></span>
+                        <a href="#updateConsent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>updateConsent(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, recording: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="229"
+                                    class="link-to-prism">src/interview/interview.service.ts:229</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>recording</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, NotFoundException } from &#x27;@nestjs/common&#x27;;
+import {
+  FeedbackDecision as PFeedbackDecision,
+  InterviewStageType as PStageType,
+  InterviewStatus as PInterviewStatus,
+  MeetingProvider as PMeetingProvider,
+  NoteVisibility as PNoteVisibility,
+  PanelRole as PPanelRole,
+  InterviewLocationType,
+  Prisma,
+} from &#x27;../../generated/prisma/client&#x27;;
+import { PrismaService } from &#x27;../../prisma/prisma.service&#x27;;
+import { CalendarService } from &#x27;./integrations/calendar/calendar.service&#x27;;
+import { InterviewQueue } from &#x27;./interviews/queue/interview.queue&#x27;;
+import { InterviewKitService } from &#x27;./interviews/kit/interview-kit.service&#x27;;
+import {
+  TCreateInterview,
+  TListQuery,
+  TNote,
+  TProposeSlots,
+  TScheduleInterview,
+  TSubmitFeedback,
+} from &#x27;./schema/interview.schema&#x27;;
+type InterviewFull &#x3D; Prisma.InterviewGetPayload&lt;{
+  include: { assignments: true; questions: true; feedbacks: true };
+}&gt;;
+
+@Injectable()
+export class InterviewService {
+  constructor(
+    private prisma: PrismaService,
+    private calendar: CalendarService,
+    private queue: InterviewQueue,
+    private kit: InterviewKitService,
+  ) {}
+
+  private currentUserId(): number {
+    return 1;
+  } // TODO: lấy từ auth
+
+  // async create(dto: TCreateInterview) {
+  //   return this.prisma.interview.create({
+  //     data: {
+  //       applicationId: dto.applicationId,
+  //       jobPostId: dto.jobPostId ?? null,
+  //       stageType: dto.stageType as PStageType,
+  //       roundIndex: dto.roundIndex ?? 1,
+  //       status: PInterviewStatus.PLANNING,
+  //       timezone: dto.timezone,
+  //       locationType: dto.locationType as InterviewLocationType, // dummy to keep ts satisfied? --&gt; better approach below
+  //       locationAddress: dto.locationAddress ?? null,
+  //       consentRecording: false,
+  //       createdById: this.currentUserId(),
+  //       assignments: {
+  //         create: dto.panel.map((p) &#x3D;&gt; ({
+  //           interviewerId: p.interviewerId,
+  //           role: p.role as PPanelRole,
+  //           required: p.required,
+  //         })),
+  //       },
+  //     },
+  //     include: { assignments: true },
+  //   });
+  // }
+
+  async create(dto: TCreateInterview) {
+    const created &#x3D; await this.prisma.interview.create({
+      data: {
+        applicationId: dto.applicationId,
+        jobPostId: dto.jobPostId ?? null,
+        stageType: dto.stageType as PStageType,
+        roundIndex: dto.roundIndex ?? 1,
+        status: PInterviewStatus.PLANNING,
+        timezone: dto.timezone,
+        locationType: dto.locationType as InterviewLocationType,
+        locationAddress: dto.locationAddress ?? null,
+        consentRecording: false,
+        createdById: this.currentUserId(),
+        assignments: {
+          create: dto.panel.map((p) &#x3D;&gt; ({
+            interviewerId: p.interviewerId,
+            role: p.role as PPanelRole,
+            required: p.required,
+          })),
+        },
+      },
+      include: { assignments: true },
+    });
+
+    // 1) Nếu có bank → seed usages từ bank
+    if (dto.questionBankId) {
+      await this.seedFromQuestionBank(created.id, Number(dto.questionBankId));
+    } else {
+      // fallback: chưa có bank → seed tự động vài câu hỏi đang active
+      // fallback: chưa có bank → seed tự động vài câu hỏi mới nhất
+      const used &#x3D; await this.prisma.interviewQuestionUsage.count({
+        where: { interviewId: created.id },
+      });
+      if (used &#x3D;&#x3D;&#x3D; 0) {
+        const qs &#x3D; await this.prisma.question.findMany({
+          select: { id: true },
+          orderBy: { id: &#x27;desc&#x27; },
+          take: 8,
+        });
+        if (qs.length) {
+          await this.prisma.interviewQuestionUsage.createMany({
+            data: qs.map((q, i) &#x3D;&gt; ({
+              interviewId: created.id,
+              questionId: q.id,
+              orderIndex: i + 1,
+            })),
+          });
+        }
+      }
+    }
+
+    // 2) Sinh Kit cơ bản
+    await this.kit.generateSnapshot(created.id);
+
+    // 3) Nếu có rubricTemplateId → ghi đè phần rubric trong snapshot bằng template thật
+    if (dto.rubricTemplateId) {
+      await this.injectRubricSnapshot(created.id, Number(dto.rubricTemplateId));
+    }
+
+    return this.prisma.interview.findUniqueOrThrow({
+      where: { id: created.id },
+      include: { assignments: true, questions: true, feedbacks: true },
+    });
+
+    // // 4) Trả về đầy đủ cho FE
+    // return this.prisma.interview.findUnique({
+    //   where: { id: created.id },
+    //   include: { assignments: true, questions: true, feedbacks: true },
+    // });
+  }
+
+  async schedule(id: number, body: TScheduleInterview) {
+    const iv &#x3D; await this.prisma.interview.findUnique({ where: { id } });
+    if (!iv) throw new NotFoundException(&#x27;Interview not found&#x27;);
+
+    let meetingLink: string | null &#x3D; null;
+    let calendarEventId: string | null &#x3D; null;
+
+    if (body.createCalendarEvent) {
+      const event &#x3D; await this.calendar.createEventForInterview({
+        interview: iv,
+        provider: body.provider as PMeetingProvider,
+        start: new Date(body.scheduledStart),
+        end: new Date(body.scheduledEnd),
+      });
+      meetingLink &#x3D; event.meetingLink ?? null;
+      calendarEventId &#x3D; event.eventId ?? null;
+    }
+
+    const updated &#x3D; await this.prisma.interview.update({
+      where: { id },
+      data: {
+        scheduledStart: new Date(body.scheduledStart),
+        scheduledEnd: new Date(body.scheduledEnd),
+        meetingProvider: body.provider as PMeetingProvider,
+        meetingLink,
+        calendarEventId,
+        status: PInterviewStatus.SCHEDULED,
+        updatedById: this.currentUserId(),
+      },
+    });
+
+    await this.kit.generateSnapshot(updated.id);
+    await this.queue.enqueueBeforeStartReminder(updated);
+    await this.queue.enqueueFeedbackDueReminder(updated);
+
+    return updated;
+  }
+
+  async submitFeedback(id: number, dto: TSubmitFeedback) {
+    const interviewerId &#x3D; this.currentUserId();
+
+    const exists &#x3D; await this.prisma.interviewFeedback.findFirst({
+      where: { interviewId: id, interviewerId },
+    });
+
+    const payload: Prisma.InterviewFeedbackUncheckedCreateInput &#x3D; {
+      interviewId: id,
+      interviewerId,
+      overall: dto.overall,
+      ratingsJson: (dto.ratings ?? undefined) as Prisma.InputJsonValue,
+      reasons: dto.reasons ?? undefined,
+      recommendation: dto.recommendation as PFeedbackDecision,
+      ...(dto.submit ? { submittedAt: new Date(), lockVisible: true } : {}),
+    };
+
+    const saved &#x3D; exists
+      ? await this.prisma.interviewFeedback.update({
+          where: { id: exists.id },
+          data: payload,
+        })
+      : await this.prisma.interviewFeedback.create({ data: payload });
+
+    return saved;
+  }
+
+  async listFeedback(interviewId: number) {
+    const me &#x3D; this.currentUserId();
+    const my &#x3D; await this.prisma.interviewFeedback.findFirst({
+      where: { interviewId, interviewerId: me },
+    });
+    const canViewOthers &#x3D; Boolean(my?.submittedAt);
+
+    return this.prisma.interviewFeedback.findMany({
+      where: canViewOthers
+        ? { interviewId }
+        : { interviewId, interviewerId: me },
+      orderBy: { createdAt: &#x27;desc&#x27; },
+    });
+  }
+
+  async addNote(interviewId: number, dto: TNote) {
+    return this.prisma.interviewNote.create({
+      data: {
+        interviewId,
+        authorId: this.currentUserId(),
+        content: dto.content,
+        atSecond: dto.atSecond ?? null,
+        visibility: dto.visibility as PNoteVisibility,
+      },
+    });
+  }
+
+  async updateConsent(id: number, recording: boolean) {
+    return this.prisma.interview.update({
+      where: { id },
+      data: { consentRecording: recording, updatedById: this.currentUserId() },
+    });
+  }
+
+  async list(q: TListQuery) {
+    const where: Prisma.InterviewWhereInput &#x3D; {
+      ...(q.applicationId &amp;&amp; { applicationId: q.applicationId }),
+      ...(q.jobPostId &amp;&amp; { jobPostId: q.jobPostId }),
+      ...(q.stage &amp;&amp; { stageType: q.stage as PStageType }),
+      ...(q.status &amp;&amp; { status: { in: [...q.status] as PInterviewStatus[] } }),
+    };
+
+    return this.prisma.interview.findMany({
+      where,
+      orderBy: [{ scheduledStart: &#x27;desc&#x27; }],
+      take: q.pageSize,
+      skip: (q.page - 1) * q.pageSize,
+      include: { assignments: true, feedbacks: true },
+    });
+  }
+
+  async proposeSlots(id: number, body: TProposeSlots) {
+    const createMany &#x3D; body.slots.map((s) &#x3D;&gt; ({
+      interviewId: id,
+      authorId: this.currentUserId(),
+      content: &#x60;Candidate proposes: ${s.start} → ${s.end}&#x60;,
+      visibility: PNoteVisibility.TEAM,
+    }));
+    await this.prisma.interviewNote.createMany({ data: createMany });
+    return { ok: true, proposed: body.slots.length };
+  }
+
+  // &#x3D;&#x3D;&#x3D;&#x3D; (A) Helpers trong InterviewService &#x3D;&#x3D;&#x3D;&#x3D;
+
+  // Seed từ QuestionBankQuestion
+  // Seed từ QuestionBank (one-to-many: Question.bankId)
+  private async seedFromQuestionBank(ivId: number, bankId: number) {
+    // Lấy trực tiếp các câu hỏi thuộc bankId, không dùng bảng nối/orderIndex
+    const qs &#x3D; await this.prisma.question.findMany({
+      where: { bankId },
+      select: { id: true },
+      orderBy: { id: &#x27;asc&#x27; }, // ổn định, schema nào cũng có
+    });
+    if (!qs.length) return;
+
+    await this.prisma.interviewQuestionUsage.deleteMany({
+      where: { interviewId: ivId },
+    });
+
+    await this.prisma.interviewQuestionUsage.createMany({
+      data: qs.map((q, idx) &#x3D;&gt; ({
+        interviewId: ivId,
+        questionId: q.id,
+        orderIndex: idx + 1, // tự đánh thứ tự
+      })),
+    });
+  }
+
+  // Nhúng rubric từ RubricTemplate vào kitSnapshotJson (snapshot 1 nguồn)
+  // Chỉ chèn scaleMax từ RubricTemplate (schema không có &#x27;criteria&#x27;)
+  private async injectRubricSnapshot(ivId: number, rubricTemplateId: number) {
+    const rt &#x3D; await this.prisma.rubricTemplate.findUnique({
+      where: { id: rubricTemplateId },
+      select: { scaleMax: true }, // chỉ lấy field tồn tại
+    });
+    if (!rt) return;
+
+    const iv &#x3D; await this.prisma.interview.findUnique({
+      where: { id: ivId },
+      select: { kitSnapshotJson: true },
+    });
+
+    const prev &#x3D; (iv?.kitSnapshotJson ?? {}) as Record&lt;string, unknown&gt;;
+    const next &#x3D; {
+      ...prev,
+      rubric: {
+        scaleMax: rt.scaleMax ?? 4,
+        // criteria: [] // nếu sau này thêm model criteria, map tại đây
+      },
+    };
+
+    await this.prisma.interview.update({
+      where: { id: ivId },
+      data: { kitSnapshotJson: next as Prisma.InputJsonValue },
+    });
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'InterviewService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

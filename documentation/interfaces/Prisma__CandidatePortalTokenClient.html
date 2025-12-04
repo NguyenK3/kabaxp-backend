@@ -1,0 +1,1730 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__CandidatePortalTokenClient</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>generated/prisma/models/CandidatePortalToken.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for CandidatePortalToken.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise</a></code>
+            </p>
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Methods</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#catch" 
+>
+                                        catch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#finally" 
+>
+                                        finally
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#then" 
+>
+                                        then
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="776"
+                                    class="link-to-prism">generated/prisma/models/CandidatePortalToken.ts:776</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="783"
+                                    class="link-to-prism">generated/prisma/models/CandidatePortalToken.ts:783</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="770"
+                                    class="link-to-prism">generated/prisma/models/CandidatePortalToken.ts:770</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace&quot;
+
+/**
+ * Model CandidatePortalToken
+ * 
+ */
+export type CandidatePortalTokenModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$CandidatePortalTokenPayload&gt;
+
+export type AggregateCandidatePortalToken &#x3D; {
+  _count: CandidatePortalTokenCountAggregateOutputType | null
+  _avg: CandidatePortalTokenAvgAggregateOutputType | null
+  _sum: CandidatePortalTokenSumAggregateOutputType | null
+  _min: CandidatePortalTokenMinAggregateOutputType | null
+  _max: CandidatePortalTokenMaxAggregateOutputType | null
+}
+
+export type CandidatePortalTokenAvgAggregateOutputType &#x3D; {
+  applicationId: number | null
+}
+
+export type CandidatePortalTokenSumAggregateOutputType &#x3D; {
+  applicationId: number | null
+}
+
+export type CandidatePortalTokenMinAggregateOutputType &#x3D; {
+  token: string | null
+  applicationId: number | null
+  expiresAt: Date | null
+  createdAt: Date | null
+}
+
+export type CandidatePortalTokenMaxAggregateOutputType &#x3D; {
+  token: string | null
+  applicationId: number | null
+  expiresAt: Date | null
+  createdAt: Date | null
+}
+
+export type CandidatePortalTokenCountAggregateOutputType &#x3D; {
+  token: number
+  applicationId: number
+  expiresAt: number
+  createdAt: number
+  _all: number
+}
+
+
+export type CandidatePortalTokenAvgAggregateInputType &#x3D; {
+  applicationId?: true
+}
+
+export type CandidatePortalTokenSumAggregateInputType &#x3D; {
+  applicationId?: true
+}
+
+export type CandidatePortalTokenMinAggregateInputType &#x3D; {
+  token?: true
+  applicationId?: true
+  expiresAt?: true
+  createdAt?: true
+}
+
+export type CandidatePortalTokenMaxAggregateInputType &#x3D; {
+  token?: true
+  applicationId?: true
+  expiresAt?: true
+  createdAt?: true
+}
+
+export type CandidatePortalTokenCountAggregateInputType &#x3D; {
+  token?: true
+  applicationId?: true
+  expiresAt?: true
+  createdAt?: true
+  _all?: true
+}
+
+export type CandidatePortalTokenAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which CandidatePortalToken to aggregate.
+   */
+  where?: Prisma.CandidatePortalTokenWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CandidatePortalTokens to fetch.
+   */
+  orderBy?: Prisma.CandidatePortalTokenOrderByWithRelationInput | Prisma.CandidatePortalTokenOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.CandidatePortalTokenWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CandidatePortalTokens from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CandidatePortalTokens.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned CandidatePortalTokens
+  **/
+  _count?: true | CandidatePortalTokenCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: CandidatePortalTokenAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CandidatePortalTokenSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: CandidatePortalTokenMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: CandidatePortalTokenMaxAggregateInputType
+}
+
+export type GetCandidatePortalTokenAggregateType&lt;T extends CandidatePortalTokenAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateCandidatePortalToken]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateCandidatePortalToken[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateCandidatePortalToken[P]&gt;
+}
+
+
+
+
+export type CandidatePortalTokenGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CandidatePortalTokenWhereInput
+  orderBy?: Prisma.CandidatePortalTokenOrderByWithAggregationInput | Prisma.CandidatePortalTokenOrderByWithAggregationInput[]
+  by: Prisma.CandidatePortalTokenScalarFieldEnum[] | Prisma.CandidatePortalTokenScalarFieldEnum
+  having?: Prisma.CandidatePortalTokenScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: CandidatePortalTokenCountAggregateInputType | true
+  _avg?: CandidatePortalTokenAvgAggregateInputType
+  _sum?: CandidatePortalTokenSumAggregateInputType
+  _min?: CandidatePortalTokenMinAggregateInputType
+  _max?: CandidatePortalTokenMaxAggregateInputType
+}
+
+export type CandidatePortalTokenGroupByOutputType &#x3D; {
+  token: string
+  applicationId: number
+  expiresAt: Date
+  createdAt: Date
+  _count: CandidatePortalTokenCountAggregateOutputType | null
+  _avg: CandidatePortalTokenAvgAggregateOutputType | null
+  _sum: CandidatePortalTokenSumAggregateOutputType | null
+  _min: CandidatePortalTokenMinAggregateOutputType | null
+  _max: CandidatePortalTokenMaxAggregateOutputType | null
+}
+
+type GetCandidatePortalTokenGroupByPayload&lt;T extends CandidatePortalTokenGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;CandidatePortalTokenGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof CandidatePortalTokenGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], CandidatePortalTokenGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], CandidatePortalTokenGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type CandidatePortalTokenWhereInput &#x3D; {
+  AND?: Prisma.CandidatePortalTokenWhereInput | Prisma.CandidatePortalTokenWhereInput[]
+  OR?: Prisma.CandidatePortalTokenWhereInput[]
+  NOT?: Prisma.CandidatePortalTokenWhereInput | Prisma.CandidatePortalTokenWhereInput[]
+  token?: Prisma.StringFilter&lt;&quot;CandidatePortalToken&quot;&gt; | string
+  applicationId?: Prisma.IntFilter&lt;&quot;CandidatePortalToken&quot;&gt; | number
+  expiresAt?: Prisma.DateTimeFilter&lt;&quot;CandidatePortalToken&quot;&gt; | Date | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CandidatePortalToken&quot;&gt; | Date | string
+}
+
+export type CandidatePortalTokenOrderByWithRelationInput &#x3D; {
+  token?: Prisma.SortOrder
+  applicationId?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type CandidatePortalTokenWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  token?: string
+  AND?: Prisma.CandidatePortalTokenWhereInput | Prisma.CandidatePortalTokenWhereInput[]
+  OR?: Prisma.CandidatePortalTokenWhereInput[]
+  NOT?: Prisma.CandidatePortalTokenWhereInput | Prisma.CandidatePortalTokenWhereInput[]
+  applicationId?: Prisma.IntFilter&lt;&quot;CandidatePortalToken&quot;&gt; | number
+  expiresAt?: Prisma.DateTimeFilter&lt;&quot;CandidatePortalToken&quot;&gt; | Date | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CandidatePortalToken&quot;&gt; | Date | string
+}, &quot;token&quot;&gt;
+
+export type CandidatePortalTokenOrderByWithAggregationInput &#x3D; {
+  token?: Prisma.SortOrder
+  applicationId?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  _count?: Prisma.CandidatePortalTokenCountOrderByAggregateInput
+  _avg?: Prisma.CandidatePortalTokenAvgOrderByAggregateInput
+  _max?: Prisma.CandidatePortalTokenMaxOrderByAggregateInput
+  _min?: Prisma.CandidatePortalTokenMinOrderByAggregateInput
+  _sum?: Prisma.CandidatePortalTokenSumOrderByAggregateInput
+}
+
+export type CandidatePortalTokenScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.CandidatePortalTokenScalarWhereWithAggregatesInput | Prisma.CandidatePortalTokenScalarWhereWithAggregatesInput[]
+  OR?: Prisma.CandidatePortalTokenScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.CandidatePortalTokenScalarWhereWithAggregatesInput | Prisma.CandidatePortalTokenScalarWhereWithAggregatesInput[]
+  token?: Prisma.StringWithAggregatesFilter&lt;&quot;CandidatePortalToken&quot;&gt; | string
+  applicationId?: Prisma.IntWithAggregatesFilter&lt;&quot;CandidatePortalToken&quot;&gt; | number
+  expiresAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;CandidatePortalToken&quot;&gt; | Date | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;CandidatePortalToken&quot;&gt; | Date | string
+}
+
+export type CandidatePortalTokenCreateInput &#x3D; {
+  token: string
+  applicationId: number
+  expiresAt: Date | string
+  createdAt?: Date | string
+}
+
+export type CandidatePortalTokenUncheckedCreateInput &#x3D; {
+  token: string
+  applicationId: number
+  expiresAt: Date | string
+  createdAt?: Date | string
+}
+
+export type CandidatePortalTokenUpdateInput &#x3D; {
+  token?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationId?: Prisma.IntFieldUpdateOperationsInput | number
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CandidatePortalTokenUncheckedUpdateInput &#x3D; {
+  token?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationId?: Prisma.IntFieldUpdateOperationsInput | number
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CandidatePortalTokenCreateManyInput &#x3D; {
+  token: string
+  applicationId: number
+  expiresAt: Date | string
+  createdAt?: Date | string
+}
+
+export type CandidatePortalTokenUpdateManyMutationInput &#x3D; {
+  token?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationId?: Prisma.IntFieldUpdateOperationsInput | number
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CandidatePortalTokenUncheckedUpdateManyInput &#x3D; {
+  token?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationId?: Prisma.IntFieldUpdateOperationsInput | number
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CandidatePortalTokenCountOrderByAggregateInput &#x3D; {
+  token?: Prisma.SortOrder
+  applicationId?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type CandidatePortalTokenAvgOrderByAggregateInput &#x3D; {
+  applicationId?: Prisma.SortOrder
+}
+
+export type CandidatePortalTokenMaxOrderByAggregateInput &#x3D; {
+  token?: Prisma.SortOrder
+  applicationId?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type CandidatePortalTokenMinOrderByAggregateInput &#x3D; {
+  token?: Prisma.SortOrder
+  applicationId?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type CandidatePortalTokenSumOrderByAggregateInput &#x3D; {
+  applicationId?: Prisma.SortOrder
+}
+
+
+
+export type CandidatePortalTokenSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  token?: boolean
+  applicationId?: boolean
+  expiresAt?: boolean
+  createdAt?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;candidatePortalToken&quot;]&gt;
+
+export type CandidatePortalTokenSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  token?: boolean
+  applicationId?: boolean
+  expiresAt?: boolean
+  createdAt?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;candidatePortalToken&quot;]&gt;
+
+export type CandidatePortalTokenSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  token?: boolean
+  applicationId?: boolean
+  expiresAt?: boolean
+  createdAt?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;candidatePortalToken&quot;]&gt;
+
+export type CandidatePortalTokenSelectScalar &#x3D; {
+  token?: boolean
+  applicationId?: boolean
+  expiresAt?: boolean
+  createdAt?: boolean
+}
+
+export type CandidatePortalTokenOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;token&quot; | &quot;applicationId&quot; | &quot;expiresAt&quot; | &quot;createdAt&quot;, ExtArgs[&quot;result&quot;][&quot;candidatePortalToken&quot;]&gt;
+
+export type $CandidatePortalTokenPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;CandidatePortalToken&quot;
+  objects: {}
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    token: string
+    applicationId: number
+    expiresAt: Date
+    createdAt: Date
+  }, ExtArgs[&quot;result&quot;][&quot;candidatePortalToken&quot;]&gt;
+  composites: {}
+}
+
+export type CandidatePortalTokenGetPayload&lt;S extends boolean | null | undefined | CandidatePortalTokenDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload, S&gt;
+
+export type CandidatePortalTokenCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;CandidatePortalTokenFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: CandidatePortalTokenCountAggregateInputType | true
+  }
+
+export interface CandidatePortalTokenDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;CandidatePortalToken&#x27;], meta: { name: &#x27;CandidatePortalToken&#x27; } }
+  /**
+   * Find zero or one CandidatePortalToken that matches the filter.
+   * @param {CandidatePortalTokenFindUniqueArgs} args - Arguments to find a CandidatePortalToken
+   * @example
+   * // Get one CandidatePortalToken
+   * const candidatePortalToken &#x3D; await prisma.candidatePortalToken.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends CandidatePortalTokenFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, CandidatePortalTokenFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CandidatePortalTokenClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one CandidatePortalToken that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {CandidatePortalTokenFindUniqueOrThrowArgs} args - Arguments to find a CandidatePortalToken
+   * @example
+   * // Get one CandidatePortalToken
+   * const candidatePortalToken &#x3D; await prisma.candidatePortalToken.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends CandidatePortalTokenFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, CandidatePortalTokenFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CandidatePortalTokenClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first CandidatePortalToken that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CandidatePortalTokenFindFirstArgs} args - Arguments to find a CandidatePortalToken
+   * @example
+   * // Get one CandidatePortalToken
+   * const candidatePortalToken &#x3D; await prisma.candidatePortalToken.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends CandidatePortalTokenFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, CandidatePortalTokenFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CandidatePortalTokenClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first CandidatePortalToken that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CandidatePortalTokenFindFirstOrThrowArgs} args - Arguments to find a CandidatePortalToken
+   * @example
+   * // Get one CandidatePortalToken
+   * const candidatePortalToken &#x3D; await prisma.candidatePortalToken.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends CandidatePortalTokenFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, CandidatePortalTokenFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CandidatePortalTokenClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more CandidatePortalTokens that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CandidatePortalTokenFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all CandidatePortalTokens
+   * const candidatePortalTokens &#x3D; await prisma.candidatePortalToken.findMany()
+   * 
+   * // Get first 10 CandidatePortalTokens
+   * const candidatePortalTokens &#x3D; await prisma.candidatePortalToken.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;token&#x60;
+   * const candidatePortalTokenWithTokenOnly &#x3D; await prisma.candidatePortalToken.findMany({ select: { token: true } })
+   * 
+   */
+  findMany&lt;T extends CandidatePortalTokenFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CandidatePortalTokenFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a CandidatePortalToken.
+   * @param {CandidatePortalTokenCreateArgs} args - Arguments to create a CandidatePortalToken.
+   * @example
+   * // Create one CandidatePortalToken
+   * const CandidatePortalToken &#x3D; await prisma.candidatePortalToken.create({
+   *   data: {
+   *     // ... data to create a CandidatePortalToken
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends CandidatePortalTokenCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, CandidatePortalTokenCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CandidatePortalTokenClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many CandidatePortalTokens.
+   * @param {CandidatePortalTokenCreateManyArgs} args - Arguments to create many CandidatePortalTokens.
+   * @example
+   * // Create many CandidatePortalTokens
+   * const candidatePortalToken &#x3D; await prisma.candidatePortalToken.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends CandidatePortalTokenCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CandidatePortalTokenCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many CandidatePortalTokens and returns the data saved in the database.
+   * @param {CandidatePortalTokenCreateManyAndReturnArgs} args - Arguments to create many CandidatePortalTokens.
+   * @example
+   * // Create many CandidatePortalTokens
+   * const candidatePortalToken &#x3D; await prisma.candidatePortalToken.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many CandidatePortalTokens and only return the &#x60;token&#x60;
+   * const candidatePortalTokenWithTokenOnly &#x3D; await prisma.candidatePortalToken.createManyAndReturn({
+   *   select: { token: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends CandidatePortalTokenCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, CandidatePortalTokenCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a CandidatePortalToken.
+   * @param {CandidatePortalTokenDeleteArgs} args - Arguments to delete one CandidatePortalToken.
+   * @example
+   * // Delete one CandidatePortalToken
+   * const CandidatePortalToken &#x3D; await prisma.candidatePortalToken.delete({
+   *   where: {
+   *     // ... filter to delete one CandidatePortalToken
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends CandidatePortalTokenDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, CandidatePortalTokenDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CandidatePortalTokenClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one CandidatePortalToken.
+   * @param {CandidatePortalTokenUpdateArgs} args - Arguments to update one CandidatePortalToken.
+   * @example
+   * // Update one CandidatePortalToken
+   * const candidatePortalToken &#x3D; await prisma.candidatePortalToken.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends CandidatePortalTokenUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, CandidatePortalTokenUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CandidatePortalTokenClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more CandidatePortalTokens.
+   * @param {CandidatePortalTokenDeleteManyArgs} args - Arguments to filter CandidatePortalTokens to delete.
+   * @example
+   * // Delete a few CandidatePortalTokens
+   * const { count } &#x3D; await prisma.candidatePortalToken.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends CandidatePortalTokenDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CandidatePortalTokenDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more CandidatePortalTokens.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CandidatePortalTokenUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many CandidatePortalTokens
+   * const candidatePortalToken &#x3D; await prisma.candidatePortalToken.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends CandidatePortalTokenUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, CandidatePortalTokenUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more CandidatePortalTokens and returns the data updated in the database.
+   * @param {CandidatePortalTokenUpdateManyAndReturnArgs} args - Arguments to update many CandidatePortalTokens.
+   * @example
+   * // Update many CandidatePortalTokens
+   * const candidatePortalToken &#x3D; await prisma.candidatePortalToken.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more CandidatePortalTokens and only return the &#x60;token&#x60;
+   * const candidatePortalTokenWithTokenOnly &#x3D; await prisma.candidatePortalToken.updateManyAndReturn({
+   *   select: { token: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends CandidatePortalTokenUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, CandidatePortalTokenUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one CandidatePortalToken.
+   * @param {CandidatePortalTokenUpsertArgs} args - Arguments to update or create a CandidatePortalToken.
+   * @example
+   * // Update or create a CandidatePortalToken
+   * const candidatePortalToken &#x3D; await prisma.candidatePortalToken.upsert({
+   *   create: {
+   *     // ... data to create a CandidatePortalToken
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the CandidatePortalToken we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends CandidatePortalTokenUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, CandidatePortalTokenUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CandidatePortalTokenClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CandidatePortalTokenPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of CandidatePortalTokens.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CandidatePortalTokenCountArgs} args - Arguments to filter CandidatePortalTokens to count.
+   * @example
+   * // Count the number of CandidatePortalTokens
+   * const count &#x3D; await prisma.candidatePortalToken.count({
+   *   where: {
+   *     // ... the filter for the CandidatePortalTokens we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends CandidatePortalTokenCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, CandidatePortalTokenCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], CandidatePortalTokenCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a CandidatePortalToken.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CandidatePortalTokenAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends CandidatePortalTokenAggregateArgs&gt;(args: Prisma.Subset&lt;T, CandidatePortalTokenAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetCandidatePortalTokenAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by CandidatePortalToken.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CandidatePortalTokenGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends CandidatePortalTokenGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: CandidatePortalTokenGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: CandidatePortalTokenGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, CandidatePortalTokenGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetCandidatePortalTokenGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the CandidatePortalToken model
+ */
+readonly fields: CandidatePortalTokenFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for CandidatePortalToken.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__CandidatePortalTokenClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the CandidatePortalToken model
+ */
+export interface CandidatePortalTokenFieldRefs {
+  readonly token: Prisma.FieldRef&lt;&quot;CandidatePortalToken&quot;, &#x27;String&#x27;&gt;
+  readonly applicationId: Prisma.FieldRef&lt;&quot;CandidatePortalToken&quot;, &#x27;Int&#x27;&gt;
+  readonly expiresAt: Prisma.FieldRef&lt;&quot;CandidatePortalToken&quot;, &#x27;DateTime&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;CandidatePortalToken&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * CandidatePortalToken findUnique
+ */
+export type CandidatePortalTokenFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CandidatePortalToken to fetch.
+   */
+  where: Prisma.CandidatePortalTokenWhereUniqueInput
+}
+
+/**
+ * CandidatePortalToken findUniqueOrThrow
+ */
+export type CandidatePortalTokenFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CandidatePortalToken to fetch.
+   */
+  where: Prisma.CandidatePortalTokenWhereUniqueInput
+}
+
+/**
+ * CandidatePortalToken findFirst
+ */
+export type CandidatePortalTokenFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CandidatePortalToken to fetch.
+   */
+  where?: Prisma.CandidatePortalTokenWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CandidatePortalTokens to fetch.
+   */
+  orderBy?: Prisma.CandidatePortalTokenOrderByWithRelationInput | Prisma.CandidatePortalTokenOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for CandidatePortalTokens.
+   */
+  cursor?: Prisma.CandidatePortalTokenWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CandidatePortalTokens from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CandidatePortalTokens.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CandidatePortalTokens.
+   */
+  distinct?: Prisma.CandidatePortalTokenScalarFieldEnum | Prisma.CandidatePortalTokenScalarFieldEnum[]
+}
+
+/**
+ * CandidatePortalToken findFirstOrThrow
+ */
+export type CandidatePortalTokenFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CandidatePortalToken to fetch.
+   */
+  where?: Prisma.CandidatePortalTokenWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CandidatePortalTokens to fetch.
+   */
+  orderBy?: Prisma.CandidatePortalTokenOrderByWithRelationInput | Prisma.CandidatePortalTokenOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for CandidatePortalTokens.
+   */
+  cursor?: Prisma.CandidatePortalTokenWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CandidatePortalTokens from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CandidatePortalTokens.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CandidatePortalTokens.
+   */
+  distinct?: Prisma.CandidatePortalTokenScalarFieldEnum | Prisma.CandidatePortalTokenScalarFieldEnum[]
+}
+
+/**
+ * CandidatePortalToken findMany
+ */
+export type CandidatePortalTokenFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CandidatePortalTokens to fetch.
+   */
+  where?: Prisma.CandidatePortalTokenWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CandidatePortalTokens to fetch.
+   */
+  orderBy?: Prisma.CandidatePortalTokenOrderByWithRelationInput | Prisma.CandidatePortalTokenOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing CandidatePortalTokens.
+   */
+  cursor?: Prisma.CandidatePortalTokenWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CandidatePortalTokens from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CandidatePortalTokens.
+   */
+  skip?: number
+  distinct?: Prisma.CandidatePortalTokenScalarFieldEnum | Prisma.CandidatePortalTokenScalarFieldEnum[]
+}
+
+/**
+ * CandidatePortalToken create
+ */
+export type CandidatePortalTokenCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a CandidatePortalToken.
+   */
+  data: Prisma.XOR&lt;Prisma.CandidatePortalTokenCreateInput, Prisma.CandidatePortalTokenUncheckedCreateInput&gt;
+}
+
+/**
+ * CandidatePortalToken createMany
+ */
+export type CandidatePortalTokenCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many CandidatePortalTokens.
+   */
+  data: Prisma.CandidatePortalTokenCreateManyInput | Prisma.CandidatePortalTokenCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * CandidatePortalToken createManyAndReturn
+ */
+export type CandidatePortalTokenCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many CandidatePortalTokens.
+   */
+  data: Prisma.CandidatePortalTokenCreateManyInput | Prisma.CandidatePortalTokenCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * CandidatePortalToken update
+ */
+export type CandidatePortalTokenUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a CandidatePortalToken.
+   */
+  data: Prisma.XOR&lt;Prisma.CandidatePortalTokenUpdateInput, Prisma.CandidatePortalTokenUncheckedUpdateInput&gt;
+  /**
+   * Choose, which CandidatePortalToken to update.
+   */
+  where: Prisma.CandidatePortalTokenWhereUniqueInput
+}
+
+/**
+ * CandidatePortalToken updateMany
+ */
+export type CandidatePortalTokenUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update CandidatePortalTokens.
+   */
+  data: Prisma.XOR&lt;Prisma.CandidatePortalTokenUpdateManyMutationInput, Prisma.CandidatePortalTokenUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which CandidatePortalTokens to update
+   */
+  where?: Prisma.CandidatePortalTokenWhereInput
+  /**
+   * Limit how many CandidatePortalTokens to update.
+   */
+  limit?: number
+}
+
+/**
+ * CandidatePortalToken updateManyAndReturn
+ */
+export type CandidatePortalTokenUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update CandidatePortalTokens.
+   */
+  data: Prisma.XOR&lt;Prisma.CandidatePortalTokenUpdateManyMutationInput, Prisma.CandidatePortalTokenUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which CandidatePortalTokens to update
+   */
+  where?: Prisma.CandidatePortalTokenWhereInput
+  /**
+   * Limit how many CandidatePortalTokens to update.
+   */
+  limit?: number
+}
+
+/**
+ * CandidatePortalToken upsert
+ */
+export type CandidatePortalTokenUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the CandidatePortalToken to update in case it exists.
+   */
+  where: Prisma.CandidatePortalTokenWhereUniqueInput
+  /**
+   * In case the CandidatePortalToken found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new CandidatePortalToken with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.CandidatePortalTokenCreateInput, Prisma.CandidatePortalTokenUncheckedCreateInput&gt;
+  /**
+   * In case the CandidatePortalToken was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.CandidatePortalTokenUpdateInput, Prisma.CandidatePortalTokenUncheckedUpdateInput&gt;
+}
+
+/**
+ * CandidatePortalToken delete
+ */
+export type CandidatePortalTokenDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+  /**
+   * Filter which CandidatePortalToken to delete.
+   */
+  where: Prisma.CandidatePortalTokenWhereUniqueInput
+}
+
+/**
+ * CandidatePortalToken deleteMany
+ */
+export type CandidatePortalTokenDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which CandidatePortalTokens to delete
+   */
+  where?: Prisma.CandidatePortalTokenWhereInput
+  /**
+   * Limit how many CandidatePortalTokens to delete.
+   */
+  limit?: number
+}
+
+/**
+ * CandidatePortalToken without action
+ */
+export type CandidatePortalTokenDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CandidatePortalToken
+   */
+  select?: Prisma.CandidatePortalTokenSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CandidatePortalToken
+   */
+  omit?: Prisma.CandidatePortalTokenOmit&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__CandidatePortalTokenClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

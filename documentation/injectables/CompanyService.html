@@ -1,0 +1,4017 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-kabaxp documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-kabaxp documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >CompanyService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/company/company.service.ts</code>
+        </p>
+
+
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#addEmployee" >addEmployee</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#buildCompanyDashboardSnapshot" >buildCompanyDashboardSnapshot</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#buildInclude" >buildInclude</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#computeCompanyDashboardStats" >computeCompanyDashboardStats</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#computeCompanyEngagementStats" >computeCompanyEngagementStats</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#create" >create</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#createReview" >createReview</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#ensureCompany" >ensureCompany</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#extractFirstJsonObject" >extractFirstJsonObject</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#finalizeDashboardResult" >finalizeDashboardResult</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#getAiDashboardForCompany" >getAiDashboardForCompany</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#getById" >getById</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#isDashboardWrapped" >isDashboardWrapped</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#isDataWrapped" >isDataWrapped</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#list" >list</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#listEmployees" >listEmployees</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#listJobPosts" >listJobPosts</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#listPartners" >listPartners</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#listReviews" >listReviews</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#removeEmployee" >removeEmployee</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#removePartner" >removePartner</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#repairCommonJsonIssues" >repairCommonJsonIssues</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#restore" >restore</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#softDelete" >softDelete</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#softDeleteReview" >softDeleteReview</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#unwrapAiDashboardRoot" >unwrapAiDashboardRoot</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#update" >update</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#updateReview" >updateReview</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#upsertPartner" >upsertPartner</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(prisma: <a href="../injectables/PrismaService.html" target="_self">PrismaService</a>, openRouterClient: <a href="../injectables/OpenRouterClient.html" target="_self">OpenRouterClient</a>, cache: <a href="../classes/Cache.html" target="_self">Cache</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/company/company.service.ts:18</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>prisma</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PrismaService.html" target="_self" >PrismaService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>openRouterClient</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/OpenRouterClient.html" target="_self" >OpenRouterClient</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cache</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../classes/Cache.html" target="_self" >Cache</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addEmployee"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>addEmployee</b></span>
+                        <a href="#addEmployee"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>addEmployee(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, dto: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="234"
+                                    class="link-to-prism">src/company/company.service.ts:234</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildCompanyDashboardSnapshot"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>buildCompanyDashboardSnapshot</b></span>
+                        <a href="#buildCompanyDashboardSnapshot"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildCompanyDashboardSnapshot(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="374"
+                                    class="link-to-prism">src/company/company.service.ts:374</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;CompanyDashboardSnapshot&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildInclude"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>buildInclude</b></span>
+                        <a href="#buildInclude"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildInclude(include?: <a href="../undefineds/IncludeFlags.html" target="_self">IncludeFlags</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="25"
+                                    class="link-to-prism">src/company/company.service.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>include</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#IncludeFlags" target="_self" >IncludeFlags</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/variables.html#Include" target="_self" >Prisma.CompanyInclude | undefined</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeCompanyDashboardStats"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>computeCompanyDashboardStats</b></span>
+                        <a href="#computeCompanyDashboardStats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>computeCompanyDashboardStats(snapshot: <a href="../undefineds/CompanyDashboardSnapshot.html" target="_self">CompanyDashboardSnapshot</a>, engagementExtra?: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="518"
+                                    class="link-to-prism">src/company/company.service.ts:518</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>snapshot</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#CompanyDashboardSnapshot" target="_self" >CompanyDashboardSnapshot</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>engagementExtra</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>literal type</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeCompanyEngagementStats"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>computeCompanyEngagementStats</b></span>
+                        <a href="#computeCompanyEngagementStats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>computeCompanyEngagementStats(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="462"
+                                    class="link-to-prism">src/company/company.service.ts:462</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;literal type&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>create(data: Prisma.CompanyCreateInput, include?: <a href="../undefineds/IncludeFlags.html" target="_self">IncludeFlags</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="41"
+                                    class="link-to-prism">src/company/company.service.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>data</td>
+                                            <td>
+                                                        <code>Prisma.CompanyCreateInput</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>include</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#IncludeFlags" target="_self" >IncludeFlags</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createReview"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>createReview</b></span>
+                        <a href="#createReview"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createReview(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, dto: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="189"
+                                    class="link-to-prism">src/company/company.service.ts:189</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ensureCompany"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>ensureCompany</b></span>
+                        <a href="#ensureCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>ensureCompany(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="366"
+                                    class="link-to-prism">src/company/company.service.ts:366</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="extractFirstJsonObject"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>extractFirstJsonObject</b></span>
+                        <a href="#extractFirstJsonObject"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>extractFirstJsonObject(raw: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="678"
+                                    class="link-to-prism">src/company/company.service.ts:678</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finalizeDashboardResult"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>finalizeDashboardResult</b></span>
+                        <a href="#finalizeDashboardResult"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>finalizeDashboardResult(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, snapshotDate: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, snapshot: <a href="../undefineds/CompanyDashboardSnapshot.html" target="_self">CompanyDashboardSnapshot</a>, stats: ReturnType<unknown>, aiResult: <a href="../undefineds/AiCompanyDashboardOutput.html" target="_self">AiCompanyDashboardOutput</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="770"
+                                    class="link-to-prism">src/company/company.service.ts:770</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>snapshotDate</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>snapshot</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#CompanyDashboardSnapshot" target="_self" >CompanyDashboardSnapshot</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>stats</td>
+                                            <td>
+                                                        <code>ReturnType&lt;unknown&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>aiResult</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#AiCompanyDashboardOutput" target="_self" >AiCompanyDashboardOutput</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#AiCompanyDashboardOutput" target="_self" >AiCompanyDashboardOutput</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getAiDashboardForCompany"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>getAiDashboardForCompany</b></span>
+                        <a href="#getAiDashboardForCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getAiDashboardForCompany(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1141"
+                                    class="link-to-prism">src/company/company.service.ts:1141</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;AiCompanyDashboardOutput&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getById"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>getById</b></span>
+                        <a href="#getById"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getById(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, include?: <a href="../undefineds/IncludeFlags.html" target="_self">IncludeFlags</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="126"
+                                    class="link-to-prism">src/company/company.service.ts:126</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>include</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#IncludeFlags" target="_self" >IncludeFlags</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isDashboardWrapped"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>isDashboardWrapped</b></span>
+                        <a href="#isDashboardWrapped"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>isDashboardWrapped(value: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="733"
+                                    class="link-to-prism">src/company/company.service.ts:733</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>literal type</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isDataWrapped"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>isDataWrapped</b></span>
+                        <a href="#isDataWrapped"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>isDataWrapped(value: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="748"
+                                    class="link-to-prism">src/company/company.service.ts:748</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>literal type</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="list"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>list</b></span>
+                        <a href="#list"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>list(params: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="48"
+                                    class="link-to-prism">src/company/company.service.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>params</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listEmployees"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>listEmployees</b></span>
+                        <a href="#listEmployees"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>listEmployees(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="226"
+                                    class="link-to-prism">src/company/company.service.ts:226</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listJobPosts"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>listJobPosts</b></span>
+                        <a href="#listJobPosts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>listJobPosts(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="349"
+                                    class="link-to-prism">src/company/company.service.ts:349</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listPartners"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>listPartners</b></span>
+                        <a href="#listPartners"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>listPartners(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="256"
+                                    class="link-to-prism">src/company/company.service.ts:256</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listReviews"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>listReviews</b></span>
+                        <a href="#listReviews"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>listReviews(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="170"
+                                    class="link-to-prism">src/company/company.service.ts:170</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeEmployee"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>removeEmployee</b></span>
+                        <a href="#removeEmployee"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>removeEmployee(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="248"
+                                    class="link-to-prism">src/company/company.service.ts:248</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removePartner"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>removePartner</b></span>
+                        <a href="#removePartner"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>removePartner(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, partnerId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="340"
+                                    class="link-to-prism">src/company/company.service.ts:340</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>partnerId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="repairCommonJsonIssues"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>repairCommonJsonIssues</b></span>
+                        <a href="#repairCommonJsonIssues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>repairCommonJsonIssues(raw: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="709"
+                                    class="link-to-prism">src/company/company.service.ts:709</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="restore"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>restore</b></span>
+                        <a href="#restore"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>restore(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="160"
+                                    class="link-to-prism">src/company/company.service.ts:160</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="softDelete"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>softDelete</b></span>
+                        <a href="#softDelete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>softDelete(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="151"
+                                    class="link-to-prism">src/company/company.service.ts:151</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="softDeleteReview"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>softDeleteReview</b></span>
+                        <a href="#softDeleteReview"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>softDeleteReview(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, reviewId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="216"
+                                    class="link-to-prism">src/company/company.service.ts:216</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>reviewId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="unwrapAiDashboardRoot"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>unwrapAiDashboardRoot</b></span>
+                        <a href="#unwrapAiDashboardRoot"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>unwrapAiDashboardRoot(parsed: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="759"
+                                    class="link-to-prism">src/company/company.service.ts:759</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>parsed</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>update(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, data: Prisma.CompanyUpdateInput, include?: <a href="../undefineds/IncludeFlags.html" target="_self">IncludeFlags</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="135"
+                                    class="link-to-prism">src/company/company.service.ts:135</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>data</td>
+                                            <td>
+                                                        <code>Prisma.CompanyUpdateInput</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>include</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#IncludeFlags" target="_self" >IncludeFlags</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateReview"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>updateReview</b></span>
+                        <a href="#updateReview"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>updateReview(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, reviewId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, data: Prisma.CompanyReviewUpdateInput)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="204"
+                                    class="link-to-prism">src/company/company.service.ts:204</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>reviewId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>data</td>
+                                            <td>
+                                                        <code>Prisma.CompanyReviewUpdateInput</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upsertPartner"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>upsertPartner</b></span>
+                        <a href="#upsertPartner"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>upsertPartner(companyId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, dto: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="269"
+                                    class="link-to-prism">src/company/company.service.ts:269</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>companyId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from &#x27;@nestjs/common&#x27;;
+import { PrismaService } from &#x27;../../prisma/prisma.service&#x27;;
+import { ChatMessage, OpenRouterClient } from &#x27;../common-ai/openrouter.client&#x27;;
+import { aiCompanyDashboardOutputSchema } from &#x27;../shared/zod&#x27;;
+import { AiCompanyDashboardOutput } from &#x27;./schema/company.schema&#x27;;
+import { CACHE_MANAGER } from &#x27;@nestjs/cache-manager&#x27;;
+import type { Cache } from &#x27;cache-manager&#x27;;
+import { PartnershipType, ReviewStatus } from &#x27;../../generated/prisma/enums&#x27;;
+import { Prisma } from &#x27;../../generated/prisma/client&#x27;;
+
+type IncludeFlags &#x3D; Array&lt;&#x27;reviews&#x27; | &#x27;employees&#x27; | &#x27;partners&#x27; | &#x27;jobPosts&#x27;&gt;;
+@Injectable()
+export class CompanyService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly openRouterClient: OpenRouterClient,
+    @Inject(CACHE_MANAGER) private readonly cache: Cache,
+  ) {}
+
+  private buildInclude(
+    include?: IncludeFlags,
+  ): Prisma.CompanyInclude | undefined {
+    if (!include || include.length &#x3D;&#x3D;&#x3D; 0) return undefined;
+    return {
+      CompanyReview: include.includes(&#x27;reviews&#x27;),
+      EmployeeCompany: include.includes(&#x27;employees&#x27;)
+        ? { include: { user: true } }
+        : false,
+      CompanyPartner: include.includes(&#x27;partners&#x27;)
+        ? { include: { partner: true } }
+        : false,
+      JobPost: include.includes(&#x27;jobPosts&#x27;),
+    };
+  }
+
+  async create(data: Prisma.CompanyCreateInput, include?: IncludeFlags) {
+    return this.prisma.company.create({
+      data,
+      include: this.buildInclude(include),
+    });
+  }
+
+  async list(params: {
+    q?: string;
+    industry?: string;
+    sizeMin?: number;
+    sizeMax?: number;
+    foundedFrom?: number;
+    foundedTo?: number;
+    includeDeleted?: boolean;
+    page: number;
+    pageSize: number;
+    sort: &#x27;name:asc&#x27; | &#x27;name:desc&#x27; | &#x27;addedDate:asc&#x27; | &#x27;addedDate:desc&#x27;;
+  }) {
+    const {
+      q,
+      industry,
+      sizeMin,
+      sizeMax,
+      foundedFrom,
+      foundedTo,
+      includeDeleted,
+      page,
+      pageSize,
+      sort,
+    } &#x3D; params;
+
+    const where: Prisma.CompanyWhereInput &#x3D; {
+      AND: [
+        includeDeleted ? {} : { deletedDate: null },
+        q
+          ? {
+              OR: [
+                { name: { contains: q, mode: &#x27;insensitive&#x27; } },
+                { overviewCompany: { contains: q, mode: &#x27;insensitive&#x27; } },
+              ],
+            }
+          : {},
+        industry ? { industryCompany: { equals: industry } } : {},
+        sizeMin !&#x3D; null ? { sizeCompany: { gte: sizeMin } } : {},
+        sizeMax !&#x3D; null ? { sizeCompany: { lte: sizeMax } } : {},
+        foundedFrom !&#x3D; null ? { foundedYear: { gte: foundedFrom } } : {},
+        foundedTo !&#x3D; null ? { foundedYear: { lte: foundedTo } } : {},
+      ],
+    };
+
+    const orderBy &#x3D;
+      sort &#x3D;&#x3D;&#x3D; &#x27;name:asc&#x27;
+        ? { name: &#x27;asc&#x27; as const }
+        : sort &#x3D;&#x3D;&#x3D; &#x27;name:desc&#x27;
+          ? { name: &#x27;desc&#x27; as const }
+          : sort &#x3D;&#x3D;&#x3D; &#x27;addedDate:asc&#x27;
+            ? { addedDate: &#x27;asc&#x27; as const }
+            : { addedDate: &#x27;desc&#x27; as const };
+
+    const [total, items] &#x3D; await this.prisma.$transaction([
+      this.prisma.company.count({ where }),
+      this.prisma.company.findMany({
+        where,
+        orderBy,
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+        select: {
+          id: true,
+          name: true,
+          logoCompany: true,
+          bannerCompany: true,
+          emailCompany: true,
+          industryCompany: true,
+          sizeCompany: true,
+          foundedYear: true,
+          addedDate: true,
+          deletedDate: true,
+        },
+      }),
+    ]);
+
+    return { total, page, pageSize, items };
+  }
+
+  async getById(id: number, include?: IncludeFlags) {
+    const company &#x3D; await this.prisma.company.findUnique({
+      where: { id },
+      include: this.buildInclude(include),
+    });
+    if (!company) throw new NotFoundException(&#x27;Company không tồn tại&#x27;);
+    return company;
+  }
+
+  async update(
+    id: number,
+    data: Prisma.CompanyUpdateInput,
+    include?: IncludeFlags,
+  ) {
+    if (!Number.isFinite(id) || id &lt;&#x3D; 0) {
+      throw new BadRequestException(&#x27;Invalid id&#x27;);
+    }
+    await this.ensureCompany(id);
+    return this.prisma.company.update({
+      where: { id },
+      data,
+      include: this.buildInclude(include),
+    });
+  }
+
+  async softDelete(id: number) {
+    await this.ensureCompany(id);
+    return this.prisma.company.update({
+      where: { id },
+      data: { deletedDate: new Date() },
+      select: { id: true, deletedDate: true },
+    });
+  }
+
+  async restore(id: number) {
+    await this.ensureCompany(id);
+    return this.prisma.company.update({
+      where: { id },
+      data: { deletedDate: null },
+      select: { id: true, deletedDate: true },
+    });
+  }
+
+  // ------- Reviews -------
+  async listReviews(companyId: number) {
+    await this.ensureCompany(companyId);
+    return this.prisma.companyReview.findMany({
+      where: { companyId, deletedDate: null, status: ReviewStatus.APPROVED },
+      orderBy: { createdAt: &#x27;desc&#x27; },
+      include: {
+        reviewer: {
+          // &lt;— JOIN user theo reviewerId
+          select: {
+            id: true,
+            displayName: true,
+            // tuỳ schema User của bạn có field gì thì select thêm ở đây
+            // ví dụ: roleInCompany: true, email: true, avatarUrl: true
+          },
+        },
+      },
+    });
+  }
+
+  async createReview(
+    companyId: number,
+    dto: {
+      reviewerId: number;
+      rating?: number;
+      title?: string;
+      content?: string;
+    },
+  ) {
+    await this.ensureCompany(companyId);
+    return this.prisma.companyReview.create({
+      data: { companyId, ...dto, status: ReviewStatus.PENDING },
+    });
+  }
+
+  async updateReview(
+    companyId: number,
+    reviewId: number,
+    data: Prisma.CompanyReviewUpdateInput,
+  ) {
+    await this.ensureCompany(companyId);
+    return this.prisma.companyReview.update({
+      where: { id: reviewId },
+      data,
+    });
+  }
+
+  async softDeleteReview(companyId: number, reviewId: number) {
+    await this.ensureCompany(companyId);
+    return this.prisma.companyReview.update({
+      where: { id: reviewId },
+      data: { deletedDate: new Date() },
+      select: { id: true, deletedDate: true },
+    });
+  }
+
+  // ------- Employees (bảng nối EmployeeCompany) -------
+  async listEmployees(companyId: number) {
+    await this.ensureCompany(companyId);
+    return this.prisma.employeeCompany.findMany({
+      where: { companyId },
+      include: { user: true },
+    });
+  }
+
+  async addEmployee(
+    companyId: number,
+    dto: { userId: number; roleInCompany?: string },
+  ) {
+    await this.ensureCompany(companyId);
+    return this.prisma.employeeCompany.create({
+      data: {
+        companyId,
+        userId: dto.userId,
+        roleInCompany: dto.roleInCompany ?? null,
+      },
+    });
+  }
+
+  async removeEmployee(companyId: number, userId: number) {
+    await this.ensureCompany(companyId);
+    return this.prisma.employeeCompany.delete({
+      where: { userId_companyId: { userId, companyId } }, // Prisma gen key từ @@id
+    });
+  }
+
+  // ------- Partners (bảng nối CompanyPartner, composite PK) -------
+  async listPartners(companyId: number) {
+    await this.ensureCompany(companyId);
+    return this.prisma.companyPartner.findMany({
+      where: { companyId },
+      include: { partner: true },
+      orderBy: [
+        { isFeatured: &#x27;desc&#x27; },
+        { sortOrder: &#x27;asc&#x27; },
+        { createdAt: &#x27;desc&#x27; },
+      ],
+    });
+  }
+
+  async upsertPartner(
+    companyId: number,
+    dto: {
+      // POST: tạo mới partner
+      partner?: Prisma.PartnerCreateInput;
+      // PATCH: cập nhật liên kết với partner đã có
+      partnerId?: number;
+
+      partnership?: PartnershipType;
+      startedOn?: Date | null;
+      endedOn?: Date | null;
+      isActive?: boolean;
+      isFeatured?: boolean;
+      sortOrder?: number | null;
+      notes?: string | null;
+    },
+  ) {
+    await this.ensureCompany(companyId);
+
+    return this.prisma.$transaction(async (tx) &#x3D;&gt; {
+      // 1) Xác định partnerId theo phương thức
+      let partnerId &#x3D; dto.partnerId;
+
+      if (!partnerId) {
+        // Flow POST: tạo Partner mới
+        const created &#x3D; await tx.partner.create({
+          data: {
+            name: dto.partner!.name,
+            logoUrl: dto.partner!.logoUrl ?? null,
+            website: dto.partner!.website ?? null,
+            description: dto.partner!.description ?? null,
+          },
+        });
+        partnerId &#x3D; created.id; // Int autoincrement theo schema bạn đưa
+      } else {
+        // Flow PATCH: đảm bảo partner tồn tại
+        const ok &#x3D; await tx.partner.findUnique({
+          where: { id: partnerId },
+          select: { id: true },
+        });
+        if (!ok) throw new NotFoundException(&#x27;Partner không tồn tại&#x27;);
+      }
+
+      // 2) Upsert bản ghi liên kết theo composite key (companyId, partnerId)
+      return tx.companyPartner.upsert({
+        where: { companyId_partnerId: { companyId, partnerId: partnerId } },
+        create: {
+          companyId,
+          partnerId: partnerId,
+          partnership: dto.partnership,
+          startedOn: dto.startedOn ?? null,
+          endedOn: dto.endedOn ?? null,
+          isActive: dto.isActive ?? true,
+          isFeatured: dto.isFeatured ?? false,
+          sortOrder: dto.sortOrder ?? null,
+          notes: dto.notes ?? null,
+        },
+        update: {
+          partnership: dto.partnership,
+          startedOn: dto.startedOn ?? null,
+          endedOn: dto.endedOn ?? null,
+          isActive: dto.isActive ?? true,
+          isFeatured: dto.isFeatured ?? false,
+          sortOrder: dto.sortOrder ?? null,
+          notes: dto.notes ?? null,
+        },
+        include: { partner: true },
+      });
+    });
+  }
+
+  async removePartner(companyId: number, partnerId: number) {
+    await this.ensureCompany(companyId);
+    await this.prisma.partner.delete({ where: { id: partnerId } });
+    return this.prisma.companyPartner.delete({
+      where: { companyId_partnerId: { companyId, partnerId } },
+    });
+  }
+
+  // ------- JobPosts theo Company -------
+  async listJobPosts(companyId: number) {
+    await this.ensureCompany(companyId);
+    return this.prisma.jobPost.findMany({
+      where: { companyId },
+      orderBy: { postedDate: &#x27;desc&#x27; },
+      include: {
+        jobDescription: {
+          include: {
+            job: true,
+          },
+        },
+        recruiter: true,
+        hiringManager: true,
+      },
+    });
+  }
+
+  private async ensureCompany(id: number) {
+    const ok &#x3D; await this.prisma.company.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!ok) throw new NotFoundException(&#x27;Company không tồn tại&#x27;);
+  }
+
+  async buildCompanyDashboardSnapshot(
+    companyId: number,
+  ): Promise&lt;CompanyDashboardSnapshot&gt; {
+    const company &#x3D; await this.prisma.company.findUnique({
+      where: { id: companyId },
+      select: {
+        id: true,
+        name: true,
+        logoCompany: true,
+        bannerCompany: true,
+        emailCompany: true,
+        industryCompany: true,
+        typeCompany: true,
+        sizeCompany: true,
+        foundedYear: true,
+        location: true,
+        summaryCompany: true,
+        descriptionCompany: true,
+        addedDate: true,
+      },
+    });
+
+    if (!company) {
+      throw new NotFoundException(&#x27;Company not found&#x27;);
+    }
+
+    const jobPosts &#x3D; await this.prisma.jobPost.findMany({
+      where: { companyId },
+      select: {
+        id: true,
+        status: true,
+        postedDate: true,
+        validUntil: true,
+        jobDescription: {
+          select: {
+            job: {
+              select: {
+                salaryFrom: true,
+                salaryTo: true,
+                currency: true,
+                // các trường khác có thể đã select: không sao
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const reviews &#x3D; await this.prisma.companyReview.findMany({
+      where: { companyId },
+      select: {
+        id: true,
+        rating: true,
+        status: true,
+        title: true,
+        content: true,
+        createdAt: true,
+      },
+    });
+
+    const employees &#x3D; await this.prisma.employeeCompany.findMany({
+      where: { companyId },
+      select: {
+        userId: true,
+        roleInCompany: true,
+      },
+    });
+
+    const partners &#x3D; await this.prisma.companyPartner.findMany({
+      where: { companyId },
+      select: {
+        partnerId: true,
+        partnership: true,
+        isActive: true,
+      },
+    });
+
+    return {
+      company: company as CompanySnapshotCompany,
+      jobPosts: jobPosts as JobPostSnapshot[],
+      reviews: reviews as ReviewSnapshot[],
+      employees,
+      partners,
+    };
+  }
+
+  // Tổng view/save/apply cho toàn bộ job của 1 company
+  // Tổng view / save / apply + số lượng ứng viên unique cho toàn bộ job của 1 company
+  private async computeCompanyEngagementStats(companyId: number): Promise&lt;{
+    totalViews: number;
+    totalSaves: number;
+    totalApplies: number; // tổng lượt apply (số record ResumePersonal)
+    totalApplicants: number; // số người đã từng apply (userId distinct)
+  }&gt; {
+    // 1) Lấy tất cả jobPost thuộc company
+    const jobPosts &#x3D; await this.prisma.jobPost.findMany({
+      where: { companyId },
+      select: { id: true },
+    });
+
+    if (jobPosts.length &#x3D;&#x3D;&#x3D; 0) {
+      return {
+        totalViews: 0,
+        totalSaves: 0,
+        totalApplies: 0,
+        totalApplicants: 0,
+      };
+    }
+
+    const jobPostIds &#x3D; jobPosts.map((jp) &#x3D;&gt; jp.id);
+
+    // 2) Đếm view / save / applies + lấy danh sách ứng viên
+    const [totalViews, totalSaves, applications] &#x3D; await Promise.all([
+      // model JobPostView { jobPostId Int ... }
+      this.prisma.jobPostView.count({
+        where: { jobPostId: { in: jobPostIds } },
+      }),
+
+      // model JobPostSave { jobPostId Int ... }
+      this.prisma.jobPostSave.count({
+        where: { jobPostId: { in: jobPostIds } },
+      }),
+
+      // model ResumePersonal { jobPostId Int, userId Int, ... }
+      // → mỗi record &#x3D; 1 lượt ứng tuyển vào 1 jobPost
+      this.prisma.resumePersonal.findMany({
+        where: { jobPostId: { in: jobPostIds } },
+        select: { userId: true },
+      }),
+    ]);
+
+    const totalApplies &#x3D; applications.length;
+    const totalApplicants &#x3D; new Set(applications.map((a) &#x3D;&gt; a.userId)).size;
+
+    return {
+      totalViews,
+      totalSaves,
+      totalApplies,
+      totalApplicants,
+    };
+  }
+
+  // Thêm trong class CompanyService (trước getAiDashboardForCompany):
+
+  private computeCompanyDashboardStats(
+    snapshot: CompanyDashboardSnapshot,
+    engagementExtra?: {
+      totalViews?: number;
+      totalSaves?: number;
+      totalApplies?: number;
+      totalApplicants?: number;
+    },
+  ): {
+    jobPosts: {
+      total: number;
+      open: number;
+      closed: number;
+      avgSalaryFrom: number | null;
+      avgSalaryTo: number | null;
+      currencyHint: string | null;
+    };
+    reviews: {
+      avgRating: number | null;
+      count: number;
+    };
+    engagement: {
+      totalViews: number | null;
+      totalSaves: number | null;
+      totalApplies: number | null;
+      totalApplicants: number | null;
+    };
+    scores: {
+      hiringHealthScore: number | null;
+      employerBrandScore: number | null;
+    };
+  } {
+    const jobPosts &#x3D; snapshot.jobPosts ?? [];
+    const now &#x3D; new Date();
+
+    const isOpen &#x3D; (p: JobPostSnapshot): boolean &#x3D;&gt; {
+      const status &#x3D; (p.status ?? &#x27;&#x27;).toString().toUpperCase();
+      const validUntil &#x3D; p.validUntil !&#x3D; null ? new Date(p.validUntil) : null;
+
+      const dateOk &#x3D; !validUntil || validUntil &gt;&#x3D; now;
+
+      if (
+        status.includes(&#x27;CLOSED&#x27;) ||
+        status.includes(&#x27;FILLED&#x27;) ||
+        status.includes(&#x27;ARCHIVED&#x27;)
+      ) {
+        return false;
+      }
+
+      if (
+        status.includes(&#x27;OPEN&#x27;) ||
+        status.includes(&#x27;ACTIVE&#x27;) ||
+        status.includes(&#x27;PUBLISH&#x27;)
+      ) {
+        return dateOk;
+      }
+
+      return dateOk;
+    };
+
+    const total &#x3D; jobPosts.length;
+    const open &#x3D; jobPosts.filter(isOpen).length;
+    const closed &#x3D; total - open;
+
+    const salariesFrom: number[] &#x3D; [];
+    const salariesTo: number[] &#x3D; [];
+    const currencyCounts: Record&lt;string, number&gt; &#x3D; {};
+
+    for (const p of jobPosts) {
+      const job &#x3D; p.jobDescription?.job;
+      if (!job) continue;
+
+      if (typeof job.salaryFrom &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+        salariesFrom.push(job.salaryFrom);
+      }
+      if (typeof job.salaryTo &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+        salariesTo.push(job.salaryTo);
+      }
+
+      if (job.currency) {
+        const cur &#x3D; String(job.currency).toUpperCase();
+        currencyCounts[cur] &#x3D; (currencyCounts[cur] ?? 0) + 1;
+      }
+    }
+
+    const avg &#x3D; (arr: number[]): number | null &#x3D;&gt;
+      arr.length ? arr.reduce((a, b) &#x3D;&gt; a + b, 0) / arr.length : null;
+
+    let currencyHint: string | null &#x3D; null;
+    let maxCount &#x3D; 0;
+    for (const [cur, cnt] of Object.entries(currencyCounts)) {
+      if (cnt &gt; maxCount) {
+        maxCount &#x3D; cnt;
+        currencyHint &#x3D; cur;
+      }
+    }
+
+    // ---- reviews ----
+    const reviews &#x3D; snapshot.reviews ?? [];
+    const ratingValues: number[] &#x3D; [];
+
+    for (const r of reviews) {
+      if (r.rating &#x3D;&#x3D; null) continue;
+      if (r.status &amp;&amp; r.status !&#x3D;&#x3D; ReviewStatus.APPROVED) continue;
+      ratingValues.push(r.rating);
+    }
+
+    const avgRating &#x3D; avg(ratingValues);
+    const count &#x3D; ratingValues.length;
+
+    // ---- engagement (hiện tại chỉ có totalApplies từ extra, views/saves để null) ----
+    const engagement &#x3D; {
+      totalViews: engagementExtra?.totalViews ?? null,
+      totalSaves: engagementExtra?.totalSaves ?? null,
+      totalApplies: engagementExtra?.totalApplies ?? null,
+      totalApplicants: engagementExtra?.totalApplicants ?? null,
+    };
+
+    // ---- scores (tính rất đơn giản từ rating + tỉ lệ job open/closed) ----
+    let hiringHealthScore: number | null &#x3D; null;
+    let employerBrandScore: number | null &#x3D; null;
+
+    if (total &gt; 0) {
+      const fillRate &#x3D; closed / total; // 0–1
+      const openRatio &#x3D; open / total; // 0–1
+
+      // ví dụ: 60% trọng số từ fillRate, 40% từ số job còn mở (ít quá hoặc nhiều quá đều không tốt)
+      const health &#x3D; 60 * fillRate + 40 * (1 - Math.abs(openRatio - 0.5) * 2); // openRatio ~0.5 là “cân bằng”
+      hiringHealthScore &#x3D; Math.round(Math.max(0, Math.min(100, health)));
+    }
+
+    if (avgRating !&#x3D; null) {
+      // map rating 0–5 → 40–100, cộng thêm bonus nhẹ theo số review
+      const base &#x3D; (avgRating / 5) * 60; // 0–60
+      const bonus &#x3D; count &gt; 0 ? Math.min(40, Math.log10(count + 1) * 20) : 0; // 0–~40
+      employerBrandScore &#x3D; Math.round(Math.max(0, Math.min(100, base + bonus)));
+    }
+
+    return {
+      jobPosts: {
+        total,
+        open,
+        closed,
+        avgSalaryFrom: avg(salariesFrom),
+        avgSalaryTo: avg(salariesTo),
+        currencyHint,
+      },
+      reviews: {
+        avgRating,
+        count,
+      },
+      engagement,
+      scores: {
+        hiringHealthScore,
+        employerBrandScore,
+      },
+    };
+  }
+
+  // --- Helper xử lý JSON từ AI, tái sử dụng logic giống RecommendationAiService ---
+  private extractFirstJsonObject(raw: string): string {
+    const s &#x3D; raw.replace(/&#x60;&#x60;&#x60;json|&#x60;&#x60;&#x60;/g, &#x27;&#x27;).trim();
+
+    // tìm vị trí bắt đầu của { hoặc [
+    const firstBrace &#x3D; s.indexOf(&#x27;{&#x27;);
+    const firstBracket &#x3D; s.indexOf(&#x27;[&#x27;);
+
+    const start &#x3D;
+      firstBrace &#x3D;&#x3D;&#x3D; -1
+        ? firstBracket
+        : firstBracket &#x3D;&#x3D;&#x3D; -1
+          ? firstBrace
+          : Math.min(firstBrace, firstBracket);
+
+    if (start &#x3D;&#x3D;&#x3D; -1) {
+      // không tìm thấy { hoặc [, trả lại nguyên chuỗi
+      return s;
+    }
+
+    // tìm vị trí kết thúc gần cuối (} hoặc ])
+    const endBrace &#x3D; s.lastIndexOf(&#x27;}&#x27;);
+    const endBracket &#x3D; s.lastIndexOf(&#x27;]&#x27;);
+    const end &#x3D; Math.max(endBrace, endBracket);
+
+    if (end &#x3D;&#x3D;&#x3D; -1 || end &lt;&#x3D; start) {
+      return s.slice(start);
+    }
+
+    return s.slice(start, end + 1);
+  }
+
+  private repairCommonJsonIssues(raw: string): string {
+    let s &#x3D; raw.trim();
+
+    // 1) Bỏ dấu phẩy thừa trước } hoặc ]
+    //    ví dụ:  &quot;items&quot;: [1, 2, 3, ] -&gt; &quot;items&quot;: [1, 2, 3]
+    s &#x3D; s.replace(/,\s*([}\]])/g, &#x27;$1&#x27;);
+
+    // 2) Cân bằng dấu ngoặc nhọn {}
+    const openCurly &#x3D; (s.match(/{/g) ?? []).length;
+    const closeCurly &#x3D; (s.match(/}/g) ?? []).length;
+    if (closeCurly &lt; openCurly) {
+      s +&#x3D; &#x27;}&#x27;.repeat(openCurly - closeCurly);
+    }
+
+    // 3) Cân bằng dấu ngoặc vuông []
+    const openSquare &#x3D; (s.match(/\[/g) ?? []).length;
+    const closeSquare &#x3D; (s.match(/]/g) ?? []).length;
+    if (closeSquare &lt; openSquare) {
+      s +&#x3D; &#x27;]&#x27;.repeat(openSquare - closeSquare);
+    }
+
+    return s;
+  }
+
+  private isDashboardWrapped(
+    value: unknown,
+  ): value is { dashboard: Record&lt;string, unknown&gt; } {
+    if (
+      typeof value !&#x3D;&#x3D; &#x27;object&#x27; ||
+      value &#x3D;&#x3D;&#x3D; null ||
+      !(&#x27;dashboard&#x27; in value)
+    ) {
+      return false;
+    }
+
+    const v &#x3D; (value as { dashboard: unknown }).dashboard;
+    return typeof v &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; v !&#x3D;&#x3D; null;
+  }
+
+  private isDataWrapped(
+    value: unknown,
+  ): value is { data: Record&lt;string, unknown&gt; } {
+    if (typeof value !&#x3D;&#x3D; &#x27;object&#x27; || value &#x3D;&#x3D;&#x3D; null || !(&#x27;data&#x27; in value)) {
+      return false;
+    }
+
+    const v &#x3D; (value as { data: unknown }).data;
+    return typeof v &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; v !&#x3D;&#x3D; null;
+  }
+
+  private unwrapAiDashboardRoot(parsed: unknown): unknown {
+    if (this.isDashboardWrapped(parsed)) {
+      return parsed.dashboard;
+    }
+
+    if (this.isDataWrapped(parsed)) {
+      return parsed.data;
+    }
+
+    return parsed;
+  }
+  private finalizeDashboardResult(
+    companyId: number,
+    snapshotDate: string,
+    snapshot: CompanyDashboardSnapshot,
+    stats: ReturnType&lt;CompanyService[&#x27;computeCompanyDashboardStats&#x27;]&gt;,
+    aiResult: AiCompanyDashboardOutput,
+  ): AiCompanyDashboardOutput {
+    const company &#x3D; snapshot.company ?? ({} as CompanySnapshotCompany);
+
+    // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 1. Metadata &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+    const baseMeta &#x3D; aiResult.metadata ?? {};
+    const metadata &#x3D; {
+      ...baseMeta,
+      companyId,
+      snapshotDate,
+      companyName: baseMeta.companyName ?? company.name ?? &#x27;N/A&#x27;,
+      logo: baseMeta.logo ?? company.logoCompany ?? null,
+      banner: baseMeta.banner ?? company.bannerCompany ?? null,
+      email:
+        baseMeta.email ??
+        (company.emailCompany as string | null | undefined) ??
+        null,
+    };
+
+    // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 2. Overview &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+    const baseOverview &#x3D; aiResult.overview ?? {};
+
+    const locationsFromCompany &#x3D; Array.isArray(company.location)
+      ? company.location
+      : company.location
+        ? [String(company.location)]
+        : undefined;
+
+    const locations &#x3D;
+      locationsFromCompany ??
+      (Array.isArray(baseOverview.locations)
+        ? baseOverview.locations
+        : undefined);
+
+    const overview &#x3D; {
+      ...baseOverview,
+
+      name: company.name ?? baseOverview.name ?? &#x27;N/A&#x27;,
+      industry: company.industryCompany ?? baseOverview.industry ?? null,
+      typeCompany: company.typeCompany ?? baseOverview.typeCompany ?? null,
+      sizeCompany: company.sizeCompany ?? baseOverview.sizeCompany ?? null,
+      locations,
+
+      // nếu DB đã có summary/description thì giữ nguyên; AI chỉ fill khi DB trống
+      summaryCompany:
+        company.summaryCompany ?? baseOverview.summaryCompany ?? null,
+      descriptionCompany:
+        company.descriptionCompany ?? baseOverview.descriptionCompany ?? null,
+      foundedYear: company.foundedYear ?? baseOverview.foundedYear ?? null,
+    };
+
+    // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 3. Metrics (kpis tổng) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+    const baseMetrics &#x3D; aiResult.metrics ?? {};
+
+    const metrics &#x3D; {
+      // cho phép AI thêm field lặt vặt khác, nhưng
+      // tất cả field numeric quan trọng đều bị override bằng DB/stats
+      ...baseMetrics,
+
+      // 🔢 Job &amp; lương – chỉ từ DB
+      totalJobPosts: stats.jobPosts.total,
+      openJobPosts: stats.jobPosts.open,
+      closedJobPosts: stats.jobPosts.closed,
+      avgSalaryFrom: stats.jobPosts.avgSalaryFrom,
+      avgSalaryTo: stats.jobPosts.avgSalaryTo,
+      currencyHint: stats.jobPosts.currencyHint,
+
+      // ⭐ Review – chỉ từ DB
+      avgRating: stats.reviews.avgRating,
+      reviewCount: stats.reviews.count,
+
+      // 📈 Engagement – chỉ từ DB (hiện tại có thể là null nếu chưa implement)
+      totalViews: stats.engagement.totalViews,
+      totalSaves: stats.engagement.totalSaves,
+      totalApplies: stats.engagement.totalApplies,
+      totalApplicants: stats.engagement.totalApplicants,
+
+      // 🎯 Score – tính bằng thuật toán backend từ stats, không dùng số AI
+      hiringHealthScore: stats.scores.hiringHealthScore,
+      employerBrandScore: stats.scores.employerBrandScore,
+    };
+
+    // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 4. Insights &amp; Recommendations &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+    const jobInsights &#x3D; aiResult.jobInsights ?? {
+      topJobsByEngagement: [],
+      jobsNeedingAttention: [],
+    };
+
+    // Clone recommendations từ AI (nếu có)
+    const baseRec &#x3D; aiResult.recommendations ?? {
+      quickWins: [],
+      strategicMoves: [],
+      risksToWatch: [],
+    };
+
+    const quickWins: string[] &#x3D; [...(baseRec.quickWins ?? [])];
+    const strategicMoves: string[] &#x3D; [...(baseRec.strategicMoves ?? [])];
+    const risksToWatch: string[] &#x3D; [...(baseRec.risksToWatch ?? [])];
+
+    // --- Fallback rule-based recommendations khi AI không gửi gì ---
+    const totalJobPosts &#x3D; stats.jobPosts.total;
+    const openJobPosts &#x3D; stats.jobPosts.open;
+    const closedJobPosts &#x3D; stats.jobPosts.closed;
+    const rating &#x3D; stats.reviews.avgRating;
+    const reviewCount &#x3D; stats.reviews.count;
+
+    const snapshotJobPosts &#x3D; snapshot.jobPosts ?? [];
+    const now &#x3D; new Date();
+
+    // Quick wins
+    if (quickWins.length &#x3D;&#x3D;&#x3D; 0) {
+      if (totalJobPosts &#x3D;&#x3D;&#x3D; 0) {
+        quickWins.push(
+          &#x27;Hiện công ty chưa có tin tuyển dụng nào trên hệ thống – hãy đăng ít nhất 1 job để AI có dữ liệu phân tích.&#x27;,
+        );
+      } else {
+        // 1) Job thiếu dải lương
+        const withSalary &#x3D; snapshotJobPosts.filter((p) &#x3D;&gt; {
+          const job &#x3D; p.jobDescription?.job;
+          return (
+            job &amp;&amp;
+            typeof job.salaryFrom &#x3D;&#x3D;&#x3D; &#x27;number&#x27; &amp;&amp;
+            typeof job.salaryTo &#x3D;&#x3D;&#x3D; &#x27;number&#x27;
+          );
+        }).length;
+
+        if (withSalary &lt; totalJobPosts) {
+          quickWins.push(
+            &#x60;Bổ sung dải lương rõ ràng cho ${
+              totalJobPosts - withSalary
+            }/${totalJobPosts} job để tăng tỷ lệ ứng tuyển.&#x60;,
+          );
+        }
+
+        // 2) Job sắp hết hạn trong 7 ngày
+        const expiringSoon &#x3D; snapshotJobPosts.filter((p) &#x3D;&gt; {
+          if (!p.validUntil) return false;
+
+          const d &#x3D;
+            p.validUntil instanceof Date
+              ? p.validUntil
+              : new Date(p.validUntil as Date | string);
+
+          if (Number.isNaN(d.getTime())) return false;
+
+          const diffDays &#x3D;
+            (d.getTime() - now.getTime()) / (1000 * 60 * 60 * 24);
+          return diffDays &gt;&#x3D; 0 &amp;&amp; diffDays &lt;&#x3D; 7;
+        }).length;
+
+        if (expiringSoon &gt; 0) {
+          quickWins.push(
+            &#x60;${expiringSoon} job sẽ hết hạn trong 7 ngày tới – xem xét gia hạn hoặc boost lại các job này.&#x60;,
+          );
+        }
+      }
+    }
+
+    // Strategic moves
+    if (strategicMoves.length &#x3D;&#x3D;&#x3D; 0) {
+      if (!reviewCount || reviewCount &lt; 5) {
+        strategicMoves.push(
+          &#x27;Xây chương trình khuyến khích nhân viên và ứng viên để lại review, nhằm cải thiện độ tin cậy của hồ sơ công ty.&#x27;,
+        );
+      }
+
+      if (openJobPosts &gt; 5) {
+        strategicMoves.push(
+          &#x27;Ưu tiên hoá các job quan trọng nhất (key roles) và thiết lập ngân sách quảng bá riêng cho nhóm này.&#x27;,
+        );
+      }
+    }
+
+    // Risks to watch
+    if (risksToWatch.length &#x3D;&#x3D;&#x3D; 0) {
+      if (rating !&#x3D; null &amp;&amp; rating &lt; 3.5) {
+        risksToWatch.push(
+          &#x27;Điểm đánh giá công ty đang ở mức khá thấp – cần rà soát lại trải nghiệm phỏng vấn và môi trường làm việc.&#x27;,
+        );
+      }
+
+      if (openJobPosts &gt; 0 &amp;&amp; closedJobPosts &#x3D;&#x3D;&#x3D; 0) {
+        risksToWatch.push(
+          &#x27;Chưa có job nào được đánh dấu là đã tuyển xong – kiểm tra lại quy trình cập nhật trạng thái job để dữ liệu tuyển dụng phản ánh đúng thực tế.&#x27;,
+        );
+      }
+    }
+
+    const recommendations &#x3D; {
+      quickWins,
+      strategicMoves,
+      risksToWatch,
+    };
+
+    // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 5. JobPostsList (luôn có, kể cả [] ) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+    const jobPostsList &#x3D; (snapshot.jobPosts ?? []).map((p) &#x3D;&gt; {
+      const job &#x3D; p.jobDescription?.job ?? {};
+
+      const toIso &#x3D; (value: unknown, fallbackIso: string): string &#x3D;&gt; {
+        if (!value) return fallbackIso;
+
+        let input: string | number | Date;
+        if (value instanceof Date) {
+          input &#x3D; value;
+        } else if (typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27; || typeof value &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+          input &#x3D; value;
+        } else {
+          return fallbackIso;
+        }
+
+        const d &#x3D; new Date(input);
+        if (Number.isNaN(d.getTime())) return fallbackIso;
+        return d.toISOString();
+      };
+
+      return {
+        id: p.id,
+        status: p.status ?? &#x27;OPEN&#x27;,
+        postedDate: toIso(p.postedDate, snapshotDate),
+        validUntil: toIso(p.validUntil, snapshotDate),
+        salaryFrom: typeof job.salaryFrom &#x3D;&#x3D;&#x3D; &#x27;number&#x27; ? job.salaryFrom : null,
+        salaryTo: typeof job.salaryTo &#x3D;&#x3D;&#x3D; &#x27;number&#x27; ? job.salaryTo : null,
+      };
+    });
+
+    // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 6. Charts &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+    // 6.1 Job status (open / closed) – dùng lại stats để đồng bộ
+    const jobStatus &#x3D; {
+      open: stats.jobPosts.open,
+      closed: stats.jobPosts.closed,
+    };
+
+    // 6.2 Posting timeline: { &quot;YYYY-MM-DD&quot;: count }
+    const postingTimeline: Record&lt;string, number&gt; &#x3D; {};
+    for (const p of snapshot.jobPosts ?? []) {
+      const rawDate &#x3D; p.postedDate;
+      if (!rawDate) continue;
+
+      let d: Date;
+      if (rawDate instanceof Date) {
+        d &#x3D; rawDate;
+      } else {
+        {
+          const parsed &#x3D; new Date(rawDate);
+          {
+            if (Number.isNaN(parsed.getTime())) continue;
+            d &#x3D; parsed;
+          }
+        }
+      }
+
+      const key &#x3D; d.toISOString().slice(0, 10); // YYYY-MM-DD
+      postingTimeline[key] &#x3D; (postingTimeline[key] ?? 0) + 1;
+    }
+
+    // 6.3 Salary distributions
+    type SnapshotJob &#x3D; {
+      salaryFrom?: number | null;
+      salaryTo?: number | null;
+      currency?: string | null;
+      [key: string]: unknown;
+    };
+
+    const collectSalaries &#x3D; (
+      selector: (job: SnapshotJob) &#x3D;&gt; number | null | undefined,
+    ): number[] &#x3D;&gt; {
+      const values: number[] &#x3D; [];
+      for (const p of snapshot.jobPosts ?? []) {
+        const job &#x3D; p.jobDescription?.job as SnapshotJob | null | undefined;
+        if (!job) continue;
+        const v &#x3D; selector(job);
+        if (typeof v &#x3D;&#x3D;&#x3D; &#x27;number&#x27; &amp;&amp; Number.isFinite(v)) {
+          values.push(v);
+        }
+      }
+      return values;
+    };
+
+    const salaryFromValues &#x3D; collectSalaries((job) &#x3D;&gt; job.salaryFrom ?? null);
+    const salaryToValues &#x3D; collectSalaries((job) &#x3D;&gt; job.salaryTo ?? null);
+
+    type SalaryBucket &#x3D; {
+      bucket: string;
+      count: number;
+      avg: number;
+    };
+
+    const buildSalaryBuckets &#x3D; (values: number[]): SalaryBucket[] &#x3D;&gt; {
+      if (!values.length) return [];
+
+      const currency &#x3D; stats.jobPosts.currencyHint ?? null;
+      const label &#x3D; (raw: string): string &#x3D;&gt;
+        currency ? &#x60;${raw} ${currency}&#x60; : raw;
+
+      // giống sample: &lt;1000, 1000–2000, 2000+
+      const defs &#x3D; [
+        {
+          label: label(&#x27;&lt;1000&#x27;),
+          min: Number.NEGATIVE_INFINITY,
+          max: 1000,
+        },
+        {
+          label: label(&#x27;1000-2000&#x27;),
+          min: 1000,
+          max: 2000,
+        },
+        {
+          label: label(&#x27;2000+&#x27;),
+          min: 2000,
+          max: Number.POSITIVE_INFINITY,
+        },
+      ];
+
+      const acc &#x3D; defs.map((d) &#x3D;&gt; ({
+        label: d.label,
+        min: d.min,
+        max: d.max,
+        sum: 0,
+        count: 0,
+      }));
+
+      for (const v of values) {
+        for (const bucket of acc) {
+          if (v &gt;&#x3D; bucket.min &amp;&amp; v &lt; bucket.max) {
+            bucket.sum +&#x3D; v;
+            bucket.count +&#x3D; 1;
+            break;
+          }
+        }
+      }
+
+      return acc
+        .filter((b) &#x3D;&gt; b.count &gt; 0)
+        .map((b) &#x3D;&gt; ({
+          bucket: b.label,
+          count: b.count,
+          avg: b.sum / b.count,
+        }));
+    };
+
+    const salaryDistributionFrom &#x3D; buildSalaryBuckets(salaryFromValues);
+    const salaryDistributionTo &#x3D; buildSalaryBuckets(salaryToValues);
+
+    const charts &#x3D; {
+      jobStatus,
+      salaryDistributionFrom,
+      salaryDistributionTo,
+      postingTimeline,
+    };
+
+    // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 7. Kết quả cuối cùng trả về FE &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+    return {
+      ...aiResult,
+      companyId,
+      snapshotDate,
+      overview,
+      metrics,
+      jobInsights,
+      recommendations,
+      metadata,
+      jobPostsList,
+      charts,
+    };
+  }
+
+  async getAiDashboardForCompany(
+    companyId: number,
+  ): Promise&lt;AiCompanyDashboardOutput&gt; {
+    const cacheKey &#x3D; &#x60;company:ai-dashboard:v1:${companyId}&#x60;;
+
+    // 0) Thử lấy từ cache trước
+    const cached &#x3D; await this.cache.get&lt;AiCompanyDashboardOutput&gt;(cacheKey);
+
+    if (cached) {
+      return cached;
+    }
+
+    // 1) Lấy snapshot dữ liệu thô của company
+    const [snapshot, engagement] &#x3D; await Promise.all([
+      this.buildCompanyDashboardSnapshot(companyId),
+      this.computeCompanyEngagementStats(companyId),
+    ]);
+    const snapshotDate &#x3D; new Date().toISOString();
+    const stats &#x3D; this.computeCompanyDashboardStats(snapshot, engagement);
+
+    // 2) Chuẩn bị prompt cho OpenRouter (system + user)
+    const systemMessage: ChatMessage &#x3D; {
+      role: &#x27;system&#x27;,
+      content: [
+        &#x27;You are a senior HR-analytics and business-intelligence assistant for a recruitment platform.&#x27;,
+        &#x27;Your job: given data for ONE company, produce a rich, well-structured AI company dashboard JSON with insights and recommendations **only** based on that data.&#x27;,
+        &#x27;&#x27;,
+        &#x27;Input (user message) is a JSON object with this shape:&#x27;,
+        &#x27;{&#x27;,
+        &#x27;  companyId: number,&#x27;,
+        &#x27;  snapshotDate: string (ISO),&#x27;,
+        &#x27;  snapshot: {&#x27;,
+        &#x27;    company: {...},&#x27;,
+        &#x27;    jobPosts: JobPostSnapshot[],&#x27;,
+        &#x27;    reviews: ReviewSnapshot[],&#x27;,
+        &#x27;    employees: EmployeeSnapshot[],&#x27;,
+        &#x27;    partners: PartnerSnapshot[],&#x27;,
+        &#x27;  },&#x27;,
+        &#x27;  precomputedStats: {&#x27;,
+        &#x27;    jobPosts: {...},&#x27;,
+        &#x27;    reviews: {...},&#x27;,
+        &#x27;    engagement: {...},&#x27;,
+        &#x27;    scores: {...}&#x27;,
+        &#x27;  }&#x27;,
+        &#x27;}&#x27;,
+        &#x27;&#x27;,
+        &#x27;DATA RULES (CRITICAL):&#x27;,
+        &#x27;- Treat &#x60;snapshot&#x60; and &#x60;precomputedStats&#x60; as the ONLY source of truth.&#x27;,
+        &#x27;- Do NOT invent, guess, or estimate any numeric values (counts, salaries, ratings, views, saves, applies, scores, etc.).&#x27;,
+        &#x27;- Whenever you need a numeric metric, read it directly from &#x60;snapshot&#x60; or &#x60;precomputedStats&#x60;.&#x27;,
+        &#x27;- If a numeric value is not present in the input, set the field to null or omit the field instead of guessing.&#x27;,
+        &#x27;- You may freely generate explanatory TEXT (insights, explanations, recommendations) as long as it is logically consistent with the input data.&#x27;,
+        &#x27;&#x27;,
+        &#x27;OUTPUT JSON RULES:&#x27;,
+        &#x27;- Return exactly ONE JSON object. No markdown, no &#x60;&#x60;&#x60;json&#x60;&#x60;&#x60; fences.&#x27;,
+        &#x27;- The root object must conform to &#x60;aiCompanyDashboardOutputSchema&#x60; (keys like &#x60;overview&#x60;, &#x60;metrics&#x60;, &#x60;jobInsights&#x60;, &#x60;recommendations&#x60;, &#x60;metadata&#x60;, &#x60;charts&#x60;, etc.).&#x27;,
+        &#x27;- Do NOT wrap the result inside extra keys such as &#x60;&quot;data&quot;&#x60; or &#x60;&quot;dashboard&quot;&#x60;.&#x27;,
+        &#x27;- Do NOT include comments.&#x27;,
+        &#x27;- Do NOT leave trailing commas.&#x27;,
+        &#x27;- All string values must be single line; use \\n for line breaks.&#x27;,
+        &#x27;&#x27;,
+        &#x27;CONTENT GUIDELINES:&#x27;,
+        &#x27;- Use &#x60;precomputedStats.jobPosts&#x60; to summarise total jobs, open vs closed roles, and salary bands.&#x27;,
+        &#x27;- Use &#x60;precomputedStats.reviews&#x60; and &#x60;snapshot.reviews&#x60; to talk about employer reputation, but never change numeric ratings or review counts.&#x27;,
+        &#x27;- Use &#x60;precomputedStats.engagement&#x60; and &#x60;precomputedStats.scores&#x60; only as-is; do not modify the numbers, only interpret them.&#x27;,
+        &#x27;- Use &#x60;snapshot.jobPosts&#x60; to highlight interesting jobs (e.g. very high/low salaries, roles close to expiry, jobs missing salary ranges).&#x27;,
+        &#x27;- Put high-level narrative and explanations into &#x60;jobInsights&#x60; (for example, clusters of roles, hiring trends, issues).&#x27;,
+        &#x27;- Put concrete next-step suggestions into &#x60;recommendations.quickWins&#x60;, &#x60;recommendations.strategicMoves&#x60;, and &#x60;recommendations.risksToWatch&#x60; as short, action-oriented strings.&#x27;,
+        &#x27;- Prefer concise, data-linked insights over generic HR advice.&#x27;,
+        &#x27;&#x27;,
+        &#x27;If a metric is missing in the input, leave it null or omit it, but still provide detailed, data-grounded insights and recommendations.&#x27;,
+      ].join(&#x27;\n&#x27;),
+    };
+
+    const userPayload &#x3D; {
+      companyId,
+      snapshotDate,
+      snapshot,
+      precomputedStats: stats,
+    };
+
+    const userMessage: ChatMessage &#x3D; {
+      role: &#x27;user&#x27;,
+      content: JSON.stringify(userPayload, null, 2),
+    };
+
+    // 3) Gọi OpenRouter
+    const raw &#x3D; await this.openRouterClient.chat([systemMessage, userMessage]);
+
+    // 4) Chuẩn hoá &amp; &quot;repair&quot; JSON từ AI
+    const extracted &#x3D; this.extractFirstJsonObject(raw);
+
+    let parsed: unknown;
+    try {
+      parsed &#x3D; JSON.parse(extracted);
+    } catch (err1) {
+      const repaired &#x3D; this.repairCommonJsonIssues(extracted);
+
+      try {
+        parsed &#x3D; JSON.parse(repaired);
+      } catch (err2) {
+        // Fallback root: không dùng output AI, chỉ giữ meta cơ bản
+        const fallbackRoot &#x3D; {
+          companyId,
+          snapshotDate,
+          overview: {},
+          metrics: {},
+          jobInsights: {},
+          recommendations: {
+            quickWins: [],
+            strategicMoves: [],
+            risksToWatch: [],
+          },
+          metadata: {},
+        };
+
+        const aiResult &#x3D; aiCompanyDashboardOutputSchema.parse(fallbackRoot);
+        const result &#x3D; this.finalizeDashboardResult(
+          companyId,
+          snapshotDate,
+          snapshot,
+          stats,
+          aiResult,
+        );
+
+        await this.cache.set&lt;AiCompanyDashboardOutput&gt;(cacheKey, result);
+        return result;
+      }
+    }
+
+    // 5) Normalize shape từ AI
+    const unwrapped &#x3D; this.unwrapAiDashboardRoot(parsed);
+
+    const rootWithMeta &#x3D;
+      typeof unwrapped &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; unwrapped !&#x3D;&#x3D; null
+        ? {
+            ...(unwrapped as Record&lt;string, unknown&gt;),
+            companyId,
+            snapshotDate,
+          }
+        : {
+            companyId,
+            snapshotDate,
+          };
+
+    const aiResult &#x3D; aiCompanyDashboardOutputSchema.parse(rootWithMeta);
+
+    const result &#x3D; this.finalizeDashboardResult(
+      companyId,
+      snapshotDate,
+      snapshot,
+      stats,
+      aiResult,
+    );
+
+    await this.cache.set&lt;AiCompanyDashboardOutput&gt;(cacheKey, result);
+    return result;
+  }
+}
+
+// &#x3D;&#x3D;&#x3D;&#x3D; SNAPSHOT TYPES DÙNG CHO AI DASHBOARD &#x3D;&#x3D;&#x3D;&#x3D;
+
+// JobPost chỉ cần các field có dùng trong computeCompanyDashboardStats &amp; AI prompt
+type JobPostSnapshot &#x3D; {
+  id: number;
+  postedDate: Date | string | null;
+  validUntil: Date | string | null;
+  status: string | null;
+
+  jobDescription: {
+    job: {
+      salaryFrom?: number | null;
+      salaryTo?: number | null;
+      currency?: string | null;
+      // các field khác không dùng cho thống kê → để unknown
+      [key: string]: unknown;
+    } | null;
+  } | null;
+};
+
+// Review chỉ cần rating + status
+type ReviewSnapshot &#x3D; {
+  id: number;
+  rating: number | null;
+  status: ReviewStatus | null;
+  // các field khác (title, content, ...) ta không dùng ở đây
+  [key: string]: unknown;
+};
+
+// Company: chỉ giữ những field sẽ dùng để patch lại output của AI
+type CompanySnapshotCompany &#x3D; {
+  id: number;
+  name: string;
+  logoCompany?: string | null;
+  bannerCompany?: string | null;
+  industryCompany?: string | null;
+  typeCompany?: string | null;
+  sizeCompany?: number | null;
+  location?: string | string[] | null;
+  summaryCompany?: string | null;
+  descriptionCompany?: string | null;
+  foundedYear?: number | null;
+  // các field khác (logoCompany, bannerCompany, ...) không cần type chi tiết
+  [key: string]: unknown;
+};
+
+type CompanyDashboardSnapshot &#x3D; {
+  company: CompanySnapshotCompany | null;
+  jobPosts: JobPostSnapshot[];
+  reviews: ReviewSnapshot[];
+  employees: unknown[];
+  partners: unknown[];
+};
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'CompanyService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
