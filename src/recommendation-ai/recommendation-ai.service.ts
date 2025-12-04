@@ -64,39 +64,6 @@ type CompanyWithSignals = Record<string, unknown> & {
   signals: CompanySignals;
 };
 
-/** ========= Payload type cho candidatePosts (diệt gốc any) ========= */
-// type CandidatePost = Prisma.JobPostGetPayload<{
-//   select: {
-//     id: true;
-//     postedDate: true;
-//     validUntil: true;
-//     company: {
-//       select: {
-//         id: true;
-//         industryCompany: true;
-//         location: true;
-//         CompanyPartner: { select: { isFeatured: true } };
-//       };
-//     };
-//     jobDescription: {
-//       select: {
-//         job: {
-//           select: {
-//             typeJob: true;
-//             domain: true;
-//             major: true;
-//             skills: true; // JsonB / string[] / string
-//             salaryFrom: true;
-//             salaryTo: true;
-//             currency: true;
-//             summaryJob: true;
-//           };
-//         };
-//       };
-//     };
-//   };
-// }>;
-
 @Injectable()
 export class RecommendationAIService {
   constructor(
@@ -210,7 +177,83 @@ export class RecommendationAIService {
     return s;
   }
 
+  private salvagePartialJobsJson(raw: string): unknown {
+    // Bước 1: lấy block JSON chính & repair ngoặc
+    const extracted = this.extractFirstJsonObject(raw);
+    const repaired = this.repairCommonJsonIssues(extracted);
+
+    // Bước 2: match tất cả object có "jobPostId"
+    const jobObjRegex = /\{[^{}]*"jobPostId"[^{}]*\}/gs;
+    const matches = repaired.match(jobObjRegex);
+
+    if (!matches || matches.length === 0) {
+      // Không cứu được gì, quăng lỗi gốc như cũ
+      throw new InternalServerErrorException(
+        `AI returned invalid JSON (jobs) and salvage failed. Head: ${raw.slice(
+          0,
+          500,
+        )}`,
+      );
+    }
+
+    // Bước 3: ghép lại thành array JSON chuẩn
+    const arrText = `[${matches.join(',')}]`;
+
+    let arr: unknown;
+    try {
+      arr = JSON.parse(arrText) as unknown;
+    } catch {
+      throw new InternalServerErrorException(
+        `AI returned invalid JSON (jobs) and salvage parse failed. Head: ${raw.slice(
+          0,
+          500,
+        )}`,
+      );
+    }
+
+    // { recommendations: [...] } đúng schema expected phía sau
+    return { recommendations: arr };
+  }
+
   /** Parse AI output (Jobs) */
+  // private parseAiOutput(raw: string): AiJobRecommendationOutput {
+  //   let parsedJson: unknown;
+  //
+  //   const extracted = this.extractFirstJsonObject(raw);
+  //   const repaired = this.repairCommonJsonIssues(extracted);
+  //
+  //   try {
+  //     parsedJson = JSON.parse(repaired) as unknown;
+  //   } catch {
+  //     throw new InternalServerErrorException(
+  //       `AI returned invalid JSON (jobs) even after repair. Head: ${raw.slice(0, 500)}`,
+  //     );
+  //   }
+  //
+  //   if (Array.isArray(parsedJson)) {
+  //     parsedJson = { recommendations: parsedJson };
+  //   } else if (this.isRecord(parsedJson)) {
+  //     const obj = parsedJson;
+  //     const altKeys = [
+  //       'results',
+  //       'items',
+  //       'data',
+  //       'recommendation',
+  //       'recs',
+  //     ] as const;
+  //
+  //     for (const k of altKeys) {
+  //       const v = obj[k];
+  //       if (Array.isArray(v)) {
+  //         parsedJson = { recommendations: v };
+  //         break;
+  //       }
+  //     }
+  //   }
+  //
+  //   parsedJson = this.normalizeRecommendationsScores(parsedJson);
+  //   return aiJobRecommendationOutputSchema.parse(parsedJson);
+  // }
   private parseAiOutput(raw: string): AiJobRecommendationOutput {
     let parsedJson: unknown;
 
@@ -218,13 +261,14 @@ export class RecommendationAIService {
     const repaired = this.repairCommonJsonIssues(extracted);
 
     try {
+      // Thử parse như cũ
       parsedJson = JSON.parse(repaired) as unknown;
     } catch {
-      throw new InternalServerErrorException(
-        `AI returned invalid JSON (jobs) even after repair. Head: ${raw.slice(0, 500)}`,
-      );
+      // Nếu fail thì dùng salvage để cắt bỏ phần bị cụt ở cuối
+      parsedJson = this.salvagePartialJobsJson(raw);
     }
 
+    // Nếu LLM trả về array thuần thì wrap lại
     if (Array.isArray(parsedJson)) {
       parsedJson = { recommendations: parsedJson };
     } else if (this.isRecord(parsedJson)) {
@@ -246,7 +290,10 @@ export class RecommendationAIService {
       }
     }
 
+    // Chuẩn hóa score -> [0,1]
     parsedJson = this.normalizeRecommendationsScores(parsedJson);
+
+    // Zod validate như cũ
     return aiJobRecommendationOutputSchema.parse(parsedJson);
   }
 
@@ -735,35 +782,6 @@ export class RecommendationAIService {
       .slice(0, 40)
       .map((x) => x.p);
 
-    // const system = {
-    //   role: 'system' as const,
-    //   content: [
-    //     'You are a job recommender for a recruiting platform.',
-    //     'Rank given job posts for this user.',
-    //     '',
-    //     'Personalization signals:',
-    //     '- Use preferencesFromFeedback as primary when available.',
-    //     '- If feedback is sparse, infer preferences from preferencesFromProfile.rawText.',
-    //     '- Match domain/major/skills/typeJob/experience/salary to inferred user goals.',
-    //     '',
-    //     'NEW signals available in candidateJobs[i].signals:',
-    //     '- views, saves, applies => hotness',
-    //     '- companyAvgRating, companyReviewCount => social proof',
-    //     '',
-    //     'IMPORTANT: score must be a float between 0 and 1 (inclusive).',
-    //     'Return ONLY valid JSON matching:',
-    //     JSON.stringify({
-    //       recommendations: [
-    //         {
-    //           jobPostId: 0,
-    //           score: 0.0,
-    //           reasons: ['string'],
-    //           matchedSignals: ['string'],
-    //         },
-    //       ],
-    //     }),
-    //   ].join('\n'),
-    // };
     const system = {
       role: 'system' as const,
       content: [
@@ -906,30 +924,6 @@ export class RecommendationAIService {
       take: safeCandidateLimit,
     });
 
-    // const system = {
-    //   role: 'system' as const,
-    //   content: [
-    //     'You are ranking the BEST job posts across the entire platform (not personalized).',
-    //     'Use global quality signals only:',
-    //     '- recency, still open',
-    //     '- salary clarity/competitiveness',
-    //     '- clear job summary & skills',
-    //     '- reputable & complete company profile',
-    //     '',
-    //     'IMPORTANT: score must be a float between 0 and 1 (inclusive).',
-    //     'Return ONLY valid JSON matching:',
-    //     JSON.stringify({
-    //       recommendations: [
-    //         {
-    //           jobPostId: 0,
-    //           score: 0.0,
-    //           reasons: ['string'],
-    //           matchedSignals: ['string'],
-    //         },
-    //       ],
-    //     }),
-    //   ].join('\n'),
-    // };
     const system = {
       role: 'system' as const,
       content: [
@@ -1153,368 +1147,6 @@ export class RecommendationAIService {
     await this.cacheSet(cacheKey, hydrated, 10 * 60 * 1000);
     return hydrated;
   }
-
-  // private async buildMarketDailySnapshot(candidateLimit: number) {
-  //   const now = new Date();
-  //
-  //   const startOfToday = new Date(now);
-  //   startOfToday.setHours(0, 0, 0, 0);
-  //
-  //   const start7d = new Date(now.getTime() - 7 * 86400000);
-  //   const start30d = new Date(now.getTime() - 30 * 86400000);
-  //   const in3Days = new Date(now.getTime() + 3 * 86400000);
-  //
-  //   /** ---------------- SUPPLY totals ---------------- */
-  //   const [
-  //     jobsOpen,
-  //     jobsNewToday,
-  //     jobsNew7d,
-  //     jobsNew30d,
-  //     jobsExpiringSoon3d,
-  //     jobsExpiredToday,
-  //   ] = await Promise.all([
-  //     this.prisma.jobPost.count({
-  //       where: { status: 'OPEN', validUntil: { gt: now } },
-  //     }),
-  //     this.prisma.jobPost.count({
-  //       where: { postedDate: { gte: startOfToday } },
-  //     }),
-  //     this.prisma.jobPost.count({
-  //       where: { postedDate: { gte: start7d } },
-  //     }),
-  //     this.prisma.jobPost.count({
-  //       where: { postedDate: { gte: start30d } },
-  //     }),
-  //     this.prisma.jobPost.count({
-  //       where: { status: 'OPEN', validUntil: { lte: in3Days, gt: now } },
-  //     }),
-  //     this.prisma.jobPost.count({
-  //       where: { validUntil: { gte: startOfToday, lt: now } },
-  //     }),
-  //   ]);
-  //
-  //   /** ---------------- DEMAND totals ---------------- */
-  //   const [
-  //     activeCandidates,
-  //     newCandidatesToday,
-  //     newCandidates7d,
-  //     appliesToday,
-  //     applies7d,
-  //     applies30d,
-  //   ] = await Promise.all([
-  //     this.prisma.user.count({
-  //       where: {
-  //         // TODO: điền đúng theo schema User của bạn
-  //         // ví dụ:
-  //         // role: "CANDIDATE",
-  //         // deletedDate: null,
-  //         // isActive: true,
-  //       },
-  //     }),
-  //     this.prisma.user.count({
-  //       where: {
-  //         // TODO: field ngày tạo của User (createdAt/addedDate...)
-  //         // createdAt: { gte: startOfToday },
-  //       },
-  //     }),
-  //     this.prisma.user.count({
-  //       where: {
-  //         // TODO: field ngày tạo của User (createdAt/addedDate...)
-  //         // createdAt: { gte: start7d },
-  //       },
-  //     }),
-  //     this.prisma.resumePersonal.count({
-  //       where: { addedDate: { gte: startOfToday }, deletedDate: null },
-  //     }),
-  //     this.prisma.resumePersonal.count({
-  //       where: { addedDate: { gte: start7d }, deletedDate: null },
-  //     }),
-  //     this.prisma.resumePersonal.count({
-  //       where: { addedDate: { gte: start30d }, deletedDate: null },
-  //     }),
-  //   ]);
-  //
-  //   const appliesPerJob = jobsOpen > 0 ? appliesToday / jobsOpen : 0;
-  //   const candidatesPerJob = jobsOpen > 0 ? activeCandidates / jobsOpen : 0;
-  //
-  //   /** ---------------- candidate jobs pool ---------------- */
-  //   const candidatePosts = (await this.prisma.jobPost.findMany({
-  //     where: { status: 'OPEN', validUntil: { gt: now } },
-  //     select: {
-  //       id: true,
-  //       postedDate: true,
-  //       validUntil: true,
-  //       company: {
-  //         select: {
-  //           id: true,
-  //           industryCompany: true,
-  //           location: true,
-  //           CompanyPartner: { select: { isFeatured: true } },
-  //         },
-  //       },
-  //       jobDescription: {
-  //         select: {
-  //           job: {
-  //             select: {
-  //               typeJob: true,
-  //               domain: true,
-  //               major: true,
-  //               skills: true,
-  //               salaryFrom: true,
-  //               salaryTo: true,
-  //               currency: true,
-  //               summaryJob: true,
-  //             },
-  //           },
-  //         },
-  //       },
-  //     },
-  //     orderBy: { postedDate: 'desc' },
-  //     take: candidateLimit,
-  //   })) satisfies CandidatePost[];
-  //
-  //   const postIds = candidatePosts.map((p) => p.id);
-  //
-  //   /** ---------------- engagement 24h ---------------- */
-  //   const [views24h, saves24h, applies24h] = await Promise.all([
-  //     this.prisma.jobPostView.groupBy({
-  //       by: ['jobPostId'],
-  //       where: { jobPostId: { in: postIds }, createdAt: { gte: startOfToday } },
-  //       _count: { _all: true },
-  //     }),
-  //     this.prisma.jobPostSave.groupBy({
-  //       by: ['jobPostId'],
-  //       where: { jobPostId: { in: postIds }, createdAt: { gte: startOfToday } },
-  //       _count: { _all: true },
-  //     }),
-  //     this.prisma.resumePersonal.groupBy({
-  //       by: ['jobPostId'],
-  //       where: {
-  //         jobPostId: { in: postIds },
-  //         addedDate: { gte: startOfToday },
-  //         deletedDate: null,
-  //       },
-  //       _count: { _all: true },
-  //     }),
-  //   ]);
-  //
-  //   const viewByPost = new Map(
-  //     views24h.map((x) => [x.jobPostId, x._count?._all ?? 0]),
-  //   );
-  //   const saveByPost = new Map(
-  //     saves24h.map((x) => [x.jobPostId, x._count?._all ?? 0]),
-  //   );
-  //   const applyByPost = new Map(
-  //     applies24h.map((x) => [x.jobPostId, x._count?._all ?? 0]),
-  //   );
-  //
-  //   const engagementTotals24h = {
-  //     views: [...viewByPost.values()].reduce((a, b) => a + b, 0),
-  //     saves: [...saveByPost.values()].reduce((a, b) => a + b, 0),
-  //     applies: [...applyByPost.values()].reduce((a, b) => a + b, 0),
-  //   };
-  //
-  //   /** ---------------- funnel rates ---------------- */
-  //   const viewed = engagementTotals24h.views;
-  //   const saved = engagementTotals24h.saves;
-  //   const applied = engagementTotals24h.applies;
-  //
-  //   const viewToApplyRate = viewed > 0 ? applied / viewed : 0;
-  //   const saveToApplyRate = saved > 0 ? applied / saved : 0;
-  //
-  //   /** ---------------- hotJobs24h ---------------- */
-  //   const hotJobs24h = candidatePosts
-  //     .map((p) => {
-  //       const hotness24h =
-  //         (viewByPost.get(p.id) ?? 0) +
-  //         (saveByPost.get(p.id) ?? 0) +
-  //         (applyByPost.get(p.id) ?? 0);
-  //       return { jobPostId: p.id, hotness24h, deltaVsYesterday: 0 };
-  //     })
-  //     .sort((a, b) => b.hotness24h - a.hotness24h)
-  //     .slice(0, 10);
-  //
-  //   /** ---------------- hotCompanies24h ---------------- */
-  //   const hotnessByCompany = new Map<number, number>();
-  //   for (const p of candidatePosts) {
-  //     const hotness =
-  //       (viewByPost.get(p.id) ?? 0) +
-  //       (saveByPost.get(p.id) ?? 0) +
-  //       (applyByPost.get(p.id) ?? 0);
-  //     hotnessByCompany.set(
-  //       p.company.id,
-  //       (hotnessByCompany.get(p.company.id) ?? 0) + hotness,
-  //     );
-  //   }
-  //
-  //   const hotCompanies24h = [...hotnessByCompany.entries()]
-  //     .map(([companyId, hotness24h]) => ({
-  //       companyId,
-  //       hotness24h,
-  //       deltaVsYesterday: 0,
-  //     }))
-  //     .sort((a, b) => b.hotness24h - a.hotness24h)
-  //     .slice(0, 10);
-  //
-  //   /** ---------------- segmentation counts ---------------- */
-  //   const byIndustry = rollupCount(
-  //     candidatePosts,
-  //     (p) => p.company.industryCompany,
-  //     'industry',
-  //   );
-  //
-  //   const byDomain = rollupCount(
-  //     candidatePosts,
-  //     (p) => p.jobDescription?.job?.domain,
-  //     'domain',
-  //   );
-  //
-  //   const byMajor = rollupCount(
-  //     candidatePosts,
-  //     (p) => p.jobDescription?.job?.major,
-  //     'major',
-  //   );
-  //
-  //   const byTypeJob = rollupCount(
-  //     candidatePosts,
-  //     (p) => p.jobDescription?.job?.typeJob,
-  //     'typeJob',
-  //   );
-  //
-  //   const byLocation = rollupCount(
-  //     candidatePosts,
-  //     (p) => normalizeLocationKey(p.company.location),
-  //     'locationKey',
-  //   );
-  //
-  //   /** ---------------- skills extraction ---------------- */
-  //   const skillsTokens = extractSkills(candidatePosts);
-  //   const topSkills = topKWithGrowth(skillsTokens, start7d);
-  //
-  //   /** ---------------- salary stats ---------------- */
-  //   const salaries: number[] = candidatePosts.flatMap((p) => {
-  //     const j = p.jobDescription?.job;
-  //
-  //     return [j?.salaryFrom, j?.salaryTo].filter(isNumber);
-  //   });
-  //
-  //   const salaryBands = makeSalaryBands(salaries);
-  //
-  //   const salaryMediansByIndustry = medianBy(
-  //     candidatePosts,
-  //     (p) => p.company.industryCompany,
-  //     'industry',
-  //   );
-  //
-  //   const salaryMediansByDomain = medianBy(
-  //     candidatePosts,
-  //     (p) => p.jobDescription?.job?.domain,
-  //     'domain',
-  //   );
-  //
-  //   /** ---------------- quality & trust ---------------- */
-  //   const totalPosts = candidatePosts.length;
-  //
-  //   const pctJobsWithSalary = totalPosts
-  //     ? candidatePosts.filter((p) => {
-  //         const j = p.jobDescription?.job;
-  //         return j?.salaryFrom != null || j?.salaryTo != null;
-  //       }).length / totalPosts
-  //     : 0;
-  //
-  //   const pctJobsWithSkills = totalPosts
-  //     ? candidatePosts.filter((p) => !!p.jobDescription?.job?.skills).length /
-  //       totalPosts
-  //     : 0;
-  //
-  //   const pctJobsWithSummary = totalPosts
-  //     ? candidatePosts.filter((p) => !!p.jobDescription?.job?.summaryJob)
-  //         .length / totalPosts
-  //     : 0;
-  //
-  //   const companiesWithSignals = await this.loadCompaniesWithSignalsCached(80);
-  //
-  //   const pctCompaniesCompleteHigh = companiesWithSignals.length
-  //     ? companiesWithSignals.filter((c) => c.signals.completenessScore >= 0.7)
-  //         .length / companiesWithSignals.length
-  //     : 0;
-  //
-  //   const reputableCompaniesCount = companiesWithSignals.filter(
-  //     (c) => (c.signals.avgRating ?? 0) >= 4 && c.signals.reviewCount >= 5,
-  //   ).length;
-  //
-  //   const featuredCompaniesCount = companiesWithSignals.filter(
-  //     (c) => c.signals.featuredPartner,
-  //   ).length;
-  //
-  //   const avgCompanyRating = (() => {
-  //     const ratings = companiesWithSignals
-  //       .map((c) => c.signals.avgRating)
-  //       .filter((x): x is number => x != null);
-  //     return ratings.length
-  //       ? ratings.reduce((a, b) => a + b, 0) / ratings.length
-  //       : null;
-  //   })();
-  //
-  //   return {
-  //     date: now.toISOString(),
-  //     supply: {
-  //       jobsOpen,
-  //       jobsNewToday,
-  //       jobsNew7d,
-  //       jobsNew30d,
-  //       jobsExpiringSoon3d,
-  //       jobsExpiredToday,
-  //       byIndustry,
-  //       byDomain,
-  //       byMajor,
-  //       byTypeJob,
-  //       byLocation,
-  //     },
-  //     demand: {
-  //       activeCandidates,
-  //       newCandidatesToday,
-  //       newCandidates7d,
-  //       appliesToday,
-  //       applies7d,
-  //       applies30d,
-  //       appliesPerJob,
-  //       candidatesPerJob,
-  //       funnel: {
-  //         viewed,
-  //         saved,
-  //         applied,
-  //         viewToApplyRate,
-  //         saveToApplyRate,
-  //       },
-  //     },
-  //     heat: {
-  //       hotJobs24h,
-  //       hotCompanies24h,
-  //       engagementTotals24h,
-  //     },
-  //     skillsAndSalary: {
-  //       topSkills,
-  //       salaryBands,
-  //       salaryMediansByIndustry,
-  //       salaryMediansByDomain,
-  //     },
-  //     quality: {
-  //       pctJobsWithSalary,
-  //       pctJobsWithSkills,
-  //       pctJobsWithSummary,
-  //       pctCompaniesCompleteHigh,
-  //       avgCompanyRating,
-  //       reputableCompaniesCount,
-  //       featuredCompaniesCount,
-  //     },
-  //     anomalies: {
-  //       spikeIndustries7d: [],
-  //       dropIndustries7d: [],
-  //       skillsSpike7d: [],
-  //     },
-  //   };
-  // }
 
   private async buildMarketDailySnapshot(candidateLimit: number) {
     const now = new Date();
