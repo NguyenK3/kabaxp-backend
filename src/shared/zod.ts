@@ -1254,8 +1254,8 @@ export const aiJobRecommendationOutputSchema = z.object({
       z.object({
         jobPostId: z.number().int().positive(),
         score: z.number().min(0).max(1),
-        reasons: z.array(z.string().min(1)).min(1),
-        matchedSignals: z.array(z.string().min(1)).min(1),
+        reasons: z.array(z.string().min(1)).default([]),
+        matchedSignals: z.array(z.string().min(1)).default([]),
       }),
     )
     .min(1),
