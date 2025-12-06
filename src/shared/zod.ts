@@ -1573,7 +1573,7 @@ export const aiMarketDailyOutputSchema = z
           reason: z.string().min(1),
         }),
       )
-      .min(1),
+      .default([]),
   })
   .strict();
 
