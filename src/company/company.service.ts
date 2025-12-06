@@ -5,25 +5,25 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
-// import { ChatMessage, OpenRouterClient } from '../common-ai/openrouter.client';
+import { ChatMessage, OpenRouterClient } from '../common-ai/openrouter.client';
 import { aiCompanyDashboardOutputSchema } from '../shared/zod';
 import { AiCompanyDashboardOutput } from './schema/company.schema';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import { PartnershipType, ReviewStatus } from '../../generated/prisma/enums';
 import { Prisma } from '../../generated/prisma/client';
-import {
-  ChatMessage,
-  HuggingFaceClient,
-} from '../common-ai/huggingface.client';
+// import {
+//   ChatMessage,
+//   HuggingFaceClient,
+// } from '../common-ai/huggingface.client';
 
 type IncludeFlags = Array<'reviews' | 'employees' | 'partners' | 'jobPosts'>;
 @Injectable()
 export class CompanyService {
   constructor(
     private readonly prisma: PrismaService,
-    // private readonly openRouterClient: OpenRouterClient,
-    private readonly huggingFaceClient: HuggingFaceClient,
+    private readonly openRouterClient: OpenRouterClient,
+    // private readonly huggingFaceClient: HuggingFaceClient,
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
   ) {}
 
@@ -1230,7 +1230,7 @@ export class CompanyService {
     };
 
     // 3) Gọi OpenRouter
-    const raw = await this.huggingFaceClient.chat([systemMessage, userMessage]);
+    const raw = await this.openRouterClient.chat([systemMessage, userMessage]);
 
     // 4) Chuẩn hoá & "repair" JSON từ AI
     const extracted = this.extractFirstJsonObject(raw);

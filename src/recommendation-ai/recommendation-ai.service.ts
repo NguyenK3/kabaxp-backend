@@ -6,11 +6,11 @@ import {
 import type { Cache } from 'cache-manager';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 
-// import { OpenRouterClient } from '../common-ai/openrouter.client';
-import {
-  ChatMessage,
-  HuggingFaceClient,
-} from '../common-ai/huggingface.client';
+import { OpenRouterClient } from '../common-ai/openrouter.client';
+// import {
+//   ChatMessage,
+//   HuggingFaceClient,
+// } from '../common-ai/huggingface.client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AiJobRecommendationOutput } from './schema/recommendation-ai.schema';
 import {
@@ -68,8 +68,8 @@ type CompanyWithSignals = Record<string, unknown> & {
 export class RecommendationAIService {
   constructor(
     private readonly prisma: PrismaService,
-    // private readonly openrouter: OpenRouterClient,
-    private readonly huggingFaceClient: HuggingFaceClient,
+    private readonly openrouter: OpenRouterClient,
+    // private readonly huggingFaceClient: HuggingFaceClient,
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
   ) {}
 
@@ -297,7 +297,77 @@ export class RecommendationAIService {
     return aiJobRecommendationOutputSchema.parse(parsedJson);
   }
 
+  private salvagePartialCompaniesJson(raw: string): unknown {
+    // B1: lấy block có ngoặc + sửa ngoặc đơn giản
+    const extracted = this.extractFirstJsonObject(raw);
+    const repaired = this.repairCommonJsonIssues(extracted);
+
+    const companyObjRegex = /\{[^{}]*"companyId"[^{}]*\}/gs;
+
+    // matches bây giờ là string[] | null
+    let matches: string[] | null = repaired.match(companyObjRegex);
+
+    // Trường hợp LLaMA dùng single quote: {'companyId': 1, 'score': 0.9}
+    if (!matches || matches.length === 0) {
+      const singleQuoteRegex = /\{[^{}]*'companyId'[^{}]*\}/gs;
+      const sMatches = repaired.match(singleQuoteRegex);
+      if (sMatches && sMatches.length > 0) {
+        // chuyển ' thành " cho cả block
+        matches = sMatches.map((m) => m.replace(/'/g, '"'));
+      }
+    }
+
+    if (!matches || matches.length === 0) {
+      throw new InternalServerErrorException(
+        `AI returned invalid JSON (companies) and salvage failed. Head: ${raw.slice(0, 500)}`,
+      );
+    }
+
+    const arrText = `[${matches.join(',')}]`;
+
+    let arr: unknown;
+    try {
+      arr = JSON.parse(arrText);
+    } catch {
+      throw new InternalServerErrorException(
+        `AI returned invalid JSON (companies) and salvage parse failed. Head: ${raw.slice(0, 500)}`,
+      );
+    }
+
+    return { recommendations: arr };
+  }
+
   /** Parse AI output (Companies) */
+  // private parseAiCompaniesOutput(raw: string): AiTopCompaniesOutput {
+  //   let parsed: unknown;
+  //
+  //   const extracted = this.extractFirstJsonObject(raw);
+  //   const repaired = this.repairCommonJsonIssues(extracted);
+  //
+  //   try {
+  //     parsed = JSON.parse(repaired) as unknown;
+  //   } catch {
+  //     throw new InternalServerErrorException(
+  //       `AI returned invalid JSON (companies) even after repair. Head: ${raw.slice(0, 500)}`,
+  //     );
+  //   }
+  //
+  //   if (Array.isArray(parsed)) parsed = { recommendations: parsed };
+  //
+  //   if (this.isRecord(parsed)) {
+  //     const obj = parsed;
+  //     const altKeys = ['results', 'items', 'data', 'recs'] as const;
+  //     for (const k of altKeys) {
+  //       if (Array.isArray(obj[k])) {
+  //         parsed = { recommendations: obj[k] };
+  //         break;
+  //       }
+  //     }
+  //   }
+  //
+  //   parsed = this.normalizeRecommendationsScores(parsed);
+  //   return aiTopCompaniesOutputSchema.parse(parsed);
+  // }
   private parseAiCompaniesOutput(raw: string): AiTopCompaniesOutput {
     let parsed: unknown;
 
@@ -307,9 +377,8 @@ export class RecommendationAIService {
     try {
       parsed = JSON.parse(repaired) as unknown;
     } catch {
-      throw new InternalServerErrorException(
-        `AI returned invalid JSON (companies) even after repair. Head: ${raw.slice(0, 500)}`,
-      );
+      // NEW: thử cứu JSON từ các object chứa companyId
+      parsed = this.salvagePartialCompaniesJson(raw);
     }
 
     if (Array.isArray(parsed)) parsed = { recommendations: parsed };
@@ -849,7 +918,7 @@ export class RecommendationAIService {
       ),
     };
 
-    const raw = await this.huggingFaceClient.chat([system, userMsg]);
+    const raw = await this.openrouter.chat([system, userMsg]);
     const validated = this.parseAiOutput(raw);
     const hydrated = await this.hydrateRecommendations(
       validated.recommendations,
@@ -988,7 +1057,7 @@ export class RecommendationAIService {
       ),
     };
 
-    const raw = await this.huggingFaceClient.chat([system, userMsg]);
+    const raw = await this.openrouter.chat([system, userMsg]);
     const validated = this.parseAiOutput(raw);
     const hydrated = await this.hydrateRecommendations(
       validated.recommendations,
@@ -1067,7 +1136,7 @@ export class RecommendationAIService {
       ),
     };
 
-    const raw = await this.huggingFaceClient.chat([system, userMsg]);
+    const raw = await this.openrouter.chat([system, userMsg]);
     const validated = this.parseAiCompaniesOutput(raw);
     const hydrated = await this.hydrateCompanies(validated.recommendations);
 
@@ -1140,7 +1209,7 @@ export class RecommendationAIService {
       ),
     };
 
-    const raw = await this.huggingFaceClient.chat([system, userMsg]);
+    const raw = await this.openrouter.chat([system, userMsg]);
     const validated = this.parseAiCompaniesOutput(raw);
     const hydrated = await this.hydrateCompanies(validated.recommendations);
 
@@ -1680,7 +1749,7 @@ export class RecommendationAIService {
       content: JSON.stringify({ snapshot: validated }, null, 2),
     };
 
-    const raw = await this.huggingFaceClient.chat([system, userMsg]);
+    const raw = await this.openrouter.chat([system, userMsg]);
     const ai = this.parseAiMarketDailyOutput(raw);
 
     const payload = { snapshot: validated, ai };
@@ -1690,6 +1759,20 @@ export class RecommendationAIService {
   }
 
   // parse riêng cho market daily (reuse extract/repair)
+  // private parseAiMarketDailyOutput(raw: string) {
+  //   const extracted = this.extractFirstJsonObject(raw);
+  //   const repaired = this.repairCommonJsonIssues(extracted);
+  //
+  //   let parsed: unknown;
+  //   try {
+  //     parsed = JSON.parse(repaired);
+  //   } catch {
+  //     throw new InternalServerErrorException(
+  //       `AI returned invalid JSON (marketDaily). Head: ${raw.slice(0, 500)}`,
+  //     );
+  //   }
+  //   return aiMarketDailyOutputSchema.parse(parsed);
+  // }
   private parseAiMarketDailyOutput(raw: string) {
     const extracted = this.extractFirstJsonObject(raw);
     const repaired = this.repairCommonJsonIssues(extracted);
@@ -1702,6 +1785,19 @@ export class RecommendationAIService {
         `AI returned invalid JSON (marketDaily). Head: ${raw.slice(0, 500)}`,
       );
     }
+
+    // 👇 NEW: nếu LLM trả { snapshot, ai: { ...thật... } } thì unwrap ra
+    if (this.isRecord(parsed)) {
+      const obj = parsed;
+
+      if (obj.ai && this.isRecord(obj.ai)) {
+        parsed = obj.ai;
+      } else if (obj.data && this.isRecord(obj.data)) {
+        // phòng trường hợp nó dùng key 'data'
+        parsed = obj.data;
+      }
+    }
+
     return aiMarketDailyOutputSchema.parse(parsed);
   }
 

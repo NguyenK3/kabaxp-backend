@@ -17,7 +17,7 @@ const openRouterResponseSchema = z.object({
   choices: z.array(
     z.object({
       message: z.object({
-        content: z.string().min(1),
+        content: z.string(),
       }),
     }),
   ),
