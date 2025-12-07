@@ -16,12 +16,14 @@ import {
 } from '../shared/zod';
 import type { Cache } from 'cache-manager';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import { EmbeddingsClient } from '../common-ai/embeddings.client';
 
 @Injectable()
 export class UsersService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly openRouter: OpenRouterClient,
+    private readonly embeddings: EmbeddingsClient,
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
   ) {}
 
@@ -295,11 +297,27 @@ export class UsersService {
     return safeStats;
   }
 
-  /** Gửi thống kê sang OpenRouter để lấy phân tích AI */
+  private buildAdminDashboardEmbeddingText(stats: AdminDashboardStats): string {
+    const { range, companies, users, subscriptions, revenue } = stats;
+
+    return [
+      `Admin dashboard year=${range.year} [${range.from} -> ${range.to}].`,
+      `Companies: total=${companies.total}, thisYear=${companies.thisYear}, everSubscribed=${companies.everSubscribed}, activeSubs=${companies.withActiveSubscription}.`,
+      `Users: total=${users.total}, thisYear=${users.thisYear}, activeLast30d=${users.activeLast30d}.`,
+      `Subscriptions: active=${subscriptions.active}, expired=${subscriptions.expired}.`,
+      `Revenue: thisYear=${revenue.thisYear} ${revenue.currency}, arpuThisYear=${revenue.arpuThisYear ?? 'N/A'}.`,
+    ].join(' ');
+  }
+
   /** Gửi thống kê sang OpenRouter để lấy phân tích AI */
   async getAiSummary(
     stats: AdminDashboardStats,
   ): Promise<AiAdminDashboardOutput> {
+    // 1) Tạo text gọn cho embedding
+    const embeddingText = this.buildAdminDashboardEmbeddingText(stats);
+    // 2) Gọi service embedding (bge-m3 trên Hugging Face / server của anh)
+    const [statsEmbedding] = await this.embeddings.embed([embeddingText]);
+
     const messages: ChatMessage[] = [
       {
         role: 'system',
@@ -307,12 +325,18 @@ export class UsersService {
           'You are an analytics assistant for an admin dashboard of a recruitment platform.',
           'Return ONLY a JSON object with keys: "highlights", "growthInsights", "risks", "recommendations", "tags" (do NOT translate the key names).',
           'Use short bullet-style Vietnamese sentences.',
+          'You will also receive an embedding vector of the dashboard snapshot; use it as an additional signal when reasoning about trends and anomalies.',
         ].join(' '),
       },
       {
         role: 'user',
         content: JSON.stringify({
           stats,
+          embedding: statsEmbedding ?? null,
+          embeddingMeta: {
+            model: 'bge-m3',
+            source: 'ai-admin-dashboard',
+          },
           instructions:
             'Hãy phân tích xu hướng, cảnh báo rủi ro và đề xuất hành động cụ thể cho admin. Trả về JSON đúng schema.',
         }),

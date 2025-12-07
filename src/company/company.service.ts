@@ -12,6 +12,7 @@ import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import { PartnershipType, ReviewStatus } from '../../generated/prisma/enums';
 import { Prisma } from '../../generated/prisma/client';
+import { EmbeddingsClient } from '../common-ai/embeddings.client';
 // import {
 //   ChatMessage,
 //   HuggingFaceClient,
@@ -23,6 +24,7 @@ export class CompanyService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly openRouterClient: OpenRouterClient,
+    private readonly embeddings: EmbeddingsClient,
     // private readonly huggingFaceClient: HuggingFaceClient,
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
   ) {}
@@ -679,6 +681,122 @@ export class CompanyService {
     };
   }
 
+  /**
+   * Build 1 câu text giàu thông tin cho mỗi job để gửi sang BGE-M3 embed.
+   */
+  private buildJobEmbeddingText(
+    jobPost: JobPostSnapshot,
+    company: CompanySnapshotCompany | null,
+  ): string {
+    const job = jobPost.jobDescription?.job ?? {};
+
+    const nameJob =
+      typeof (job as Record<string, unknown>)['nameJob'] === 'string'
+        ? ((job as Record<string, unknown>)['nameJob'] as string)
+        : null;
+
+    const summaryJob =
+      typeof (job as Record<string, unknown>)['summaryJob'] === 'string'
+        ? ((job as Record<string, unknown>)['summaryJob'] as string)
+        : null;
+
+    const typeJob =
+      typeof (job as Record<string, unknown>)['typeJob'] === 'string'
+        ? ((job as Record<string, unknown>)['typeJob'] as string)
+        : null;
+
+    const domain =
+      typeof (job as Record<string, unknown>)['domain'] === 'string'
+        ? ((job as Record<string, unknown>)['domain'] as string)
+        : null;
+
+    const major =
+      typeof (job as Record<string, unknown>)['major'] === 'string'
+        ? ((job as Record<string, unknown>)['major'] as string)
+        : null;
+
+    const salaryFrom =
+      typeof (job as Record<string, unknown>)['salaryFrom'] === 'number'
+        ? ((job as Record<string, unknown>)['salaryFrom'] as number)
+        : null;
+
+    const salaryTo =
+      typeof (job as Record<string, unknown>)['salaryTo'] === 'number'
+        ? ((job as Record<string, unknown>)['salaryTo'] as number)
+        : null;
+
+    const currency =
+      typeof (job as Record<string, unknown>)['currency'] === 'string'
+        ? ((job as Record<string, unknown>)['currency'] as string)
+        : null;
+
+    const parts: string[] = [];
+
+    if (nameJob) parts.push(nameJob);
+    if (summaryJob) parts.push(summaryJob);
+    if (typeJob) parts.push(`Type: ${typeJob}`);
+    if (domain) parts.push(`Domain: ${domain}`);
+    if (major) parts.push(`Major: ${major}`);
+
+    if (salaryFrom != null || salaryTo != null) {
+      parts.push(
+        `Salary: ${salaryFrom ?? '?'}–${salaryTo ?? '?'}${
+          currency ? ` ${currency}` : ''
+        }`,
+      );
+    }
+
+    if (company?.industryCompany) {
+      parts.push(`Industry: ${company.industryCompany}`);
+    }
+    if (company?.typeCompany) {
+      parts.push(`CompanyType: ${company.typeCompany}`);
+    }
+    if (company?.sizeCompany != null) {
+      parts.push(`CompanySize: ${company.sizeCompany}`);
+    }
+
+    return parts.join(' | ');
+  }
+
+  private cosineSimilarity(a: number[], b: number[]): number {
+    const len = Math.min(a.length, b.length);
+    if (len === 0) return 0;
+
+    let dot = 0;
+    let normA = 0;
+    let normB = 0;
+
+    for (let i = 0; i < len; i += 1) {
+      const va = a[i] ?? 0;
+      const vb = b[i] ?? 0;
+      dot += va * vb;
+      normA += va * va;
+      normB += vb * vb;
+    }
+
+    if (normA === 0 || normB === 0) return 0;
+    return dot / Math.sqrt(normA * normB);
+  }
+
+  private averagePairwiseSimilarity(vectors: number[][]): number | null {
+    const n = vectors.length;
+    if (n < 2) return null;
+
+    let sum = 0;
+    let count = 0;
+
+    for (let i = 0; i < n; i += 1) {
+      for (let j = i + 1; j < n; j += 1) {
+        sum += this.cosineSimilarity(vectors[i], vectors[j]);
+        count += 1;
+      }
+    }
+
+    if (count === 0) return null;
+    return sum / count;
+  }
+
   // --- Helper xử lý JSON từ AI, tái sử dụng logic giống RecommendationAiService ---
   private extractFirstJsonObject(raw: string): string {
     const s = raw.replace(/```json|```/g, '').trim();
@@ -1163,6 +1281,23 @@ export class CompanyService {
     const snapshotDate = new Date().toISOString();
     const stats = this.computeCompanyDashboardStats(snapshot, engagement);
 
+    // 1b) Tính thêm semantic stats bằng BGE-M3
+    const jobEmbeddingTexts = snapshot.jobPosts
+      .slice(0, 50) // tránh gọi embedding quá nhiều job 1 lần
+      .map((p) => this.buildJobEmbeddingText(p, snapshot.company))
+      .filter((t) => t.trim().length > 0);
+
+    const semanticStats =
+      jobEmbeddingTexts.length >= 2
+        ? {
+            jobEmbeddingAvgSimilarity: this.averagePairwiseSimilarity(
+              await this.embeddings.embed(jobEmbeddingTexts),
+            ),
+          }
+        : {
+            jobEmbeddingAvgSimilarity: null,
+          };
+
     // 2) Chuẩn bị prompt cho OpenRouter (system + user)
     const systemMessage: ChatMessage = {
       role: 'system',
@@ -1185,9 +1320,11 @@ export class CompanyService {
         '    jobPosts: {...},',
         '    reviews: {...},',
         '    engagement: {...},',
-        '    scores: {...}',
+        '    scores: {...},',
+        '    semantics?: {',
+        '      jobEmbeddingAvgSimilarity: number | null',
+        '    }',
         '  }',
-        '}',
         '',
         'DATA RULES (CRITICAL):',
         '- Treat `snapshot` and `precomputedStats` as the ONLY source of truth.',
@@ -1208,6 +1345,7 @@ export class CompanyService {
         '- Use `precomputedStats.jobPosts` to summarise total jobs, open vs closed roles, and salary bands.',
         '- Use `precomputedStats.reviews` and `snapshot.reviews` to talk about employer reputation, but never change numeric ratings or review counts.',
         '- Use `precomputedStats.engagement` and `precomputedStats.scores` only as-is; do not modify the numbers, only interpret them.',
+        "- If `precomputedStats.semantics.jobEmbeddingAvgSimilarity` is present, interpret it as the average cosine similarity between job embeddings (0–1, higher = more similar portfolio). Use it to comment on how diverse or concentrated the company's roles are, but never change the number itself.",
         '- Use `snapshot.jobPosts` to highlight interesting jobs (e.g. very high/low salaries, roles close to expiry, jobs missing salary ranges).',
         '- Put high-level narrative and explanations into `jobInsights` (for example, clusters of roles, hiring trends, issues).',
         '- Put concrete next-step suggestions into `recommendations.quickWins`, `recommendations.strategicMoves`, and `recommendations.risksToWatch` as short, action-oriented strings.',
@@ -1217,11 +1355,16 @@ export class CompanyService {
       ].join('\n'),
     };
 
+    const precomputedStats = {
+      ...stats,
+      semantics: semanticStats,
+    };
+
     const userPayload = {
       companyId,
       snapshotDate,
       snapshot,
-      precomputedStats: stats,
+      precomputedStats,
     };
 
     const userMessage: ChatMessage = {
