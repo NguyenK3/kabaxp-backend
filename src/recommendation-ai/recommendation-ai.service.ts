@@ -12,7 +12,10 @@ import { OpenRouterClient } from '../common-ai/openrouter.client';
 //   HuggingFaceClient,
 // } from '../common-ai/huggingface.client';
 import { PrismaService } from '../../prisma/prisma.service';
-import { AiJobRecommendationOutput } from './schema/recommendation-ai.schema';
+import {
+  AiJobRecommendationOutput,
+  MarketDailySnapshot,
+} from './schema/recommendation-ai.schema';
 import {
   aiJobRecommendationOutputSchema,
   aiMarketDailyOutputSchema,
@@ -21,6 +24,7 @@ import {
 } from '../shared/zod';
 import { z } from 'zod';
 import { Prisma } from '../../generated/prisma/client';
+import { EmbeddingsClient } from '../common-ai/embeddings.client';
 
 type FeedbackRow = {
   userFeedback: string | null;
@@ -29,12 +33,15 @@ type FeedbackRow = {
     jobPost: {
       id: number;
       company: {
+        name: string | null;
         industryCompany: string | null;
         typeCompany: string | null;
         sizeCompany: number | null;
       };
       jobDescription: {
         job: {
+          nameJob: string | null;
+          summaryJob: string | null;
           typeJob: string | null;
           domain: string | null;
           major: string | null;
@@ -59,9 +66,27 @@ type CompanySignals = {
 };
 
 // Company prisma object + signals an toàn
-type CompanyWithSignals = Record<string, unknown> & {
+type CompanyWithSignals = {
   id: number;
+  name: string | null;
+  industryCompany: string | null;
+  typeCompany: string | null;
+  sizeCompany: number | null;
+  summaryCompany: string | null;
+  overviewCompany: string | null;
+  descriptionCompany: string | null;
+  foundedYear: number | null;
+  location: unknown;
+  link: string | null;
+  emailCompany: string | null;
+  // bạn vẫn có thể có thêm field khác từ Prisma, type này chỉ yêu cầu tối thiểu
   signals: CompanySignals;
+} & Record<string, unknown>;
+
+type FeedbackSummary = {
+  likes: FeedbackRow[];
+  dislikes: FeedbackRow[];
+  recentSignals: FeedbackRow[];
 };
 
 @Injectable()
@@ -69,6 +94,7 @@ export class RecommendationAIService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly openrouter: OpenRouterClient,
+    private readonly embeddings: EmbeddingsClient,
     // private readonly huggingFaceClient: HuggingFaceClient,
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
   ) {}
@@ -630,6 +656,143 @@ export class RecommendationAIService {
       } satisfies CompanyWithSignals;
     });
   }
+  // NEW: build text cho 1 job
+  private buildJobText(p: {
+    company: {
+      name: string | null;
+      industryCompany: string | null;
+      location: unknown;
+    };
+    jobDescription: {
+      job: {
+        nameJob: string | null;
+        summaryJob: string | null;
+        typeJob: string | null;
+        domain: string | null;
+        major: string | null;
+        skills: unknown;
+        experienceYearsMin: number | null;
+        experienceYearsMax: number | null;
+      } | null;
+    } | null;
+  }): string {
+    const j = p.jobDescription?.job;
+    const c = p.company;
+
+    const skillsText = (() => {
+      const s = j?.skills;
+      if (!s) return '';
+
+      // skills là array string
+      if (Array.isArray(s)) {
+        return s
+          .filter((skill): skill is string => typeof skill === 'string')
+          .join(', ');
+      }
+
+      // skills là string
+      if (typeof s === 'string') return s;
+
+      // skills là object Json bất kỳ
+      if (this.isRecord(s)) {
+        const collected = Object.values(s).flatMap((value) =>
+          Array.isArray(value)
+            ? value.filter((item): item is string => typeof item === 'string')
+            : [],
+        );
+
+        if (!collected.length) return '';
+        return collected.join(', ');
+      }
+
+      return '';
+    })();
+
+    const parts = [
+      j?.nameJob,
+      j?.summaryJob,
+      `Type: ${j?.typeJob}`,
+      `Domain: ${j?.domain}`,
+      `Major: ${j?.major}`,
+      `Skills: ${skillsText}`,
+      `Experience: ${j?.experienceYearsMin ?? ''}-${j?.experienceYearsMax ?? ''} years`,
+      `Company: ${c?.name}`,
+      `Industry: ${c?.industryCompany}`,
+      `Location: ${JSON.stringify(c?.location ?? '')}`,
+    ];
+
+    return parts.filter((x) => x && String(x).trim().length > 0).join('\n');
+  }
+
+  // NEW: build text cho user
+  private buildUserText(
+    user: {
+      displayName: string | null;
+      email: string | null;
+      summaryPersonal: string | null;
+      descriptionPersonal: string | null;
+    },
+    feedbackSummary: FeedbackSummary | null,
+  ): string {
+    const likes = feedbackSummary?.likes ?? [];
+
+    const likedJobsText = (() => {
+      if (!likes.length) return '';
+
+      return likes
+        .map((f) => {
+          const job = f.recommendation?.jobPost?.jobDescription?.job;
+          const company = f.recommendation?.jobPost?.company;
+
+          const parts = [
+            'Liked job:',
+            job?.nameJob ?? '',
+            job?.summaryJob ?? '',
+            `Domain: ${job?.domain ?? ''}`,
+            `Major: ${job?.major ?? ''}`,
+            `Company: ${company?.name ?? ''}`,
+            `Industry: ${company?.industryCompany ?? ''}`,
+          ];
+
+          return parts.filter(Boolean).join(' ');
+        })
+        .join('\n');
+    })();
+
+    const userLabel =
+      user.displayName && user.displayName.trim().length > 0
+        ? user.displayName
+        : (user.email ?? '');
+
+    const parts = [
+      userLabel ? `User: ${userLabel}` : '',
+      user.summaryPersonal,
+      user.descriptionPersonal,
+      likedJobsText,
+    ];
+
+    return parts.filter((x) => x && String(x).trim().length > 0).join('\n\n');
+  }
+
+  // NEW: cosine similarity + EmbeddingsClient
+  private cosineSimilarity(a: number[], b: number[]): number {
+    if (!a.length || !b.length || a.length !== b.length) return 0;
+
+    let dot = 0;
+    let na = 0;
+    let nb = 0;
+
+    for (let i = 0; i < a.length; i++) {
+      const va = a[i];
+      const vb = b[i];
+      dot += va * vb;
+      na += va * va;
+      nb += vb * vb;
+    }
+
+    if (na === 0 || nb === 0) return 0;
+    return dot / (Math.sqrt(na) * Math.sqrt(nb)); // [-1,1]
+  }
 
   // ============================================================
   // Jobs APIs (with cache)
@@ -684,6 +847,7 @@ export class RecommendationAIService {
                 id: true,
                 company: {
                   select: {
+                    name: true,
                     industryCompany: true,
                     typeCompany: true,
                     sizeCompany: true,
@@ -693,6 +857,8 @@ export class RecommendationAIService {
                   select: {
                     job: {
                       select: {
+                        nameJob: true,
+                        summaryJob: true,
                         typeJob: true,
                         domain: true,
                         major: true,
@@ -710,7 +876,7 @@ export class RecommendationAIService {
       take: 50,
     })) satisfies FeedbackRow[];
 
-    const feedbackSummary = feedbacks.length
+    const feedbackSummary: FeedbackSummary | null = feedbacks.length
       ? {
           likes: feedbacks
             .filter((f) =>
@@ -848,8 +1014,41 @@ export class RecommendationAIService {
 
     const prefiltered = scoredCandidates
       .sort((a, b) => b.s - a.s)
-      .slice(0, 40)
+      .slice(0, 10)
       .map((x) => x.p);
+    // ========= NEW: Content-based + embeddings layer =========
+    const userText = this.buildUserText(
+      {
+        displayName: user?.displayName ?? null,
+        email: user?.email ?? null,
+        summaryPersonal: user?.summaryPersonal ?? null,
+        descriptionPersonal: user?.descriptionPersonal ?? null,
+      },
+      feedbackSummary,
+    );
+
+    const jobTexts = prefiltered.map((p) => this.buildJobText(p));
+
+    // Embed user + jobs
+    const [userVec] = await this.embeddings.embed([userText]);
+    const jobVecs = await this.embeddings.embed(jobTexts);
+
+    // Tính similarity cho từng job
+    const withEmbeddingScore = prefiltered.map((p, idx) => {
+      const v = jobVecs[idx] ?? [];
+      const rawSim = this.cosineSimilarity(userVec, v); // [-1,1]
+      const sim01 = (rawSim + 1) / 2; // normalize về [0,1]
+      return { ...p, embeddingScore: sim01 };
+    });
+
+    const embeddingScoreById = new Map(
+      withEmbeddingScore.map((p) => [p.id, p.embeddingScore]),
+    );
+
+    // Sắp xếp lại theo embeddingScore trước khi gửi cho LLM
+    const prefilteredByEmbedding = withEmbeddingScore.sort(
+      (a, b) => b.embeddingScore - a.embeddingScore,
+    );
 
     const system = {
       role: 'system' as const,
@@ -904,7 +1103,7 @@ export class RecommendationAIService {
           userProfile: user,
           preferencesFromProfile,
           preferencesFromFeedback: feedbackSummary,
-          candidateJobs: prefiltered,
+          candidateJobs: prefilteredByEmbedding,
           constraints: {
             topK: safeLimit,
             avoidApplied: true,
@@ -925,8 +1124,24 @@ export class RecommendationAIService {
       false,
     );
 
+    // Gắn embeddingScore vào response cuối
+    const enriched = hydrated.map((item) => ({
+      ...item,
+      embeddingScore: embeddingScoreById.get(item.jobPostId) ?? null,
+    }));
+
+    await this.prisma.recommendationLog.createMany({
+      data: enriched.map((r) => ({
+        userId, // tham số truyền vào hàm recommendJobsForUser
+        jobPostId: r.jobPostId,
+        model: 'bge-m3 + openai/gpt-oss-20b:free',
+        embeddingScore: r.embeddingScore ?? null,
+        finalScore: r.score,
+      })),
+    });
+
     await this.cacheSet(cacheKey, hydrated, 45 * 1000);
-    return hydrated;
+    return enriched;
   }
 
   async bestJobsGlobal(limit = 10, candidateLimit = 200) {
@@ -993,12 +1208,44 @@ export class RecommendationAIService {
       take: safeCandidateLimit,
     });
 
+    // ========= NEW: Global content-based + embeddings layer =========
+    // Anchor đại diện cho 1 job “tốt” toàn thị trường
+    const anchorText =
+      'A globally attractive, high-quality job post: clear responsibilities, strong and modern tech stack, competitive salary, reputable and stable company, clear location and requirements.';
+
+    // Embed anchor
+    const [anchorVec] = await this.embeddings.embed([anchorText]);
+
+    // Build text cho từng job
+    const jobTexts = candidates.map((p) => this.buildJobText(p));
+
+    // Embed jobs
+    const jobVecs = await this.embeddings.embed(jobTexts);
+
+    // Gán embeddingScore (similarity so với anchor) cho từng job, chuẩn hóa về [0,1]
+    const candidatesWithEmbedding = candidates.map((p, idx) => {
+      const v = jobVecs[idx] ?? [];
+      const rawSim = this.cosineSimilarity(anchorVec, v); // [-1, 1]
+      const sim01 = (rawSim + 1) / 2; // [0, 1]
+      return { ...p, embeddingScore: sim01 };
+    });
+
+    // Sắp xếp theo embeddingScore giảm dần, giữ lại tối đa safeCandidateLimit
+    const prefilteredByEmbedding = candidatesWithEmbedding
+      .slice()
+      .sort((a, b) => b.embeddingScore - a.embeddingScore)
+      .slice(0, safeCandidateLimit);
+
     const system = {
       role: 'system' as const,
       content: [
         'You are ranking the BEST job posts across the entire platform.',
         'This is GLOBAL (NON-PERSONALIZED) ranking.',
         'Do NOT use any user-specific preferences.',
+        '',
+        'You also receive candidateJobs[i].embeddingScore which is a scalar in [0,1]',
+        'representing how similar the job content is to an ideal, globally attractive job post.',
+        'Use embeddingScore as a soft prior for job quality, but still apply the other pillars below.',
         '',
         'Global scoring pillars (explain in matchedSignals):',
         '1) Job quality:',
@@ -1041,7 +1288,7 @@ export class RecommendationAIService {
       role: 'user' as const,
       content: JSON.stringify(
         {
-          candidateJobs: candidates,
+          candidateJobs: prefilteredByEmbedding,
           constraints: {
             topK: safeLimit,
             preferRecent: true,
@@ -1072,6 +1319,71 @@ export class RecommendationAIService {
   // Companies APIs (with cache)
   // ============================================================
 
+  // NEW: build text cho 1 company dùng cho embedding
+  private buildCompanyText(c: CompanyWithSignals): string {
+    const name = typeof c.name === 'string' ? c.name.trim() : '';
+    const industry =
+      typeof c.industryCompany === 'string' ? c.industryCompany.trim() : '';
+    const type = typeof c.typeCompany === 'string' ? c.typeCompany.trim() : '';
+    const summary =
+      typeof c.summaryCompany === 'string' ? c.summaryCompany.trim() : '';
+    const overview =
+      typeof c.overviewCompany === 'string' ? c.overviewCompany.trim() : '';
+    const description =
+      typeof c.descriptionCompany === 'string'
+        ? c.descriptionCompany.trim()
+        : '';
+
+    const locationKey = normalizeLocationKey(c.location);
+    const size =
+      typeof c.sizeCompany === 'number'
+        ? `Size: ${c.sizeCompany} employees`
+        : '';
+    const founded =
+      typeof c.foundedYear === 'number' ? `Founded year: ${c.foundedYear}` : '';
+
+    const sig = c.signals;
+
+    const engagementTotal = sig.views + sig.saves + sig.applies;
+    const engagement =
+      engagementTotal > 0
+        ? `Engagement: views=${sig.views}, saves=${sig.saves}, applies=${sig.applies}`
+        : '';
+
+    const rating =
+      typeof sig.avgRating === 'number'
+        ? `Average rating: ${sig.avgRating.toFixed(1)}`
+        : '';
+    const reviews = sig.reviewCount > 0 ? `Reviews: ${sig.reviewCount}` : '';
+    const openJobs = sig.openJobs > 0 ? `Open jobs: ${sig.openJobs}` : '';
+    const featured = sig.featuredPartner ? 'Featured partner company' : '';
+    const completeness = `Profile completeness: ${Math.round(
+      sig.completenessScore * 100,
+    )}%`;
+
+    const parts = [
+      name,
+      industry ? `Industry: ${industry}` : null,
+      type ? `Type: ${type}` : null,
+      locationKey ? `Location: ${locationKey}` : null,
+      size,
+      founded,
+      summary,
+      overview,
+      description,
+      rating,
+      reviews,
+      openJobs,
+      engagement,
+      featured,
+      completeness,
+    ];
+
+    return parts
+      .filter((x): x is string => !!x && x.trim().length > 0)
+      .join('\n');
+  }
+
   async topCompaniesFeatured(limit = 10, candidateLimit = 200) {
     const safeLimit = Math.min(limit, 20);
     const safeCandidateLimit = Math.min(candidateLimit, 80);
@@ -1097,7 +1409,32 @@ export class RecommendationAIService {
         const hotB = b.signals.views + b.signals.saves + b.signals.applies;
         return hotB - hotA;
       })
-      .slice(0, 50);
+      .slice(0, 10);
+
+    // ========= NEW: Embedding layer cho featured companies =========
+    const anchorText =
+      'A highly featured, hot employer on a job platform: strong brand, many open jobs, high candidate engagement, modern culture, attractive benefits, and a clear, complete company profile.';
+
+    // Embed anchor
+    const [anchorVec] = await this.embeddings.embed([anchorText]);
+
+    // Build text cho từng company
+    const companyTexts = prefiltered.map((c) => this.buildCompanyText(c));
+
+    // Embed companies
+    const companyVecs = await this.embeddings.embed(companyTexts);
+
+    // Gán embeddingScore (similarity với anchor) cho từng company, chuẩn hóa về [0,1]
+    const prefilteredWithEmbedding = prefiltered.map((c, idx) => {
+      const v = companyVecs[idx] ?? [];
+      const rawSim = this.cosineSimilarity(anchorVec, v); // [-1, 1]
+      const sim01 = (rawSim + 1) / 2; // [0, 1]
+      return { ...c, embeddingScore: sim01 };
+    });
+
+    const embeddingScoreByCompanyId = new Map(
+      prefilteredWithEmbedding.map((c) => [c.id, c.embeddingScore]),
+    );
 
     const system = {
       role: 'system' as const,
@@ -1108,6 +1445,10 @@ export class RecommendationAIService {
         '- many open jobs & recent hiring activity',
         '- featured partners / marketing flags',
         '- complete & attractive company profile.',
+        '',
+        'You also receive candidateCompanies[i].embeddingScore in [0,1].',
+        'This measures how similar the company profile text is to an ideal globally attractive featured employer.',
+        'Use embeddingScore as a soft prior in addition to engagement and signals, not as the only factor.',
         '',
         'IMPORTANT: score must be a float between 0 and 1 (inclusive).',
         'Return ONLY valid JSON matching:',
@@ -1128,7 +1469,7 @@ export class RecommendationAIService {
       role: 'user' as const,
       content: JSON.stringify(
         {
-          candidateCompanies: prefiltered,
+          candidateCompanies: prefilteredWithEmbedding,
           constraints: { topK: safeLimit },
         },
         null,
@@ -1170,7 +1511,26 @@ export class RecommendationAIService {
         if (rb !== ra) return rb - ra;
         return b.signals.completenessScore - a.signals.completenessScore;
       })
-      .slice(0, 50);
+      .slice(0, 10);
+    const anchorText =
+      'A highly reputable, trustworthy long-term employer: strong and consistent ratings, many approved reviews, clear and detailed company profile, stable size and foundedYear, transparent communication and positive employee sentiment.';
+
+    // Embed anchor
+    const [anchorVec] = await this.embeddings.embed([anchorText]);
+
+    // Build text cho từng company
+    const companyTexts = prefiltered.map((c) => this.buildCompanyText(c));
+
+    // Embed companies
+    const companyVecs = await this.embeddings.embed(companyTexts);
+
+    // Gán embeddingScore (similarity với anchor) cho từng company, chuẩn hóa về [0,1]
+    const prefilteredWithEmbedding = prefiltered.map((c, idx) => {
+      const v = companyVecs[idx] ?? [];
+      const rawSim = this.cosineSimilarity(anchorVec, v); // [-1, 1]
+      const sim01 = (rawSim + 1) / 2; // [0, 1]
+      return { ...c, embeddingScore: sim01 };
+    });
 
     const system = {
       role: 'system' as const,
@@ -1181,6 +1541,10 @@ export class RecommendationAIService {
         '- stable profile: foundedYear, size, industry, clear descriptions',
         '- completenessScore high',
         '- consistent engagement over time.',
+        '',
+        'You also receive candidateCompanies[i].embeddingScore in [0,1].',
+        'This measures how similar the company profile text is to an ideal highly reputable employer.',
+        'Use embeddingScore as a soft prior in addition to ratings, reviews, completeness and engagement, not as the only factor.',
         '',
         'IMPORTANT: score must be a float between 0 and 1 (inclusive).',
         'Return ONLY valid JSON matching:',
@@ -1201,7 +1565,7 @@ export class RecommendationAIService {
       role: 'user' as const,
       content: JSON.stringify(
         {
-          candidateCompanies: prefiltered,
+          candidateCompanies: prefilteredWithEmbedding,
           constraints: { topK: safeLimit },
         },
         null,
@@ -1716,6 +2080,79 @@ export class RecommendationAIService {
     };
   }
 
+  // NEW: build text cho market snapshot dùng cho embedding
+  private buildMarketSnapshotText(snapshot: MarketDailySnapshot): string {
+    const { supply, demand, heat, skillsAndSalary, quality } = snapshot;
+
+    const supplyLines = [
+      `Jobs open: ${supply.jobsOpen}`,
+      `Jobs new today: ${supply.jobsNewToday}`,
+      `Jobs new 7d: ${supply.jobsNew7d}`,
+      `Jobs new 30d: ${supply.jobsNew30d}`,
+      `Jobs expiring soon (3d): ${supply.jobsExpiringSoon3d}`,
+      `Jobs expired today: ${supply.jobsExpiredToday}`,
+    ];
+
+    const demandLines = [
+      `Active candidates: ${demand.activeCandidates}`,
+      `New candidates today: ${demand.newCandidatesToday}`,
+      `New candidates 7d: ${demand.newCandidates7d}`,
+      `Applies today: ${demand.appliesToday}`,
+      `Applies 7d: ${demand.applies7d}`,
+      `Applies 30d: ${demand.applies30d}`,
+      `Applies per job: ${demand.appliesPerJob.toFixed(2)}`,
+      `Candidates per job: ${demand.candidatesPerJob.toFixed(2)}`,
+      `View→Apply rate: ${(demand.funnel.viewToApplyRate * 100).toFixed(1)}%`,
+      `Save→Apply rate: ${(demand.funnel.saveToApplyRate * 100).toFixed(1)}%`,
+    ];
+
+    const heatLines = [
+      `Hot jobs 24h: ${heat.hotJobs24h.length}`,
+      `Hot companies 24h: ${heat.hotCompanies24h.length}`,
+      `Engagement 24h: views=${heat.engagementTotals24h.views}, saves=${heat.engagementTotals24h.saves}, applies=${heat.engagementTotals24h.applies}`,
+    ];
+
+    const skillsLines = [
+      `Top skills: ${skillsAndSalary.topSkills
+        .slice(0, 10)
+        .map((s) => `${s.skill}(${s.jobsMentioned})`)
+        .join(', ')}`,
+    ];
+
+    const qualityLines = [
+      `Jobs with salary: ${(quality.pctJobsWithSalary * 100).toFixed(1)}%`,
+      `Jobs with skills: ${(quality.pctJobsWithSkills * 100).toFixed(1)}%`,
+      `Jobs with summary: ${(quality.pctJobsWithSummary * 100).toFixed(1)}%`,
+      `Companies with high completeness: ${(quality.pctCompaniesCompleteHigh * 100).toFixed(1)}%`,
+      `Avg company rating: ${
+        quality.avgCompanyRating != null
+          ? quality.avgCompanyRating.toFixed(2)
+          : 'n/a'
+      }`,
+      `Reputable companies: ${quality.reputableCompaniesCount}`,
+      `Featured companies: ${quality.featuredCompaniesCount}`,
+    ];
+
+    return [
+      'SUPPLY',
+      ...supplyLines,
+      '',
+      'DEMAND',
+      ...demandLines,
+      '',
+      'HEAT',
+      ...heatLines,
+      '',
+      'SKILLS',
+      ...skillsLines,
+      '',
+      'QUALITY',
+      ...qualityLines,
+    ]
+      .filter((line) => line && line.trim().length > 0)
+      .join('\n');
+  }
+
   async marketDaily(candidateLimit = 200) {
     const safeCandidateLimit = Math.min(candidateLimit, 400);
     const cacheKey = this.key(['ai', 'marketDailyV2', safeCandidateLimit]);
@@ -1725,6 +2162,22 @@ export class RecommendationAIService {
 
     const snapshot = await this.buildMarketDailySnapshot(safeCandidateLimit);
     const validated = marketDailySnapshotSchema.parse(snapshot);
+
+    // ===== NEW: Embedding layer cho market health =====
+    const anchorText =
+      'A healthy, balanced labor market: enough open jobs, steady job growth, active candidates, strong but not extreme competition, healthy engagement funnel from views to applies, clear skills and salary signals, and high data quality and employer trust.';
+
+    const marketText = this.buildMarketSnapshotText(validated);
+
+    let marketHealthEmbeddingScore = 0.5; // mặc định trung tính
+    if (marketText.trim().length > 0) {
+      const [anchorVec, marketVec] = await this.embeddings.embed([
+        anchorText,
+        marketText,
+      ]);
+      const rawSim = this.cosineSimilarity(anchorVec, marketVec); // [-1,1]
+      marketHealthEmbeddingScore = (rawSim + 1) / 2; // [0,1]
+    }
 
     const system = {
       role: 'system' as const,
@@ -1739,6 +2192,10 @@ export class RecommendationAIService {
         '4) Skills/salary trends (15%)',
         '5) Data quality & trust (10%)',
         '',
+        'You also receive embeddingHint.marketHealthEmbeddingScore in [0,1].',
+        'This is a semantic similarity score between the current market snapshot and an ideal, healthy, well-balanced labor market.',
+        'Use it as a SOFT prior for marketScore (e.g. to choose between borderline cases), but always respect the numeric signals in snapshot as the primary source of truth.',
+        '',
         'Return ONLY valid JSON matching schema:',
         JSON.stringify(aiMarketDailyOutputSchema.shape, null, 2),
       ].join('\n'),
@@ -1746,12 +2203,22 @@ export class RecommendationAIService {
 
     const userMsg = {
       role: 'user' as const,
-      content: JSON.stringify({ snapshot: validated }, null, 2),
+      content: JSON.stringify(
+        {
+          snapshot: validated,
+          embeddingHint: {
+            marketHealthEmbeddingScore,
+          },
+        },
+        null,
+        2,
+      ),
     };
 
     const raw = await this.openrouter.chat([system, userMsg]);
     const ai = this.parseAiMarketDailyOutput(raw);
 
+    // Giữ nguyên payload trả về cho FE để không phá vỡ contract
     const payload = { snapshot: validated, ai };
 
     await this.cacheSet(cacheKey, payload, 10 * 60 * 1000);

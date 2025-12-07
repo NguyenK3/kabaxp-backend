@@ -5,6 +5,7 @@ import { RecommendationAIService } from './recommendation-ai.service';
 import { OpenRouterClient } from '../common-ai/openrouter.client';
 import { TokenService } from '../auth/token.service';
 import { HuggingFaceClient } from '../common-ai/huggingface.client';
+import { EmbeddingsClient } from '../common-ai/embeddings.client';
 
 @Module({
   controllers: [RecommendationAiController],
@@ -12,6 +13,7 @@ import { HuggingFaceClient } from '../common-ai/huggingface.client';
     RecommendationAIService,
     PrismaService,
     OpenRouterClient,
+    EmbeddingsClient,
     HuggingFaceClient,
     TokenService,
   ],

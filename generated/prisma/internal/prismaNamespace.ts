@@ -16,10 +16,10 @@
  */
 
 import * as runtime from "@prisma/client/runtime/client"
-import type * as Prisma from "../models"
-import { type PrismaClient } from "./class"
+import type * as Prisma from "../models.js"
+import { type PrismaClient } from "./class.js"
 
-export type * from '../models'
+export type * from '../models.js'
 
 export type DMMF = typeof runtime.DMMF
 
@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.0.1
- * Query Engine version: f09f2815f091dbba658cdcd2264306d88bb5bda6
+ * Prisma Client JS version: 7.1.0
+ * Query Engine version: ab635e6b9d606fa5c8fb8b1a7f909c3c3c1c98ba
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.0.1",
-  engine: "f09f2815f091dbba658cdcd2264306d88bb5bda6"
+  client: "7.1.0",
+  engine: "ab635e6b9d606fa5c8fb8b1a7f909c3c3c1c98ba"
 }
 
 /**
@@ -450,7 +450,8 @@ export const ModelName = {
   ProctorLog: 'ProctorLog',
   SchedulerNotification: 'SchedulerNotification',
   EmployeeReferral: 'EmployeeReferral',
-  LearningResource: 'LearningResource'
+  LearningResource: 'LearningResource',
+  RecommendationLog: 'RecommendationLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -466,7 +467,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userCredential" | "oAuthAccount" | "refreshToken" | "emailVerificationToken" | "passwordResetToken" | "loginAttempt" | "plan" | "companySubscription" | "payment" | "company" | "companyReview" | "employeeCompany" | "partner" | "companyPartner" | "job" | "benefitGroup" | "benefit" | "jobBenefit" | "jobDescription" | "jobPost" | "jobPostView" | "jobPostSave" | "companyRatingAgg" | "jDReview" | "resumePersonal" | "role" | "roleHierarchy" | "userRole" | "permission" | "rolePermission" | "accessPolicy" | "auditLog" | "interview" | "interviewerAssignment" | "interviewFeedback" | "interviewNote" | "questionBank" | "question" | "rubricTemplate" | "rubricCriterionTemplate" | "applicationTest" | "interviewTemplate" | "stageTemplate" | "interviewQuestionUsage" | "candidatePortalToken" | "interviewRecording" | "interviewReminder" | "aICount" | "cVTemplate" | "generatedCV" | "resumeParsing" | "jobRecommendation" | "generatedRecommendation" | "recommendationFeedback" | "candidateStage" | "candidateSource" | "approvalStage" | "eEOData" | "backgroundCheck" | "jobOffer" | "assessmentTest" | "candidateTestResult" | "proctorLog" | "schedulerNotification" | "employeeReferral" | "learningResource"
+    modelProps: "user" | "userCredential" | "oAuthAccount" | "refreshToken" | "emailVerificationToken" | "passwordResetToken" | "loginAttempt" | "plan" | "companySubscription" | "payment" | "company" | "companyReview" | "employeeCompany" | "partner" | "companyPartner" | "job" | "benefitGroup" | "benefit" | "jobBenefit" | "jobDescription" | "jobPost" | "jobPostView" | "jobPostSave" | "companyRatingAgg" | "jDReview" | "resumePersonal" | "role" | "roleHierarchy" | "userRole" | "permission" | "rolePermission" | "accessPolicy" | "auditLog" | "interview" | "interviewerAssignment" | "interviewFeedback" | "interviewNote" | "questionBank" | "question" | "rubricTemplate" | "rubricCriterionTemplate" | "applicationTest" | "interviewTemplate" | "stageTemplate" | "interviewQuestionUsage" | "candidatePortalToken" | "interviewRecording" | "interviewReminder" | "aICount" | "cVTemplate" | "generatedCV" | "resumeParsing" | "jobRecommendation" | "generatedRecommendation" | "recommendationFeedback" | "candidateStage" | "candidateSource" | "approvalStage" | "eEOData" | "backgroundCheck" | "jobOffer" | "assessmentTest" | "candidateTestResult" | "proctorLog" | "schedulerNotification" | "employeeReferral" | "learningResource" | "recommendationLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -5428,6 +5429,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RecommendationLog: {
+      payload: Prisma.$RecommendationLogPayload<ExtArgs>
+      fields: Prisma.RecommendationLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RecommendationLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RecommendationLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload>
+        }
+        findFirst: {
+          args: Prisma.RecommendationLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RecommendationLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload>
+        }
+        findMany: {
+          args: Prisma.RecommendationLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload>[]
+        }
+        create: {
+          args: Prisma.RecommendationLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload>
+        }
+        createMany: {
+          args: Prisma.RecommendationLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RecommendationLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload>[]
+        }
+        delete: {
+          args: Prisma.RecommendationLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload>
+        }
+        update: {
+          args: Prisma.RecommendationLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.RecommendationLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RecommendationLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RecommendationLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.RecommendationLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecommendationLogPayload>
+        }
+        aggregate: {
+          args: Prisma.RecommendationLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRecommendationLog>
+        }
+        groupBy: {
+          args: Prisma.RecommendationLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecommendationLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RecommendationLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecommendationLogCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -6333,6 +6408,19 @@ export const LearningResourceScalarFieldEnum = {
 export type LearningResourceScalarFieldEnum = (typeof LearningResourceScalarFieldEnum)[keyof typeof LearningResourceScalarFieldEnum]
 
 
+export const RecommendationLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  jobPostId: 'jobPostId',
+  model: 'model',
+  embeddingScore: 'embeddingScore',
+  finalScore: 'finalScore',
+  createdAt: 'createdAt'
+} as const
+
+export type RecommendationLogScalarFieldEnum = (typeof RecommendationLogScalarFieldEnum)[keyof typeof RecommendationLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -6820,7 +6908,7 @@ export type PrismaClientOptions = ({
    *  { emit: 'stdout', level: 'error' }
    * 
    * ```
-   * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/logging#the-log-option).
+   * Read more in our [docs](https://pris.ly/d/logging).
    */
   log?: (LogLevel | LogDefinition)[]
   /**
@@ -6848,6 +6936,22 @@ export type PrismaClientOptions = ({
    * ```
    */
   omit?: GlobalOmitConfig
+  /**
+   * SQL commenter plugins that add metadata to SQL queries as comments.
+   * Comments follow the sqlcommenter format: https://google.github.io/sqlcommenter/
+   * 
+   * @example
+   * ```
+   * const prisma = new PrismaClient({
+   *   adapter,
+   *   comments: [
+   *     traceContext(),
+   *     queryInsights(),
+   *   ],
+   * })
+   * ```
+   */
+  comments?: runtime.SqlCommenterPlugin[]
 }
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
@@ -6917,6 +7021,7 @@ export type GlobalOmitConfig = {
   schedulerNotification?: Prisma.SchedulerNotificationOmit
   employeeReferral?: Prisma.EmployeeReferralOmit
   learningResource?: Prisma.LearningResourceOmit
+  recommendationLog?: Prisma.RecommendationLogOmit
 }
 
 /* Types for Logging */

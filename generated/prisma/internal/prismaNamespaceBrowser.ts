@@ -14,11 +14,10 @@
  * model files in the `model` directory!
  */
 
-// import * as runtime from '@prisma/client/runtime/index-browser';
-import * as runtime from '@prisma/client-runtime-utils';
+import * as runtime from '@prisma/client/runtime/index-browser';
 
-export type * from '../models';
-export type * from './prismaNamespace';
+export type * from '../models.js';
+export type * from './prismaNamespace.js';
 
 export const Decimal = runtime.Decimal;
 
@@ -122,6 +121,7 @@ export const ModelName = {
   SchedulerNotification: 'SchedulerNotification',
   EmployeeReferral: 'EmployeeReferral',
   LearningResource: 'LearningResource',
+  RecommendationLog: 'RecommendationLog',
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -1005,6 +1005,19 @@ export const LearningResourceScalarFieldEnum = {
 
 export type LearningResourceScalarFieldEnum =
   (typeof LearningResourceScalarFieldEnum)[keyof typeof LearningResourceScalarFieldEnum];
+
+export const RecommendationLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  jobPostId: 'jobPostId',
+  model: 'model',
+  embeddingScore: 'embeddingScore',
+  finalScore: 'finalScore',
+  createdAt: 'createdAt',
+} as const;
+
+export type RecommendationLogScalarFieldEnum =
+  (typeof RecommendationLogScalarFieldEnum)[keyof typeof RecommendationLogScalarFieldEnum];
 
 export const SortOrder = {
   asc: 'asc',

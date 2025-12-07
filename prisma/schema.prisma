@@ -8,8 +8,9 @@
 //   provider = "prisma-client-js"
 // }
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
@@ -82,6 +83,7 @@ model User {
   CompanySubscription          CompanySubscription[]
   JobPostView                  JobPostView[]
   JobPostSave                  JobPostSave[]
+  RecommendationLog            RecommendationLog[]
 
   @@map("Users") // map tới bảng gốc "Users"
 }
@@ -492,6 +494,7 @@ model JobPost {
   ApplicationTest     ApplicationTest[]
   JobPostView         JobPostView[]
   JobPostSave         JobPostSave[]
+  RecommendationLog   RecommendationLog[]
 
   @@index([companyId])
   @@index([recruiterId])
@@ -1313,4 +1316,20 @@ model LearningResource {
   @@index([type])
   @@index([createdAt])
   @@map("LearningResources")
+}
+
+model RecommendationLog {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  jobPostId      Int
+  model          String
+  embeddingScore Float?
+  finalScore     Float
+  createdAt      DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id])
+  jobPost JobPost @relation(fields: [jobPostId], references: [id])
+
+  @@index([userId])
+  @@index([jobPostId])
 }

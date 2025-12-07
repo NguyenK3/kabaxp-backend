@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.js"
+import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model JobPost
@@ -287,6 +287,7 @@ export type JobPostWhereInput = {
   ApplicationTest?: Prisma.ApplicationTestListRelationFilter
   JobPostView?: Prisma.JobPostViewListRelationFilter
   JobPostSave?: Prisma.JobPostSaveListRelationFilter
+  RecommendationLog?: Prisma.RecommendationLogListRelationFilter
 }
 
 export type JobPostOrderByWithRelationInput = {
@@ -318,6 +319,7 @@ export type JobPostOrderByWithRelationInput = {
   ApplicationTest?: Prisma.ApplicationTestOrderByRelationAggregateInput
   JobPostView?: Prisma.JobPostViewOrderByRelationAggregateInput
   JobPostSave?: Prisma.JobPostSaveOrderByRelationAggregateInput
+  RecommendationLog?: Prisma.RecommendationLogOrderByRelationAggregateInput
 }
 
 export type JobPostWhereUniqueInput = Prisma.AtLeast<{
@@ -352,6 +354,7 @@ export type JobPostWhereUniqueInput = Prisma.AtLeast<{
   ApplicationTest?: Prisma.ApplicationTestListRelationFilter
   JobPostView?: Prisma.JobPostViewListRelationFilter
   JobPostSave?: Prisma.JobPostSaveListRelationFilter
+  RecommendationLog?: Prisma.RecommendationLogListRelationFilter
 }, "id">
 
 export type JobPostOrderByWithAggregationInput = {
@@ -409,6 +412,7 @@ export type JobPostCreateInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateInput = {
@@ -435,6 +439,7 @@ export type JobPostUncheckedCreateInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUpdateInput = {
@@ -460,6 +465,7 @@ export type JobPostUpdateInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateInput = {
@@ -486,6 +492,7 @@ export type JobPostUncheckedUpdateInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateManyInput = {
@@ -1002,6 +1009,20 @@ export type JobPostUpdateOneRequiredWithoutEmployeeReferralNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.JobPostUpdateToOneWithWhereWithoutEmployeeReferralInput, Prisma.JobPostUpdateWithoutEmployeeReferralInput>, Prisma.JobPostUncheckedUpdateWithoutEmployeeReferralInput>
 }
 
+export type JobPostCreateNestedOneWithoutRecommendationLogInput = {
+  create?: Prisma.XOR<Prisma.JobPostCreateWithoutRecommendationLogInput, Prisma.JobPostUncheckedCreateWithoutRecommendationLogInput>
+  connectOrCreate?: Prisma.JobPostCreateOrConnectWithoutRecommendationLogInput
+  connect?: Prisma.JobPostWhereUniqueInput
+}
+
+export type JobPostUpdateOneRequiredWithoutRecommendationLogNestedInput = {
+  create?: Prisma.XOR<Prisma.JobPostCreateWithoutRecommendationLogInput, Prisma.JobPostUncheckedCreateWithoutRecommendationLogInput>
+  connectOrCreate?: Prisma.JobPostCreateOrConnectWithoutRecommendationLogInput
+  upsert?: Prisma.JobPostUpsertWithoutRecommendationLogInput
+  connect?: Prisma.JobPostWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JobPostUpdateToOneWithWhereWithoutRecommendationLogInput, Prisma.JobPostUpdateWithoutRecommendationLogInput>, Prisma.JobPostUncheckedUpdateWithoutRecommendationLogInput>
+}
+
 export type JobPostCreateWithoutUserInput = {
   postedDate?: Date | string
   validUntil?: Date | string | null
@@ -1024,6 +1045,7 @@ export type JobPostCreateWithoutUserInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutUserInput = {
@@ -1049,6 +1071,7 @@ export type JobPostUncheckedCreateWithoutUserInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutUserInput = {
@@ -1083,6 +1106,7 @@ export type JobPostCreateWithoutRecruiterInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutRecruiterInput = {
@@ -1108,6 +1132,7 @@ export type JobPostUncheckedCreateWithoutRecruiterInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutRecruiterInput = {
@@ -1142,6 +1167,7 @@ export type JobPostCreateWithoutHiringManagerInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutHiringManagerInput = {
@@ -1167,6 +1193,7 @@ export type JobPostUncheckedCreateWithoutHiringManagerInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutHiringManagerInput = {
@@ -1264,6 +1291,7 @@ export type JobPostCreateWithoutCompanyInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutCompanyInput = {
@@ -1289,6 +1317,7 @@ export type JobPostUncheckedCreateWithoutCompanyInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutCompanyInput = {
@@ -1339,6 +1368,7 @@ export type JobPostCreateWithoutJobDescriptionInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutJobDescriptionInput = {
@@ -1364,6 +1394,7 @@ export type JobPostUncheckedCreateWithoutJobDescriptionInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutJobDescriptionInput = {
@@ -1414,6 +1445,7 @@ export type JobPostCreateWithoutJobPostViewInput = {
   EmployeeReferral?: Prisma.EmployeeReferralCreateNestedManyWithoutJobPostInput
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutJobPostViewInput = {
@@ -1439,6 +1471,7 @@ export type JobPostUncheckedCreateWithoutJobPostViewInput = {
   EmployeeReferral?: Prisma.EmployeeReferralUncheckedCreateNestedManyWithoutJobPostInput
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutJobPostViewInput = {
@@ -1479,6 +1512,7 @@ export type JobPostUpdateWithoutJobPostViewInput = {
   EmployeeReferral?: Prisma.EmployeeReferralUpdateManyWithoutJobPostNestedInput
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutJobPostViewInput = {
@@ -1504,6 +1538,7 @@ export type JobPostUncheckedUpdateWithoutJobPostViewInput = {
   EmployeeReferral?: Prisma.EmployeeReferralUncheckedUpdateManyWithoutJobPostNestedInput
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutJobPostSaveInput = {
@@ -1528,6 +1563,7 @@ export type JobPostCreateWithoutJobPostSaveInput = {
   EmployeeReferral?: Prisma.EmployeeReferralCreateNestedManyWithoutJobPostInput
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutJobPostSaveInput = {
@@ -1553,6 +1589,7 @@ export type JobPostUncheckedCreateWithoutJobPostSaveInput = {
   EmployeeReferral?: Prisma.EmployeeReferralUncheckedCreateNestedManyWithoutJobPostInput
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutJobPostSaveInput = {
@@ -1593,6 +1630,7 @@ export type JobPostUpdateWithoutJobPostSaveInput = {
   EmployeeReferral?: Prisma.EmployeeReferralUpdateManyWithoutJobPostNestedInput
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutJobPostSaveInput = {
@@ -1618,6 +1656,7 @@ export type JobPostUncheckedUpdateWithoutJobPostSaveInput = {
   EmployeeReferral?: Prisma.EmployeeReferralUncheckedUpdateManyWithoutJobPostNestedInput
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutResumePersonalInput = {
@@ -1642,6 +1681,7 @@ export type JobPostCreateWithoutResumePersonalInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutResumePersonalInput = {
@@ -1667,6 +1707,7 @@ export type JobPostUncheckedCreateWithoutResumePersonalInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutResumePersonalInput = {
@@ -1707,6 +1748,7 @@ export type JobPostUpdateWithoutResumePersonalInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutResumePersonalInput = {
@@ -1732,6 +1774,7 @@ export type JobPostUncheckedUpdateWithoutResumePersonalInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutInterviewInput = {
@@ -1756,6 +1799,7 @@ export type JobPostCreateWithoutInterviewInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutInterviewInput = {
@@ -1781,6 +1825,7 @@ export type JobPostUncheckedCreateWithoutInterviewInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutInterviewInput = {
@@ -1821,6 +1866,7 @@ export type JobPostUpdateWithoutInterviewInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutInterviewInput = {
@@ -1846,6 +1892,7 @@ export type JobPostUncheckedUpdateWithoutInterviewInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutApplicationTestInput = {
@@ -1870,6 +1917,7 @@ export type JobPostCreateWithoutApplicationTestInput = {
   EmployeeReferral?: Prisma.EmployeeReferralCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutApplicationTestInput = {
@@ -1895,6 +1943,7 @@ export type JobPostUncheckedCreateWithoutApplicationTestInput = {
   EmployeeReferral?: Prisma.EmployeeReferralUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutApplicationTestInput = {
@@ -1935,6 +1984,7 @@ export type JobPostUpdateWithoutApplicationTestInput = {
   EmployeeReferral?: Prisma.EmployeeReferralUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutApplicationTestInput = {
@@ -1960,6 +2010,7 @@ export type JobPostUncheckedUpdateWithoutApplicationTestInput = {
   EmployeeReferral?: Prisma.EmployeeReferralUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutJobRecommendationInput = {
@@ -1984,6 +2035,7 @@ export type JobPostCreateWithoutJobRecommendationInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutJobRecommendationInput = {
@@ -2009,6 +2061,7 @@ export type JobPostUncheckedCreateWithoutJobRecommendationInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutJobRecommendationInput = {
@@ -2049,6 +2102,7 @@ export type JobPostUpdateWithoutJobRecommendationInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutJobRecommendationInput = {
@@ -2074,6 +2128,7 @@ export type JobPostUncheckedUpdateWithoutJobRecommendationInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutCandidateStageInput = {
@@ -2098,6 +2153,7 @@ export type JobPostCreateWithoutCandidateStageInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutCandidateStageInput = {
@@ -2123,6 +2179,7 @@ export type JobPostUncheckedCreateWithoutCandidateStageInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutCandidateStageInput = {
@@ -2163,6 +2220,7 @@ export type JobPostUpdateWithoutCandidateStageInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutCandidateStageInput = {
@@ -2188,6 +2246,7 @@ export type JobPostUncheckedUpdateWithoutCandidateStageInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutCandidateSourceInput = {
@@ -2212,6 +2271,7 @@ export type JobPostCreateWithoutCandidateSourceInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutCandidateSourceInput = {
@@ -2237,6 +2297,7 @@ export type JobPostUncheckedCreateWithoutCandidateSourceInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutCandidateSourceInput = {
@@ -2277,6 +2338,7 @@ export type JobPostUpdateWithoutCandidateSourceInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutCandidateSourceInput = {
@@ -2302,6 +2364,7 @@ export type JobPostUncheckedUpdateWithoutCandidateSourceInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutApprovalStageInput = {
@@ -2326,6 +2389,7 @@ export type JobPostCreateWithoutApprovalStageInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutApprovalStageInput = {
@@ -2351,6 +2415,7 @@ export type JobPostUncheckedCreateWithoutApprovalStageInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutApprovalStageInput = {
@@ -2391,6 +2456,7 @@ export type JobPostUpdateWithoutApprovalStageInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutApprovalStageInput = {
@@ -2416,6 +2482,7 @@ export type JobPostUncheckedUpdateWithoutApprovalStageInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutEEODataInput = {
@@ -2440,6 +2507,7 @@ export type JobPostCreateWithoutEEODataInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutEEODataInput = {
@@ -2465,6 +2533,7 @@ export type JobPostUncheckedCreateWithoutEEODataInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutEEODataInput = {
@@ -2505,6 +2574,7 @@ export type JobPostUpdateWithoutEEODataInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutEEODataInput = {
@@ -2530,6 +2600,7 @@ export type JobPostUncheckedUpdateWithoutEEODataInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutBackgroundCheckInput = {
@@ -2554,6 +2625,7 @@ export type JobPostCreateWithoutBackgroundCheckInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutBackgroundCheckInput = {
@@ -2579,6 +2651,7 @@ export type JobPostUncheckedCreateWithoutBackgroundCheckInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutBackgroundCheckInput = {
@@ -2619,6 +2692,7 @@ export type JobPostUpdateWithoutBackgroundCheckInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutBackgroundCheckInput = {
@@ -2644,6 +2718,7 @@ export type JobPostUncheckedUpdateWithoutBackgroundCheckInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutJobOfferInput = {
@@ -2668,6 +2743,7 @@ export type JobPostCreateWithoutJobOfferInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutJobOfferInput = {
@@ -2693,6 +2769,7 @@ export type JobPostUncheckedCreateWithoutJobOfferInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutJobOfferInput = {
@@ -2733,6 +2810,7 @@ export type JobPostUpdateWithoutJobOfferInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutJobOfferInput = {
@@ -2758,6 +2836,7 @@ export type JobPostUncheckedUpdateWithoutJobOfferInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutCandidateTestResultInput = {
@@ -2782,6 +2861,7 @@ export type JobPostCreateWithoutCandidateTestResultInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutCandidateTestResultInput = {
@@ -2807,6 +2887,7 @@ export type JobPostUncheckedCreateWithoutCandidateTestResultInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutCandidateTestResultInput = {
@@ -2847,6 +2928,7 @@ export type JobPostUpdateWithoutCandidateTestResultInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutCandidateTestResultInput = {
@@ -2872,6 +2954,7 @@ export type JobPostUncheckedUpdateWithoutCandidateTestResultInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostCreateWithoutEmployeeReferralInput = {
@@ -2896,6 +2979,7 @@ export type JobPostCreateWithoutEmployeeReferralInput = {
   ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostUncheckedCreateWithoutEmployeeReferralInput = {
@@ -2921,6 +3005,7 @@ export type JobPostUncheckedCreateWithoutEmployeeReferralInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutJobPostInput
 }
 
 export type JobPostCreateOrConnectWithoutEmployeeReferralInput = {
@@ -2961,6 +3046,7 @@ export type JobPostUpdateWithoutEmployeeReferralInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutEmployeeReferralInput = {
@@ -2983,6 +3069,125 @@ export type JobPostUncheckedUpdateWithoutEmployeeReferralInput = {
   BackgroundCheck?: Prisma.BackgroundCheckUncheckedUpdateManyWithoutJobPostNestedInput
   JobOffer?: Prisma.JobOfferUncheckedUpdateManyWithoutJobPostNestedInput
   CandidateTestResult?: Prisma.CandidateTestResultUncheckedUpdateManyWithoutJobPostNestedInput
+  ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
+  JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
+  JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
+}
+
+export type JobPostCreateWithoutRecommendationLogInput = {
+  postedDate?: Date | string
+  validUntil?: Date | string | null
+  status?: string | null
+  jobDescription: Prisma.JobDescriptionCreateNestedOneWithoutJobPostInput
+  company: Prisma.CompanyCreateNestedOneWithoutJobPostInput
+  recruiter: Prisma.UserCreateNestedOneWithoutJobPostsAsRecruiterInput
+  hiringManager: Prisma.UserCreateNestedOneWithoutJobPostsAsHiringManagerInput
+  User?: Prisma.UserCreateNestedOneWithoutJobPostInput
+  ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutJobPostInput
+  Interview?: Prisma.InterviewCreateNestedManyWithoutJobPostInput
+  JobRecommendation?: Prisma.JobRecommendationCreateNestedManyWithoutJobPostInput
+  CandidateStage?: Prisma.CandidateStageCreateNestedManyWithoutJobPostInput
+  CandidateSource?: Prisma.CandidateSourceCreateNestedManyWithoutJobPostInput
+  ApprovalStage?: Prisma.ApprovalStageCreateNestedManyWithoutJobPostInput
+  EEOData?: Prisma.EEODataCreateNestedManyWithoutJobPostInput
+  BackgroundCheck?: Prisma.BackgroundCheckCreateNestedManyWithoutJobPostInput
+  JobOffer?: Prisma.JobOfferCreateNestedManyWithoutJobPostInput
+  CandidateTestResult?: Prisma.CandidateTestResultCreateNestedManyWithoutJobPostInput
+  EmployeeReferral?: Prisma.EmployeeReferralCreateNestedManyWithoutJobPostInput
+  ApplicationTest?: Prisma.ApplicationTestCreateNestedManyWithoutJobPostInput
+  JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutJobPostInput
+  JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutJobPostInput
+}
+
+export type JobPostUncheckedCreateWithoutRecommendationLogInput = {
+  id?: number
+  jobDescriptionId: number
+  companyId: number
+  recruiterId: number
+  hiringManagerId: number
+  postedDate?: Date | string
+  validUntil?: Date | string | null
+  status?: string | null
+  userId?: number | null
+  ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutJobPostInput
+  Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutJobPostInput
+  JobRecommendation?: Prisma.JobRecommendationUncheckedCreateNestedManyWithoutJobPostInput
+  CandidateStage?: Prisma.CandidateStageUncheckedCreateNestedManyWithoutJobPostInput
+  CandidateSource?: Prisma.CandidateSourceUncheckedCreateNestedManyWithoutJobPostInput
+  ApprovalStage?: Prisma.ApprovalStageUncheckedCreateNestedManyWithoutJobPostInput
+  EEOData?: Prisma.EEODataUncheckedCreateNestedManyWithoutJobPostInput
+  BackgroundCheck?: Prisma.BackgroundCheckUncheckedCreateNestedManyWithoutJobPostInput
+  JobOffer?: Prisma.JobOfferUncheckedCreateNestedManyWithoutJobPostInput
+  CandidateTestResult?: Prisma.CandidateTestResultUncheckedCreateNestedManyWithoutJobPostInput
+  EmployeeReferral?: Prisma.EmployeeReferralUncheckedCreateNestedManyWithoutJobPostInput
+  ApplicationTest?: Prisma.ApplicationTestUncheckedCreateNestedManyWithoutJobPostInput
+  JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutJobPostInput
+  JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutJobPostInput
+}
+
+export type JobPostCreateOrConnectWithoutRecommendationLogInput = {
+  where: Prisma.JobPostWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobPostCreateWithoutRecommendationLogInput, Prisma.JobPostUncheckedCreateWithoutRecommendationLogInput>
+}
+
+export type JobPostUpsertWithoutRecommendationLogInput = {
+  update: Prisma.XOR<Prisma.JobPostUpdateWithoutRecommendationLogInput, Prisma.JobPostUncheckedUpdateWithoutRecommendationLogInput>
+  create: Prisma.XOR<Prisma.JobPostCreateWithoutRecommendationLogInput, Prisma.JobPostUncheckedCreateWithoutRecommendationLogInput>
+  where?: Prisma.JobPostWhereInput
+}
+
+export type JobPostUpdateToOneWithWhereWithoutRecommendationLogInput = {
+  where?: Prisma.JobPostWhereInput
+  data: Prisma.XOR<Prisma.JobPostUpdateWithoutRecommendationLogInput, Prisma.JobPostUncheckedUpdateWithoutRecommendationLogInput>
+}
+
+export type JobPostUpdateWithoutRecommendationLogInput = {
+  postedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDescription?: Prisma.JobDescriptionUpdateOneRequiredWithoutJobPostNestedInput
+  company?: Prisma.CompanyUpdateOneRequiredWithoutJobPostNestedInput
+  recruiter?: Prisma.UserUpdateOneRequiredWithoutJobPostsAsRecruiterNestedInput
+  hiringManager?: Prisma.UserUpdateOneRequiredWithoutJobPostsAsHiringManagerNestedInput
+  User?: Prisma.UserUpdateOneWithoutJobPostNestedInput
+  ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutJobPostNestedInput
+  Interview?: Prisma.InterviewUpdateManyWithoutJobPostNestedInput
+  JobRecommendation?: Prisma.JobRecommendationUpdateManyWithoutJobPostNestedInput
+  CandidateStage?: Prisma.CandidateStageUpdateManyWithoutJobPostNestedInput
+  CandidateSource?: Prisma.CandidateSourceUpdateManyWithoutJobPostNestedInput
+  ApprovalStage?: Prisma.ApprovalStageUpdateManyWithoutJobPostNestedInput
+  EEOData?: Prisma.EEODataUpdateManyWithoutJobPostNestedInput
+  BackgroundCheck?: Prisma.BackgroundCheckUpdateManyWithoutJobPostNestedInput
+  JobOffer?: Prisma.JobOfferUpdateManyWithoutJobPostNestedInput
+  CandidateTestResult?: Prisma.CandidateTestResultUpdateManyWithoutJobPostNestedInput
+  EmployeeReferral?: Prisma.EmployeeReferralUpdateManyWithoutJobPostNestedInput
+  ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
+  JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
+  JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+}
+
+export type JobPostUncheckedUpdateWithoutRecommendationLogInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  jobDescriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  recruiterId?: Prisma.IntFieldUpdateOperationsInput | number
+  hiringManagerId?: Prisma.IntFieldUpdateOperationsInput | number
+  postedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutJobPostNestedInput
+  Interview?: Prisma.InterviewUncheckedUpdateManyWithoutJobPostNestedInput
+  JobRecommendation?: Prisma.JobRecommendationUncheckedUpdateManyWithoutJobPostNestedInput
+  CandidateStage?: Prisma.CandidateStageUncheckedUpdateManyWithoutJobPostNestedInput
+  CandidateSource?: Prisma.CandidateSourceUncheckedUpdateManyWithoutJobPostNestedInput
+  ApprovalStage?: Prisma.ApprovalStageUncheckedUpdateManyWithoutJobPostNestedInput
+  EEOData?: Prisma.EEODataUncheckedUpdateManyWithoutJobPostNestedInput
+  BackgroundCheck?: Prisma.BackgroundCheckUncheckedUpdateManyWithoutJobPostNestedInput
+  JobOffer?: Prisma.JobOfferUncheckedUpdateManyWithoutJobPostNestedInput
+  CandidateTestResult?: Prisma.CandidateTestResultUncheckedUpdateManyWithoutJobPostNestedInput
+  EmployeeReferral?: Prisma.EmployeeReferralUncheckedUpdateManyWithoutJobPostNestedInput
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
@@ -3043,6 +3248,7 @@ export type JobPostUpdateWithoutUserInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutUserInput = {
@@ -3068,6 +3274,7 @@ export type JobPostUncheckedUpdateWithoutUserInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateManyWithoutUserInput = {
@@ -3103,6 +3310,7 @@ export type JobPostUpdateWithoutRecruiterInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutRecruiterInput = {
@@ -3128,6 +3336,7 @@ export type JobPostUncheckedUpdateWithoutRecruiterInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateManyWithoutRecruiterInput = {
@@ -3163,6 +3372,7 @@ export type JobPostUpdateWithoutHiringManagerInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutHiringManagerInput = {
@@ -3188,6 +3398,7 @@ export type JobPostUncheckedUpdateWithoutHiringManagerInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateManyWithoutHiringManagerInput = {
@@ -3234,6 +3445,7 @@ export type JobPostUpdateWithoutCompanyInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutCompanyInput = {
@@ -3259,6 +3471,7 @@ export type JobPostUncheckedUpdateWithoutCompanyInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateManyWithoutCompanyInput = {
@@ -3305,6 +3518,7 @@ export type JobPostUpdateWithoutJobDescriptionInput = {
   ApplicationTest?: Prisma.ApplicationTestUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateWithoutJobDescriptionInput = {
@@ -3330,6 +3544,7 @@ export type JobPostUncheckedUpdateWithoutJobDescriptionInput = {
   ApplicationTest?: Prisma.ApplicationTestUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutJobPostNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutJobPostNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutJobPostNestedInput
 }
 
 export type JobPostUncheckedUpdateManyWithoutJobDescriptionInput = {
@@ -3363,6 +3578,7 @@ export type JobPostCountOutputType = {
   ApplicationTest: number
   JobPostView: number
   JobPostSave: number
+  RecommendationLog: number
 }
 
 export type JobPostCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3380,6 +3596,7 @@ export type JobPostCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   ApplicationTest?: boolean | JobPostCountOutputTypeCountApplicationTestArgs
   JobPostView?: boolean | JobPostCountOutputTypeCountJobPostViewArgs
   JobPostSave?: boolean | JobPostCountOutputTypeCountJobPostSaveArgs
+  RecommendationLog?: boolean | JobPostCountOutputTypeCountRecommendationLogArgs
 }
 
 /**
@@ -3490,6 +3707,13 @@ export type JobPostCountOutputTypeCountJobPostSaveArgs<ExtArgs extends runtime.T
   where?: Prisma.JobPostSaveWhereInput
 }
 
+/**
+ * JobPostCountOutputType without action
+ */
+export type JobPostCountOutputTypeCountRecommendationLogArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecommendationLogWhereInput
+}
+
 
 export type JobPostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3520,6 +3744,7 @@ export type JobPostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   ApplicationTest?: boolean | Prisma.JobPost$ApplicationTestArgs<ExtArgs>
   JobPostView?: boolean | Prisma.JobPost$JobPostViewArgs<ExtArgs>
   JobPostSave?: boolean | Prisma.JobPost$JobPostSaveArgs<ExtArgs>
+  RecommendationLog?: boolean | Prisma.JobPost$RecommendationLogArgs<ExtArgs>
   _count?: boolean | Prisma.JobPostCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jobPost"]>
 
@@ -3590,6 +3815,7 @@ export type JobPostInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   ApplicationTest?: boolean | Prisma.JobPost$ApplicationTestArgs<ExtArgs>
   JobPostView?: boolean | Prisma.JobPost$JobPostViewArgs<ExtArgs>
   JobPostSave?: boolean | Prisma.JobPost$JobPostSaveArgs<ExtArgs>
+  RecommendationLog?: boolean | Prisma.JobPost$RecommendationLogArgs<ExtArgs>
   _count?: boolean | Prisma.JobPostCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type JobPostIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3629,6 +3855,7 @@ export type $JobPostPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     ApplicationTest: Prisma.$ApplicationTestPayload<ExtArgs>[]
     JobPostView: Prisma.$JobPostViewPayload<ExtArgs>[]
     JobPostSave: Prisma.$JobPostSavePayload<ExtArgs>[]
+    RecommendationLog: Prisma.$RecommendationLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -4053,6 +4280,7 @@ export interface Prisma__JobPostClient<T, Null = never, ExtArgs extends runtime.
   ApplicationTest<T extends Prisma.JobPost$ApplicationTestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobPost$ApplicationTestArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationTestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   JobPostView<T extends Prisma.JobPost$JobPostViewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobPost$JobPostViewArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPostViewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   JobPostSave<T extends Prisma.JobPost$JobPostSaveArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobPost$JobPostSaveArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPostSavePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  RecommendationLog<T extends Prisma.JobPost$RecommendationLogArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobPost$RecommendationLogArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecommendationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4839,6 +5067,30 @@ export type JobPost$JobPostSaveArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.JobPostSaveScalarFieldEnum | Prisma.JobPostSaveScalarFieldEnum[]
+}
+
+/**
+ * JobPost.RecommendationLog
+ */
+export type JobPost$RecommendationLogArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecommendationLog
+   */
+  select?: Prisma.RecommendationLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RecommendationLog
+   */
+  omit?: Prisma.RecommendationLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecommendationLogInclude<ExtArgs> | null
+  where?: Prisma.RecommendationLogWhereInput
+  orderBy?: Prisma.RecommendationLogOrderByWithRelationInput | Prisma.RecommendationLogOrderByWithRelationInput[]
+  cursor?: Prisma.RecommendationLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecommendationLogScalarFieldEnum | Prisma.RecommendationLogScalarFieldEnum[]
 }
 
 /**
