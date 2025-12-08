@@ -907,7 +907,7 @@ export const createPlanSchema = z.object({
 export const updatePlanSchema = createPlanSchema.partial();
 
 export const createReviewSchema = z.object({
-  reviewerId: z.number().int().positive(),
+  // reviewerId: z.number().int().positive(),
   rating: z.number().int().min(1).max(5).optional(),
   title: z.string().optional(),
   content: z.string().optional(),

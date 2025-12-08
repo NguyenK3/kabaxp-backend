@@ -145,6 +145,12 @@ export class JobsController {
     return this.jobsService.searchAndFilter(query);
   }
 
+  @Get('industries')
+  async listIndustries() {
+    const industries = await this.jobsService.listIndustries();
+    return { industries };
+  }
+
   @Get(':id/detail')
   async getJobDetail(
     @Param(new ZodValidationPipe(JobDetailParamsSchema))

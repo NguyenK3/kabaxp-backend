@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -213,6 +214,38 @@ export class AuthController {
   }
 
   // auth.controller.ts
+  // @Post('send-verify-email')
+  // async sendVerify(
+  //   @Body()
+  //   dto: {
+  //     email: string;
+  //     redirectUrl?: string;
+  //     mode?: 'verify' | 'magic';
+  //     next?: string;
+  //   },
+  // ) {
+  //   const user = await this.prisma.user.upsert({
+  //     where: { email: dto.email },
+  //     update: {},
+  //     create: { email: dto.email, credentials: { create: {} } },
+  //   });
+  //
+  //   const { link } = await this.auth.sendVerifyEmail(user.id, user.email, {
+  //     redirectUrl: dto.redirectUrl,
+  //     mode: dto.mode ?? 'magic',
+  //     next: dto.next ?? '/',
+  //   });
+  //
+  //   // ✅ Gọi đúng chữ ký: to, subject, html
+  //   await this.mail.send(
+  //     user.email,
+  //     'Đăng nhập bằng email link',
+  //     `<p>Nhấn để tiếp tục: <a href="${link}">${link}</a></p>`,
+  //   );
+  //
+  //   return { ok: true, link }; // tạm thời trả về link để bạn check console
+  // }
+
   @Post('send-verify-email')
   async sendVerify(
     @Body()
@@ -223,26 +256,34 @@ export class AuthController {
       next?: string;
     },
   ) {
-    const user = await this.prisma.user.upsert({
+    // 1) Tìm user theo email
+    const user = await this.prisma.user.findUnique({
       where: { email: dto.email },
-      update: {},
-      create: { email: dto.email, credentials: { create: {} } },
+      // nếu muốn đảm bảo phải là tài khoản có credentials thì có thể include credentials
+      // include: { credentials: true },
     });
 
+    if (!user) {
+      // Không tạo user mới, chỉ cho login link nếu đã đăng ký
+      throw new BadRequestException('Email chưa được đăng ký.');
+    }
+
+    // 2) Tạo link verify cho user đó
     const { link } = await this.auth.sendVerifyEmail(user.id, user.email, {
       redirectUrl: dto.redirectUrl,
       mode: dto.mode ?? 'magic',
       next: dto.next ?? '/',
     });
 
-    // ✅ Gọi đúng chữ ký: to, subject, html
+    // 3) Gửi mail
     await this.mail.send(
       user.email,
       'Đăng nhập bằng email link',
       `<p>Nhấn để tiếp tục: <a href="${link}">${link}</a></p>`,
     );
 
-    return { ok: true, link }; // tạm thời trả về link để bạn check console
+    // FE không cần link trả về
+    return { ok: true as const };
   }
 
   @Post('verify-email')

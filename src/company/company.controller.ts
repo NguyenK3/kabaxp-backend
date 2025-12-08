@@ -193,6 +193,7 @@ export class CompanyController {
   }
 
   @Post(':id/reviews')
+  @UseGuards(JwtAccessGuard)
   @ApiParam({ name: 'id', type: Number })
   @ApiBody({ type: 'application/json' })
   @UsePipes(ZodParam(companyIdParamSchema), ZodBody(createReviewSchema))
@@ -201,8 +202,13 @@ export class CompanyController {
     params: companySchema.TCompanyIdParam,
     @Body(new ZodValidationPipe(createReviewSchema))
     body: companySchema.TCreateReview,
+    @authUserDecorator.AuthUser() user: authUserDecorator.AuthUserPayload,
   ) {
-    return this.companyService.createReview(params.id, body);
+    // reviewerId luôn lấy từ current user, không trust client
+    return this.companyService.createReview(params.id, {
+      ...body,
+      reviewerId: user.id,
+    });
   }
 
   @Patch(':id/reviews/:reviewId')

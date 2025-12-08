@@ -925,25 +925,44 @@ export class JobsService {
   private async findJobPostIdsByLocationKeys(keys: string[]) {
     if (!keys.length) return [] as number[];
 
+    // Biến các key 'hochiminh' thành pattern '%hochiminh%'
+    const patterns = keys.map((k) => `%${k}%`);
+
     const rows = await this.prisma.$queryRaw<Array<{ id: number }>>`SELECT jp.id
-     FROM "JobPosts" jp
-    JOIN "Companies" c ON c.id = jp."companyId"
-     WHERE (
-     -- location từ JSON {city/address} HOẶC là string thuần
-     regexp_replace(
-     unaccent(lower(
-     coalesce(
-     case
-      when jsonb_typeof(c.location) = 'string' then btrim(c.location::text, '"')  -- "danang" -> danang
-     when jsonb_typeof(c.location) = 'object' then coalesce(c.location->>'city', c.location->>'address', '')
-      else coalesce(c.location::text, '')
-     end
-     )
-      )),
-     '[^a-z0-9]+', '', 'g'
-     ) = ANY (${keys})
-      OR regexp_replace(unaccent(lower(c."name")), '[^a-z0-9]+', '', 'g') = ANY (${keys})
-    )`;
+      FROM "JobPosts" jp
+      JOIN "Companies" c ON c.id = jp."companyId"
+      WHERE (
+        -- match theo location (JSON city/address hoặc string)
+        EXISTS (
+          SELECT 1
+          FROM unnest(${patterns}::text[]) AS pattern
+          WHERE regexp_replace(
+            unaccent(lower(
+              coalesce(
+                CASE
+                  WHEN jsonb_typeof(c.location) = 'string'
+                    THEN btrim(c.location::text, '"')  -- "danang" -> danang
+                  WHEN jsonb_typeof(c.location) = 'object'
+                    THEN coalesce(c.location->>'city', c.location->>'address', '')
+                  ELSE coalesce(c.location::text, '')
+                END
+              )
+            )),
+            '[^a-z0-9]+', '', 'g'
+          ) LIKE pattern
+        )
+        OR
+        -- match theo tên công ty
+        EXISTS (
+          SELECT 1
+          FROM unnest(${patterns}::text[]) AS pattern
+          WHERE regexp_replace(
+            unaccent(lower(c."name")),
+            '[^a-z0-9]+', '', 'g'
+          ) LIKE pattern
+        )
+      )`;
+
     return rows.map((r) => r.id);
   }
 
@@ -1043,25 +1062,75 @@ export class JobsService {
     }
 
     // Facets nâng cao
-    if (industries.length)
-      and.push({ company: { industryCompany: { in: industries } } });
-    if (workTypes.length)
-      and.push({ jobDescription: { job: { typeJob: { in: workTypes } } } });
+    // Facets nâng cao
+    if (industries.length) {
+      const normalized = industries
+        .map((s) => s?.trim())
+        .filter((s): s is string => !!s);
 
-    if (experienceMinYears !== undefined) {
-      // job phải chấp nhận ít nhất tới mốc min mong muốn
-      and.push({
-        OR: [
-          {
-            jobDescription: {
-              job: { experienceYearsMax: { gte: experienceMinYears } },
+      if (normalized.length) {
+        and.push({
+          OR: normalized.map((name) => ({
+            company: {
+              industryCompany: {
+                contains: name,
+                mode: 'insensitive',
+              },
             },
-          },
-          // nếu job không đặt trần (open-ended) thì coi như đạt
-          { jobDescription: { job: { experienceYearsMax: null } } },
-        ],
-      });
+          })),
+        });
+      }
     }
+
+    // workTypes: không phân biệt hoa/thường, cho phép nhiều giá trị
+    if (workTypes.length) {
+      const normalizedWorkTypes = workTypes
+        .map((s) => s?.trim())
+        .filter((s): s is string => !!s);
+
+      if (normalizedWorkTypes.length) {
+        and.push({
+          OR: normalizedWorkTypes.map((wt) => ({
+            jobDescription: {
+              job: {
+                typeJob: {
+                  contains: wt, // hoặc equals nếu anh muốn khớp chính xác
+                  mode: 'insensitive', // không phân biệt hoa/thường
+                },
+              },
+            },
+          })),
+        });
+      }
+    }
+
+    // Kinh nghiệm: yêu cầu khoảng kinh nghiệm của job phải NẰM TRONG [min, max]
+    // if (experienceMinYears !== undefined || experienceMaxYears !== undefined) {
+    //   const expClauses: Prisma.JobWhereInput[] = [];
+    //
+    //   // job.experienceYearsMin >= experienceMinYears
+    //   if (experienceMinYears !== undefined) {
+    //     expClauses.push({ experienceYearsMin: { gte: experienceMinYears } });
+    //   }
+    //
+    //   // job.experienceYearsMax <= experienceMaxYears
+    //   // (job không có trần max sẽ KHÔNG qua được khi bạn đặt filter max)
+    //   if (experienceMaxYears !== undefined) {
+    //     expClauses.push({ experienceYearsMax: { lte: experienceMaxYears } });
+    //   }
+    //
+    //   if (expClauses.length > 0) {
+    //     and.push({
+    //       jobDescription: {
+    //         is: {
+    //           job: {
+    //             AND: expClauses,
+    //           },
+    //         },
+    //       },
+    //     });
+    //   }
+    // }
 
     if (experienceMaxYears !== undefined) {
       // yêu cầu tối thiểu của job không được vượt quá trần mong muốn
@@ -1078,20 +1147,51 @@ export class JobsService {
       });
     }
 
+    // if (salaryMin !== undefined || salaryMax !== undefined) {
+    //   const salaryClauses: Prisma.JobWhereInput[] = [];
+    //
+    //   // Lương tối thiểu user yêu cầu:
+    //   // job.salaryTo phải >= salaryMin  (job trả được tới mức min mong muốn)
+    //   if (salaryMin !== undefined) {
+    //     salaryClauses.push({ salaryTo: { gte: salaryMin } });
+    //   }
+    //
+    //   // Lương tối đa user chấp nhận:
+    //   // job.salaryTo phải <= salaryMax  (trần lương job không vượt quá trần mong muốn)
+    //   if (salaryMax !== undefined) {
+    //     salaryClauses.push({ salaryTo: { lte: salaryMax } });
+    //     // Nếu bạn muốn hỗ trợ job chỉ có salaryFrom (không có salaryTo),
+    //     // có thể dùng OR phức tạp hơn, nhưng đa số case có cả from/to là đủ.
+    //   }
+    //
+    //   if (salaryClauses.length > 0) {
+    //     const condition: Prisma.JobPostWhereInput = {
+    //       jobDescription: {
+    //         is: {
+    //           job: {
+    //             AND: salaryClauses,
+    //           },
+    //         },
+    //       },
+    //     };
+    //     and.push(condition);
+    //   }
+    // }
+    // Lương: yêu cầu khoảng lương của job phải NẰM TRONG [salaryMin, salaryMax]
     if (salaryMin !== undefined || salaryMax !== undefined) {
-      // Các điều kiện mức lương ở level Job (kiểu tường minh)
       const salaryClauses: Prisma.JobWhereInput[] = [];
 
+      // job.salaryFrom >= salaryMin
       if (salaryMin !== undefined) {
-        salaryClauses.push({ salaryTo: { gte: salaryMin } });
+        salaryClauses.push({ salaryFrom: { gte: salaryMin } });
       }
+
+      // job.salaryTo <= salaryMax
       if (salaryMax !== undefined) {
-        salaryClauses.push({ salaryFrom: { lte: salaryMax } });
+        salaryClauses.push({ salaryTo: { lte: salaryMax } });
       }
 
       if (salaryClauses.length > 0) {
-        // Điều kiện cho JobPost.where với quan hệ tới JobDescription -> Job
-        // Dùng 'is' để ràng buộc quan hệ 1-1/1-n theo kiểu Prisma, tránh mọi 'any'
         const condition: Prisma.JobPostWhereInput = {
           jobDescription: {
             is: {
@@ -1101,9 +1201,6 @@ export class JobsService {
             },
           },
         };
-
-        // Bảo đảm 'and' được khai báo là Prisma.JobPostWhereInput[] ở nơi bạn build query:
-        //   const and: Prisma.JobPostWhereInput[] = [];
         and.push(condition);
       }
     }
@@ -1203,6 +1300,19 @@ export class JobsService {
     ]);
 
     return { page, limit, total, items };
+  }
+
+  async listIndustries(): Promise<string[]> {
+    const rows = await this.prisma.company.findMany({
+      where: { industryCompany: { not: null } },
+      distinct: ['industryCompany'],
+      select: { industryCompany: true },
+      orderBy: { industryCompany: 'asc' },
+    });
+
+    return rows
+      .map((r) => r.industryCompany)
+      .filter((v): v is string => typeof v === 'string' && v.trim().length > 0);
   }
 
   async getDetail(id: number, q: JobDetailQuery) {
