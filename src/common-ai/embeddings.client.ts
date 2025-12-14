@@ -113,6 +113,8 @@ import {
   Logger,
 } from '@nestjs/common';
 import axios, { AxiosError } from 'axios';
+import http from 'http';
+import https from 'https';
 
 interface EmbeddingServiceRequest {
   texts: string[];
@@ -132,27 +134,50 @@ export class EmbeddingsClient {
 
   private readonly logger = new Logger(EmbeddingsClient.name);
 
-  // ---- Config (có thể override bằng env) ----
+  // ---- Config (override bằng env) ----
   private readonly maxRetries = Number(process.env.EMBEDDING_MAX_RETRIES ?? 3);
   private readonly timeoutMs = Number(
     process.env.EMBEDDING_TIMEOUT_MS ?? 15000,
   );
 
-  // Fix 1: batch/chunk texts
+  // Batch/chunk texts
   private readonly batchSize = Math.max(
     1,
     Number(process.env.EMBEDDING_BATCH_SIZE ?? 32),
   );
 
-  // Fix 2: backoff + jitter (+ tôn trọng Retry-After nếu có)
+  // Backoff + jitter (+ tôn trọng Retry-After nếu có)
   private readonly backoffBaseMs = Number(
     process.env.EMBEDDING_BACKOFF_BASE_MS ?? 500,
   );
 
-  // tránh trường hợp Retry-After quá lớn làm request “treo” lâu
+  // Tránh trường hợp Retry-After quá lớn làm request “treo” lâu
   private readonly maxRetryAfterMs = Number(
     process.env.EMBEDDING_MAX_RETRY_AFTER_MS ?? 30000,
   );
+
+  // ---- Keep-alive Agents (giảm handshake/DNS/TLS lặp lại) ----
+  private readonly httpAgent = new http.Agent({
+    keepAlive: true,
+    maxSockets: 50,
+    timeout: Math.max(60_000, this.timeoutMs + 10_000),
+  });
+
+  private readonly httpsAgent = new https.Agent({
+    keepAlive: true,
+    maxSockets: 50,
+    timeout: Math.max(60_000, this.timeoutMs + 10_000),
+  });
+
+  // Axios instance dùng chung (tái sử dụng connection)
+  private readonly client = axios.create({
+    headers: { 'Content-Type': 'application/json' },
+    timeout: this.timeoutMs,
+    httpAgent: this.httpAgent,
+    httpsAgent: this.httpsAgent,
+    maxBodyLength: 5 * 1024 * 1024,
+    maxContentLength: 5 * 1024 * 1024,
+  });
 
   private async sleep(ms: number) {
     return new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -160,9 +185,7 @@ export class EmbeddingsClient {
 
   private chunk<T>(arr: T[], size: number): T[][] {
     const out: T[][] = [];
-    for (let i = 0; i < arr.length; i += size) {
-      out.push(arr.slice(i, i + size));
-    }
+    for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
     return out;
   }
 
@@ -171,7 +194,6 @@ export class EmbeddingsClient {
   }
 
   private parseRetryAfterMs(err: AxiosError<unknown>): number | null {
-    // axios headers có thể typed lỏng -> chuyển sang unknown để tránh eslint no-unsafe-*
     const headersUnknown = (err.response?.headers as unknown) ?? null;
     if (!headersUnknown || typeof headersUnknown !== 'object') return null;
 
@@ -221,7 +243,7 @@ export class EmbeddingsClient {
       return true;
     }
 
-    // Fix 2: coi 429/408/5xx là transient để retry
+    // 429/408/5xx => transient
     if (status === 429) return true;
     if (status === 408) return true;
     return typeof status === 'number' && status >= 500;
@@ -236,14 +258,9 @@ export class EmbeddingsClient {
 
     for (let attempt = 0; attempt < this.maxRetries; attempt++) {
       try {
-        const res = await axios.post<EmbeddingServiceResponse>(
-          url,
-          { texts } satisfies EmbeddingServiceRequest,
-          {
-            headers: { 'Content-Type': 'application/json' },
-            timeout: this.timeoutMs,
-          },
-        );
+        const res = await this.client.post<EmbeddingServiceResponse>(url, {
+          texts,
+        } satisfies EmbeddingServiceRequest);
 
         const payload = res.data;
         if (!payload || !Array.isArray(payload.embeddings)) {
@@ -285,7 +302,6 @@ export class EmbeddingsClient {
         if (!shouldRetry) break;
 
         const retryAfterMs = axErr ? this.parseRetryAfterMs(axErr) : null;
-
         const exp = this.backoffBaseMs * Math.pow(2, attempt); // 0.5s, 1s, 2s...
         const jitter = Math.floor(Math.random() * 200);
         const waitMs = Math.min(
@@ -312,8 +328,6 @@ export class EmbeddingsClient {
     if (texts.length === 0) return [];
 
     const url = `${this.baseUrl}/embed`;
-
-    // Fix 1: batching để tránh payload lớn gây timeout/503
     const batches = this.chunk(texts, this.batchSize);
 
     const out: number[][] = [];
