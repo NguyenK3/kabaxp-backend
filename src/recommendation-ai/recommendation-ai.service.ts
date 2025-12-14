@@ -2,6 +2,7 @@ import {
   Inject,
   Injectable,
   InternalServerErrorException,
+  Logger,
 } from '@nestjs/common';
 import type { Cache } from 'cache-manager';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
@@ -91,6 +92,13 @@ type FeedbackSummary = {
 
 @Injectable()
 export class RecommendationAIService {
+  private readonly logger = new Logger(RecommendationAIService.name);
+
+  // Chống cache stampede trong 1 instance
+  private readonly inFlightBestJobsGlobal = new Map<
+    string,
+    Promise<unknown[]>
+  >();
   constructor(
     private readonly prisma: PrismaService,
     private readonly openrouter: OpenRouterClient,
@@ -1144,6 +1152,176 @@ export class RecommendationAIService {
     return enriched;
   }
 
+  // async bestJobsGlobal(limit = 10, candidateLimit = 200) {
+  //   const safeLimit = Math.min(limit, 20);
+  //   const safeCandidateLimit = Math.min(candidateLimit, 120);
+  //
+  //   const cacheKey = this.key([
+  //     'ai',
+  //     'bestJobsGlobal',
+  //     safeLimit,
+  //     safeCandidateLimit,
+  //   ]);
+  //
+  //   const cached = await this.cacheGet<unknown[]>(cacheKey);
+  //   if (cached) return cached;
+  //
+  //   const now = new Date();
+  //
+  //   const candidates = await this.prisma.jobPost.findMany({
+  //     where: {
+  //       status: 'OPEN',
+  //       validUntil: { gt: now },
+  //       company: { deletedDate: null },
+  //       jobDescription: { job: { deletedDate: null } },
+  //     },
+  //     select: {
+  //       id: true,
+  //       postedDate: true,
+  //       validUntil: true,
+  //       company: {
+  //         select: {
+  //           id: true,
+  //           name: true,
+  //           typeCompany: true,
+  //           industryCompany: true,
+  //           sizeCompany: true,
+  //           location: true,
+  //           summaryCompany: true,
+  //           logoCompany: true,
+  //         },
+  //       },
+  //       jobDescription: {
+  //         select: {
+  //           job: {
+  //             select: {
+  //               nameJob: true,
+  //               typeJob: true,
+  //               domain: true,
+  //               major: true,
+  //               skills: true,
+  //               experienceYearsMin: true,
+  //               experienceYearsMax: true,
+  //               salaryFrom: true,
+  //               salaryTo: true,
+  //               currency: true,
+  //               summaryJob: true,
+  //               numberOfHires: true,
+  //             },
+  //           },
+  //         },
+  //       },
+  //     },
+  //     orderBy: { postedDate: 'desc' },
+  //     take: safeCandidateLimit,
+  //   });
+  //
+  //   // ========= NEW: Global content-based + embeddings layer =========
+  //   // Anchor đại diện cho 1 job “tốt” toàn thị trường
+  //   const anchorText =
+  //     'A globally attractive, high-quality job post: clear responsibilities, strong and modern tech stack, competitive salary, reputable and stable company, clear location and requirements.';
+  //
+  //   // Embed anchor
+  //   const [anchorVec] = await this.embeddings.embed([anchorText]);
+  //
+  //   // Build text cho từng job
+  //   const jobTexts = candidates.map((p) => this.buildJobText(p));
+  //
+  //   // Embed jobs
+  //   const jobVecs = await this.embeddings.embed(jobTexts);
+  //
+  //   // Gán embeddingScore (similarity so với anchor) cho từng job, chuẩn hóa về [0,1]
+  //   const candidatesWithEmbedding = candidates.map((p, idx) => {
+  //     const v = jobVecs[idx] ?? [];
+  //     const rawSim = this.cosineSimilarity(anchorVec, v); // [-1, 1]
+  //     const sim01 = (rawSim + 1) / 2; // [0, 1]
+  //     return { ...p, embeddingScore: sim01 };
+  //   });
+  //
+  //   // Sắp xếp theo embeddingScore giảm dần, giữ lại tối đa safeCandidateLimit
+  //   const prefilteredByEmbedding = candidatesWithEmbedding
+  //     .slice()
+  //     .sort((a, b) => b.embeddingScore - a.embeddingScore)
+  //     .slice(0, safeCandidateLimit);
+  //
+  //   const system = {
+  //     role: 'system' as const,
+  //     content: [
+  //       'You are ranking the BEST job posts across the entire platform.',
+  //       'This is GLOBAL (NON-PERSONALIZED) ranking.',
+  //       'Do NOT use any user-specific preferences.',
+  //       '',
+  //       'You also receive candidateJobs[i].embeddingScore which is a scalar in [0,1]',
+  //       'representing how similar the job content is to an ideal, globally attractive job post.',
+  //       'Use embeddingScore as a soft prior for job quality, but still apply the other pillars below.',
+  //       '',
+  //       'Global scoring pillars (explain in matchedSignals):',
+  //       '1) Job quality:',
+  //       '   - clear summaryJob, clear skills, role scope.',
+  //       '   - salary clarity and competitiveness vs role level.',
+  //       '2) Company trust:',
+  //       '   - reputable company profile, high completeness.',
+  //       '   - strong ratings & enough reviews.',
+  //       '3) Market demand & engagement:',
+  //       '   - jobs with higher views/saves/applies are more “validated by market”.',
+  //       '4) Freshness & availability:',
+  //       '   - recently posted and still open.',
+  //       '',
+  //       'Diversification rule:',
+  //       '- Prefer a healthy mix of domains/industries if scores are close.',
+  //       '',
+  //       'Output rules:',
+  //       '- score MUST be a float in [0,1].',
+  //       '- Return EXACTLY constraints.topK items.',
+  //       '- reasons: max 3 short bullets per job.',
+  //       '- matchedSignals: max 4 tags, only GLOBAL tags.',
+  //       '- DO NOT invent jobPostId. Use only from candidateJobs.',
+  //       '- Return ONLY a single valid JSON object. No markdown, no extra text.',
+  //       '',
+  //       'JSON schema:',
+  //       JSON.stringify({
+  //         recommendations: [
+  //           {
+  //             jobPostId: 0,
+  //             score: 0.0,
+  //             reasons: ['string'],
+  //             matchedSignals: ['string'],
+  //           },
+  //         ],
+  //       }),
+  //     ].join('\n'),
+  //   };
+  //
+  //   const userMsg = {
+  //     role: 'user' as const,
+  //     content: JSON.stringify(
+  //       {
+  //         candidateJobs: prefilteredByEmbedding,
+  //         constraints: {
+  //           topK: safeLimit,
+  //           preferRecent: true,
+  //           preferClearSalary: true,
+  //           preferCompleteCompanyProfile: true,
+  //           maxReasons: 3,
+  //           maxMatchedSignals: 4,
+  //           diversifyDomains: true,
+  //         },
+  //       },
+  //       null,
+  //       2,
+  //     ),
+  //   };
+  //
+  //   const raw = await this.openrouter.chat([system, userMsg]);
+  //   const validated = this.parseAiOutput(raw);
+  //   const hydrated = await this.hydrateRecommendations(
+  //     validated.recommendations,
+  //     true,
+  //   );
+  //
+  //   await this.cacheSet(cacheKey, hydrated, 3 * 60 * 1000);
+  //   return hydrated;
+  // }
   async bestJobsGlobal(limit = 10, candidateLimit = 200) {
     const safeLimit = Math.min(limit, 20);
     const safeCandidateLimit = Math.min(candidateLimit, 120);
@@ -1156,163 +1334,187 @@ export class RecommendationAIService {
     ]);
 
     const cached = await this.cacheGet<unknown[]>(cacheKey);
-    if (cached) return cached;
+    if (cached !== null) return cached;
 
-    const now = new Date();
+    // single-flight: nếu đang có 1 request tính toán, các request khác chờ chung promise đó
+    const pending = this.inFlightBestJobsGlobal.get(cacheKey);
+    if (pending) return pending;
 
-    const candidates = await this.prisma.jobPost.findMany({
-      where: {
-        status: 'OPEN',
-        validUntil: { gt: now },
-        company: { deletedDate: null },
-        jobDescription: { job: { deletedDate: null } },
-      },
-      select: {
-        id: true,
-        postedDate: true,
-        validUntil: true,
-        company: {
-          select: {
-            id: true,
-            name: true,
-            typeCompany: true,
-            industryCompany: true,
-            sizeCompany: true,
-            location: true,
-            summaryCompany: true,
-            logoCompany: true,
-          },
+    const work = (async (): Promise<unknown[]> => {
+      const now = new Date();
+
+      const candidates = await this.prisma.jobPost.findMany({
+        where: {
+          status: 'OPEN',
+          validUntil: { gt: now },
+          company: { deletedDate: null },
+          jobDescription: { job: { deletedDate: null } },
         },
-        jobDescription: {
-          select: {
-            job: {
-              select: {
-                nameJob: true,
-                typeJob: true,
-                domain: true,
-                major: true,
-                skills: true,
-                experienceYearsMin: true,
-                experienceYearsMax: true,
-                salaryFrom: true,
-                salaryTo: true,
-                currency: true,
-                summaryJob: true,
-                numberOfHires: true,
+        select: {
+          id: true,
+          postedDate: true,
+          validUntil: true,
+          company: {
+            select: {
+              id: true,
+              name: true,
+              typeCompany: true,
+              industryCompany: true,
+              sizeCompany: true,
+              location: true,
+              summaryCompany: true,
+              logoCompany: true,
+            },
+          },
+          jobDescription: {
+            select: {
+              job: {
+                select: {
+                  nameJob: true,
+                  typeJob: true,
+                  domain: true,
+                  major: true,
+                  skills: true,
+                  experienceYearsMin: true,
+                  experienceYearsMax: true,
+                  salaryFrom: true,
+                  salaryTo: true,
+                  currency: true,
+                  summaryJob: true,
+                  numberOfHires: true,
+                },
               },
             },
           },
         },
-      },
-      orderBy: { postedDate: 'desc' },
-      take: safeCandidateLimit,
-    });
+        orderBy: { postedDate: 'desc' },
+        take: safeCandidateLimit,
+      });
 
-    // ========= NEW: Global content-based + embeddings layer =========
-    // Anchor đại diện cho 1 job “tốt” toàn thị trường
-    const anchorText =
-      'A globally attractive, high-quality job post: clear responsibilities, strong and modern tech stack, competitive salary, reputable and stable company, clear location and requirements.';
+      // Nếu không có job, cache luôn để khỏi “spam” embeddings
+      if (candidates.length === 0) {
+        await this.cacheSet(cacheKey, [], 10 * 60 * 1000);
+        return [];
+      }
 
-    // Embed anchor
-    const [anchorVec] = await this.embeddings.embed([anchorText]);
+      // ========= Embedding layer (có fallback) =========
+      const anchorText =
+        'A globally attractive, high-quality job post: clear responsibilities, strong and modern tech stack, competitive salary, reputable and stable company, clear location and requirements.';
 
-    // Build text cho từng job
-    const jobTexts = candidates.map((p) => this.buildJobText(p));
+      // Default: embeddingScore neutral để LLM vẫn chạy được
+      let prefilteredByEmbedding: Array<
+        (typeof candidates)[number] & { embeddingScore: number }
+      > = candidates.map((p) => ({ ...p, embeddingScore: 0.5 }));
 
-    // Embed jobs
-    const jobVecs = await this.embeddings.embed(jobTexts);
+      try {
+        const [anchorVec] = await this.embeddings.embed([anchorText]);
+        const jobTexts = candidates.map((p) => this.buildJobText(p));
+        const jobVecs = await this.embeddings.embed(jobTexts);
 
-    // Gán embeddingScore (similarity so với anchor) cho từng job, chuẩn hóa về [0,1]
-    const candidatesWithEmbedding = candidates.map((p, idx) => {
-      const v = jobVecs[idx] ?? [];
-      const rawSim = this.cosineSimilarity(anchorVec, v); // [-1, 1]
-      const sim01 = (rawSim + 1) / 2; // [0, 1]
-      return { ...p, embeddingScore: sim01 };
-    });
+        const candidatesWithEmbedding = candidates.map((p, idx) => {
+          const v = jobVecs[idx] ?? [];
+          const rawSim = this.cosineSimilarity(anchorVec, v); // [-1, 1]
+          const sim01 = (rawSim + 1) / 2; // [0, 1]
+          return { ...p, embeddingScore: sim01 };
+        });
 
-    // Sắp xếp theo embeddingScore giảm dần, giữ lại tối đa safeCandidateLimit
-    const prefilteredByEmbedding = candidatesWithEmbedding
-      .slice()
-      .sort((a, b) => b.embeddingScore - a.embeddingScore)
-      .slice(0, safeCandidateLimit);
+        prefilteredByEmbedding = candidatesWithEmbedding
+          .slice()
+          .sort((a, b) => b.embeddingScore - a.embeddingScore)
+          .slice(0, safeCandidateLimit);
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        this.logger.warn(
+          `bestJobsGlobal: embeddings unavailable, fallback to neutral embeddingScore. ${msg}`,
+        );
+        // giữ prefilteredByEmbedding = neutral
+      }
 
-    const system = {
-      role: 'system' as const,
-      content: [
-        'You are ranking the BEST job posts across the entire platform.',
-        'This is GLOBAL (NON-PERSONALIZED) ranking.',
-        'Do NOT use any user-specific preferences.',
-        '',
-        'You also receive candidateJobs[i].embeddingScore which is a scalar in [0,1]',
-        'representing how similar the job content is to an ideal, globally attractive job post.',
-        'Use embeddingScore as a soft prior for job quality, but still apply the other pillars below.',
-        '',
-        'Global scoring pillars (explain in matchedSignals):',
-        '1) Job quality:',
-        '   - clear summaryJob, clear skills, role scope.',
-        '   - salary clarity and competitiveness vs role level.',
-        '2) Company trust:',
-        '   - reputable company profile, high completeness.',
-        '   - strong ratings & enough reviews.',
-        '3) Market demand & engagement:',
-        '   - jobs with higher views/saves/applies are more “validated by market”.',
-        '4) Freshness & availability:',
-        '   - recently posted and still open.',
-        '',
-        'Diversification rule:',
-        '- Prefer a healthy mix of domains/industries if scores are close.',
-        '',
-        'Output rules:',
-        '- score MUST be a float in [0,1].',
-        '- Return EXACTLY constraints.topK items.',
-        '- reasons: max 3 short bullets per job.',
-        '- matchedSignals: max 4 tags, only GLOBAL tags.',
-        '- DO NOT invent jobPostId. Use only from candidateJobs.',
-        '- Return ONLY a single valid JSON object. No markdown, no extra text.',
-        '',
-        'JSON schema:',
-        JSON.stringify({
-          recommendations: [
-            {
-              jobPostId: 0,
-              score: 0.0,
-              reasons: ['string'],
-              matchedSignals: ['string'],
+      // ========= LLM ranking như cũ =========
+      const system = {
+        role: 'system' as const,
+        content: [
+          'You are ranking the BEST job posts across the entire platform.',
+          'This is GLOBAL (NON-PERSONALIZED) ranking.',
+          'Do NOT use any user-specific preferences.',
+          '',
+          'You also receive candidateJobs[i].embeddingScore which is a scalar in [0,1]',
+          'representing how similar the job content is to an ideal, globally attractive job post.',
+          'Use embeddingScore as a soft prior for job quality, but still apply the other pillars below.',
+          '',
+          'Global scoring pillars (explain in matchedSignals):',
+          '1) Job quality:',
+          '   - clear summaryJob, clear skills, role scope.',
+          '   - salary clarity and competitiveness vs role level.',
+          '2) Company trust:',
+          '   - reputable company profile, high completeness.',
+          '   - strong ratings & enough reviews.',
+          '3) Market demand & engagement:',
+          '   - jobs with higher views/saves/applies are more “validated by market”.',
+          '4) Freshness & availability:',
+          '   - recently posted and still open.',
+          '',
+          'Diversification rule:',
+          '- Prefer a healthy mix of domains/industries if scores are close.',
+          '',
+          'Output rules:',
+          '- score MUST be a float in [0,1].',
+          '- Return EXACTLY constraints.topK items.',
+          '- reasons: max 3 short bullets per job.',
+          '- matchedSignals: max 4 tags, only GLOBAL tags.',
+          '- DO NOT invent jobPostId. Use only from candidateJobs.',
+          '- Return ONLY a single valid JSON object. No markdown, no extra text.',
+          '',
+          'JSON schema:',
+          JSON.stringify({
+            recommendations: [
+              {
+                jobPostId: 0,
+                score: 0.0,
+                reasons: ['string'],
+                matchedSignals: ['string'],
+              },
+            ],
+          }),
+        ].join('\n'),
+      };
+
+      const userMsg = {
+        role: 'user' as const,
+        content: JSON.stringify(
+          {
+            candidateJobs: prefilteredByEmbedding,
+            constraints: {
+              topK: safeLimit,
+              preferRecent: true,
+              preferClearSalary: true,
+              preferCompleteCompanyProfile: true,
+              maxReasons: 3,
+              maxMatchedSignals: 4,
+              diversifyDomains: true,
             },
-          ],
-        }),
-      ].join('\n'),
-    };
-
-    const userMsg = {
-      role: 'user' as const,
-      content: JSON.stringify(
-        {
-          candidateJobs: prefilteredByEmbedding,
-          constraints: {
-            topK: safeLimit,
-            preferRecent: true,
-            preferClearSalary: true,
-            preferCompleteCompanyProfile: true,
-            maxReasons: 3,
-            maxMatchedSignals: 4,
-            diversifyDomains: true,
           },
-        },
-        null,
-        2,
-      ),
-    };
+          null,
+          2,
+        ),
+      };
 
-    const raw = await this.openrouter.chat([system, userMsg]);
-    const validated = this.parseAiOutput(raw);
-    const hydrated = await this.hydrateRecommendations(
-      validated.recommendations,
-      true,
-    );
+      const raw = await this.openrouter.chat([system, userMsg]);
+      const validated = this.parseAiOutput(raw);
+      const hydrated = await this.hydrateRecommendations(
+        validated.recommendations,
+        true,
+      );
 
-    await this.cacheSet(cacheKey, hydrated, 3 * 60 * 1000);
-    return hydrated;
+      // Tăng TTL để giảm tần suất gọi embeddings/LLM (tuỳ bạn, 10p thường đủ)
+      await this.cacheSet(cacheKey, hydrated, 10 * 60 * 1000);
+      return hydrated;
+    })().finally(() => {
+      this.inFlightBestJobsGlobal.delete(cacheKey);
+    });
+
+    this.inFlightBestJobsGlobal.set(cacheKey, work);
+    return work;
   }
 
   // ============================================================
