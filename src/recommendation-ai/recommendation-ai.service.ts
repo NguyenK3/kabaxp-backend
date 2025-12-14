@@ -99,6 +99,23 @@ export class RecommendationAIService {
     string,
     Promise<unknown[]>
   >();
+
+  private readonly inFlightTopCompaniesFeatured = new Map<
+    string,
+    Promise<unknown[]>
+  >();
+
+  private readonly inFlightTopCompaniesReputable = new Map<
+    string,
+    Promise<unknown[]>
+  >();
+
+  private readonly inFlightMarketDaily = new Map<string, Promise<unknown>>();
+
+  private readonly inFlightRecommendJobsForUser = new Map<
+    string,
+    Promise<unknown[]>
+  >();
   constructor(
     private readonly prisma: PrismaService,
     private readonly openrouter: OpenRouterClient,
@@ -816,61 +833,72 @@ export class RecommendationAIService {
     ]);
 
     const cached = await this.cacheGet<unknown[]>(cacheKey);
-    if (cached) return cached;
+    if (cached !== null) return cached;
 
-    const user = await this.prisma.user.findUnique({
-      where: { id: userId },
-      select: {
-        id: true,
-        firstName: true,
-        lastName: true,
-        displayName: true,
-        email: true,
-        summaryPersonal: true,
-        descriptionPersonal: true,
-      },
-    });
+    // single-flight: chống “spam” embeddings/LLM khi nhiều request đồng thời
+    const pending = this.inFlightRecommendJobsForUser.get(cacheKey);
+    if (pending) return pending;
 
-    const profileText = [user?.summaryPersonal, user?.descriptionPersonal]
-      .filter(Boolean)
-      .join('\n');
+    const work = (async (): Promise<unknown[]> => {
+      const user = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          displayName: true,
+          email: true,
+          summaryPersonal: true,
+          descriptionPersonal: true,
+        },
+      });
 
-    const preferencesFromProfile = profileText
-      ? {
-          profileSummary: user?.summaryPersonal ?? null,
-          profileDescription: user?.descriptionPersonal ?? null,
-          rawText: profileText,
-        }
-      : null;
+      if (!user) {
+        await this.cacheSet(cacheKey, [], 30 * 1000);
+        return [];
+      }
 
-    const feedbacks = (await this.prisma.recommendationFeedback.findMany({
-      where: { recommendation: { userId } },
-      select: {
-        userFeedback: true,
-        recommendation: {
-          select: {
-            jobPostId: true,
-            jobPost: {
-              select: {
-                id: true,
-                company: {
-                  select: {
-                    name: true,
-                    industryCompany: true,
-                    typeCompany: true,
-                    sizeCompany: true,
+      const profileText = [user.summaryPersonal, user.descriptionPersonal]
+        .filter(Boolean)
+        .join('\n');
+
+      const preferencesFromProfile = profileText
+        ? {
+            profileSummary: user.summaryPersonal ?? null,
+            profileDescription: user.descriptionPersonal ?? null,
+            rawText: profileText,
+          }
+        : null;
+
+      const feedbacks = (await this.prisma.recommendationFeedback.findMany({
+        where: { recommendation: { userId } },
+        select: {
+          userFeedback: true,
+          recommendation: {
+            select: {
+              jobPostId: true,
+              jobPost: {
+                select: {
+                  id: true,
+                  company: {
+                    select: {
+                      name: true,
+                      industryCompany: true,
+                      typeCompany: true,
+                      sizeCompany: true,
+                    },
                   },
-                },
-                jobDescription: {
-                  select: {
-                    job: {
-                      select: {
-                        nameJob: true,
-                        summaryJob: true,
-                        typeJob: true,
-                        domain: true,
-                        major: true,
-                        skills: true,
+                  jobDescription: {
+                    select: {
+                      job: {
+                        select: {
+                          nameJob: true,
+                          summaryJob: true,
+                          typeJob: true,
+                          domain: true,
+                          major: true,
+                          skills: true,
+                        },
                       },
                     },
                   },
@@ -879,279 +907,323 @@ export class RecommendationAIService {
             },
           },
         },
-      },
-      orderBy: { feedbackAt: 'desc' },
-      take: 50,
-    })) satisfies FeedbackRow[];
+        orderBy: { feedbackAt: 'desc' },
+        take: 50,
+      })) satisfies FeedbackRow[];
 
-    const feedbackSummary: FeedbackSummary | null = feedbacks.length
-      ? {
-          likes: feedbacks
-            .filter((f) =>
-              (f.userFeedback ?? '').toLowerCase().includes('like'),
-            )
-            .slice(0, 10),
-          dislikes: feedbacks
-            .filter((f) =>
-              (f.userFeedback ?? '').toLowerCase().includes('dislike'),
-            )
-            .slice(0, 10),
-          recentSignals: feedbacks.slice(0, 10),
-        }
-      : null;
+      const feedbackSummary: FeedbackSummary | null = feedbacks.length
+        ? {
+            likes: feedbacks
+              .filter((f) =>
+                (f.userFeedback ?? '').toLowerCase().includes('like'),
+              )
+              .slice(0, 10),
+            dislikes: feedbacks
+              .filter((f) =>
+                (f.userFeedback ?? '').toLowerCase().includes('dislike'),
+              )
+              .slice(0, 10),
+            recentSignals: feedbacks.slice(0, 10),
+          }
+        : null;
 
-    const candidates = await this.prisma.jobPost.findMany({
-      where: {
-        status: 'OPEN',
-        validUntil: { gt: new Date() },
-        ResumePersonal: { none: { userId } },
-      },
-      select: {
-        id: true,
-        postedDate: true,
-        validUntil: true,
-        company: {
-          select: {
-            id: true,
-            name: true,
-            typeCompany: true,
-            industryCompany: true,
-            sizeCompany: true,
-            location: true,
-            summaryCompany: true,
-          },
+      const candidates = await this.prisma.jobPost.findMany({
+        where: {
+          status: 'OPEN',
+          validUntil: { gt: new Date() },
+          ResumePersonal: { none: { userId } },
         },
-        jobDescription: {
-          select: {
-            job: {
-              select: {
-                nameJob: true,
-                typeJob: true,
-                domain: true,
-                major: true,
-                skills: true,
-                experienceYearsMin: true,
-                experienceYearsMax: true,
-                salaryFrom: true,
-                salaryTo: true,
-                currency: true,
-                summaryJob: true,
+        select: {
+          id: true,
+          postedDate: true,
+          validUntil: true,
+          company: {
+            select: {
+              id: true,
+              name: true,
+              typeCompany: true,
+              industryCompany: true,
+              sizeCompany: true,
+              location: true,
+              summaryCompany: true,
+            },
+          },
+          jobDescription: {
+            select: {
+              job: {
+                select: {
+                  nameJob: true,
+                  typeJob: true,
+                  domain: true,
+                  major: true,
+                  skills: true,
+                  experienceYearsMin: true,
+                  experienceYearsMax: true,
+                  salaryFrom: true,
+                  salaryTo: true,
+                  currency: true,
+                  summaryJob: true,
+                },
               },
             },
           },
         },
-      },
-      orderBy: { postedDate: 'desc' },
-      take: 100,
-    });
+        orderBy: { postedDate: 'desc' },
+        take: 100,
+      });
 
-    const candidateIds = candidates.map((c) => c.id);
-    const companyIds = candidates.map((c) => c.company.id);
-
-    const [viewsAgg, savesAgg, appliesAgg] = await Promise.all([
-      this.prisma.jobPostView.groupBy({
-        by: ['jobPostId'],
-        where: { jobPostId: { in: candidateIds } },
-        _count: { _all: true },
-      }),
-      this.prisma.jobPostSave.groupBy({
-        by: ['jobPostId'],
-        where: { jobPostId: { in: candidateIds } },
-        _count: { _all: true },
-      }),
-      this.prisma.resumePersonal.groupBy({
-        by: ['jobPostId'],
-        where: { jobPostId: { in: candidateIds }, deletedDate: null },
-        _count: { _all: true },
-      }),
-    ]);
-
-    const viewMap = new Map(viewsAgg.map((x) => [x.jobPostId, x._count._all]));
-    const saveMap = new Map(savesAgg.map((x) => [x.jobPostId, x._count._all]));
-    const applyMap = new Map(
-      appliesAgg.map((x) => [x.jobPostId, x._count._all]),
-    );
-
-    const reviewAgg = await this.prisma.companyReview.groupBy({
-      by: ['companyId'],
-      where: {
-        companyId: { in: companyIds },
-        deletedDate: null,
-        status: 'APPROVED',
-      },
-      _avg: { rating: true },
-      _count: { _all: true },
-    });
-
-    const ratingMap = new Map(
-      reviewAgg.map((x) => [
-        x.companyId,
-        { avg: x._avg.rating ?? null, count: x._count._all },
-      ]),
-    );
-
-    const candidatesWithSignals = candidates.map((c) => ({
-      ...c,
-      signals: {
-        views: viewMap.get(c.id) ?? 0,
-        saves: saveMap.get(c.id) ?? 0,
-        applies: applyMap.get(c.id) ?? 0,
-        companyAvgRating: ratingMap.get(c.company.id)?.avg ?? null,
-        companyReviewCount: ratingMap.get(c.company.id)?.count ?? 0,
-      },
-    }));
-
-    const scoredCandidates = candidatesWithSignals.map((p) => {
-      const j = p.jobDescription?.job;
-      const c = p.company;
-      const sig = p.signals;
-
-      let s = 0;
-      if (p.postedDate) {
-        const days = (Date.now() - new Date(p.postedDate).getTime()) / 86400000;
-        if (days <= 3) s += 2;
-        else if (days <= 7) s += 1;
+      if (candidates.length === 0) {
+        await this.cacheSet(cacheKey, [], 60 * 1000);
+        return [];
       }
-      if (j?.salaryFrom != null || j?.salaryTo != null) s += 1;
-      if (j?.skills) s += 1;
-      if (c?.summaryCompany) s += 1;
-      if ((sig.views ?? 0) + (sig.saves ?? 0) + (sig.applies ?? 0) > 0) s += 1;
 
-      return { p, s };
-    });
+      const candidateIds = candidates.map((c) => c.id);
+      const companyIds = candidates.map((c) => c.company.id);
 
-    const prefiltered = scoredCandidates
-      .sort((a, b) => b.s - a.s)
-      .slice(0, 10)
-      .map((x) => x.p);
-    // ========= NEW: Content-based + embeddings layer =========
-    const userText = this.buildUserText(
-      {
-        displayName: user?.displayName ?? null,
-        email: user?.email ?? null,
-        summaryPersonal: user?.summaryPersonal ?? null,
-        descriptionPersonal: user?.descriptionPersonal ?? null,
-      },
-      feedbackSummary,
-    );
-
-    const jobTexts = prefiltered.map((p) => this.buildJobText(p));
-
-    // Embed user + jobs
-    const [userVec] = await this.embeddings.embed([userText]);
-    const jobVecs = await this.embeddings.embed(jobTexts);
-
-    // Tính similarity cho từng job
-    const withEmbeddingScore = prefiltered.map((p, idx) => {
-      const v = jobVecs[idx] ?? [];
-      const rawSim = this.cosineSimilarity(userVec, v); // [-1,1]
-      const sim01 = (rawSim + 1) / 2; // normalize về [0,1]
-      return { ...p, embeddingScore: sim01 };
-    });
-
-    const embeddingScoreById = new Map(
-      withEmbeddingScore.map((p) => [p.id, p.embeddingScore]),
-    );
-
-    // Sắp xếp lại theo embeddingScore trước khi gửi cho LLM
-    const prefilteredByEmbedding = withEmbeddingScore.sort(
-      (a, b) => b.embeddingScore - a.embeddingScore,
-    );
-
-    const system = {
-      role: 'system' as const,
-      content: [
-        'You are a PERSONALIZED job recommender for a recruiting platform.',
-        'Your task: rank candidate job posts specifically for THIS user.',
-        '',
-        'You MUST use personalization signals in this priority order:',
-        '1) Explicit preferencesFromFeedback (likes/dislikes/recentSignals).',
-        '2) preferencesFromProfile.rawText (infer goals, seniority, domain, skills).',
-        '3) candidateJobs[i].signals (hotness + social proof) as tie-breakers.',
-        '',
-        'Personalization rubric (explain in matchedSignals):',
-        '- Skill match: overlap between user skills/goals and job.skills.',
-        '- Domain/Major match: user preferred domain/major vs job.domain/major.',
-        '- Level & experience fit: inferred seniority vs experienceYearsMin/Max.',
-        '- Salary fit: user expectation inferred from profile or past likes.',
-        '- Negative fit: avoid jobs similar to dislikes or already applied.',
-        '',
-        'Quality tie-breakers:',
-        '- Recency & still open.',
-        '- Clear salary range.',
-        '- Clear job summary.',
-        '- Company trust: rating, reviewCount, completeness.',
-        '',
-        'Output rules:',
-        '- score MUST be a float in [0,1].',
-        '- Return EXACTLY constraints.topK items.',
-        '- reasons: max 3 short bullets per job.',
-        '- matchedSignals: max 4 tags, include at least 2 personalization tags.',
-        '- DO NOT invent jobPostId. Use only from candidateJobs.',
-        '- Return ONLY a single valid JSON object. No markdown, no extra text.',
-        '',
-        'JSON schema:',
-        JSON.stringify({
-          recommendations: [
-            {
-              jobPostId: 0,
-              score: 0.0,
-              reasons: ['string'],
-              matchedSignals: ['string'],
-            },
-          ],
+      const [viewsAgg, savesAgg, appliesAgg] = await Promise.all([
+        this.prisma.jobPostView.groupBy({
+          by: ['jobPostId'],
+          where: { jobPostId: { in: candidateIds } },
+          _count: { _all: true },
         }),
-      ].join('\n'),
-    };
+        this.prisma.jobPostSave.groupBy({
+          by: ['jobPostId'],
+          where: { jobPostId: { in: candidateIds } },
+          _count: { _all: true },
+        }),
+        this.prisma.resumePersonal.groupBy({
+          by: ['jobPostId'],
+          where: { jobPostId: { in: candidateIds }, deletedDate: null },
+          _count: { _all: true },
+        }),
+      ]);
 
-    const userMsg = {
-      role: 'user' as const,
-      content: JSON.stringify(
-        {
-          userProfile: user,
-          preferencesFromProfile,
-          preferencesFromFeedback: feedbackSummary,
-          candidateJobs: prefilteredByEmbedding,
-          constraints: {
-            topK: safeLimit,
-            avoidApplied: true,
-            preferRecent: true,
-            maxReasons: 3,
-            maxMatchedSignals: 4,
-          },
+      const viewMap = new Map(
+        viewsAgg.map((x) => [x.jobPostId, x._count._all]),
+      );
+      const saveMap = new Map(
+        savesAgg.map((x) => [x.jobPostId, x._count._all]),
+      );
+      const applyMap = new Map(
+        appliesAgg.map((x) => [x.jobPostId, x._count._all]),
+      );
+
+      const reviewAgg = await this.prisma.companyReview.groupBy({
+        by: ['companyId'],
+        where: {
+          companyId: { in: companyIds },
+          deletedDate: null,
+          status: 'APPROVED',
         },
-        null,
-        2,
-      ),
-    };
+        _avg: { rating: true },
+        _count: { _all: true },
+      });
 
-    const raw = await this.openrouter.chat([system, userMsg]);
-    const validated = this.parseAiOutput(raw);
-    const hydrated = await this.hydrateRecommendations(
-      validated.recommendations,
-      false,
-    );
+      const ratingMap = new Map(
+        reviewAgg.map((x) => [
+          x.companyId,
+          { avg: x._avg.rating ?? null, count: x._count._all },
+        ]),
+      );
 
-    // Gắn embeddingScore vào response cuối
-    const enriched = hydrated.map((item) => ({
-      ...item,
-      embeddingScore: embeddingScoreById.get(item.jobPostId) ?? null,
-    }));
+      const candidatesWithSignals = candidates.map((c) => ({
+        ...c,
+        signals: {
+          views: viewMap.get(c.id) ?? 0,
+          saves: saveMap.get(c.id) ?? 0,
+          applies: applyMap.get(c.id) ?? 0,
+          companyAvgRating: ratingMap.get(c.company.id)?.avg ?? null,
+          companyReviewCount: ratingMap.get(c.company.id)?.count ?? 0,
+        },
+      }));
 
-    await this.prisma.recommendationLog.createMany({
-      data: enriched.map((r) => ({
-        userId, // tham số truyền vào hàm recommendJobsForUser
-        jobPostId: r.jobPostId,
-        model: 'bge-m3 + openai/gpt-oss-20b:free',
-        embeddingScore: r.embeddingScore ?? null,
-        finalScore: r.score,
-      })),
-    });
+      // prefilter nhẹ (heuristic) để giảm token + giảm gọi embeddings/LLM cho noise
+      const scoredCandidates = candidatesWithSignals.map((p) => {
+        const j = p.jobDescription?.job;
+        const c = p.company;
+        const sig = p.signals;
 
-    await this.cacheSet(cacheKey, hydrated, 45 * 1000);
-    return enriched;
+        let s = 0;
+        if (p.postedDate) {
+          const days =
+            (Date.now() - new Date(p.postedDate).getTime()) / 86400000;
+          if (days <= 3) s += 2;
+          else if (days <= 7) s += 1;
+        }
+        if (j?.salaryFrom != null || j?.salaryTo != null) s += 1;
+        if (j?.skills) s += 1;
+        if (c?.summaryCompany) s += 1;
+        if ((sig.views ?? 0) + (sig.saves ?? 0) + (sig.applies ?? 0) > 0)
+          s += 1;
+
+        return { p, s };
+      });
+
+      const prefiltered = scoredCandidates
+        .sort((a, b) => b.s - a.s)
+        .slice(0, 10)
+        .map((x) => x.p);
+
+      // ========= Embeddings layer (có fallback để tránh 503/local reload) =========
+      const userText = this.buildUserText(
+        {
+          displayName: user.displayName ?? null,
+          email: user.email ?? null,
+          summaryPersonal: user.summaryPersonal ?? null,
+          descriptionPersonal: user.descriptionPersonal ?? null,
+        },
+        feedbackSummary,
+      );
+
+      const jobTexts = prefiltered.map((p) => this.buildJobText(p));
+
+      // Default fallback: embeddings fail -> vẫn chạy LLM với embeddingScore trung tính
+      let prefilteredByEmbedding = prefiltered.map((p) => ({
+        ...p,
+        embeddingScore: 0.5,
+      }));
+
+      let embeddingScoreById = new Map<number, number>(
+        prefilteredByEmbedding.map((p) => [p.id, p.embeddingScore]),
+      );
+
+      try {
+        const [userVec] = await this.embeddings.embed([userText]);
+        const jobVecs = await this.embeddings.embed(jobTexts);
+
+        prefilteredByEmbedding = prefiltered.map((p, idx) => {
+          const v = jobVecs[idx] ?? [];
+          const rawSim = this.cosineSimilarity(userVec ?? [], v); // [-1,1]
+          const sim01 = (rawSim + 1) / 2; // [0,1]
+          return { ...p, embeddingScore: sim01 };
+        });
+
+        // sort theo embeddingScore trước khi gửi cho LLM
+        prefilteredByEmbedding.sort(
+          (a, b) => b.embeddingScore - a.embeddingScore,
+        );
+
+        embeddingScoreById = new Map<number, number>(
+          prefilteredByEmbedding.map((p) => [p.id, p.embeddingScore]),
+        );
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        this.logger.warn(
+          `Embeddings unavailable for recommendJobsForUser; fallback to embeddingScore=0.5. ${msg}`,
+        );
+      }
+
+      const system = {
+        role: 'system' as const,
+        content: [
+          'You are a PERSONALIZED job recommender for a recruiting platform.',
+          'Your task: rank candidate job posts specifically for THIS user.',
+          '',
+          'You MUST use personalization signals in this priority order:',
+          '1) Explicit preferencesFromFeedback (likes/dislikes/recentSignals).',
+          '2) preferencesFromProfile.rawText (infer goals, seniority, domain, skills).',
+          '3) candidateJobs[i].signals (hotness + social proof) as tie-breakers.',
+          '',
+          'You also receive candidateJobs[i].embeddingScore in [0,1].',
+          'This is a soft prior measuring semantic similarity between user context and job content.',
+          'Use embeddingScore as a supportive signal, not as the only factor.',
+          '',
+          'Personalization rubric (explain in matchedSignals):',
+          '- Skill match: overlap between user skills/goals and job.skills.',
+          '- Domain/Major match: user preferred domain/major vs job.domain/major.',
+          '- Level & experience fit: inferred seniority vs experienceYearsMin/Max.',
+          '- Salary fit: user expectation inferred from profile or past likes.',
+          '- Negative fit: avoid jobs similar to dislikes or already applied.',
+          '',
+          'Quality tie-breakers:',
+          '- Recency & still open.',
+          '- Clear salary range.',
+          '- Clear job summary.',
+          '- Company trust: rating, reviewCount, completeness.',
+          '',
+          'Output rules:',
+          '- score MUST be a float in [0,1].',
+          '- Return EXACTLY constraints.topK items.',
+          '- reasons: max 3 short bullets per job.',
+          '- matchedSignals: max 4 tags, include at least 2 personalization tags.',
+          '- DO NOT invent jobPostId. Use only from candidateJobs.',
+          '- Return ONLY a single valid JSON object. No markdown, no extra text.',
+          '',
+          'JSON schema:',
+          JSON.stringify({
+            recommendations: [
+              {
+                jobPostId: 0,
+                score: 0.0,
+                reasons: ['string'],
+                matchedSignals: ['string'],
+              },
+            ],
+          }),
+        ].join('\n'),
+      };
+
+      const userMsg = {
+        role: 'user' as const,
+        content: JSON.stringify(
+          {
+            userProfile: user,
+            preferencesFromProfile,
+            preferencesFromFeedback: feedbackSummary,
+            candidateJobs: prefilteredByEmbedding,
+            constraints: {
+              topK: safeLimit,
+              avoidApplied: true,
+              preferRecent: true,
+              maxReasons: 3,
+              maxMatchedSignals: 4,
+            },
+          },
+          null,
+          2,
+        ),
+      };
+
+      const raw = await this.openrouter.chat([system, userMsg]);
+      const validated = this.parseAiOutput(raw);
+      const hydrated = await this.hydrateRecommendations(
+        validated.recommendations,
+        false,
+      );
+
+      // Gắn embeddingScore vào response cuối
+      const enriched = hydrated.map((item) => ({
+        ...item,
+        embeddingScore: embeddingScoreById.get(item.jobPostId) ?? null,
+      }));
+
+      // log (best-effort)
+      try {
+        await this.prisma.recommendationLog.createMany({
+          data: enriched.map((r) => ({
+            userId,
+            jobPostId: r.jobPostId,
+            model: 'bge-m3 + openai/gpt-oss-20b:free',
+            embeddingScore: r.embeddingScore ?? null,
+            finalScore: r.score,
+          })),
+        });
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        this.logger.warn(`recommendationLog.createMany failed: ${msg}`);
+      }
+
+      await this.cacheSet(cacheKey, enriched, 45 * 1000);
+      return enriched;
+    })();
+
+    this.inFlightRecommendJobsForUser.set(cacheKey, work);
+    try {
+      return await work;
+    } finally {
+      this.inFlightRecommendJobsForUser.delete(cacheKey);
+    }
   }
-
   // async bestJobsGlobal(limit = 10, candidateLimit = 200) {
   //   const safeLimit = Math.min(limit, 20);
   //   const safeCandidateLimit = Math.min(candidateLimit, 120);
@@ -1599,92 +1671,108 @@ export class RecommendationAIService {
     ]);
 
     const cached = await this.cacheGet<unknown[]>(cacheKey);
-    if (cached) return cached;
+    if (cached !== null) return cached;
 
-    const companiesWithSignals =
-      await this.loadCompaniesWithSignalsCached(safeCandidateLimit);
+    const pending = this.inFlightTopCompaniesFeatured.get(cacheKey);
+    if (pending) return pending;
 
-    const prefiltered = companiesWithSignals
-      .slice()
-      .sort((a, b) => {
-        const hotA = a.signals.views + a.signals.saves + a.signals.applies;
-        const hotB = b.signals.views + b.signals.saves + b.signals.applies;
-        return hotB - hotA;
-      })
-      .slice(0, 10);
+    const work = (async (): Promise<unknown[]> => {
+      const companiesWithSignals =
+        await this.loadCompaniesWithSignalsCached(safeCandidateLimit);
 
-    // ========= NEW: Embedding layer cho featured companies =========
-    const anchorText =
-      'A highly featured, hot employer on a job platform: strong brand, many open jobs, high candidate engagement, modern culture, attractive benefits, and a clear, complete company profile.';
+      const prefiltered = companiesWithSignals
+        .slice()
+        .sort((a, b) => {
+          const hotA = a.signals.views + a.signals.saves + a.signals.applies;
+          const hotB = b.signals.views + b.signals.saves + b.signals.applies;
+          return hotB - hotA;
+        })
+        .slice(0, 10);
 
-    // Embed anchor
-    const [anchorVec] = await this.embeddings.embed([anchorText]);
+      // ========= NEW: Embedding layer cho featured companies =========
+      const anchorText =
+        'A highly featured, hot employer on a job platform: strong engagement, many active job openings, reputable brand, attractive benefits, and a clear, complete company profile.';
 
-    // Build text cho từng company
-    const companyTexts = prefiltered.map((c) => this.buildCompanyText(c));
+      // Default fallback: nếu embeddings bị lỗi/timeout thì vẫn trả kết quả ổn định
+      let prefilteredWithEmbedding = prefiltered.map((c) => ({
+        ...c,
+        embeddingScore: 0.5,
+      }));
 
-    // Embed companies
-    const companyVecs = await this.embeddings.embed(companyTexts);
+      try {
+        const [anchorVec] = await this.embeddings.embed([anchorText]);
 
-    // Gán embeddingScore (similarity với anchor) cho từng company, chuẩn hóa về [0,1]
-    const prefilteredWithEmbedding = prefiltered.map((c, idx) => {
-      const v = companyVecs[idx] ?? [];
-      const rawSim = this.cosineSimilarity(anchorVec, v); // [-1, 1]
-      const sim01 = (rawSim + 1) / 2; // [0, 1]
-      return { ...c, embeddingScore: sim01 };
-    });
+        const companyTexts = prefiltered.map((c) => this.buildCompanyText(c));
+        const companyVecs = await this.embeddings.embed(companyTexts);
 
-    const embeddingScoreByCompanyId = new Map(
-      prefilteredWithEmbedding.map((c) => [c.id, c.embeddingScore]),
-    );
+        prefilteredWithEmbedding = prefiltered.map((c, idx) => {
+          const v = companyVecs[idx] ?? [];
+          const rawSim = this.cosineSimilarity(anchorVec ?? [], v); // [-1, 1]
+          const sim01 = (rawSim + 1) / 2; // [0, 1]
+          return { ...c, embeddingScore: sim01 };
+        });
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        this.logger.warn(
+          `Embeddings unavailable for topCompaniesFeatured; fallback to embeddingScore=0.5. ${msg}`,
+        );
+      }
 
-    const system = {
-      role: 'system' as const,
-      content: [
-        'You are ranking FEATURED/HOT companies across the platform.',
-        'Prioritize short-term “nổi bật” signals:',
-        '- high engagement: views, saves, applies',
-        '- many open jobs & recent hiring activity',
-        '- featured partners / marketing flags',
-        '- complete & attractive company profile.',
-        '',
-        'You also receive candidateCompanies[i].embeddingScore in [0,1].',
-        'This measures how similar the company profile text is to an ideal globally attractive featured employer.',
-        'Use embeddingScore as a soft prior in addition to engagement and signals, not as the only factor.',
-        '',
-        'IMPORTANT: score must be a float between 0 and 1 (inclusive).',
-        'Return ONLY valid JSON matching:',
-        JSON.stringify({
-          recommendations: [
-            {
-              companyId: 0,
-              score: 0.0,
-              reasons: ['string'],
-              matchedSignals: ['string'],
-            },
-          ],
-        }),
-      ].join('\n'),
-    };
+      const system = {
+        role: 'system' as const,
+        content: [
+          'You are ranking FEATURED/HOT companies across the platform.',
+          'Prioritize short-term “nổi bật” signals:',
+          '- high engagement: views, saves, applies',
+          '- many open jobs & recent hiring activity',
+          '- featured partners / marketing flags',
+          '- complete & attractive company profile.',
+          '',
+          'You also receive candidateCompanies[i].embeddingScore in [0,1].',
+          'This measures how similar the company profile text is to an ideal globally attractive featured employer.',
+          'Use embeddingScore as a soft prior in addition to engagement and signals, not as the only factor.',
+          '',
+          'IMPORTANT: score must be a float between 0 and 1 (inclusive).',
+          'Return ONLY valid JSON matching:',
+          JSON.stringify({
+            recommendations: [
+              {
+                companyId: 0,
+                score: 0.0,
+                reasons: ['string'],
+                matchedSignals: ['string'],
+              },
+            ],
+          }),
+        ].join('\n'),
+      };
 
-    const userMsg = {
-      role: 'user' as const,
-      content: JSON.stringify(
-        {
-          candidateCompanies: prefilteredWithEmbedding,
-          constraints: { topK: safeLimit },
-        },
-        null,
-        2,
-      ),
-    };
+      const userMsg = {
+        role: 'user' as const,
+        content: JSON.stringify(
+          {
+            candidateCompanies: prefilteredWithEmbedding,
+            constraints: { topK: safeLimit },
+          },
+          null,
+          2,
+        ),
+      };
 
-    const raw = await this.openrouter.chat([system, userMsg]);
-    const validated = this.parseAiCompaniesOutput(raw);
-    const hydrated = await this.hydrateCompanies(validated.recommendations);
+      const raw = await this.openrouter.chat([system, userMsg]);
+      const validated = this.parseAiCompaniesOutput(raw);
+      const hydrated = await this.hydrateCompanies(validated.recommendations);
 
-    await this.cacheSet(cacheKey, hydrated, 5 * 60 * 1000);
-    return hydrated;
+      await this.cacheSet(cacheKey, hydrated, 5 * 60 * 1000);
+      return hydrated;
+    })();
+
+    this.inFlightTopCompaniesFeatured.set(cacheKey, work);
+    try {
+      return await work;
+    } finally {
+      this.inFlightTopCompaniesFeatured.delete(cacheKey);
+    }
   }
 
   async topCompaniesReputable(limit = 10, candidateLimit = 200) {
@@ -1700,87 +1788,107 @@ export class RecommendationAIService {
     ]);
 
     const cached = await this.cacheGet<unknown[]>(cacheKey);
-    if (cached) return cached;
+    if (cached !== null) return cached;
 
-    const companiesWithSignals =
-      await this.loadCompaniesWithSignalsCached(safeCandidateLimit);
+    const pending = this.inFlightTopCompaniesReputable.get(cacheKey);
+    if (pending) return pending;
 
-    const prefiltered = companiesWithSignals
-      .slice()
-      .sort((a, b) => {
-        const ra = (a.signals.avgRating ?? 0) * 10 + a.signals.reviewCount;
-        const rb = (b.signals.avgRating ?? 0) * 10 + b.signals.reviewCount;
-        if (rb !== ra) return rb - ra;
-        return b.signals.completenessScore - a.signals.completenessScore;
-      })
-      .slice(0, 10);
-    const anchorText =
-      'A highly reputable, trustworthy long-term employer: strong and consistent ratings, many approved reviews, clear and detailed company profile, stable size and foundedYear, transparent communication and positive employee sentiment.';
+    const work = (async (): Promise<unknown[]> => {
+      const companiesWithSignals =
+        await this.loadCompaniesWithSignalsCached(safeCandidateLimit);
 
-    // Embed anchor
-    const [anchorVec] = await this.embeddings.embed([anchorText]);
+      const prefiltered = companiesWithSignals
+        .slice()
+        .sort((a, b) => {
+          const ra = (a.signals.avgRating ?? 0) * 10 + a.signals.reviewCount;
+          const rb = (b.signals.avgRating ?? 0) * 10 + b.signals.reviewCount;
+          if (rb !== ra) return rb - ra;
+          return b.signals.completenessScore - a.signals.completenessScore;
+        })
+        .slice(0, 10);
+      const anchorText =
+        'A highly reputable, trustworthy long-term employer: strong employee reviews, positive workplace culture, stable operations, transparent policies, and a complete company profile.';
 
-    // Build text cho từng company
-    const companyTexts = prefiltered.map((c) => this.buildCompanyText(c));
+      // Default fallback: nếu embeddings bị lỗi/timeout thì vẫn trả kết quả ổn định
+      let prefilteredWithEmbedding = prefiltered.map((c) => ({
+        ...c,
+        embeddingScore: 0.5,
+      }));
 
-    // Embed companies
-    const companyVecs = await this.embeddings.embed(companyTexts);
+      try {
+        const [anchorVec] = await this.embeddings.embed([anchorText]);
 
-    // Gán embeddingScore (similarity với anchor) cho từng company, chuẩn hóa về [0,1]
-    const prefilteredWithEmbedding = prefiltered.map((c, idx) => {
-      const v = companyVecs[idx] ?? [];
-      const rawSim = this.cosineSimilarity(anchorVec, v); // [-1, 1]
-      const sim01 = (rawSim + 1) / 2; // [0, 1]
-      return { ...c, embeddingScore: sim01 };
-    });
+        const companyTexts = prefiltered.map((c) => this.buildCompanyText(c));
+        const companyVecs = await this.embeddings.embed(companyTexts);
 
-    const system = {
-      role: 'system' as const,
-      content: [
-        'You are ranking REPUTABLE/TRUSTWORTHY companies across the platform.',
-        'Prioritize long-term “uy tín” signals:',
-        '- high average rating & many approved reviews',
-        '- stable profile: foundedYear, size, industry, clear descriptions',
-        '- completenessScore high',
-        '- consistent engagement over time.',
-        '',
-        'You also receive candidateCompanies[i].embeddingScore in [0,1].',
-        'This measures how similar the company profile text is to an ideal highly reputable employer.',
-        'Use embeddingScore as a soft prior in addition to ratings, reviews, completeness and engagement, not as the only factor.',
-        '',
-        'IMPORTANT: score must be a float between 0 and 1 (inclusive).',
-        'Return ONLY valid JSON matching:',
-        JSON.stringify({
-          recommendations: [
-            {
-              companyId: 0,
-              score: 0.0,
-              reasons: ['string'],
-              matchedSignals: ['string'],
-            },
-          ],
-        }),
-      ].join('\n'),
-    };
+        prefilteredWithEmbedding = prefiltered.map((c, idx) => {
+          const v = companyVecs[idx] ?? [];
+          const rawSim = this.cosineSimilarity(anchorVec ?? [], v); // [-1, 1]
+          const sim01 = (rawSim + 1) / 2; // [0, 1]
+          return { ...c, embeddingScore: sim01 };
+        });
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        this.logger.warn(
+          `Embeddings unavailable for topCompaniesReputable; fallback to embeddingScore=0.5. ${msg}`,
+        );
+      }
 
-    const userMsg = {
-      role: 'user' as const,
-      content: JSON.stringify(
-        {
-          candidateCompanies: prefilteredWithEmbedding,
-          constraints: { topK: safeLimit },
-        },
-        null,
-        2,
-      ),
-    };
+      const system = {
+        role: 'system' as const,
+        content: [
+          'You are ranking REPUTABLE/TRUSTWORTHY companies across the platform.',
+          'Prioritize long-term “uy tín” signals:',
+          '- high average rating & many approved reviews',
+          '- stable profile: foundedYear, size, industry, clear descriptions',
+          '- completenessScore high',
+          '- consistent engagement over time.',
+          '',
+          'You also receive candidateCompanies[i].embeddingScore in [0,1].',
+          'This measures how similar the company profile text is to an ideal highly reputable employer.',
+          'Use embeddingScore as a soft prior in addition to ratings, reviews, completeness and engagement, not as the only factor.',
+          '',
+          'IMPORTANT: score must be a float between 0 and 1 (inclusive).',
+          'Return ONLY valid JSON matching:',
+          JSON.stringify({
+            recommendations: [
+              {
+                companyId: 0,
+                score: 0.0,
+                reasons: ['string'],
+                matchedSignals: ['string'],
+              },
+            ],
+          }),
+        ].join('\n'),
+      };
 
-    const raw = await this.openrouter.chat([system, userMsg]);
-    const validated = this.parseAiCompaniesOutput(raw);
-    const hydrated = await this.hydrateCompanies(validated.recommendations);
+      const userMsg = {
+        role: 'user' as const,
+        content: JSON.stringify(
+          {
+            candidateCompanies: prefilteredWithEmbedding,
+            constraints: { topK: safeLimit },
+          },
+          null,
+          2,
+        ),
+      };
 
-    await this.cacheSet(cacheKey, hydrated, 10 * 60 * 1000);
-    return hydrated;
+      const raw = await this.openrouter.chat([system, userMsg]);
+      const validated = this.parseAiCompaniesOutput(raw);
+      const hydrated = await this.hydrateCompanies(validated.recommendations);
+
+      await this.cacheSet(cacheKey, hydrated, 10 * 60 * 1000);
+      return hydrated;
+    })();
+
+    this.inFlightTopCompaniesReputable.set(cacheKey, work);
+    try {
+      return await work;
+    } finally {
+      this.inFlightTopCompaniesReputable.delete(cacheKey);
+    }
   }
 
   private async buildMarketDailySnapshot(candidateLimit: number) {
@@ -2360,71 +2468,96 @@ export class RecommendationAIService {
     const cacheKey = this.key(['ai', 'marketDailyV2', safeCandidateLimit]);
 
     const cached = await this.cacheGet<unknown>(cacheKey);
-    if (cached) return cached;
+    if (cached !== null) return cached;
 
-    const snapshot = await this.buildMarketDailySnapshot(safeCandidateLimit);
-    const validated = marketDailySnapshotSchema.parse(snapshot);
+    const pending = this.inFlightMarketDaily.get(cacheKey);
+    if (pending) return pending;
 
-    // ===== NEW: Embedding layer cho market health =====
-    const anchorText =
-      'A healthy, balanced labor market: enough open jobs, steady job growth, active candidates, strong but not extreme competition, healthy engagement funnel from views to applies, clear skills and salary signals, and high data quality and employer trust.';
+    const work = (async (): Promise<unknown> => {
+      const snapshot = await this.buildMarketDailySnapshot(safeCandidateLimit);
+      const validated = marketDailySnapshotSchema.parse(snapshot);
 
-    const marketText = this.buildMarketSnapshotText(validated);
+      // ===== NEW: Embedding layer cho market health =====
+      const anchorText =
+        'A healthy, balanced labor market: enough open jobs, steady job creation, reasonable competition, strong engagement, clear skills and salary signals, and high data quality and employer trust.';
 
-    let marketHealthEmbeddingScore = 0.5; // mặc định trung tính
-    if (marketText.trim().length > 0) {
-      const [anchorVec, marketVec] = await this.embeddings.embed([
-        anchorText,
-        marketText,
-      ]);
-      const rawSim = this.cosineSimilarity(anchorVec, marketVec); // [-1,1]
-      marketHealthEmbeddingScore = (rawSim + 1) / 2; // [0,1]
-    }
+      const marketText = this.buildMarketSnapshotText(validated);
 
-    const system = {
-      role: 'system' as const,
-      content: [
-        'You are a labor market analyst for a recruiting platform.',
-        'Given a rich market snapshot, produce marketScore, summary, alerts, recommendations.',
-        '',
-        'Scoring MUST consider these weighted pillars:',
-        '1) Supply health & growth (30%)',
-        '2) Demand & competition (25%)',
-        '3) Engagement heat & funnel (20%)',
-        '4) Skills/salary trends (15%)',
-        '5) Data quality & trust (10%)',
-        '',
-        'You also receive embeddingHint.marketHealthEmbeddingScore in [0,1].',
-        'This is a semantic similarity score between the current market snapshot and an ideal, healthy, well-balanced labor market.',
-        'Use it as a SOFT prior for marketScore (e.g. to choose between borderline cases), but always respect the numeric signals in snapshot as the primary source of truth.',
-        '',
-        'Return ONLY valid JSON matching schema:',
-        JSON.stringify(aiMarketDailyOutputSchema.shape, null, 2),
-      ].join('\n'),
-    };
+      // mặc định trung tính (0.5) và chỉ dùng embeddings như soft prior
+      let marketHealthEmbeddingScore = 0.5;
 
-    const userMsg = {
-      role: 'user' as const,
-      content: JSON.stringify(
-        {
-          snapshot: validated,
-          embeddingHint: {
-            marketHealthEmbeddingScore,
+      if (marketText.trim().length > 0) {
+        try {
+          const [anchorVec, marketVec] = await this.embeddings.embed([
+            anchorText,
+            marketText,
+          ]);
+
+          const rawSim = this.cosineSimilarity(
+            anchorVec ?? [],
+            marketVec ?? [],
+          ); // [-1,1]
+          marketHealthEmbeddingScore = (rawSim + 1) / 2; // [0,1]
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          this.logger.warn(
+            `Embeddings unavailable for marketDaily; keep marketHealthEmbeddingScore=0.5. ${msg}`,
+          );
+        }
+      }
+
+      const system = {
+        role: 'system' as const,
+        content: [
+          'You are a labor market analyst for a recruiting platform.',
+          'Given a rich market snapshot, produce marketScore, summary, alerts, recommendations.',
+          '',
+          'Scoring MUST consider these weighted pillars:',
+          '1) Supply health & growth (30%)',
+          '2) Demand & competition (25%)',
+          '3) Engagement heat & funnel (20%)',
+          '4) Skills/salary trends (15%)',
+          '5) Data quality & trust (10%)',
+          '',
+          'You also receive embeddingHint.marketHealthEmbeddingScore in [0,1].',
+          'This is a semantic similarity score between the current market snapshot and an ideal, healthy, well-balanced labor market.',
+          'Use it as a SOFT prior for marketScore (e.g. to choose between borderline cases), but always respect the numeric signals in snapshot as the primary source of truth.',
+          '',
+          'Return ONLY valid JSON matching schema:',
+          JSON.stringify(aiMarketDailyOutputSchema.shape, null, 2),
+        ].join('\n'),
+      };
+
+      const userMsg = {
+        role: 'user' as const,
+        content: JSON.stringify(
+          {
+            snapshot: validated,
+            embeddingHint: {
+              marketHealthEmbeddingScore,
+            },
           },
-        },
-        null,
-        2,
-      ),
-    };
+          null,
+          2,
+        ),
+      };
 
-    const raw = await this.openrouter.chat([system, userMsg]);
-    const ai = this.parseAiMarketDailyOutput(raw);
+      const raw = await this.openrouter.chat([system, userMsg]);
+      const ai = this.parseAiMarketDailyOutput(raw);
 
-    // Giữ nguyên payload trả về cho FE để không phá vỡ contract
-    const payload = { snapshot: validated, ai };
+      // Giữ nguyên payload trả về cho FE để không phá vỡ contract
+      const payload = { snapshot: validated, ai };
 
-    await this.cacheSet(cacheKey, payload, 10 * 60 * 1000);
-    return payload;
+      await this.cacheSet(cacheKey, payload, 10 * 60 * 1000);
+      return payload;
+    })();
+
+    this.inFlightMarketDaily.set(cacheKey, work);
+    try {
+      return await work;
+    } finally {
+      this.inFlightMarketDaily.delete(cacheKey);
+    }
   }
 
   // parse riêng cho market daily (reuse extract/repair)
