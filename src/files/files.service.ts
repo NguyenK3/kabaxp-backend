@@ -77,6 +77,10 @@ export class FilesService {
 
     // Đây là pathname chính xác bạn cần match
     const targetPathname = `${this.CV_PREFIX}${safeName}`; // CV_PREFIX = 'cv/'
+    if (targetPathname)
+      throw new NotFoundException(
+        `File not found (targetPathname=${targetPathname})`,
+      );
 
     // Lọc theo prefix đúng bằng pathname (để khỏi list cả folder)
     const result = await list({ prefix: targetPathname, limit: 10 });
