@@ -1,60 +1,95 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { CreateFileDto } from './dto/create-file.dto';
-import { UpdateFileDto } from './dto/update-file.dto';
-import { createReadStream, statSync } from 'fs';
-import { join, normalize, sep, basename as pathBasename } from 'path';
+import { put, list } from '@vercel/blob';
+import type { ReadableStream as WebReadableStream } from 'node:stream/web';
+import { Readable } from 'node:stream';
 
 @Injectable()
 export class FilesService {
-  // create(createFileDto: CreateFileDto) {
-  //   return 'This action adds a new file';
-  // }
-  //
-  // findAll() {
-  //   return `This action returns all files`;
-  // }
-  //
-  // findOne(id: number) {
-  //   return `This action returns a #${id} file`;
-  // }
-  //
-  // update(id: number, updateFileDto: UpdateFileDto) {
-  //   return `This action updates a #${id} file`;
-  // }
-  //
-  // remove(id: number) {
-  //   return `This action removes a #${id} file`;
-  // }
-  // private readonly base = join(process.cwd(), 'uploads', 'cv');
-  private readonly base =
-    process.env.CV_UPLOAD_DIR || join(process.cwd(), 'uploads', 'cv');
-  // streamCv(filename: string) {
-  //   const full = join(this.base, filename);
-  //   try {
-  //     const stat = statSync(full);
-  //     if (!stat.isFile()) throw new Error('Not a file');
-  //   } catch {
-  //     throw new BadRequestException('File not found');
-  //   }
-  //   return createReadStream(full);
-  // }
-  streamCv(filename: string) {
-    // Chỉ cho phép tên file (không slash)
-    const safe = pathBasename(filename);
-    const full = normalize(join(this.base, safe));
+  private readonly CV_PREFIX = 'cv/';
 
-    // Chặn path traversal ra khỏi base
-    const baseNorm = normalize(this.base + sep);
-    if (!full.startsWith(baseNorm)) {
-      throw new BadRequestException('Invalid filename');
-    }
+  /**
+   * Sanitize filename để tránh path traversal và ký tự lạ.
+   * - giữ lại a-zA-Z0-9 . _ -
+   * - thay các ký tự khác thành _
+   */
+  private sanitizeFilename(input: string): string {
+    const base = input.split('/').pop()?.split('\\').pop() || input;
+    const trimmed = base.trim();
+    if (!trimmed) throw new BadRequestException('Invalid filename');
 
-    try {
-      const stat = statSync(full);
-      if (!stat.isFile()) throw new Error('Not a file');
-    } catch {
+    const safe = trimmed.replace(/[^a-zA-Z0-9._-]/g, '_');
+    if (!safe) throw new BadRequestException('Invalid filename');
+
+    return safe;
+  }
+
+  /**
+   * Upload CV lên Vercel Blob
+   * - access: 'public' để có URL public (dễ tải/stream)
+   * - addRandomSuffix: false để pathname ổn định: cv/<filename>
+   *
+   * Lưu ý: Nếu bạn muốn chống trùng tên tốt hơn, có thể:
+   * - addRandomSuffix: true, và lưu blob.url/blob.pathname vào DB
+   */
+  async uploadCvToBlob(file: Express.Multer.File) {
+    const safeName = this.sanitizeFilename(file.originalname);
+    const pathname = `${this.CV_PREFIX}${safeName}`;
+
+    const blob = await put(pathname, file.buffer, {
+      access: 'public',
+      contentType: file.mimetype,
+      addRandomSuffix: false,
+    });
+
+    // blob.downloadUrl dùng để "always force download" theo docs :contentReference[oaicite:2]{index=2}
+    return {
+      url: blob.url,
+      downloadUrl: blob.downloadUrl,
+      pathname: blob.pathname,
+      contentType: file.mimetype,
+      size: file.size,
+      filename: safeName,
+    };
+  }
+
+  /**
+   * Stream CV từ Blob theo filename (không DB)
+   * - Tìm blob bằng list(prefix=cv/) rồi match pathname chính xác
+   * - fetch(blob.url) và trả về Readable stream
+   *
+   * Nếu số lượng file lớn, bạn nên lưu mapping filename -> blob.url/blob.pathname trong DB
+   * để tránh list mỗi lần tải.
+   */
+  async streamCvFromBlob(filename: string): Promise<{
+    stream: Readable;
+    contentType?: string;
+    resolvedFilename: string;
+  }> {
+    const safeName = this.sanitizeFilename(filename);
+    const targetPathname = `${this.CV_PREFIX}${safeName}`;
+
+    const result = await list({ prefix: this.CV_PREFIX, limit: 1000 });
+    const found = result.blobs.find((b) => b.pathname === targetPathname);
+
+    if (!found) {
       throw new BadRequestException('File not found');
     }
-    return createReadStream(full);
+
+    const res = await fetch(found.url);
+    if (!res.ok || !res.body) {
+      throw new BadRequestException('Failed to fetch file');
+    }
+
+    const contentType = res.headers.get('content-type') || undefined;
+
+    // Convert Web ReadableStream -> Node Readable
+    const webStream = res.body as unknown as WebReadableStream<Uint8Array>;
+    const nodeStream = Readable.fromWeb(webStream);
+
+    return {
+      stream: nodeStream,
+      contentType,
+      resolvedFilename: safeName,
+    };
   }
 }
