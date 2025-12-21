@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { put, list } from '@vercel/blob';
 import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 import { Readable } from 'node:stream';
@@ -65,31 +69,28 @@ export class FilesService {
     contentType?: string;
     resolvedFilename: string;
   }> {
-    const safeName = this.sanitizeFilename(filename);
-    const targetPathname = `${this.CV_PREFIX}${safeName}`;
+    // Decode nếu client gửi tên file có encode
+    const decoded = decodeURIComponent(filename);
+    const safeName = this.sanitizeFilename(decoded);
 
-    const result = await list({ prefix: this.CV_PREFIX, limit: 1000 });
+    // Đây là pathname chính xác bạn cần match
+    const targetPathname = `${this.CV_PREFIX}${safeName}`; // CV_PREFIX = 'cv/'
+
+    // Lọc theo prefix đúng bằng pathname (để khỏi list cả folder)
+    const result = await list({ prefix: targetPathname, limit: 10 });
+
     const found = result.blobs.find((b) => b.pathname === targetPathname);
-
-    if (!found) {
-      throw new BadRequestException('File not found');
-    }
+    if (!found) throw new NotFoundException('File not found');
 
     const res = await fetch(found.url);
-    if (!res.ok || !res.body) {
-      throw new BadRequestException('Failed to fetch file');
-    }
+    if (!res.ok) throw new BadRequestException('Failed to fetch file');
+    if (!res.body) throw new BadRequestException('Empty response body');
 
     const contentType = res.headers.get('content-type') || undefined;
 
-    // Convert Web ReadableStream -> Node Readable
     const webStream = res.body as unknown as WebReadableStream<Uint8Array>;
     const nodeStream = Readable.fromWeb(webStream);
 
-    return {
-      stream: nodeStream,
-      contentType,
-      resolvedFilename: safeName,
-    };
+    return { stream: nodeStream, contentType, resolvedFilename: safeName };
   }
 }
