@@ -23,27 +23,6 @@ import { ZodValidationPipe } from '../common/zod-validation.pipe';
 @Controller('files')
 export class FilesController {
   constructor(private readonly filesService: FilesService) {}
-
-  /**
-   * Upload CV lên Vercel Blob
-   * Form-data key: file
-   */
-  @Post('apply-file')
-  @UseInterceptors(
-    FileInterceptor('file', {
-      storage: memoryStorage(),
-      limits: { fileSize: 10 * 1024 * 1024 },
-      fileFilter: (_req, file, cb) => {
-        const ok = [
-          'application/pdf',
-          'application/msword',
-          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        ];
-        cb(null, ok.includes(file.mimetype));
-      },
-    }),
-  )
-
   /**
    * Stream CV từ Vercel Blob
    * mode=download: ép tải file (attachment)

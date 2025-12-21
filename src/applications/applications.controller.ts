@@ -19,7 +19,7 @@ import {
 } from '@nestjs/common';
 import express from 'express';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { diskStorage } from 'multer';
+import { diskStorage, memoryStorage } from 'multer';
 import { extname, basename, resolve as pathResolve } from 'path';
 import { randomBytes } from 'crypto';
 import { extension as mimeExtension } from 'mime-types';
@@ -116,54 +116,15 @@ export class ApplicationsController {
   @Post('apply-file')
   @UseInterceptors(
     FileInterceptor('file', {
-      storage: diskStorage({
-        destination: (
-          _req: Request,
-          _file: UploadedCvFile,
-          cb: (error: Error | null, destination: string) => void,
-        ): void => {
-          // Tạo thư mục uploads/cv nếu chưa có (an toàn cho Windows + Linux)
-          const dir = pathResolve(process.cwd(), 'uploads', 'cv');
-          //   try {
-          //     fs.mkdirSync(dir, { recursive: true });
-          //   } catch (e) {
-          //     return cb(e as Error, dir);
-          //   }
-          //   cb(null, dir);
-          // },
-          try {
-            fs.mkdirSync(uploadBase, { recursive: true });
-          } catch (e) {
-            // nếu mkdir fail -> báo lỗi rõ ràng
-            return cb(e as Error, uploadBase);
-          }
-          cb(null, uploadBase);
-        },
-        filename: (
-          req: Request & { user?: { id?: number } },
-          file: UploadedCvFile,
-          cb: (error: Error | null, filename: string) => void,
-        ): void => {
-          const ext =
-            extname(file.originalname) ||
-            '.' + (mimeExtension(file.mimetype) || 'bin');
-          const rnd = randomBytes(8).toString('hex');
-          const uid = Number(req?.user?.id) || 0;
-          cb(null, `cv_${uid}_${Date.now()}_${rnd}${ext}`);
-        },
-      }),
+      storage: memoryStorage(),
       limits: { fileSize: 10 * 1024 * 1024 },
-      fileFilter: (
-        _req: Request,
-        file: UploadedCvFile,
-        cb: (error: Error | null, acceptFile: boolean) => void,
-      ): void => {
+      fileFilter: (_req, file, cb) => {
         const ok = [
           'application/pdf',
           'application/msword',
           'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         ];
-        cb(null, ok.includes(file.mimetype)); // luôn truyền boolean
+        cb(null, ok.includes(file.mimetype));
       },
     }),
   )
@@ -172,10 +133,9 @@ export class ApplicationsController {
     @UploadedFile() file: Express.Multer.File,
     @Query(new ZodValidationPipe(StatusParamsSchema)) q: { jobPostId: number },
   ) {
-    // 1) Upload lên Blob
-    const blob = await this.filesService.uploadCvToBlob(file);
+    if (!file) throw new BadRequestException('Missing file');
 
-    // 2) Lưu blob.url vào DB thông qua ApplicationsService
+    const blob = await this.filesService.uploadCvToBlob(file);
     return this.applicationsService.applyWithFile(
       userId,
       q.jobPostId,
