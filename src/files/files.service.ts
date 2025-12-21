@@ -42,7 +42,7 @@ export class FilesService {
     const blob = await put(pathname, file.buffer, {
       access: 'public',
       contentType: file.mimetype,
-      addRandomSuffix: false,
+      addRandomSuffix: true,
     });
 
     // blob.downloadUrl dùng để "always force download" theo docs :contentReference[oaicite:2]{index=2}
