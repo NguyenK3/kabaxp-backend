@@ -3,6 +3,7 @@ import {
   ConflictException,
   HttpException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -95,6 +96,7 @@ export class ApplicationsService {
     private readonly http: HttpService,
     private readonly interviewService: InterviewService,
     private readonly kit: InterviewKitService,
+    private readonly logger = new Logger(ApplicationsService.name),
   ) {}
 
   /**
@@ -226,7 +228,7 @@ export class ApplicationsService {
 
   async applyWithFile(userId: number, jobPostId: number, cvUrl: string) {
     // if (!file) throw new BadRequestException('Missing file');
-
+    this.logger.log('[applyWithFile] cvUrl=', cvUrl);
     const jobPost = await this.prisma.jobPost.findUnique({
       where: { id: jobPostId },
       select: { id: true, status: true, validUntil: true },
