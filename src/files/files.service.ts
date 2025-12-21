@@ -81,15 +81,25 @@ export class FilesService {
     // Lọc theo prefix đúng bằng pathname (để khỏi list cả folder)
     const result = await list({ prefix: targetPathname, limit: 10 });
 
-    const found = result.blobs.find((b) => b.pathname === targetPathname);
-
-    // if (!found) throw new NotFoundException('File not found');
-    if (!found) {
+    if (!result.blobs?.length) {
       this.logger.warn(
-        `[streamCvFromBlob] File not found: filename=${filename} decoded=${decoded} safeName=${safeName} targetPathname=${targetPathname}`,
+        `[streamCvFromBlob] list empty: filename=${filename} targetPathname=${targetPathname}`,
       );
-      throw new NotFoundException('File not found');
+      throw new NotFoundException({
+        message: 'File not found',
+        targetPathname,
+      });
     }
+
+    // 1) ưu tiên match exact
+    // 2) nếu không có (do addRandomSuffix), fallback lấy blob đầu tiên theo prefix
+    const found =
+      result.blobs.find((b) => b.pathname === targetPathname) ??
+      result.blobs[0];
+
+    this.logger.warn(
+      `[streamCvFromBlob] resolved by prefix: targetPathname=${targetPathname} found.pathname=${found.pathname}`,
+    );
     const res = await fetch(found.url);
     if (!res.ok) throw new BadRequestException('Failed to fetch file');
     if (!res.body) throw new BadRequestException('Empty response body');
