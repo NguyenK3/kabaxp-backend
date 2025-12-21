@@ -46,6 +46,9 @@ export class FilesService {
       contentType: file.mimetype,
       addRandomSuffix: true,
     });
+    this.logger.log(
+      `[uploadCvToBlob] uploaded: originalname=${file.originalname} safeName=${safeName} blob.pathname=${blob.pathname}`,
+    );
 
     // blob.downloadUrl dùng để "always force download" theo docs :contentReference[oaicite:2]{index=2}
     return {
