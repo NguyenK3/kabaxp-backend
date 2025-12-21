@@ -77,15 +77,16 @@ export class FilesService {
 
     // Đây là pathname chính xác bạn cần match
     const targetPathname = `${this.CV_PREFIX}${safeName}`; // CV_PREFIX = 'cv/'
-    if (targetPathname)
-      throw new NotFoundException(
-        `File not found (targetPathname=${targetPathname})`,
-      );
 
     // Lọc theo prefix đúng bằng pathname (để khỏi list cả folder)
     const result = await list({ prefix: targetPathname, limit: 10 });
 
     const found = result.blobs.find((b) => b.pathname === targetPathname);
+    if (found) {
+      this.logger.log(
+        `[streamCvFromBlob] found blob: ${found.pathname} -> ${found.url}`,
+      );
+    }
     if (!found) throw new NotFoundException('File not found');
 
     const res = await fetch(found.url);
