@@ -46,13 +46,12 @@ async function bootstrap() {
 
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: [
+    allowedHeaders: ['Content-Type', 'Authorization', 'Range', 'Origin'],
+    exposedHeaders: [
       'Location',
       'Content-Disposition',
-      'Content-Type',
-      'Authorization',
-      'Range',
-      'Origin',
+      'Content-Range',
+      'Set-Cookie',
     ],
     optionsSuccessStatus: 204,
   };
