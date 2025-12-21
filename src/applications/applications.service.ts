@@ -224,12 +224,8 @@ export class ApplicationsService {
     return this.buildSummary(userId, input.jobPostId);
   }
 
-  async applyWithFile(
-    userId: number,
-    jobPostId: number,
-    file: UploadedCvFile,
-  ): Promise<ApplicationSummary> {
-    if (!file) throw new BadRequestException('Missing file');
+  async applyWithFile(userId: number, jobPostId: number, cvUrl: string) {
+    // if (!file) throw new BadRequestException('Missing file');
 
     const jobPost = await this.prisma.jobPost.findUnique({
       where: { id: jobPostId },
@@ -250,7 +246,7 @@ export class ApplicationsService {
     if (alreadyApplied) return this.buildSummary(userId, jobPostId);
 
     const now = new Date();
-    const storagePath = `uploads/cv/${file.filename}`;
+    // const storagePath = `uploads/cv/${file.filename}`;
 
     await this.prisma.$transaction(async (tx) => {
       const existingResume = await tx.resumePersonal.findFirst({
@@ -260,11 +256,11 @@ export class ApplicationsService {
       if (existingResume) {
         await tx.resumePersonal.update({
           where: { id: existingResume.id },
-          data: { linkCV: storagePath, addedDate: now },
+          data: { linkCV: cvUrl, addedDate: now },
         });
       } else {
         await tx.resumePersonal.create({
-          data: { userId, jobPostId, linkCV: storagePath, addedDate: now },
+          data: { userId, jobPostId, linkCV: cvUrl, addedDate: now },
         });
       }
       // THAY thế chỗ sequence: 1 bằng:

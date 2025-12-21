@@ -15,6 +15,9 @@ import { memoryStorage } from 'multer';
 import { FilesService } from './files.service';
 import { JwtAccessGuard } from '../auth/guards/jwt.guard';
 import { lookup as mimeLookup } from 'mime-types';
+import { CurrentUserId } from '../common/current-user.decorator';
+import { StatusParamsSchema } from '../shared/zod';
+import { ZodValidationPipe } from '../common/zod-validation.pipe';
 
 @UseGuards(JwtAccessGuard)
 @Controller('files')
@@ -25,26 +28,21 @@ export class FilesController {
    * Upload CV lên Vercel Blob
    * Form-data key: file
    */
-  @Post('cv')
+  @Post('apply-file')
   @UseInterceptors(
     FileInterceptor('file', {
       storage: memoryStorage(),
-      limits: {
-        // Cảnh báo: upload qua Function có thể dính limit payload của Vercel (~4.5MB).
-        // Nếu bạn cần upload lớn, nên dùng "client uploads" thay vì đi qua API này.
-        fileSize: 10 * 1024 * 1024, // 10MB (tuỳ bạn chỉnh)
+      limits: { fileSize: 10 * 1024 * 1024 },
+      fileFilter: (_req, file, cb) => {
+        const ok = [
+          'application/pdf',
+          'application/msword',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        ];
+        cb(null, ok.includes(file.mimetype));
       },
     }),
   )
-  async uploadCv(@UploadedFile() file?: Express.Multer.File) {
-    if (!file) throw new BadRequestException('Missing file');
-
-    // Bạn có thể validate thêm mimetype tại đây (pdf, docx...)
-    // Ví dụ: chỉ cho pdf
-    // if (file.mimetype !== 'application/pdf') throw new BadRequestException('Only PDF is allowed');
-
-    return await this.filesService.uploadCvToBlob(file);
-  }
 
   /**
    * Stream CV từ Vercel Blob

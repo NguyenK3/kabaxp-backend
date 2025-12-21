@@ -169,10 +169,18 @@ export class ApplicationsController {
   )
   async applyWithFile(
     @CurrentUserId() userId: number,
-    @UploadedFile() file: uploadedFile.UploadedCvFile,
+    @UploadedFile() file: Express.Multer.File,
     @Query(new ZodValidationPipe(StatusParamsSchema)) q: { jobPostId: number },
   ) {
-    return this.applicationsService.applyWithFile(userId, q.jobPostId, file);
+    // 1) Upload lên Blob
+    const blob = await this.filesService.uploadCvToBlob(file);
+
+    // 2) Lưu blob.url vào DB thông qua ApplicationsService
+    return this.applicationsService.applyWithFile(
+      userId,
+      q.jobPostId,
+      blob.url,
+    );
   }
 
   @Patch(':jobPostId/stage')
