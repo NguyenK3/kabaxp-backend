@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { put, list } from '@vercel/blob';
@@ -10,6 +11,7 @@ import { Readable } from 'node:stream';
 @Injectable()
 export class FilesService {
   private readonly CV_PREFIX = 'cv/';
+  private readonly logger = new Logger(FilesService.name);
 
   /**
    * Sanitize filename để tránh path traversal và ký tự lạ.
@@ -90,7 +92,9 @@ export class FilesService {
 
     const webStream = res.body as unknown as WebReadableStream<Uint8Array>;
     const nodeStream = Readable.fromWeb(webStream);
-
+    this.logger.log(
+      `[streamCvFromBlob] found.url=${found.url} found.pathname=${found.pathname}`,
+    );
     return { stream: nodeStream, contentType, resolvedFilename: safeName };
   }
 }
