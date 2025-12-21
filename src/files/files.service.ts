@@ -82,13 +82,14 @@ export class FilesService {
     const result = await list({ prefix: targetPathname, limit: 10 });
 
     const found = result.blobs.find((b) => b.pathname === targetPathname);
-    if (found) {
-      this.logger.log(
-        `[streamCvFromBlob] found blob: ${found.pathname} -> ${found.url}`,
-      );
-    }
-    if (!found) throw new NotFoundException('File not found');
 
+    // if (!found) throw new NotFoundException('File not found');
+    if (!found) {
+      this.logger.warn(
+        `[streamCvFromBlob] File not found: filename=${filename} decoded=${decoded} safeName=${safeName} targetPathname=${targetPathname}`,
+      );
+      throw new NotFoundException('File not found');
+    }
     const res = await fetch(found.url);
     if (!res.ok) throw new BadRequestException('Failed to fetch file');
     if (!res.body) throw new BadRequestException('Empty response body');
