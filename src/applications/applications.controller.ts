@@ -215,7 +215,8 @@ export class ApplicationsController {
 
     // Nếu là file local -> stream inline
     const filename = basename(link); // từ "uploads/cv/<filename>"
-    const stream = this.filesService.streamCv(filename); // đã kiểm tra tồn tại
+    const { stream, contentType, resolvedFilename } =
+      await this.filesService.streamCvFromBlob(filename);
     const type = mimeLookup(filename) || 'application/octet-stream';
     res.setHeader('Content-Type', type);
     res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
