@@ -175,10 +175,9 @@ export class ApplicationsController {
     if (!link) throw new NotFoundException('No CV on file');
 
     // Nếu là URL ngoài -> redirect 302
+    // Nếu là URL blob/public -> trả JSON cho frontend tự mở
     if (/^https?:\/\//i.test(link)) {
-      res.setHeader('Location', link);
-      res.status(302);
-      return;
+      return { url: link };
     }
 
     // Nếu là file local -> stream inline
