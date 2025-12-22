@@ -74,8 +74,8 @@ export class OpenRouterClient {
             temperature: 0, // was 0.2
             top_p: 0.9,
             max_tokens: 1400, // was 700
-            response_format: { type: 'json_object' },
-            stop: ['```'], // optional, helps avoid codefence tail
+            // response_format: { type: 'json_object' },
+            // stop: ['```'], // optional, helps avoid codefence tail
           };
 
           const res = await this.fetchWithTimeout(
