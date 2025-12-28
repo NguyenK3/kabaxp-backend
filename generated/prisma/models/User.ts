@@ -47,6 +47,7 @@ export type UserMinAggregateOutputType = {
   phoneNumber: string | null
   descriptionPersonal: string | null
   summaryPersonal: string | null
+  jobAlertsEnabled: boolean | null
   addedDate: Date | null
   updatedDate: Date | null
   deletedDate: Date | null
@@ -64,6 +65,7 @@ export type UserMaxAggregateOutputType = {
   phoneNumber: string | null
   descriptionPersonal: string | null
   summaryPersonal: string | null
+  jobAlertsEnabled: boolean | null
   addedDate: Date | null
   updatedDate: Date | null
   deletedDate: Date | null
@@ -82,6 +84,7 @@ export type UserCountAggregateOutputType = {
   imagePersonal: number
   descriptionPersonal: number
   summaryPersonal: number
+  jobAlertsEnabled: number
   addedDate: number
   updatedDate: number
   deletedDate: number
@@ -111,6 +114,7 @@ export type UserMinAggregateInputType = {
   phoneNumber?: true
   descriptionPersonal?: true
   summaryPersonal?: true
+  jobAlertsEnabled?: true
   addedDate?: true
   updatedDate?: true
   deletedDate?: true
@@ -128,6 +132,7 @@ export type UserMaxAggregateInputType = {
   phoneNumber?: true
   descriptionPersonal?: true
   summaryPersonal?: true
+  jobAlertsEnabled?: true
   addedDate?: true
   updatedDate?: true
   deletedDate?: true
@@ -146,6 +151,7 @@ export type UserCountAggregateInputType = {
   imagePersonal?: true
   descriptionPersonal?: true
   summaryPersonal?: true
+  jobAlertsEnabled?: true
   addedDate?: true
   updatedDate?: true
   deletedDate?: true
@@ -251,6 +257,7 @@ export type UserGroupByOutputType = {
   imagePersonal: runtime.JsonValue | null
   descriptionPersonal: string | null
   summaryPersonal: string | null
+  jobAlertsEnabled: boolean
   addedDate: Date
   updatedDate: Date
   deletedDate: Date | null
@@ -292,6 +299,7 @@ export type UserWhereInput = {
   imagePersonal?: Prisma.JsonNullableFilter<"User">
   descriptionPersonal?: Prisma.StringNullableFilter<"User"> | string | null
   summaryPersonal?: Prisma.StringNullableFilter<"User"> | string | null
+  jobAlertsEnabled?: Prisma.BoolFilter<"User"> | boolean
   addedDate?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"User"> | Date | string
   deletedDate?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -341,6 +349,7 @@ export type UserWhereInput = {
   JobPostView?: Prisma.JobPostViewListRelationFilter
   JobPostSave?: Prisma.JobPostSaveListRelationFilter
   RecommendationLog?: Prisma.RecommendationLogListRelationFilter
+  EmailNotificationLog?: Prisma.EmailNotificationLogListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -355,6 +364,7 @@ export type UserOrderByWithRelationInput = {
   imagePersonal?: Prisma.SortOrderInput | Prisma.SortOrder
   descriptionPersonal?: Prisma.SortOrderInput | Prisma.SortOrder
   summaryPersonal?: Prisma.SortOrderInput | Prisma.SortOrder
+  jobAlertsEnabled?: Prisma.SortOrder
   addedDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   deletedDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -404,6 +414,7 @@ export type UserOrderByWithRelationInput = {
   JobPostView?: Prisma.JobPostViewOrderByRelationAggregateInput
   JobPostSave?: Prisma.JobPostSaveOrderByRelationAggregateInput
   RecommendationLog?: Prisma.RecommendationLogOrderByRelationAggregateInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -421,6 +432,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   imagePersonal?: Prisma.JsonNullableFilter<"User">
   descriptionPersonal?: Prisma.StringNullableFilter<"User"> | string | null
   summaryPersonal?: Prisma.StringNullableFilter<"User"> | string | null
+  jobAlertsEnabled?: Prisma.BoolFilter<"User"> | boolean
   addedDate?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"User"> | Date | string
   deletedDate?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -470,6 +482,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   JobPostView?: Prisma.JobPostViewListRelationFilter
   JobPostSave?: Prisma.JobPostSaveListRelationFilter
   RecommendationLog?: Prisma.RecommendationLogListRelationFilter
+  EmailNotificationLog?: Prisma.EmailNotificationLogListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -484,6 +497,7 @@ export type UserOrderByWithAggregationInput = {
   imagePersonal?: Prisma.SortOrderInput | Prisma.SortOrder
   descriptionPersonal?: Prisma.SortOrderInput | Prisma.SortOrder
   summaryPersonal?: Prisma.SortOrderInput | Prisma.SortOrder
+  jobAlertsEnabled?: Prisma.SortOrder
   addedDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   deletedDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -510,6 +524,7 @@ export type UserScalarWhereWithAggregatesInput = {
   imagePersonal?: Prisma.JsonNullableWithAggregatesFilter<"User">
   descriptionPersonal?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   summaryPersonal?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  jobAlertsEnabled?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   addedDate?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedDate?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   deletedDate?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -527,6 +542,7 @@ export type UserCreateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -575,6 +591,7 @@ export type UserCreateInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -589,6 +606,7 @@ export type UserUncheckedCreateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -637,6 +655,7 @@ export type UserUncheckedCreateInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -650,6 +669,7 @@ export type UserUpdateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -698,6 +718,7 @@ export type UserUpdateInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -712,6 +733,7 @@ export type UserUncheckedUpdateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -760,6 +782,7 @@ export type UserUncheckedUpdateInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -774,6 +797,7 @@ export type UserCreateManyInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -791,6 +815,7 @@ export type UserUpdateManyMutationInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -808,6 +833,7 @@ export type UserUncheckedUpdateManyInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -826,6 +852,7 @@ export type UserCountOrderByAggregateInput = {
   imagePersonal?: Prisma.SortOrder
   descriptionPersonal?: Prisma.SortOrder
   summaryPersonal?: Prisma.SortOrder
+  jobAlertsEnabled?: Prisma.SortOrder
   addedDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   deletedDate?: Prisma.SortOrder
@@ -848,6 +875,7 @@ export type UserMaxOrderByAggregateInput = {
   phoneNumber?: Prisma.SortOrder
   descriptionPersonal?: Prisma.SortOrder
   summaryPersonal?: Prisma.SortOrder
+  jobAlertsEnabled?: Prisma.SortOrder
   addedDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   deletedDate?: Prisma.SortOrder
@@ -865,6 +893,7 @@ export type UserMinOrderByAggregateInput = {
   phoneNumber?: Prisma.SortOrder
   descriptionPersonal?: Prisma.SortOrder
   summaryPersonal?: Prisma.SortOrder
+  jobAlertsEnabled?: Prisma.SortOrder
   addedDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   deletedDate?: Prisma.SortOrder
@@ -906,6 +935,10 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -1596,6 +1629,20 @@ export type UserUpdateOneRequiredWithoutRecommendationLogNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecommendationLogInput, Prisma.UserUpdateWithoutRecommendationLogInput>, Prisma.UserUncheckedUpdateWithoutRecommendationLogInput>
 }
 
+export type UserCreateNestedOneWithoutEmailNotificationLogInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEmailNotificationLogInput, Prisma.UserUncheckedCreateWithoutEmailNotificationLogInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEmailNotificationLogInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutEmailNotificationLogNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEmailNotificationLogInput, Prisma.UserUncheckedCreateWithoutEmailNotificationLogInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEmailNotificationLogInput
+  upsert?: Prisma.UserUpsertWithoutEmailNotificationLogInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEmailNotificationLogInput, Prisma.UserUpdateWithoutEmailNotificationLogInput>, Prisma.UserUncheckedUpdateWithoutEmailNotificationLogInput>
+}
+
 export type UserCreateWithoutCredentialsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
@@ -1607,6 +1654,7 @@ export type UserCreateWithoutCredentialsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -1654,6 +1702,7 @@ export type UserCreateWithoutCredentialsInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCredentialsInput = {
@@ -1668,6 +1717,7 @@ export type UserUncheckedCreateWithoutCredentialsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -1715,6 +1765,7 @@ export type UserUncheckedCreateWithoutCredentialsInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCredentialsInput = {
@@ -1733,6 +1784,7 @@ export type UserCreateWithoutUserCredentialInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -1780,6 +1832,7 @@ export type UserCreateWithoutUserCredentialInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUserCredentialInput = {
@@ -1794,6 +1847,7 @@ export type UserUncheckedCreateWithoutUserCredentialInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -1841,6 +1895,7 @@ export type UserUncheckedCreateWithoutUserCredentialInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUserCredentialInput = {
@@ -1875,6 +1930,7 @@ export type UserUpdateWithoutCredentialsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1922,6 +1978,7 @@ export type UserUpdateWithoutCredentialsInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCredentialsInput = {
@@ -1936,6 +1993,7 @@ export type UserUncheckedUpdateWithoutCredentialsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1983,6 +2041,7 @@ export type UserUncheckedUpdateWithoutCredentialsInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutUserCredentialInput = {
@@ -2016,6 +2075,7 @@ export type UserScalarWhereInput = {
   imagePersonal?: Prisma.JsonNullableFilter<"User">
   descriptionPersonal?: Prisma.StringNullableFilter<"User"> | string | null
   summaryPersonal?: Prisma.StringNullableFilter<"User"> | string | null
+  jobAlertsEnabled?: Prisma.BoolFilter<"User"> | boolean
   addedDate?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"User"> | Date | string
   deletedDate?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -2033,6 +2093,7 @@ export type UserCreateWithoutOauthAccountsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -2080,6 +2141,7 @@ export type UserCreateWithoutOauthAccountsInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOauthAccountsInput = {
@@ -2094,6 +2156,7 @@ export type UserUncheckedCreateWithoutOauthAccountsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -2141,6 +2204,7 @@ export type UserUncheckedCreateWithoutOauthAccountsInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOauthAccountsInput = {
@@ -2159,6 +2223,7 @@ export type UserCreateWithoutOAuthAccountInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -2206,6 +2271,7 @@ export type UserCreateWithoutOAuthAccountInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOAuthAccountInput = {
@@ -2220,6 +2286,7 @@ export type UserUncheckedCreateWithoutOAuthAccountInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -2267,6 +2334,7 @@ export type UserUncheckedCreateWithoutOAuthAccountInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOAuthAccountInput = {
@@ -2296,6 +2364,7 @@ export type UserUpdateWithoutOauthAccountsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2343,6 +2412,7 @@ export type UserUpdateWithoutOauthAccountsInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOauthAccountsInput = {
@@ -2357,6 +2427,7 @@ export type UserUncheckedUpdateWithoutOauthAccountsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2404,6 +2475,7 @@ export type UserUncheckedUpdateWithoutOauthAccountsInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutOAuthAccountInput = {
@@ -2428,6 +2500,7 @@ export type UserUpdateWithoutOAuthAccountInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2475,6 +2548,7 @@ export type UserUpdateWithoutOAuthAccountInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOAuthAccountInput = {
@@ -2489,6 +2563,7 @@ export type UserUncheckedUpdateWithoutOAuthAccountInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2536,6 +2611,7 @@ export type UserUncheckedUpdateWithoutOAuthAccountInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -2549,6 +2625,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -2596,6 +2673,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -2610,6 +2688,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -2657,6 +2736,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -2675,6 +2755,7 @@ export type UserCreateWithoutRefreshTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -2722,6 +2803,7 @@ export type UserCreateWithoutRefreshTokenInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokenInput = {
@@ -2736,6 +2818,7 @@ export type UserUncheckedCreateWithoutRefreshTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -2783,6 +2866,7 @@ export type UserUncheckedCreateWithoutRefreshTokenInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokenInput = {
@@ -2812,6 +2896,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2859,6 +2944,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -2873,6 +2959,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2920,6 +3007,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutRefreshTokenInput = {
@@ -2944,6 +3032,7 @@ export type UserUpdateWithoutRefreshTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2991,6 +3080,7 @@ export type UserUpdateWithoutRefreshTokenInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokenInput = {
@@ -3005,6 +3095,7 @@ export type UserUncheckedUpdateWithoutRefreshTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3052,6 +3143,7 @@ export type UserUncheckedUpdateWithoutRefreshTokenInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailTokensInput = {
@@ -3065,6 +3157,7 @@ export type UserCreateWithoutEmailTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -3112,6 +3205,7 @@ export type UserCreateWithoutEmailTokensInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailTokensInput = {
@@ -3126,6 +3220,7 @@ export type UserUncheckedCreateWithoutEmailTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -3173,6 +3268,7 @@ export type UserUncheckedCreateWithoutEmailTokensInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailTokensInput = {
@@ -3191,6 +3287,7 @@ export type UserCreateWithoutEmailVerificationTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -3238,6 +3335,7 @@ export type UserCreateWithoutEmailVerificationTokenInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailVerificationTokenInput = {
@@ -3252,6 +3350,7 @@ export type UserUncheckedCreateWithoutEmailVerificationTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -3299,6 +3398,7 @@ export type UserUncheckedCreateWithoutEmailVerificationTokenInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailVerificationTokenInput = {
@@ -3328,6 +3428,7 @@ export type UserUpdateWithoutEmailTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3375,6 +3476,7 @@ export type UserUpdateWithoutEmailTokensInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailTokensInput = {
@@ -3389,6 +3491,7 @@ export type UserUncheckedUpdateWithoutEmailTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3436,6 +3539,7 @@ export type UserUncheckedUpdateWithoutEmailTokensInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutEmailVerificationTokenInput = {
@@ -3460,6 +3564,7 @@ export type UserUpdateWithoutEmailVerificationTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3507,6 +3612,7 @@ export type UserUpdateWithoutEmailVerificationTokenInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailVerificationTokenInput = {
@@ -3521,6 +3627,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3568,6 +3675,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokenInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutResetTokensInput = {
@@ -3581,6 +3689,7 @@ export type UserCreateWithoutResetTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -3628,6 +3737,7 @@ export type UserCreateWithoutResetTokensInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutResetTokensInput = {
@@ -3642,6 +3752,7 @@ export type UserUncheckedCreateWithoutResetTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -3689,6 +3800,7 @@ export type UserUncheckedCreateWithoutResetTokensInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutResetTokensInput = {
@@ -3707,6 +3819,7 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -3754,6 +3867,7 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
@@ -3768,6 +3882,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -3815,6 +3930,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokenInput = {
@@ -3844,6 +3960,7 @@ export type UserUpdateWithoutResetTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3891,6 +4008,7 @@ export type UserUpdateWithoutResetTokensInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResetTokensInput = {
@@ -3905,6 +4023,7 @@ export type UserUncheckedUpdateWithoutResetTokensInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3952,6 +4071,7 @@ export type UserUncheckedUpdateWithoutResetTokensInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutPasswordResetTokenInput = {
@@ -3976,6 +4096,7 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4023,6 +4144,7 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
@@ -4037,6 +4159,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4084,6 +4207,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLoginAttemptsInput = {
@@ -4097,6 +4221,7 @@ export type UserCreateWithoutLoginAttemptsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -4144,6 +4269,7 @@ export type UserCreateWithoutLoginAttemptsInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLoginAttemptsInput = {
@@ -4158,6 +4284,7 @@ export type UserUncheckedCreateWithoutLoginAttemptsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -4205,6 +4332,7 @@ export type UserUncheckedCreateWithoutLoginAttemptsInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLoginAttemptsInput = {
@@ -4234,6 +4362,7 @@ export type UserUpdateWithoutLoginAttemptsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4281,6 +4410,7 @@ export type UserUpdateWithoutLoginAttemptsInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLoginAttemptsInput = {
@@ -4295,6 +4425,7 @@ export type UserUncheckedUpdateWithoutLoginAttemptsInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4342,6 +4473,7 @@ export type UserUncheckedUpdateWithoutLoginAttemptsInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCompanySubscriptionInput = {
@@ -4355,6 +4487,7 @@ export type UserCreateWithoutCompanySubscriptionInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -4402,6 +4535,7 @@ export type UserCreateWithoutCompanySubscriptionInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCompanySubscriptionInput = {
@@ -4416,6 +4550,7 @@ export type UserUncheckedCreateWithoutCompanySubscriptionInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -4463,6 +4598,7 @@ export type UserUncheckedCreateWithoutCompanySubscriptionInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCompanySubscriptionInput = {
@@ -4492,6 +4628,7 @@ export type UserUpdateWithoutCompanySubscriptionInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4539,6 +4676,7 @@ export type UserUpdateWithoutCompanySubscriptionInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCompanySubscriptionInput = {
@@ -4553,6 +4691,7 @@ export type UserUncheckedUpdateWithoutCompanySubscriptionInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4600,6 +4739,7 @@ export type UserUncheckedUpdateWithoutCompanySubscriptionInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCompanyReviewInput = {
@@ -4613,6 +4753,7 @@ export type UserCreateWithoutCompanyReviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -4660,6 +4801,7 @@ export type UserCreateWithoutCompanyReviewInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCompanyReviewInput = {
@@ -4674,6 +4816,7 @@ export type UserUncheckedCreateWithoutCompanyReviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -4721,6 +4864,7 @@ export type UserUncheckedCreateWithoutCompanyReviewInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCompanyReviewInput = {
@@ -4750,6 +4894,7 @@ export type UserUpdateWithoutCompanyReviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4797,6 +4942,7 @@ export type UserUpdateWithoutCompanyReviewInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCompanyReviewInput = {
@@ -4811,6 +4957,7 @@ export type UserUncheckedUpdateWithoutCompanyReviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4858,6 +5005,7 @@ export type UserUncheckedUpdateWithoutCompanyReviewInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmployeeCompanyInput = {
@@ -4871,6 +5019,7 @@ export type UserCreateWithoutEmployeeCompanyInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -4918,6 +5067,7 @@ export type UserCreateWithoutEmployeeCompanyInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeCompanyInput = {
@@ -4932,6 +5082,7 @@ export type UserUncheckedCreateWithoutEmployeeCompanyInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -4979,6 +5130,7 @@ export type UserUncheckedCreateWithoutEmployeeCompanyInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeCompanyInput = {
@@ -5008,6 +5160,7 @@ export type UserUpdateWithoutEmployeeCompanyInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5055,6 +5208,7 @@ export type UserUpdateWithoutEmployeeCompanyInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeCompanyInput = {
@@ -5069,6 +5223,7 @@ export type UserUncheckedUpdateWithoutEmployeeCompanyInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5116,6 +5271,7 @@ export type UserUncheckedUpdateWithoutEmployeeCompanyInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJobDescriptionInput = {
@@ -5129,6 +5285,7 @@ export type UserCreateWithoutJobDescriptionInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -5176,6 +5333,7 @@ export type UserCreateWithoutJobDescriptionInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobDescriptionInput = {
@@ -5190,6 +5348,7 @@ export type UserUncheckedCreateWithoutJobDescriptionInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -5237,6 +5396,7 @@ export type UserUncheckedCreateWithoutJobDescriptionInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobDescriptionInput = {
@@ -5266,6 +5426,7 @@ export type UserUpdateWithoutJobDescriptionInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5313,6 +5474,7 @@ export type UserUpdateWithoutJobDescriptionInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobDescriptionInput = {
@@ -5327,6 +5489,7 @@ export type UserUncheckedUpdateWithoutJobDescriptionInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5374,6 +5537,7 @@ export type UserUncheckedUpdateWithoutJobDescriptionInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJobPostsAsRecruiterInput = {
@@ -5387,6 +5551,7 @@ export type UserCreateWithoutJobPostsAsRecruiterInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -5434,6 +5599,7 @@ export type UserCreateWithoutJobPostsAsRecruiterInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobPostsAsRecruiterInput = {
@@ -5448,6 +5614,7 @@ export type UserUncheckedCreateWithoutJobPostsAsRecruiterInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -5495,6 +5662,7 @@ export type UserUncheckedCreateWithoutJobPostsAsRecruiterInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobPostsAsRecruiterInput = {
@@ -5513,6 +5681,7 @@ export type UserCreateWithoutJobPostsAsHiringManagerInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -5560,6 +5729,7 @@ export type UserCreateWithoutJobPostsAsHiringManagerInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobPostsAsHiringManagerInput = {
@@ -5574,6 +5744,7 @@ export type UserUncheckedCreateWithoutJobPostsAsHiringManagerInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -5621,6 +5792,7 @@ export type UserUncheckedCreateWithoutJobPostsAsHiringManagerInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobPostsAsHiringManagerInput = {
@@ -5639,6 +5811,7 @@ export type UserCreateWithoutJobPostInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -5686,6 +5859,7 @@ export type UserCreateWithoutJobPostInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobPostInput = {
@@ -5700,6 +5874,7 @@ export type UserUncheckedCreateWithoutJobPostInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -5747,6 +5922,7 @@ export type UserUncheckedCreateWithoutJobPostInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobPostInput = {
@@ -5776,6 +5952,7 @@ export type UserUpdateWithoutJobPostsAsRecruiterInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5823,6 +6000,7 @@ export type UserUpdateWithoutJobPostsAsRecruiterInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobPostsAsRecruiterInput = {
@@ -5837,6 +6015,7 @@ export type UserUncheckedUpdateWithoutJobPostsAsRecruiterInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5884,6 +6063,7 @@ export type UserUncheckedUpdateWithoutJobPostsAsRecruiterInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutJobPostsAsHiringManagerInput = {
@@ -5908,6 +6088,7 @@ export type UserUpdateWithoutJobPostsAsHiringManagerInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5955,6 +6136,7 @@ export type UserUpdateWithoutJobPostsAsHiringManagerInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobPostsAsHiringManagerInput = {
@@ -5969,6 +6151,7 @@ export type UserUncheckedUpdateWithoutJobPostsAsHiringManagerInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6016,6 +6199,7 @@ export type UserUncheckedUpdateWithoutJobPostsAsHiringManagerInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutJobPostInput = {
@@ -6040,6 +6224,7 @@ export type UserUpdateWithoutJobPostInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6087,6 +6272,7 @@ export type UserUpdateWithoutJobPostInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobPostInput = {
@@ -6101,6 +6287,7 @@ export type UserUncheckedUpdateWithoutJobPostInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6148,6 +6335,7 @@ export type UserUncheckedUpdateWithoutJobPostInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJobPostViewInput = {
@@ -6161,6 +6349,7 @@ export type UserCreateWithoutJobPostViewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -6208,6 +6397,7 @@ export type UserCreateWithoutJobPostViewInput = {
   CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobPostViewInput = {
@@ -6222,6 +6412,7 @@ export type UserUncheckedCreateWithoutJobPostViewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -6269,6 +6460,7 @@ export type UserUncheckedCreateWithoutJobPostViewInput = {
   CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobPostViewInput = {
@@ -6298,6 +6490,7 @@ export type UserUpdateWithoutJobPostViewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6345,6 +6538,7 @@ export type UserUpdateWithoutJobPostViewInput = {
   CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobPostViewInput = {
@@ -6359,6 +6553,7 @@ export type UserUncheckedUpdateWithoutJobPostViewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6406,6 +6601,7 @@ export type UserUncheckedUpdateWithoutJobPostViewInput = {
   CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJobPostSaveInput = {
@@ -6419,6 +6615,7 @@ export type UserCreateWithoutJobPostSaveInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -6466,6 +6663,7 @@ export type UserCreateWithoutJobPostSaveInput = {
   CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutUserInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobPostSaveInput = {
@@ -6480,6 +6678,7 @@ export type UserUncheckedCreateWithoutJobPostSaveInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -6527,6 +6726,7 @@ export type UserUncheckedCreateWithoutJobPostSaveInput = {
   CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutUserInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobPostSaveInput = {
@@ -6556,6 +6756,7 @@ export type UserUpdateWithoutJobPostSaveInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6603,6 +6804,7 @@ export type UserUpdateWithoutJobPostSaveInput = {
   CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutUserNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobPostSaveInput = {
@@ -6617,6 +6819,7 @@ export type UserUncheckedUpdateWithoutJobPostSaveInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6664,6 +6867,7 @@ export type UserUncheckedUpdateWithoutJobPostSaveInput = {
   CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutUserNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJDReviewInput = {
@@ -6677,6 +6881,7 @@ export type UserCreateWithoutJDReviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -6724,6 +6929,7 @@ export type UserCreateWithoutJDReviewInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJDReviewInput = {
@@ -6738,6 +6944,7 @@ export type UserUncheckedCreateWithoutJDReviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -6785,6 +6992,7 @@ export type UserUncheckedCreateWithoutJDReviewInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJDReviewInput = {
@@ -6814,6 +7022,7 @@ export type UserUpdateWithoutJDReviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6861,6 +7070,7 @@ export type UserUpdateWithoutJDReviewInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJDReviewInput = {
@@ -6875,6 +7085,7 @@ export type UserUncheckedUpdateWithoutJDReviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6922,6 +7133,7 @@ export type UserUncheckedUpdateWithoutJDReviewInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutResumePersonalInput = {
@@ -6935,6 +7147,7 @@ export type UserCreateWithoutResumePersonalInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -6982,6 +7195,7 @@ export type UserCreateWithoutResumePersonalInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutResumePersonalInput = {
@@ -6996,6 +7210,7 @@ export type UserUncheckedCreateWithoutResumePersonalInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -7043,6 +7258,7 @@ export type UserUncheckedCreateWithoutResumePersonalInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutResumePersonalInput = {
@@ -7072,6 +7288,7 @@ export type UserUpdateWithoutResumePersonalInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7119,6 +7336,7 @@ export type UserUpdateWithoutResumePersonalInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResumePersonalInput = {
@@ -7133,6 +7351,7 @@ export type UserUncheckedUpdateWithoutResumePersonalInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7180,6 +7399,7 @@ export type UserUncheckedUpdateWithoutResumePersonalInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutUserRoleInput = {
@@ -7193,6 +7413,7 @@ export type UserCreateWithoutUserRoleInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -7240,6 +7461,7 @@ export type UserCreateWithoutUserRoleInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUserRoleInput = {
@@ -7254,6 +7476,7 @@ export type UserUncheckedCreateWithoutUserRoleInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -7301,6 +7524,7 @@ export type UserUncheckedCreateWithoutUserRoleInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUserRoleInput = {
@@ -7330,6 +7554,7 @@ export type UserUpdateWithoutUserRoleInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7377,6 +7602,7 @@ export type UserUpdateWithoutUserRoleInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserRoleInput = {
@@ -7391,6 +7617,7 @@ export type UserUncheckedUpdateWithoutUserRoleInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7438,6 +7665,7 @@ export type UserUncheckedUpdateWithoutUserRoleInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogInput = {
@@ -7451,6 +7679,7 @@ export type UserCreateWithoutAuditLogInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -7498,6 +7727,7 @@ export type UserCreateWithoutAuditLogInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogInput = {
@@ -7512,6 +7742,7 @@ export type UserUncheckedCreateWithoutAuditLogInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -7559,6 +7790,7 @@ export type UserUncheckedCreateWithoutAuditLogInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogInput = {
@@ -7588,6 +7820,7 @@ export type UserUpdateWithoutAuditLogInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7635,6 +7868,7 @@ export type UserUpdateWithoutAuditLogInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogInput = {
@@ -7649,6 +7883,7 @@ export type UserUncheckedUpdateWithoutAuditLogInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7696,6 +7931,7 @@ export type UserUncheckedUpdateWithoutAuditLogInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInterviewInput = {
@@ -7709,6 +7945,7 @@ export type UserCreateWithoutInterviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -7756,6 +7993,7 @@ export type UserCreateWithoutInterviewInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInterviewInput = {
@@ -7770,6 +8008,7 @@ export type UserUncheckedCreateWithoutInterviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -7817,6 +8056,7 @@ export type UserUncheckedCreateWithoutInterviewInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInterviewInput = {
@@ -7846,6 +8086,7 @@ export type UserUpdateWithoutInterviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7893,6 +8134,7 @@ export type UserUpdateWithoutInterviewInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInterviewInput = {
@@ -7907,6 +8149,7 @@ export type UserUncheckedUpdateWithoutInterviewInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7954,6 +8197,7 @@ export type UserUncheckedUpdateWithoutInterviewInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInterviewFeedbackInput = {
@@ -7967,6 +8211,7 @@ export type UserCreateWithoutInterviewFeedbackInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -8014,6 +8259,7 @@ export type UserCreateWithoutInterviewFeedbackInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInterviewFeedbackInput = {
@@ -8028,6 +8274,7 @@ export type UserUncheckedCreateWithoutInterviewFeedbackInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -8075,6 +8322,7 @@ export type UserUncheckedCreateWithoutInterviewFeedbackInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInterviewFeedbackInput = {
@@ -8104,6 +8352,7 @@ export type UserUpdateWithoutInterviewFeedbackInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8151,6 +8400,7 @@ export type UserUpdateWithoutInterviewFeedbackInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInterviewFeedbackInput = {
@@ -8165,6 +8415,7 @@ export type UserUncheckedUpdateWithoutInterviewFeedbackInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8212,6 +8463,7 @@ export type UserUncheckedUpdateWithoutInterviewFeedbackInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAICountInput = {
@@ -8225,6 +8477,7 @@ export type UserCreateWithoutAICountInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -8272,6 +8525,7 @@ export type UserCreateWithoutAICountInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAICountInput = {
@@ -8286,6 +8540,7 @@ export type UserUncheckedCreateWithoutAICountInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -8333,6 +8588,7 @@ export type UserUncheckedCreateWithoutAICountInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAICountInput = {
@@ -8362,6 +8618,7 @@ export type UserUpdateWithoutAICountInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8409,6 +8666,7 @@ export type UserUpdateWithoutAICountInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAICountInput = {
@@ -8423,6 +8681,7 @@ export type UserUncheckedUpdateWithoutAICountInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8470,6 +8729,7 @@ export type UserUncheckedUpdateWithoutAICountInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCVTemplateInput = {
@@ -8483,6 +8743,7 @@ export type UserCreateWithoutCVTemplateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -8530,6 +8791,7 @@ export type UserCreateWithoutCVTemplateInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCVTemplateInput = {
@@ -8544,6 +8806,7 @@ export type UserUncheckedCreateWithoutCVTemplateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -8591,6 +8854,7 @@ export type UserUncheckedCreateWithoutCVTemplateInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCVTemplateInput = {
@@ -8620,6 +8884,7 @@ export type UserUpdateWithoutCVTemplateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8667,6 +8932,7 @@ export type UserUpdateWithoutCVTemplateInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCVTemplateInput = {
@@ -8681,6 +8947,7 @@ export type UserUncheckedUpdateWithoutCVTemplateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8728,6 +8995,7 @@ export type UserUncheckedUpdateWithoutCVTemplateInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGeneratedCVInput = {
@@ -8741,6 +9009,7 @@ export type UserCreateWithoutGeneratedCVInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -8788,6 +9057,7 @@ export type UserCreateWithoutGeneratedCVInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGeneratedCVInput = {
@@ -8802,6 +9072,7 @@ export type UserUncheckedCreateWithoutGeneratedCVInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -8849,6 +9120,7 @@ export type UserUncheckedCreateWithoutGeneratedCVInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGeneratedCVInput = {
@@ -8878,6 +9150,7 @@ export type UserUpdateWithoutGeneratedCVInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8925,6 +9198,7 @@ export type UserUpdateWithoutGeneratedCVInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGeneratedCVInput = {
@@ -8939,6 +9213,7 @@ export type UserUncheckedUpdateWithoutGeneratedCVInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8986,6 +9261,7 @@ export type UserUncheckedUpdateWithoutGeneratedCVInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutResumeParsingInput = {
@@ -8999,6 +9275,7 @@ export type UserCreateWithoutResumeParsingInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -9046,6 +9323,7 @@ export type UserCreateWithoutResumeParsingInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutResumeParsingInput = {
@@ -9060,6 +9338,7 @@ export type UserUncheckedCreateWithoutResumeParsingInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -9107,6 +9386,7 @@ export type UserUncheckedCreateWithoutResumeParsingInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutResumeParsingInput = {
@@ -9136,6 +9416,7 @@ export type UserUpdateWithoutResumeParsingInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9183,6 +9464,7 @@ export type UserUpdateWithoutResumeParsingInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResumeParsingInput = {
@@ -9197,6 +9479,7 @@ export type UserUncheckedUpdateWithoutResumeParsingInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9244,6 +9527,7 @@ export type UserUncheckedUpdateWithoutResumeParsingInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJobRecommendationInput = {
@@ -9257,6 +9541,7 @@ export type UserCreateWithoutJobRecommendationInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -9304,6 +9589,7 @@ export type UserCreateWithoutJobRecommendationInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobRecommendationInput = {
@@ -9318,6 +9604,7 @@ export type UserUncheckedCreateWithoutJobRecommendationInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -9365,6 +9652,7 @@ export type UserUncheckedCreateWithoutJobRecommendationInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobRecommendationInput = {
@@ -9394,6 +9682,7 @@ export type UserUpdateWithoutJobRecommendationInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9441,6 +9730,7 @@ export type UserUpdateWithoutJobRecommendationInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobRecommendationInput = {
@@ -9455,6 +9745,7 @@ export type UserUncheckedUpdateWithoutJobRecommendationInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9502,6 +9793,7 @@ export type UserUncheckedUpdateWithoutJobRecommendationInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGeneratedRecommendationInput = {
@@ -9515,6 +9807,7 @@ export type UserCreateWithoutGeneratedRecommendationInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -9562,6 +9855,7 @@ export type UserCreateWithoutGeneratedRecommendationInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGeneratedRecommendationInput = {
@@ -9576,6 +9870,7 @@ export type UserUncheckedCreateWithoutGeneratedRecommendationInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -9623,6 +9918,7 @@ export type UserUncheckedCreateWithoutGeneratedRecommendationInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGeneratedRecommendationInput = {
@@ -9652,6 +9948,7 @@ export type UserUpdateWithoutGeneratedRecommendationInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9699,6 +9996,7 @@ export type UserUpdateWithoutGeneratedRecommendationInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGeneratedRecommendationInput = {
@@ -9713,6 +10011,7 @@ export type UserUncheckedUpdateWithoutGeneratedRecommendationInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9760,6 +10059,7 @@ export type UserUncheckedUpdateWithoutGeneratedRecommendationInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCandidateStageInput = {
@@ -9773,6 +10073,7 @@ export type UserCreateWithoutCandidateStageInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -9820,6 +10121,7 @@ export type UserCreateWithoutCandidateStageInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCandidateStageInput = {
@@ -9834,6 +10136,7 @@ export type UserUncheckedCreateWithoutCandidateStageInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -9881,6 +10184,7 @@ export type UserUncheckedCreateWithoutCandidateStageInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCandidateStageInput = {
@@ -9910,6 +10214,7 @@ export type UserUpdateWithoutCandidateStageInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9957,6 +10262,7 @@ export type UserUpdateWithoutCandidateStageInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCandidateStageInput = {
@@ -9971,6 +10277,7 @@ export type UserUncheckedUpdateWithoutCandidateStageInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10018,6 +10325,7 @@ export type UserUncheckedUpdateWithoutCandidateStageInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCandidateSourceInput = {
@@ -10031,6 +10339,7 @@ export type UserCreateWithoutCandidateSourceInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -10078,6 +10387,7 @@ export type UserCreateWithoutCandidateSourceInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCandidateSourceInput = {
@@ -10092,6 +10402,7 @@ export type UserUncheckedCreateWithoutCandidateSourceInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -10139,6 +10450,7 @@ export type UserUncheckedCreateWithoutCandidateSourceInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCandidateSourceInput = {
@@ -10168,6 +10480,7 @@ export type UserUpdateWithoutCandidateSourceInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10215,6 +10528,7 @@ export type UserUpdateWithoutCandidateSourceInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCandidateSourceInput = {
@@ -10229,6 +10543,7 @@ export type UserUncheckedUpdateWithoutCandidateSourceInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10276,6 +10591,7 @@ export type UserUncheckedUpdateWithoutCandidateSourceInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutApprovalStagesAsCandidateInput = {
@@ -10289,6 +10605,7 @@ export type UserCreateWithoutApprovalStagesAsCandidateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -10336,6 +10653,7 @@ export type UserCreateWithoutApprovalStagesAsCandidateInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovalStagesAsCandidateInput = {
@@ -10350,6 +10668,7 @@ export type UserUncheckedCreateWithoutApprovalStagesAsCandidateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -10397,6 +10716,7 @@ export type UserUncheckedCreateWithoutApprovalStagesAsCandidateInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovalStagesAsCandidateInput = {
@@ -10415,6 +10735,7 @@ export type UserCreateWithoutApprovalStagesAsApproverInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -10462,6 +10783,7 @@ export type UserCreateWithoutApprovalStagesAsApproverInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovalStagesAsApproverInput = {
@@ -10476,6 +10798,7 @@ export type UserUncheckedCreateWithoutApprovalStagesAsApproverInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -10523,6 +10846,7 @@ export type UserUncheckedCreateWithoutApprovalStagesAsApproverInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovalStagesAsApproverInput = {
@@ -10552,6 +10876,7 @@ export type UserUpdateWithoutApprovalStagesAsCandidateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10599,6 +10924,7 @@ export type UserUpdateWithoutApprovalStagesAsCandidateInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovalStagesAsCandidateInput = {
@@ -10613,6 +10939,7 @@ export type UserUncheckedUpdateWithoutApprovalStagesAsCandidateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10660,6 +10987,7 @@ export type UserUncheckedUpdateWithoutApprovalStagesAsCandidateInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutApprovalStagesAsApproverInput = {
@@ -10684,6 +11012,7 @@ export type UserUpdateWithoutApprovalStagesAsApproverInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10731,6 +11060,7 @@ export type UserUpdateWithoutApprovalStagesAsApproverInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovalStagesAsApproverInput = {
@@ -10745,6 +11075,7 @@ export type UserUncheckedUpdateWithoutApprovalStagesAsApproverInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10792,6 +11123,7 @@ export type UserUncheckedUpdateWithoutApprovalStagesAsApproverInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEEODataInput = {
@@ -10805,6 +11137,7 @@ export type UserCreateWithoutEEODataInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -10852,6 +11185,7 @@ export type UserCreateWithoutEEODataInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEEODataInput = {
@@ -10866,6 +11200,7 @@ export type UserUncheckedCreateWithoutEEODataInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -10913,6 +11248,7 @@ export type UserUncheckedCreateWithoutEEODataInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEEODataInput = {
@@ -10942,6 +11278,7 @@ export type UserUpdateWithoutEEODataInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10989,6 +11326,7 @@ export type UserUpdateWithoutEEODataInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEEODataInput = {
@@ -11003,6 +11341,7 @@ export type UserUncheckedUpdateWithoutEEODataInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11050,6 +11389,7 @@ export type UserUncheckedUpdateWithoutEEODataInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBackgroundCheckInput = {
@@ -11063,6 +11403,7 @@ export type UserCreateWithoutBackgroundCheckInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -11110,6 +11451,7 @@ export type UserCreateWithoutBackgroundCheckInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBackgroundCheckInput = {
@@ -11124,6 +11466,7 @@ export type UserUncheckedCreateWithoutBackgroundCheckInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -11171,6 +11514,7 @@ export type UserUncheckedCreateWithoutBackgroundCheckInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBackgroundCheckInput = {
@@ -11200,6 +11544,7 @@ export type UserUpdateWithoutBackgroundCheckInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11247,6 +11592,7 @@ export type UserUpdateWithoutBackgroundCheckInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBackgroundCheckInput = {
@@ -11261,6 +11607,7 @@ export type UserUncheckedUpdateWithoutBackgroundCheckInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11308,6 +11655,7 @@ export type UserUncheckedUpdateWithoutBackgroundCheckInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJobOfferInput = {
@@ -11321,6 +11669,7 @@ export type UserCreateWithoutJobOfferInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -11368,6 +11717,7 @@ export type UserCreateWithoutJobOfferInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobOfferInput = {
@@ -11382,6 +11732,7 @@ export type UserUncheckedCreateWithoutJobOfferInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -11429,6 +11780,7 @@ export type UserUncheckedCreateWithoutJobOfferInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobOfferInput = {
@@ -11458,6 +11810,7 @@ export type UserUpdateWithoutJobOfferInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11505,6 +11858,7 @@ export type UserUpdateWithoutJobOfferInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobOfferInput = {
@@ -11519,6 +11873,7 @@ export type UserUncheckedUpdateWithoutJobOfferInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11566,6 +11921,7 @@ export type UserUncheckedUpdateWithoutJobOfferInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAssessmentTestInput = {
@@ -11579,6 +11935,7 @@ export type UserCreateWithoutAssessmentTestInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -11626,6 +11983,7 @@ export type UserCreateWithoutAssessmentTestInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssessmentTestInput = {
@@ -11640,6 +11998,7 @@ export type UserUncheckedCreateWithoutAssessmentTestInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -11687,6 +12046,7 @@ export type UserUncheckedCreateWithoutAssessmentTestInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssessmentTestInput = {
@@ -11716,6 +12076,7 @@ export type UserUpdateWithoutAssessmentTestInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11763,6 +12124,7 @@ export type UserUpdateWithoutAssessmentTestInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssessmentTestInput = {
@@ -11777,6 +12139,7 @@ export type UserUncheckedUpdateWithoutAssessmentTestInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11824,6 +12187,7 @@ export type UserUncheckedUpdateWithoutAssessmentTestInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCandidateTestResultInput = {
@@ -11837,6 +12201,7 @@ export type UserCreateWithoutCandidateTestResultInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -11884,6 +12249,7 @@ export type UserCreateWithoutCandidateTestResultInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCandidateTestResultInput = {
@@ -11898,6 +12264,7 @@ export type UserUncheckedCreateWithoutCandidateTestResultInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -11945,6 +12312,7 @@ export type UserUncheckedCreateWithoutCandidateTestResultInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCandidateTestResultInput = {
@@ -11974,6 +12342,7 @@ export type UserUpdateWithoutCandidateTestResultInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12021,6 +12390,7 @@ export type UserUpdateWithoutCandidateTestResultInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCandidateTestResultInput = {
@@ -12035,6 +12405,7 @@ export type UserUncheckedUpdateWithoutCandidateTestResultInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12082,6 +12453,7 @@ export type UserUncheckedUpdateWithoutCandidateTestResultInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmployeeReferralsAsReferrerInput = {
@@ -12095,6 +12467,7 @@ export type UserCreateWithoutEmployeeReferralsAsReferrerInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -12142,6 +12515,7 @@ export type UserCreateWithoutEmployeeReferralsAsReferrerInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeReferralsAsReferrerInput = {
@@ -12156,6 +12530,7 @@ export type UserUncheckedCreateWithoutEmployeeReferralsAsReferrerInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -12203,6 +12578,7 @@ export type UserUncheckedCreateWithoutEmployeeReferralsAsReferrerInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeReferralsAsReferrerInput = {
@@ -12221,6 +12597,7 @@ export type UserCreateWithoutEmployeeReferralsAsCandidateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -12268,6 +12645,7 @@ export type UserCreateWithoutEmployeeReferralsAsCandidateInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeReferralsAsCandidateInput = {
@@ -12282,6 +12660,7 @@ export type UserUncheckedCreateWithoutEmployeeReferralsAsCandidateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -12329,6 +12708,7 @@ export type UserUncheckedCreateWithoutEmployeeReferralsAsCandidateInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeReferralsAsCandidateInput = {
@@ -12358,6 +12738,7 @@ export type UserUpdateWithoutEmployeeReferralsAsReferrerInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12405,6 +12786,7 @@ export type UserUpdateWithoutEmployeeReferralsAsReferrerInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeReferralsAsReferrerInput = {
@@ -12419,6 +12801,7 @@ export type UserUncheckedUpdateWithoutEmployeeReferralsAsReferrerInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12466,6 +12849,7 @@ export type UserUncheckedUpdateWithoutEmployeeReferralsAsReferrerInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutEmployeeReferralsAsCandidateInput = {
@@ -12490,6 +12874,7 @@ export type UserUpdateWithoutEmployeeReferralsAsCandidateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12537,6 +12922,7 @@ export type UserUpdateWithoutEmployeeReferralsAsCandidateInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeReferralsAsCandidateInput = {
@@ -12551,6 +12937,7 @@ export type UserUncheckedUpdateWithoutEmployeeReferralsAsCandidateInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12598,6 +12985,7 @@ export type UserUncheckedUpdateWithoutEmployeeReferralsAsCandidateInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLearningResourceInput = {
@@ -12611,6 +12999,7 @@ export type UserCreateWithoutLearningResourceInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -12658,6 +13047,7 @@ export type UserCreateWithoutLearningResourceInput = {
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLearningResourceInput = {
@@ -12672,6 +13062,7 @@ export type UserUncheckedCreateWithoutLearningResourceInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -12719,6 +13110,7 @@ export type UserUncheckedCreateWithoutLearningResourceInput = {
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLearningResourceInput = {
@@ -12748,6 +13140,7 @@ export type UserUpdateWithoutLearningResourceInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12795,6 +13188,7 @@ export type UserUpdateWithoutLearningResourceInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLearningResourceInput = {
@@ -12809,6 +13203,7 @@ export type UserUncheckedUpdateWithoutLearningResourceInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12856,6 +13251,7 @@ export type UserUncheckedUpdateWithoutLearningResourceInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRecommendationLogInput = {
@@ -12869,6 +13265,7 @@ export type UserCreateWithoutRecommendationLogInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -12916,6 +13313,7 @@ export type UserCreateWithoutRecommendationLogInput = {
   CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutUserInput
   JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRecommendationLogInput = {
@@ -12930,6 +13328,7 @@ export type UserUncheckedCreateWithoutRecommendationLogInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -12977,6 +13376,7 @@ export type UserUncheckedCreateWithoutRecommendationLogInput = {
   CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutUserInput
   JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
   JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRecommendationLogInput = {
@@ -13006,6 +13406,7 @@ export type UserUpdateWithoutRecommendationLogInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13053,6 +13454,7 @@ export type UserUpdateWithoutRecommendationLogInput = {
   CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutUserNestedInput
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecommendationLogInput = {
@@ -13067,6 +13469,7 @@ export type UserUncheckedUpdateWithoutRecommendationLogInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13114,6 +13517,273 @@ export type UserUncheckedUpdateWithoutRecommendationLogInput = {
   CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutUserNestedInput
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutEmailNotificationLogInput = {
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  firstName?: string | null
+  lastName?: string | null
+  displayName?: string | null
+  email: string
+  phoneNumber?: string | null
+  imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionPersonal?: string | null
+  summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  credentials?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  oauthAccounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  CompanyReview?: Prisma.CompanyReviewCreateNestedManyWithoutReviewerInput
+  EmployeeCompany?: Prisma.EmployeeCompanyCreateNestedManyWithoutUserInput
+  JobDescription?: Prisma.JobDescriptionCreateNestedManyWithoutAuthorInput
+  JobPost?: Prisma.JobPostCreateNestedManyWithoutUserInput
+  jobPostsAsRecruiter?: Prisma.JobPostCreateNestedManyWithoutRecruiterInput
+  jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
+  JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
+  ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
+  InterviewFeedback?: Prisma.InterviewFeedbackCreateNestedManyWithoutUserInput
+  AICount?: Prisma.AICountCreateNestedManyWithoutUserInput
+  CVTemplate?: Prisma.CVTemplateCreateNestedManyWithoutAuthorInput
+  GeneratedCV?: Prisma.GeneratedCVCreateNestedManyWithoutAuthorInput
+  ResumeParsing?: Prisma.ResumeParsingCreateNestedManyWithoutUserInput
+  JobRecommendation?: Prisma.JobRecommendationCreateNestedManyWithoutUserInput
+  GeneratedRecommendation?: Prisma.GeneratedRecommendationCreateNestedManyWithoutCreatorInput
+  CandidateStage?: Prisma.CandidateStageCreateNestedManyWithoutUserInput
+  CandidateSource?: Prisma.CandidateSourceCreateNestedManyWithoutUserInput
+  approvalStagesAsCandidate?: Prisma.ApprovalStageCreateNestedManyWithoutCandidateInput
+  approvalStagesAsApprover?: Prisma.ApprovalStageCreateNestedManyWithoutApproverInput
+  EEOData?: Prisma.EEODataCreateNestedManyWithoutUserInput
+  BackgroundCheck?: Prisma.BackgroundCheckCreateNestedManyWithoutUserInput
+  JobOffer?: Prisma.JobOfferCreateNestedManyWithoutUserInput
+  AssessmentTest?: Prisma.AssessmentTestCreateNestedManyWithoutCreatorInput
+  CandidateTestResult?: Prisma.CandidateTestResultCreateNestedManyWithoutCandidateInput
+  employeeReferralsAsReferrer?: Prisma.EmployeeReferralCreateNestedManyWithoutReferrerInput
+  employeeReferralsAsCandidate?: Prisma.EmployeeReferralCreateNestedManyWithoutCandidateInput
+  LearningResource?: Prisma.LearningResourceCreateNestedManyWithoutCreatorInput
+  UserCredential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  OAuthAccount?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
+  RefreshToken?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  EmailVerificationToken?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  PasswordResetToken?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutUserInput
+  JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
+  JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutEmailNotificationLogInput = {
+  id?: number
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  firstName?: string | null
+  lastName?: string | null
+  displayName?: string | null
+  email: string
+  phoneNumber?: string | null
+  imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionPersonal?: string | null
+  summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  userCredentialId?: number | null
+  credentials?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  oauthAccounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  CompanyReview?: Prisma.CompanyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedCreateNestedManyWithoutUserInput
+  JobDescription?: Prisma.JobDescriptionUncheckedCreateNestedManyWithoutAuthorInput
+  JobPost?: Prisma.JobPostUncheckedCreateNestedManyWithoutUserInput
+  jobPostsAsRecruiter?: Prisma.JobPostUncheckedCreateNestedManyWithoutRecruiterInput
+  jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
+  JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
+  ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
+  InterviewFeedback?: Prisma.InterviewFeedbackUncheckedCreateNestedManyWithoutUserInput
+  AICount?: Prisma.AICountUncheckedCreateNestedManyWithoutUserInput
+  CVTemplate?: Prisma.CVTemplateUncheckedCreateNestedManyWithoutAuthorInput
+  GeneratedCV?: Prisma.GeneratedCVUncheckedCreateNestedManyWithoutAuthorInput
+  ResumeParsing?: Prisma.ResumeParsingUncheckedCreateNestedManyWithoutUserInput
+  JobRecommendation?: Prisma.JobRecommendationUncheckedCreateNestedManyWithoutUserInput
+  GeneratedRecommendation?: Prisma.GeneratedRecommendationUncheckedCreateNestedManyWithoutCreatorInput
+  CandidateStage?: Prisma.CandidateStageUncheckedCreateNestedManyWithoutUserInput
+  CandidateSource?: Prisma.CandidateSourceUncheckedCreateNestedManyWithoutUserInput
+  approvalStagesAsCandidate?: Prisma.ApprovalStageUncheckedCreateNestedManyWithoutCandidateInput
+  approvalStagesAsApprover?: Prisma.ApprovalStageUncheckedCreateNestedManyWithoutApproverInput
+  EEOData?: Prisma.EEODataUncheckedCreateNestedManyWithoutUserInput
+  BackgroundCheck?: Prisma.BackgroundCheckUncheckedCreateNestedManyWithoutUserInput
+  JobOffer?: Prisma.JobOfferUncheckedCreateNestedManyWithoutUserInput
+  AssessmentTest?: Prisma.AssessmentTestUncheckedCreateNestedManyWithoutCreatorInput
+  CandidateTestResult?: Prisma.CandidateTestResultUncheckedCreateNestedManyWithoutCandidateInput
+  employeeReferralsAsReferrer?: Prisma.EmployeeReferralUncheckedCreateNestedManyWithoutReferrerInput
+  employeeReferralsAsCandidate?: Prisma.EmployeeReferralUncheckedCreateNestedManyWithoutCandidateInput
+  LearningResource?: Prisma.LearningResourceUncheckedCreateNestedManyWithoutCreatorInput
+  OAuthAccount?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
+  RefreshToken?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  EmailVerificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  PasswordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutUserInput
+  JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
+  JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutEmailNotificationLogInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEmailNotificationLogInput, Prisma.UserUncheckedCreateWithoutEmailNotificationLogInput>
+}
+
+export type UserUpsertWithoutEmailNotificationLogInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEmailNotificationLogInput, Prisma.UserUncheckedUpdateWithoutEmailNotificationLogInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEmailNotificationLogInput, Prisma.UserUncheckedCreateWithoutEmailNotificationLogInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEmailNotificationLogInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEmailNotificationLogInput, Prisma.UserUncheckedUpdateWithoutEmailNotificationLogInput>
+}
+
+export type UserUpdateWithoutEmailNotificationLogInput = {
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  credentials?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  oauthAccounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  CompanyReview?: Prisma.CompanyReviewUpdateManyWithoutReviewerNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUpdateManyWithoutUserNestedInput
+  JobDescription?: Prisma.JobDescriptionUpdateManyWithoutAuthorNestedInput
+  JobPost?: Prisma.JobPostUpdateManyWithoutUserNestedInput
+  jobPostsAsRecruiter?: Prisma.JobPostUpdateManyWithoutRecruiterNestedInput
+  jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
+  JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
+  ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
+  InterviewFeedback?: Prisma.InterviewFeedbackUpdateManyWithoutUserNestedInput
+  AICount?: Prisma.AICountUpdateManyWithoutUserNestedInput
+  CVTemplate?: Prisma.CVTemplateUpdateManyWithoutAuthorNestedInput
+  GeneratedCV?: Prisma.GeneratedCVUpdateManyWithoutAuthorNestedInput
+  ResumeParsing?: Prisma.ResumeParsingUpdateManyWithoutUserNestedInput
+  JobRecommendation?: Prisma.JobRecommendationUpdateManyWithoutUserNestedInput
+  GeneratedRecommendation?: Prisma.GeneratedRecommendationUpdateManyWithoutCreatorNestedInput
+  CandidateStage?: Prisma.CandidateStageUpdateManyWithoutUserNestedInput
+  CandidateSource?: Prisma.CandidateSourceUpdateManyWithoutUserNestedInput
+  approvalStagesAsCandidate?: Prisma.ApprovalStageUpdateManyWithoutCandidateNestedInput
+  approvalStagesAsApprover?: Prisma.ApprovalStageUpdateManyWithoutApproverNestedInput
+  EEOData?: Prisma.EEODataUpdateManyWithoutUserNestedInput
+  BackgroundCheck?: Prisma.BackgroundCheckUpdateManyWithoutUserNestedInput
+  JobOffer?: Prisma.JobOfferUpdateManyWithoutUserNestedInput
+  AssessmentTest?: Prisma.AssessmentTestUpdateManyWithoutCreatorNestedInput
+  CandidateTestResult?: Prisma.CandidateTestResultUpdateManyWithoutCandidateNestedInput
+  employeeReferralsAsReferrer?: Prisma.EmployeeReferralUpdateManyWithoutReferrerNestedInput
+  employeeReferralsAsCandidate?: Prisma.EmployeeReferralUpdateManyWithoutCandidateNestedInput
+  LearningResource?: Prisma.LearningResourceUpdateManyWithoutCreatorNestedInput
+  UserCredential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  OAuthAccount?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
+  RefreshToken?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  EmailVerificationToken?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  PasswordResetToken?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutUserNestedInput
+  JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
+  JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEmailNotificationLogInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userCredentialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  credentials?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  oauthAccounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  CompanyReview?: Prisma.CompanyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedUpdateManyWithoutUserNestedInput
+  JobDescription?: Prisma.JobDescriptionUncheckedUpdateManyWithoutAuthorNestedInput
+  JobPost?: Prisma.JobPostUncheckedUpdateManyWithoutUserNestedInput
+  jobPostsAsRecruiter?: Prisma.JobPostUncheckedUpdateManyWithoutRecruiterNestedInput
+  jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
+  JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
+  InterviewFeedback?: Prisma.InterviewFeedbackUncheckedUpdateManyWithoutUserNestedInput
+  AICount?: Prisma.AICountUncheckedUpdateManyWithoutUserNestedInput
+  CVTemplate?: Prisma.CVTemplateUncheckedUpdateManyWithoutAuthorNestedInput
+  GeneratedCV?: Prisma.GeneratedCVUncheckedUpdateManyWithoutAuthorNestedInput
+  ResumeParsing?: Prisma.ResumeParsingUncheckedUpdateManyWithoutUserNestedInput
+  JobRecommendation?: Prisma.JobRecommendationUncheckedUpdateManyWithoutUserNestedInput
+  GeneratedRecommendation?: Prisma.GeneratedRecommendationUncheckedUpdateManyWithoutCreatorNestedInput
+  CandidateStage?: Prisma.CandidateStageUncheckedUpdateManyWithoutUserNestedInput
+  CandidateSource?: Prisma.CandidateSourceUncheckedUpdateManyWithoutUserNestedInput
+  approvalStagesAsCandidate?: Prisma.ApprovalStageUncheckedUpdateManyWithoutCandidateNestedInput
+  approvalStagesAsApprover?: Prisma.ApprovalStageUncheckedUpdateManyWithoutApproverNestedInput
+  EEOData?: Prisma.EEODataUncheckedUpdateManyWithoutUserNestedInput
+  BackgroundCheck?: Prisma.BackgroundCheckUncheckedUpdateManyWithoutUserNestedInput
+  JobOffer?: Prisma.JobOfferUncheckedUpdateManyWithoutUserNestedInput
+  AssessmentTest?: Prisma.AssessmentTestUncheckedUpdateManyWithoutCreatorNestedInput
+  CandidateTestResult?: Prisma.CandidateTestResultUncheckedUpdateManyWithoutCandidateNestedInput
+  employeeReferralsAsReferrer?: Prisma.EmployeeReferralUncheckedUpdateManyWithoutReferrerNestedInput
+  employeeReferralsAsCandidate?: Prisma.EmployeeReferralUncheckedUpdateManyWithoutCandidateNestedInput
+  LearningResource?: Prisma.LearningResourceUncheckedUpdateManyWithoutCreatorNestedInput
+  OAuthAccount?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
+  RefreshToken?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  EmailVerificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  PasswordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
+  JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyUserCredentialInput = {
@@ -13128,6 +13798,7 @@ export type UserCreateManyUserCredentialInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: string | null
   summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
   addedDate?: Date | string
   updatedDate?: Date | string
   deletedDate?: Date | string | null
@@ -13144,6 +13815,7 @@ export type UserUpdateWithoutUserCredentialInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13191,6 +13863,7 @@ export type UserUpdateWithoutUserCredentialInput = {
   JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserCredentialInput = {
@@ -13205,6 +13878,7 @@ export type UserUncheckedUpdateWithoutUserCredentialInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13252,6 +13926,7 @@ export type UserUncheckedUpdateWithoutUserCredentialInput = {
   JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
   JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
   RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutUserCredentialInput = {
@@ -13266,6 +13941,7 @@ export type UserUncheckedUpdateManyWithoutUserCredentialInput = {
   imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13320,6 +13996,7 @@ export type UserCountOutputType = {
   JobPostView: number
   JobPostSave: number
   RecommendationLog: number
+  EmailNotificationLog: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -13366,6 +14043,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   JobPostView?: boolean | UserCountOutputTypeCountJobPostViewArgs
   JobPostSave?: boolean | UserCountOutputTypeCountJobPostSaveArgs
   RecommendationLog?: boolean | UserCountOutputTypeCountRecommendationLogArgs
+  EmailNotificationLog?: boolean | UserCountOutputTypeCountEmailNotificationLogArgs
 }
 
 /**
@@ -13679,6 +14357,13 @@ export type UserCountOutputTypeCountRecommendationLogArgs<ExtArgs extends runtim
   where?: Prisma.RecommendationLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEmailNotificationLogArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EmailNotificationLogWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -13692,6 +14377,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   imagePersonal?: boolean
   descriptionPersonal?: boolean
   summaryPersonal?: boolean
+  jobAlertsEnabled?: boolean
   addedDate?: boolean
   updatedDate?: boolean
   deletedDate?: boolean
@@ -13741,6 +14427,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   JobPostView?: boolean | Prisma.User$JobPostViewArgs<ExtArgs>
   JobPostSave?: boolean | Prisma.User$JobPostSaveArgs<ExtArgs>
   RecommendationLog?: boolean | Prisma.User$RecommendationLogArgs<ExtArgs>
+  EmailNotificationLog?: boolean | Prisma.User$EmailNotificationLogArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -13756,6 +14443,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   imagePersonal?: boolean
   descriptionPersonal?: boolean
   summaryPersonal?: boolean
+  jobAlertsEnabled?: boolean
   addedDate?: boolean
   updatedDate?: boolean
   deletedDate?: boolean
@@ -13775,6 +14463,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   imagePersonal?: boolean
   descriptionPersonal?: boolean
   summaryPersonal?: boolean
+  jobAlertsEnabled?: boolean
   addedDate?: boolean
   updatedDate?: boolean
   deletedDate?: boolean
@@ -13794,13 +14483,14 @@ export type UserSelectScalar = {
   imagePersonal?: boolean
   descriptionPersonal?: boolean
   summaryPersonal?: boolean
+  jobAlertsEnabled?: boolean
   addedDate?: boolean
   updatedDate?: boolean
   deletedDate?: boolean
   userCredentialId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lastLoginAt" | "emailVerifiedAt" | "firstName" | "lastName" | "displayName" | "email" | "phoneNumber" | "imagePersonal" | "descriptionPersonal" | "summaryPersonal" | "addedDate" | "updatedDate" | "deletedDate" | "userCredentialId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lastLoginAt" | "emailVerifiedAt" | "firstName" | "lastName" | "displayName" | "email" | "phoneNumber" | "imagePersonal" | "descriptionPersonal" | "summaryPersonal" | "jobAlertsEnabled" | "addedDate" | "updatedDate" | "deletedDate" | "userCredentialId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   credentials?: boolean | Prisma.User$credentialsArgs<ExtArgs>
   oauthAccounts?: boolean | Prisma.User$oauthAccountsArgs<ExtArgs>
@@ -13847,6 +14537,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   JobPostView?: boolean | Prisma.User$JobPostViewArgs<ExtArgs>
   JobPostSave?: boolean | Prisma.User$JobPostSaveArgs<ExtArgs>
   RecommendationLog?: boolean | Prisma.User$RecommendationLogArgs<ExtArgs>
+  EmailNotificationLog?: boolean | Prisma.User$EmailNotificationLogArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -13904,6 +14595,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     JobPostView: Prisma.$JobPostViewPayload<ExtArgs>[]
     JobPostSave: Prisma.$JobPostSavePayload<ExtArgs>[]
     RecommendationLog: Prisma.$RecommendationLogPayload<ExtArgs>[]
+    EmailNotificationLog: Prisma.$EmailNotificationLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -13917,6 +14609,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     imagePersonal: runtime.JsonValue | null
     descriptionPersonal: string | null
     summaryPersonal: string | null
+    jobAlertsEnabled: boolean
     addedDate: Date
     updatedDate: Date
     deletedDate: Date | null
@@ -14360,6 +15053,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   JobPostView<T extends Prisma.User$JobPostViewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$JobPostViewArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPostViewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   JobPostSave<T extends Prisma.User$JobPostSaveArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$JobPostSaveArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPostSavePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   RecommendationLog<T extends Prisma.User$RecommendationLogArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$RecommendationLogArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecommendationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  EmailNotificationLog<T extends Prisma.User$EmailNotificationLogArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$EmailNotificationLogArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailNotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14400,6 +15094,7 @@ export interface UserFieldRefs {
   readonly imagePersonal: Prisma.FieldRef<"User", 'Json'>
   readonly descriptionPersonal: Prisma.FieldRef<"User", 'String'>
   readonly summaryPersonal: Prisma.FieldRef<"User", 'String'>
+  readonly jobAlertsEnabled: Prisma.FieldRef<"User", 'Boolean'>
   readonly addedDate: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedDate: Prisma.FieldRef<"User", 'DateTime'>
   readonly deletedDate: Prisma.FieldRef<"User", 'DateTime'>
@@ -15867,6 +16562,30 @@ export type User$RecommendationLogArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.RecommendationLogScalarFieldEnum | Prisma.RecommendationLogScalarFieldEnum[]
+}
+
+/**
+ * User.EmailNotificationLog
+ */
+export type User$EmailNotificationLogArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EmailNotificationLog
+   */
+  select?: Prisma.EmailNotificationLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EmailNotificationLog
+   */
+  omit?: Prisma.EmailNotificationLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailNotificationLogInclude<ExtArgs> | null
+  where?: Prisma.EmailNotificationLogWhereInput
+  orderBy?: Prisma.EmailNotificationLogOrderByWithRelationInput | Prisma.EmailNotificationLogOrderByWithRelationInput[]
+  cursor?: Prisma.EmailNotificationLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EmailNotificationLogScalarFieldEnum | Prisma.EmailNotificationLogScalarFieldEnum[]
 }
 
 /**

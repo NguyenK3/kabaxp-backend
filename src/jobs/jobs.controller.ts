@@ -99,6 +99,9 @@ import {
 } from '../shared/zod';
 import { JwtAccessGuard } from '../auth/guards/jwt.guard';
 import { CurrentUserId } from '../common/current-user.decorator';
+import { CurrentUser } from '../common/decorators/current-user';
+import { OptionalJwtAccessGuard } from '../auth/guards/optional-jwt.guard';
+import { ZodQuery } from '../common/zod-scoped.pipe';
 
 @Controller('jobs')
 export class JobsController {
@@ -111,16 +114,6 @@ export class JobsController {
   ) {
     return await this.jobsService.create(body);
   }
-
-  // @Get()
-  // findAll() {
-  //   return this.jobsService.findAll();
-  // }
-
-  // @Get(':id')
-  // findOne(@Param('id') id: string) {
-  //   return this.jobsService.findOne(+id);
-  // }
 
   @Patch(':id')
   async update(
@@ -138,11 +131,13 @@ export class JobsController {
   }
 
   @Get('search')
-  @UsePipes(new ZodValidationPipe(jobSchema.SearchFilterJobsSchema))
+  @UsePipes(ZodQuery(jobSchema.SearchFilterJobsSchema))
+  @UseGuards(OptionalJwtAccessGuard)
   async searchAndFilter(
     @Query() query: searchFilterJobsDto.SearchFilterJobsInput, // đã được validate & parse bởi ZodValidationPipe
+    @CurrentUser() user: { id: number } | null,
   ) {
-    return this.jobsService.searchAndFilter(query);
+    return this.jobsService.searchAndFilter(query, user?.id ?? null);
   }
 
   @Get('industries')

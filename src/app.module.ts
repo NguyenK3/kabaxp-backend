@@ -25,6 +25,7 @@ import { RecommendationAiModule } from './recommendation-ai/recommendation-ai.mo
 import { HomeModule } from './home/home.module';
 import { AppCacheModule } from './cache/cache.module';
 import { AiCvModule } from './ai-cv/ai-cv.module';
+import { ScheduleModule } from '@nestjs/schedule';
 
 @Module({
   imports: [
@@ -52,6 +53,7 @@ import { AiCvModule } from './ai-cv/ai-cv.module';
     HomeModule,
     AppCacheModule,
     AiCvModule,
+    ScheduleModule.forRoot(),
   ],
   controllers: [AppController],
   providers: [

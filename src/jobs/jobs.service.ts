@@ -483,7 +483,12 @@
 //   }
 // }
 
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { expandLocationKeys, isNationwide } from '../common/untils/normalize';
 import { SearchFilterJobsInput } from './dto/search-filter-jobs.dto';
@@ -494,6 +499,13 @@ import {
 } from './schemas/job.schema';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 import { Prisma } from '../../generated/prisma/client';
+import { JobPostEmbeddingService } from './job-post-embedding.service';
+
+import { createHash } from 'crypto';
+
+function makeQueryHash(input: string): string {
+  return createHash('sha256').update(input).digest('hex');
+}
 
 /** JSON (Prisma.JsonValue) -> string[] an toàn, không vi phạm no-base-to-string */
 function parseStringArrayFromJson(
@@ -545,15 +557,29 @@ type JobCore = Prisma.JobGetPayload<{
 
 @Injectable()
 export class JobsService {
+  private readonly logger = new Logger();
   constructor(
     private prisma: PrismaService,
     private readonly subs: SubscriptionsService,
+    private readonly jobPostEmbeddingService: JobPostEmbeddingService,
   ) {}
 
   /** ✅ Tạo đủ: Jobs → JobDescriptions → (JobBenefits) → auto JobPost */
   async create(input: CreateFullJobInput) {
-    return this.prisma.$transaction(async (tx) => {
+    const result = await this.prisma.$transaction(async (tx) => {
       await this.subs.ensureCanPostOrThrow(input.post.companyId, tx);
+      const now = new Date();
+      const postedDate = input.post.postedDate ?? now;
+      const validUntil = input.post.validUntil ?? null;
+
+      if (validUntil && validUntil.getTime() < now.getTime()) {
+        throw new BadRequestException('validUntil must be in the future');
+      }
+
+      if (validUntil && validUntil.getTime() < postedDate.getTime()) {
+        throw new BadRequestException('validUntil must be >= postedDate');
+      }
+
       // 0) Kiểm tra bắt buộc của JobPost
       const [company, recruiter, hiringManager] = await Promise.all([
         tx.company.findUnique({
@@ -675,8 +701,8 @@ export class JobsService {
           recruiterId: input.post.recruiterId,
           hiringManagerId: input.post.hiringManagerId,
           status: input.post.status ?? 'OPEN',
-          postedDate: input.post.postedDate ?? new Date(),
-          validUntil: input.post.validUntil ?? null,
+          postedDate,
+          validUntil,
         },
         select: { id: true, status: true, postedDate: true, validUntil: true },
       });
@@ -687,6 +713,11 @@ export class JobsService {
         jobPostId: post.id,
       };
     });
+    // jobs.service.ts (sau khi tạo jobPost)
+    void (await this.jobPostEmbeddingService
+      .upsertJobEmbedding(result.jobPostId)
+      .catch((err) => this.logger.error(err)));
+    return result;
   }
 
   async update(id: number, input: UpdateFullJobInput) {
@@ -966,7 +997,7 @@ export class JobsService {
     return rows.map((r) => r.id);
   }
 
-  async searchAndFilter(dto: SearchFilterJobsInput) {
+  async searchAndFilter(dto: SearchFilterJobsInput, userId: number | null) {
     const {
       // search
       q,
@@ -1104,34 +1135,6 @@ export class JobsService {
       }
     }
 
-    // Kinh nghiệm: yêu cầu khoảng kinh nghiệm của job phải NẰM TRONG [min, max]
-    // if (experienceMinYears !== undefined || experienceMaxYears !== undefined) {
-    //   const expClauses: Prisma.JobWhereInput[] = [];
-    //
-    //   // job.experienceYearsMin >= experienceMinYears
-    //   if (experienceMinYears !== undefined) {
-    //     expClauses.push({ experienceYearsMin: { gte: experienceMinYears } });
-    //   }
-    //
-    //   // job.experienceYearsMax <= experienceMaxYears
-    //   // (job không có trần max sẽ KHÔNG qua được khi bạn đặt filter max)
-    //   if (experienceMaxYears !== undefined) {
-    //     expClauses.push({ experienceYearsMax: { lte: experienceMaxYears } });
-    //   }
-    //
-    //   if (expClauses.length > 0) {
-    //     and.push({
-    //       jobDescription: {
-    //         is: {
-    //           job: {
-    //             AND: expClauses,
-    //           },
-    //         },
-    //       },
-    //     });
-    //   }
-    // }
-
     if (experienceMaxYears !== undefined) {
       // yêu cầu tối thiểu của job không được vượt quá trần mong muốn
       and.push({
@@ -1147,37 +1150,6 @@ export class JobsService {
       });
     }
 
-    // if (salaryMin !== undefined || salaryMax !== undefined) {
-    //   const salaryClauses: Prisma.JobWhereInput[] = [];
-    //
-    //   // Lương tối thiểu user yêu cầu:
-    //   // job.salaryTo phải >= salaryMin  (job trả được tới mức min mong muốn)
-    //   if (salaryMin !== undefined) {
-    //     salaryClauses.push({ salaryTo: { gte: salaryMin } });
-    //   }
-    //
-    //   // Lương tối đa user chấp nhận:
-    //   // job.salaryTo phải <= salaryMax  (trần lương job không vượt quá trần mong muốn)
-    //   if (salaryMax !== undefined) {
-    //     salaryClauses.push({ salaryTo: { lte: salaryMax } });
-    //     // Nếu bạn muốn hỗ trợ job chỉ có salaryFrom (không có salaryTo),
-    //     // có thể dùng OR phức tạp hơn, nhưng đa số case có cả from/to là đủ.
-    //   }
-    //
-    //   if (salaryClauses.length > 0) {
-    //     const condition: Prisma.JobPostWhereInput = {
-    //       jobDescription: {
-    //         is: {
-    //           job: {
-    //             AND: salaryClauses,
-    //           },
-    //         },
-    //       },
-    //     };
-    //     and.push(condition);
-    //   }
-    // }
-    // Lương: yêu cầu khoảng lương của job phải NẰM TRONG [salaryMin, salaryMax]
     if (salaryMin !== undefined || salaryMax !== undefined) {
       const salaryClauses: Prisma.JobWhereInput[] = [];
 
@@ -1298,6 +1270,49 @@ export class JobsService {
       }),
       this.prisma.jobPost.count({ where }),
     ]);
+
+    const queryText = (q ?? '').trim();
+    if (queryText.length > 0) {
+      const hashPayload = {
+        q: queryText.toLowerCase(),
+        onlyOpen,
+        type,
+        domain,
+        major,
+        companyId,
+        statuses: statuses ?? [],
+        location: location ?? null,
+        industries,
+        workTypes,
+        experienceMinYears,
+        experienceMaxYears,
+        salaryMin,
+        salaryMax,
+        benefits,
+        sort,
+      };
+
+      if (!userId || queryText.length === 0) {
+        // guest hoặc query rỗng -> không log
+      } else {
+        const queryHash = makeQueryHash(JSON.stringify(hashPayload));
+        const userIdOrNull: number | null = userId ?? null;
+
+        void this.prisma.userSearchEvent
+          .create({
+            data: {
+              userId: userIdOrNull,
+              queryText,
+              queryHash,
+              createdAt: new Date(),
+            },
+          })
+          .catch((err: unknown) => {
+            const msg = err instanceof Error ? err.message : String(err);
+            this.logger.warn(`log search event failed: ${msg}`);
+          });
+      }
+    }
 
     return { page, limit, total, items };
   }

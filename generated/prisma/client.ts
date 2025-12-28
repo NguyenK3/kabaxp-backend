@@ -377,3 +377,18 @@ export type LearningResource = Prisma.LearningResourceModel
  * 
  */
 export type RecommendationLog = Prisma.RecommendationLogModel
+/**
+ * Model JobPostEmbedding
+ * 
+ */
+export type JobPostEmbedding = Prisma.JobPostEmbeddingModel
+/**
+ * Model EmailNotificationLog
+ * 
+ */
+export type EmailNotificationLog = Prisma.EmailNotificationLogModel
+/**
+ * Model UserSearchEvent
+ * 
+ */
+export type UserSearchEvent = Prisma.UserSearchEventModel

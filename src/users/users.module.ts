@@ -5,9 +5,10 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { TokenService } from '../auth/token.service';
 import { OpenRouterClient } from '../common-ai/openrouter.client';
 import { EmbeddingsClient } from '../common-ai/embeddings.client';
+import { MeJobAlertsController } from './me-job-alerts.controller';
 
 @Module({
-  controllers: [UsersController],
+  controllers: [UsersController, MeJobAlertsController],
   providers: [
     UsersService,
     PrismaService,

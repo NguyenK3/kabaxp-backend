@@ -118,7 +118,10 @@ export const ModelName = {
   SchedulerNotification: 'SchedulerNotification',
   EmployeeReferral: 'EmployeeReferral',
   LearningResource: 'LearningResource',
-  RecommendationLog: 'RecommendationLog'
+  RecommendationLog: 'RecommendationLog',
+  JobPostEmbedding: 'JobPostEmbedding',
+  EmailNotificationLog: 'EmailNotificationLog',
+  UserSearchEvent: 'UserSearchEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -149,6 +152,7 @@ export const UserScalarFieldEnum = {
   imagePersonal: 'imagePersonal',
   descriptionPersonal: 'descriptionPersonal',
   summaryPersonal: 'summaryPersonal',
+  jobAlertsEnabled: 'jobAlertsEnabled',
   addedDate: 'addedDate',
   updatedDate: 'updatedDate',
   deletedDate: 'deletedDate',
@@ -1014,6 +1018,37 @@ export const RecommendationLogScalarFieldEnum = {
 } as const
 
 export type RecommendationLogScalarFieldEnum = (typeof RecommendationLogScalarFieldEnum)[keyof typeof RecommendationLogScalarFieldEnum]
+
+
+export const JobPostEmbeddingScalarFieldEnum = {
+  id: 'id',
+  jobPostId: 'jobPostId',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobPostEmbeddingScalarFieldEnum = (typeof JobPostEmbeddingScalarFieldEnum)[keyof typeof JobPostEmbeddingScalarFieldEnum]
+
+
+export const EmailNotificationLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  queryHash: 'queryHash',
+  sentAt: 'sentAt',
+  meta: 'meta'
+} as const
+
+export type EmailNotificationLogScalarFieldEnum = (typeof EmailNotificationLogScalarFieldEnum)[keyof typeof EmailNotificationLogScalarFieldEnum]
+
+
+export const UserSearchEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  queryText: 'queryText',
+  queryHash: 'queryHash',
+  createdAt: 'createdAt'
+} as const
+
+export type UserSearchEventScalarFieldEnum = (typeof UserSearchEventScalarFieldEnum)[keyof typeof UserSearchEventScalarFieldEnum]
 
 
 export const SortOrder = {

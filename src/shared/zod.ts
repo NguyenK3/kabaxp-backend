@@ -188,14 +188,35 @@ export const JobBenefitsArraySchema = z
  */
 export const AutoJobPostSchema = z
   .object({
-    companyId: IdSchema, // REQUIRED
-    recruiterId: IdSchema, // REQUIRED
-    hiringManagerId: IdSchema, // REQUIRED
-    status: z.string().optional(), // String? (không enum trong DB)
+    companyId: IdSchema,
+    recruiterId: IdSchema,
+    hiringManagerId: IdSchema,
+    status: z.string().optional(),
     postedDate: z.coerce.date().optional(),
     validUntil: z.coerce.date().optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((d, ctx) => {
+    if (!d.validUntil) return;
+
+    const now = new Date();
+
+    if (d.validUntil.getTime() < now.getTime()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['validUntil'],
+        message: 'validUntil must be in the future',
+      });
+    }
+
+    if (d.postedDate && d.validUntil.getTime() < d.postedDate.getTime()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['validUntil'],
+        message: 'validUntil must be >= postedDate',
+      });
+    }
+  });
 
 /** ========= Payload tổng cho flow Admin =========
  * Admin tạo: Job → JobDescription → (JobBenefits) + thông tin để AUTO tạo JobPost
@@ -2026,5 +2047,20 @@ export const aiAdminDashboardOutputSchema = z
       )
       .optional()
       .default([]),
+  })
+  .strict();
+
+//Vector-Search
+export const VectorSearchBodySchema = z.object({
+  query: z.string().min(1),
+  limit: z.coerce.number().int().min(1).max(50).default(10),
+  excludeJobPostIds: z.array(z.coerce.number().int()).optional(),
+  onlyActive: z.coerce.boolean().default(true),
+});
+
+// Alert
+export const PatchJobAlertsSchema = z
+  .object({
+    enabled: z.boolean(),
   })
   .strict();

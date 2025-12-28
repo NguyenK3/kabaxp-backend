@@ -451,7 +451,10 @@ export const ModelName = {
   SchedulerNotification: 'SchedulerNotification',
   EmployeeReferral: 'EmployeeReferral',
   LearningResource: 'LearningResource',
-  RecommendationLog: 'RecommendationLog'
+  RecommendationLog: 'RecommendationLog',
+  JobPostEmbedding: 'JobPostEmbedding',
+  EmailNotificationLog: 'EmailNotificationLog',
+  UserSearchEvent: 'UserSearchEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -467,7 +470,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userCredential" | "oAuthAccount" | "refreshToken" | "emailVerificationToken" | "passwordResetToken" | "loginAttempt" | "plan" | "companySubscription" | "payment" | "company" | "companyReview" | "employeeCompany" | "partner" | "companyPartner" | "job" | "benefitGroup" | "benefit" | "jobBenefit" | "jobDescription" | "jobPost" | "jobPostView" | "jobPostSave" | "companyRatingAgg" | "jDReview" | "resumePersonal" | "role" | "roleHierarchy" | "userRole" | "permission" | "rolePermission" | "accessPolicy" | "auditLog" | "interview" | "interviewerAssignment" | "interviewFeedback" | "interviewNote" | "questionBank" | "question" | "rubricTemplate" | "rubricCriterionTemplate" | "applicationTest" | "interviewTemplate" | "stageTemplate" | "interviewQuestionUsage" | "candidatePortalToken" | "interviewRecording" | "interviewReminder" | "aICount" | "cVTemplate" | "generatedCV" | "resumeParsing" | "jobRecommendation" | "generatedRecommendation" | "recommendationFeedback" | "candidateStage" | "candidateSource" | "approvalStage" | "eEOData" | "backgroundCheck" | "jobOffer" | "assessmentTest" | "candidateTestResult" | "proctorLog" | "schedulerNotification" | "employeeReferral" | "learningResource" | "recommendationLog"
+    modelProps: "user" | "userCredential" | "oAuthAccount" | "refreshToken" | "emailVerificationToken" | "passwordResetToken" | "loginAttempt" | "plan" | "companySubscription" | "payment" | "company" | "companyReview" | "employeeCompany" | "partner" | "companyPartner" | "job" | "benefitGroup" | "benefit" | "jobBenefit" | "jobDescription" | "jobPost" | "jobPostView" | "jobPostSave" | "companyRatingAgg" | "jDReview" | "resumePersonal" | "role" | "roleHierarchy" | "userRole" | "permission" | "rolePermission" | "accessPolicy" | "auditLog" | "interview" | "interviewerAssignment" | "interviewFeedback" | "interviewNote" | "questionBank" | "question" | "rubricTemplate" | "rubricCriterionTemplate" | "applicationTest" | "interviewTemplate" | "stageTemplate" | "interviewQuestionUsage" | "candidatePortalToken" | "interviewRecording" | "interviewReminder" | "aICount" | "cVTemplate" | "generatedCV" | "resumeParsing" | "jobRecommendation" | "generatedRecommendation" | "recommendationFeedback" | "candidateStage" | "candidateSource" | "approvalStage" | "eEOData" | "backgroundCheck" | "jobOffer" | "assessmentTest" | "candidateTestResult" | "proctorLog" | "schedulerNotification" | "employeeReferral" | "learningResource" | "recommendationLog" | "jobPostEmbedding" | "emailNotificationLog" | "userSearchEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -5503,6 +5506,212 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    JobPostEmbedding: {
+      payload: Prisma.$JobPostEmbeddingPayload<ExtArgs>
+      fields: Prisma.JobPostEmbeddingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.JobPostEmbeddingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostEmbeddingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.JobPostEmbeddingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostEmbeddingPayload>
+        }
+        findFirst: {
+          args: Prisma.JobPostEmbeddingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostEmbeddingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.JobPostEmbeddingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostEmbeddingPayload>
+        }
+        findMany: {
+          args: Prisma.JobPostEmbeddingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostEmbeddingPayload>[]
+        }
+        delete: {
+          args: Prisma.JobPostEmbeddingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostEmbeddingPayload>
+        }
+        update: {
+          args: Prisma.JobPostEmbeddingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostEmbeddingPayload>
+        }
+        deleteMany: {
+          args: Prisma.JobPostEmbeddingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.JobPostEmbeddingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.JobPostEmbeddingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostEmbeddingPayload>[]
+        }
+        aggregate: {
+          args: Prisma.JobPostEmbeddingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateJobPostEmbedding>
+        }
+        groupBy: {
+          args: Prisma.JobPostEmbeddingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobPostEmbeddingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.JobPostEmbeddingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobPostEmbeddingCountAggregateOutputType> | number
+        }
+      }
+    }
+    EmailNotificationLog: {
+      payload: Prisma.$EmailNotificationLogPayload<ExtArgs>
+      fields: Prisma.EmailNotificationLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EmailNotificationLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EmailNotificationLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload>
+        }
+        findFirst: {
+          args: Prisma.EmailNotificationLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EmailNotificationLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload>
+        }
+        findMany: {
+          args: Prisma.EmailNotificationLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload>[]
+        }
+        create: {
+          args: Prisma.EmailNotificationLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload>
+        }
+        createMany: {
+          args: Prisma.EmailNotificationLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EmailNotificationLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload>[]
+        }
+        delete: {
+          args: Prisma.EmailNotificationLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload>
+        }
+        update: {
+          args: Prisma.EmailNotificationLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.EmailNotificationLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EmailNotificationLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EmailNotificationLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.EmailNotificationLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailNotificationLogPayload>
+        }
+        aggregate: {
+          args: Prisma.EmailNotificationLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEmailNotificationLog>
+        }
+        groupBy: {
+          args: Prisma.EmailNotificationLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EmailNotificationLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EmailNotificationLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EmailNotificationLogCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserSearchEvent: {
+      payload: Prisma.$UserSearchEventPayload<ExtArgs>
+      fields: Prisma.UserSearchEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserSearchEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserSearchEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload>
+        }
+        findFirst: {
+          args: Prisma.UserSearchEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserSearchEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload>
+        }
+        findMany: {
+          args: Prisma.UserSearchEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload>[]
+        }
+        create: {
+          args: Prisma.UserSearchEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload>
+        }
+        createMany: {
+          args: Prisma.UserSearchEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserSearchEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload>[]
+        }
+        delete: {
+          args: Prisma.UserSearchEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload>
+        }
+        update: {
+          args: Prisma.UserSearchEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserSearchEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserSearchEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserSearchEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserSearchEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSearchEventPayload>
+        }
+        aggregate: {
+          args: Prisma.UserSearchEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserSearchEvent>
+        }
+        groupBy: {
+          args: Prisma.UserSearchEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserSearchEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserSearchEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserSearchEventCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5554,6 +5763,7 @@ export const UserScalarFieldEnum = {
   imagePersonal: 'imagePersonal',
   descriptionPersonal: 'descriptionPersonal',
   summaryPersonal: 'summaryPersonal',
+  jobAlertsEnabled: 'jobAlertsEnabled',
   addedDate: 'addedDate',
   updatedDate: 'updatedDate',
   deletedDate: 'deletedDate',
@@ -6421,6 +6631,37 @@ export const RecommendationLogScalarFieldEnum = {
 export type RecommendationLogScalarFieldEnum = (typeof RecommendationLogScalarFieldEnum)[keyof typeof RecommendationLogScalarFieldEnum]
 
 
+export const JobPostEmbeddingScalarFieldEnum = {
+  id: 'id',
+  jobPostId: 'jobPostId',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobPostEmbeddingScalarFieldEnum = (typeof JobPostEmbeddingScalarFieldEnum)[keyof typeof JobPostEmbeddingScalarFieldEnum]
+
+
+export const EmailNotificationLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  queryHash: 'queryHash',
+  sentAt: 'sentAt',
+  meta: 'meta'
+} as const
+
+export type EmailNotificationLogScalarFieldEnum = (typeof EmailNotificationLogScalarFieldEnum)[keyof typeof EmailNotificationLogScalarFieldEnum]
+
+
+export const UserSearchEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  queryText: 'queryText',
+  queryHash: 'queryHash',
+  createdAt: 'createdAt'
+} as const
+
+export type UserSearchEventScalarFieldEnum = (typeof UserSearchEventScalarFieldEnum)[keyof typeof UserSearchEventScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -7022,6 +7263,9 @@ export type GlobalOmitConfig = {
   employeeReferral?: Prisma.EmployeeReferralOmit
   learningResource?: Prisma.LearningResourceOmit
   recommendationLog?: Prisma.RecommendationLogOmit
+  jobPostEmbedding?: Prisma.JobPostEmbeddingOmit
+  emailNotificationLog?: Prisma.EmailNotificationLogOmit
+  userSearchEvent?: Prisma.UserSearchEventOmit
 }
 
 /* Types for Logging */

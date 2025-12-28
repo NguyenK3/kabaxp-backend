@@ -5,11 +5,23 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 import { JwtService } from '@nestjs/jwt';
 import { TokenService } from '../auth/token.service';
+import { JobPostEmbeddingService } from './job-post-embedding.service';
+import { EmbeddingsClient } from '../common-ai/embeddings.client';
+import { AdminEmbeddingsController } from './admin-embeddings.controller';
+import { JobAlertsCronService } from './job-alerts-cron.service';
+import { AdminJobAlertsController } from './admin-job-alerts.controller';
 
 @Module({
-  controllers: [JobsController],
+  controllers: [
+    JobsController,
+    AdminEmbeddingsController,
+    AdminJobAlertsController,
+  ],
   providers: [
     JobsService,
+    JobPostEmbeddingService,
+    JobAlertsCronService,
+    EmbeddingsClient,
     PrismaService,
     SubscriptionsService,
     JwtService,

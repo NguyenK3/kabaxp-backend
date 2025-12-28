@@ -436,10 +436,6 @@ export type UserCredentialUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserCredentialUpdateToOneWithWhereWithoutUserInput, Prisma.UserCredentialUpdateWithoutUserInput>, Prisma.UserCredentialUncheckedUpdateWithoutUserInput>
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type UserCredentialCreateWithoutUserInput = {
   passwordHash?: string | null
   passwordUpdated?: Date | string | null

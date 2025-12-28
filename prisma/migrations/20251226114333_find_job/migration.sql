@@ -73,7 +73,8 @@ CREATE TABLE "Users" (
     "phoneNumber" TEXT,
     "imagePersonal" JSONB,
     "descriptionPersonal" TEXT,
-    "summaryPersonal" VARCHAR(50),
+    "summaryPersonal" TEXT,
+    "jobAlertsEnabled" BOOLEAN NOT NULL DEFAULT true,
     "addedDate" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedDate" TIMESTAMP(3) NOT NULL,
     "deletedDate" TIMESTAMP(3),
@@ -940,6 +941,38 @@ CREATE TABLE "RecommendationLog" (
     CONSTRAINT "RecommendationLog_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "JobPostEmbeddings" (
+    "id" SERIAL NOT NULL,
+    "jobPostId" INTEGER NOT NULL,
+    "embedding" vector(1024) NOT NULL,
+    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "JobPostEmbeddings_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "EmailNotificationLogs" (
+    "id" SERIAL NOT NULL,
+    "userId" INTEGER NOT NULL,
+    "queryHash" TEXT NOT NULL,
+    "sentAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "meta" JSONB,
+
+    CONSTRAINT "EmailNotificationLogs_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "UserSearchEvents" (
+    "id" SERIAL NOT NULL,
+    "userId" INTEGER,
+    "queryText" TEXT NOT NULL,
+    "queryHash" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "UserSearchEvents_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "Users_email_key" ON "Users"("email");
 
@@ -1236,6 +1269,15 @@ CREATE INDEX "RecommendationLog_userId_idx" ON "RecommendationLog"("userId");
 
 -- CreateIndex
 CREATE INDEX "RecommendationLog_jobPostId_idx" ON "RecommendationLog"("jobPostId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "JobPostEmbeddings_jobPostId_key" ON "JobPostEmbeddings"("jobPostId");
+
+-- CreateIndex
+CREATE INDEX "EmailNotificationLogs_userId_queryHash_sentAt_idx" ON "EmailNotificationLogs"("userId", "queryHash", "sentAt");
+
+-- CreateIndex
+CREATE INDEX "UserSearchEvents_userId_queryHash_createdAt_idx" ON "UserSearchEvents"("userId", "queryHash", "createdAt");
 
 -- AddForeignKey
 ALTER TABLE "Users" ADD CONSTRAINT "Users_userCredentialId_fkey" FOREIGN KEY ("userCredentialId") REFERENCES "UserCredentials"("id") ON DELETE SET NULL ON UPDATE CASCADE;
@@ -1536,3 +1578,9 @@ ALTER TABLE "RecommendationLog" ADD CONSTRAINT "RecommendationLog_userId_fkey" F
 
 -- AddForeignKey
 ALTER TABLE "RecommendationLog" ADD CONSTRAINT "RecommendationLog_jobPostId_fkey" FOREIGN KEY ("jobPostId") REFERENCES "JobPosts"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "JobPostEmbeddings" ADD CONSTRAINT "JobPostEmbeddings_jobPostId_fkey" FOREIGN KEY ("jobPostId") REFERENCES "JobPosts"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "EmailNotificationLogs" ADD CONSTRAINT "EmailNotificationLogs_userId_fkey" FOREIGN KEY ("userId") REFERENCES "Users"("id") ON DELETE CASCADE ON UPDATE CASCADE;

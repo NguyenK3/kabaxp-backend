@@ -37,7 +37,8 @@ model User {
   phoneNumber                  String?
   imagePersonal                Json?                     @db.JsonB // lưu JSON array
   descriptionPersonal          String?
-  summaryPersonal              String?                   @db.VarChar(50)
+  summaryPersonal              String?                   @db.Text()
+  jobAlertsEnabled             Boolean                   @default(true)
   addedDate                    DateTime                  @default(now())
   updatedDate                  DateTime                  @updatedAt
   deletedDate                  DateTime?
@@ -84,6 +85,7 @@ model User {
   JobPostView                  JobPostView[]
   JobPostSave                  JobPostSave[]
   RecommendationLog            RecommendationLog[]
+  EmailNotificationLog         EmailNotificationLog[]
 
   @@map("Users") // map tới bảng gốc "Users"
 }
@@ -495,6 +497,7 @@ model JobPost {
   JobPostView         JobPostView[]
   JobPostSave         JobPostSave[]
   RecommendationLog   RecommendationLog[]
+  JobPostEmbedding    JobPostEmbedding?
 
   @@index([companyId])
   @@index([recruiterId])
@@ -1332,4 +1335,40 @@ model RecommendationLog {
 
   @@index([userId])
   @@index([jobPostId])
+}
+
+model JobPostEmbedding {
+  id        Int                         @id @default(autoincrement())
+  jobPostId Int                         @unique
+  // 1536 chỉ là ví dụ (bge m3). Nếu bạn dùng model khác thì đổi.
+  embedding Unsupported("vector(1024)") // kiểu vector (PostgreSQL + pgvector extension)
+  updatedAt DateTime                    @default(now()) @updatedAt
+
+  jobPost JobPost @relation(fields: [jobPostId], references: [id], onDelete: Cascade)
+
+  @@map("JobPostEmbeddings")
+}
+
+model EmailNotificationLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  queryHash String
+  sentAt    DateTime @default(now())
+  meta      Json?    @db.JsonB
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, queryHash, sentAt])
+  @@map("EmailNotificationLogs")
+}
+
+model UserSearchEvent {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  queryText String
+  queryHash String
+  createdAt DateTime @default(now())
+
+  @@index([userId, queryHash, createdAt])
+  @@map("UserSearchEvents")
 }
