@@ -90,6 +90,81 @@ type FeedbackSummary = {
   recentSignals: FeedbackRow[];
 };
 
+type BestJobGlobalCandidate = Prisma.JobPostGetPayload<{
+  select: {
+    id: true;
+    postedDate: true;
+    validUntil: true;
+    company: {
+      select: {
+        id: true;
+        name: true;
+        typeCompany: true;
+        industryCompany: true;
+        sizeCompany: true;
+        location: true; // Json?
+        summaryCompany: true;
+        logoCompany: true; // Json?
+      };
+    };
+    jobDescription: {
+      select: {
+        job: {
+          select: {
+            nameJob: true;
+            typeJob: true;
+            domain: true;
+            major: true;
+            skills: true; // Json?
+            experienceYearsMin: true;
+            experienceYearsMax: true;
+            salaryFrom: true;
+            salaryTo: true;
+            currency: true;
+            summaryJob: true;
+            numberOfHires: true;
+          };
+        };
+      };
+    };
+  };
+}>;
+
+type BestJobGlobalCandidateWithEmbedding = BestJobGlobalCandidate & {
+  embeddingScore: number;
+};
+
+type CompactJobForLLM = {
+  id: number;
+  postedDate: Date;
+  validUntil: Date | null;
+  embeddingScore: number;
+
+  company: {
+    id: number | null;
+    name: string;
+    industryCompany: string;
+    typeCompany: string;
+    sizeCompany: number | null;
+    location: string;
+  };
+
+  job: {
+    nameJob: string;
+    typeJob: string;
+    domain: string;
+    major: string;
+    summaryJob: string;
+    skills: string;
+    experienceYearsMin: number | null;
+    experienceYearsMax: number | null;
+    salaryFrom: number | null;
+    salaryTo: number | null;
+    currency: string;
+    numberOfHires: number | null;
+  };
+};
+
 @Injectable()
 export class RecommendationAIService {
   private readonly logger = new Logger(RecommendationAIService.name);
@@ -267,44 +342,6 @@ export class RecommendationAIService {
   }
 
   /** Parse AI output (Jobs) */
-  // private parseAiOutput(raw: string): AiJobRecommendationOutput {
-  //   let parsedJson: unknown;
-  //
-  //   const extracted = this.extractFirstJsonObject(raw);
-  //   const repaired = this.repairCommonJsonIssues(extracted);
-  //
-  //   try {
-  //     parsedJson = JSON.parse(repaired) as unknown;
-  //   } catch {
-  //     throw new InternalServerErrorException(
-  //       `AI returned invalid JSON (jobs) even after repair. Head: ${raw.slice(0, 500)}`,
-  //     );
-  //   }
-  //
-  //   if (Array.isArray(parsedJson)) {
-  //     parsedJson = { recommendations: parsedJson };
-  //   } else if (this.isRecord(parsedJson)) {
-  //     const obj = parsedJson;
-  //     const altKeys = [
-  //       'results',
-  //       'items',
-  //       'data',
-  //       'recommendation',
-  //       'recs',
-  //     ] as const;
-  //
-  //     for (const k of altKeys) {
-  //       const v = obj[k];
-  //       if (Array.isArray(v)) {
-  //         parsedJson = { recommendations: v };
-  //         break;
-  //       }
-  //     }
-  //   }
-  //
-  //   parsedJson = this.normalizeRecommendationsScores(parsedJson);
-  //   return aiJobRecommendationOutputSchema.parse(parsedJson);
-  // }
   private parseAiOutput(raw: string): AiJobRecommendationOutput {
     let parsedJson: unknown;
 
@@ -389,36 +426,6 @@ export class RecommendationAIService {
   }
 
   /** Parse AI output (Companies) */
-  // private parseAiCompaniesOutput(raw: string): AiTopCompaniesOutput {
-  //   let parsed: unknown;
-  //
-  //   const extracted = this.extractFirstJsonObject(raw);
-  //   const repaired = this.repairCommonJsonIssues(extracted);
-  //
-  //   try {
-  //     parsed = JSON.parse(repaired) as unknown;
-  //   } catch {
-  //     throw new InternalServerErrorException(
-  //       `AI returned invalid JSON (companies) even after repair. Head: ${raw.slice(0, 500)}`,
-  //     );
-  //   }
-  //
-  //   if (Array.isArray(parsed)) parsed = { recommendations: parsed };
-  //
-  //   if (this.isRecord(parsed)) {
-  //     const obj = parsed;
-  //     const altKeys = ['results', 'items', 'data', 'recs'] as const;
-  //     for (const k of altKeys) {
-  //       if (Array.isArray(obj[k])) {
-  //         parsed = { recommendations: obj[k] };
-  //         break;
-  //       }
-  //     }
-  //   }
-  //
-  //   parsed = this.normalizeRecommendationsScores(parsed);
-  //   return aiTopCompaniesOutputSchema.parse(parsed);
-  // }
   private parseAiCompaniesOutput(raw: string): AiTopCompaniesOutput {
     let parsed: unknown;
 
@@ -1224,176 +1231,95 @@ export class RecommendationAIService {
       this.inFlightRecommendJobsForUser.delete(cacheKey);
     }
   }
-  // async bestJobsGlobal(limit = 10, candidateLimit = 200) {
-  //   const safeLimit = Math.min(limit, 20);
-  //   const safeCandidateLimit = Math.min(candidateLimit, 120);
-  //
-  //   const cacheKey = this.key([
-  //     'ai',
-  //     'bestJobsGlobal',
-  //     safeLimit,
-  //     safeCandidateLimit,
-  //   ]);
-  //
-  //   const cached = await this.cacheGet<unknown[]>(cacheKey);
-  //   if (cached) return cached;
-  //
-  //   const now = new Date();
-  //
-  //   const candidates = await this.prisma.jobPost.findMany({
-  //     where: {
-  //       status: 'OPEN',
-  //       validUntil: { gt: now },
-  //       company: { deletedDate: null },
-  //       jobDescription: { job: { deletedDate: null } },
-  //     },
-  //     select: {
-  //       id: true,
-  //       postedDate: true,
-  //       validUntil: true,
-  //       company: {
-  //         select: {
-  //           id: true,
-  //           name: true,
-  //           typeCompany: true,
-  //           industryCompany: true,
-  //           sizeCompany: true,
-  //           location: true,
-  //           summaryCompany: true,
-  //           logoCompany: true,
-  //         },
-  //       },
-  //       jobDescription: {
-  //         select: {
-  //           job: {
-  //             select: {
-  //               nameJob: true,
-  //               typeJob: true,
-  //               domain: true,
-  //               major: true,
-  //               skills: true,
-  //               experienceYearsMin: true,
-  //               experienceYearsMax: true,
-  //               salaryFrom: true,
-  //               salaryTo: true,
-  //               currency: true,
-  //               summaryJob: true,
-  //               numberOfHires: true,
-  //             },
-  //           },
-  //         },
-  //       },
-  //     },
-  //     orderBy: { postedDate: 'desc' },
-  //     take: safeCandidateLimit,
-  //   });
-  //
-  //   // ========= NEW: Global content-based + embeddings layer =========
-  //   // Anchor đại diện cho 1 job “tốt” toàn thị trường
-  //   const anchorText =
-  //     'A globally attractive, high-quality job post: clear responsibilities, strong and modern tech stack, competitive salary, reputable and stable company, clear location and requirements.';
-  //
-  //   // Embed anchor
-  //   const [anchorVec] = await this.embeddings.embed([anchorText]);
-  //
-  //   // Build text cho từng job
-  //   const jobTexts = candidates.map((p) => this.buildJobText(p));
-  //
-  //   // Embed jobs
-  //   const jobVecs = await this.embeddings.embed(jobTexts);
-  //
-  //   // Gán embeddingScore (similarity so với anchor) cho từng job, chuẩn hóa về [0,1]
-  //   const candidatesWithEmbedding = candidates.map((p, idx) => {
-  //     const v = jobVecs[idx] ?? [];
-  //     const rawSim = this.cosineSimilarity(anchorVec, v); // [-1, 1]
-  //     const sim01 = (rawSim + 1) / 2; // [0, 1]
-  //     return { ...p, embeddingScore: sim01 };
-  //   });
-  //
-  //   // Sắp xếp theo embeddingScore giảm dần, giữ lại tối đa safeCandidateLimit
-  //   const prefilteredByEmbedding = candidatesWithEmbedding
-  //     .slice()
-  //     .sort((a, b) => b.embeddingScore - a.embeddingScore)
-  //     .slice(0, safeCandidateLimit);
-  //
-  //   const system = {
-  //     role: 'system' as const,
-  //     content: [
-  //       'You are ranking the BEST job posts across the entire platform.',
-  //       'This is GLOBAL (NON-PERSONALIZED) ranking.',
-  //       'Do NOT use any user-specific preferences.',
-  //       '',
-  //       'You also receive candidateJobs[i].embeddingScore which is a scalar in [0,1]',
-  //       'representing how similar the job content is to an ideal, globally attractive job post.',
-  //       'Use embeddingScore as a soft prior for job quality, but still apply the other pillars below.',
-  //       '',
-  //       'Global scoring pillars (explain in matchedSignals):',
-  //       '1) Job quality:',
-  //       '   - clear summaryJob, clear skills, role scope.',
-  //       '   - salary clarity and competitiveness vs role level.',
-  //       '2) Company trust:',
-  //       '   - reputable company profile, high completeness.',
-  //       '   - strong ratings & enough reviews.',
-  //       '3) Market demand & engagement:',
-  //       '   - jobs with higher views/saves/applies are more “validated by market”.',
-  //       '4) Freshness & availability:',
-  //       '   - recently posted and still open.',
-  //       '',
-  //       'Diversification rule:',
-  //       '- Prefer a healthy mix of domains/industries if scores are close.',
-  //       '',
-  //       'Output rules:',
-  //       '- score MUST be a float in [0,1].',
-  //       '- Return EXACTLY constraints.topK items.',
-  //       '- reasons: max 3 short bullets per job.',
-  //       '- matchedSignals: max 4 tags, only GLOBAL tags.',
-  //       '- DO NOT invent jobPostId. Use only from candidateJobs.',
-  //       '- Return ONLY a single valid JSON object. No markdown, no extra text.',
-  //       '',
-  //       'JSON schema:',
-  //       JSON.stringify({
-  //         recommendations: [
-  //           {
-  //             jobPostId: 0,
-  //             score: 0.0,
-  //             reasons: ['string'],
-  //             matchedSignals: ['string'],
-  //           },
-  //         ],
-  //       }),
-  //     ].join('\n'),
-  //   };
-  //
-  //   const userMsg = {
-  //     role: 'user' as const,
-  //     content: JSON.stringify(
-  //       {
-  //         candidateJobs: prefilteredByEmbedding,
-  //         constraints: {
-  //           topK: safeLimit,
-  //           preferRecent: true,
-  //           preferClearSalary: true,
-  //           preferCompleteCompanyProfile: true,
-  //           maxReasons: 3,
-  //           maxMatchedSignals: 4,
-  //           diversifyDomains: true,
-  //         },
-  //       },
-  //       null,
-  //       2,
-  //     ),
-  //   };
-  //
-  //   const raw = await this.openrouter.chat([system, userMsg]);
-  //   const validated = this.parseAiOutput(raw);
-  //   const hydrated = await this.hydrateRecommendations(
-  //     validated.recommendations,
-  //     true,
-  //   );
-  //
-  //   await this.cacheSet(cacheKey, hydrated, 3 * 60 * 1000);
-  //   return hydrated;
-  // }
+
+  private truncate(s: unknown, max = 240): string {
+    if (typeof s !== 'string') return '';
+    const t = s.trim();
+    return t.length > max ? t.slice(0, max) + '…' : t;
+  }
+
+  private jsonToText(v: unknown): string {
+    if (v == null) return '';
+    if (typeof v === 'string') return v;
+
+    // Primitive (không phải object) -> String an toàn với rule no-base-to-string
+    if (
+      typeof v === 'number' ||
+      typeof v === 'boolean' ||
+      typeof v === 'bigint' ||
+      typeof v === 'symbol'
+    ) {
+      return String(v);
+    }
+
+    // Error -> lấy message để dễ debug
+    if (v instanceof Error) {
+      return v.message || 'Error';
+    }
+
+    // Object/Array -> stringify an toàn (xử lý circular)
+    if (typeof v === 'object') {
+      try {
+        const seen = new WeakSet<object>();
+        return JSON.stringify(v, (_key, value: unknown) => {
+          if (typeof value === 'object' && value !== null) {
+            if (seen.has(value)) return '[Circular]';
+            seen.add(value);
+          }
+          return value;
+        });
+      } catch {
+        return '[Unserializable object]';
+      }
+    }
+
+    // function / undefined (hiếm gặp nếu v: unknown)
+    return '';
+  }
+
+  private compactJobForLLM(
+    p: BestJobGlobalCandidateWithEmbedding,
+  ): CompactJobForLLM {
+    const company = p.company;
+    const job = p.jobDescription?.job;
+
+    return {
+      id: p.id,
+      postedDate: p.postedDate,
+      validUntil: p.validUntil ?? null,
+      embeddingScore: p.embeddingScore,
+
+      company: {
+        id: company?.id ?? null,
+        name: this.truncate(company?.name, 80),
+        industryCompany: this.truncate(company?.industryCompany, 80),
+        typeCompany: this.truncate(company?.typeCompany, 60),
+        sizeCompany: company?.sizeCompany ?? null,
+        // Company.location là Json? theo schema -> stringify rồi truncate
+        location: this.truncate(this.jsonToText(company?.location), 120),
+      },
+
+      job: {
+        nameJob: this.truncate(job?.nameJob, 90),
+        typeJob: this.truncate(job?.typeJob, 40),
+        domain: this.truncate(job?.domain, 60),
+        major: this.truncate(job?.major, 60),
+
+        summaryJob: this.truncate(job?.summaryJob, 320),
+
+        // Job.skills là Json? theo schema -> stringify rồi truncate
+        skills: this.truncate(this.jsonToText(job?.skills), 260),
+
+        experienceYearsMin: job?.experienceYearsMin ?? null,
+        experienceYearsMax: job?.experienceYearsMax ?? null,
+        salaryFrom: job?.salaryFrom ?? null,
+        salaryTo: job?.salaryTo ?? null,
+        currency: this.truncate(job?.currency, 10),
+        numberOfHires: job?.numberOfHires ?? null,
+      },
+    };
+  }
+
   async bestJobsGlobal(limit = 10, candidateLimit = 200) {
     const safeLimit = Math.min(limit, 20);
     const safeCandidateLimit = Math.min(candidateLimit, 120);
@@ -1474,9 +1400,8 @@ export class RecommendationAIService {
         'A globally attractive, high-quality job post: clear responsibilities, strong and modern tech stack, competitive salary, reputable and stable company, clear location and requirements.';
 
       // Default: embeddingScore neutral để LLM vẫn chạy được
-      let prefilteredByEmbedding: Array<
-        (typeof candidates)[number] & { embeddingScore: number }
-      > = candidates.map((p) => ({ ...p, embeddingScore: 0.5 }));
+      let prefilteredByEmbedding: BestJobGlobalCandidateWithEmbedding[] =
+        candidates.map((p) => ({ ...p, embeddingScore: 0.5 }));
 
       try {
         const [anchorVec] = await this.embeddings.embed([anchorText]);
@@ -1551,11 +1476,49 @@ export class RecommendationAIService {
         ].join('\n'),
       };
 
+      // const userMsg = {
+      //   role: 'user' as const,
+      //   content: JSON.stringify(
+      //     {
+      //       candidateJobs: prefilteredByEmbedding,
+      //       constraints: {
+      //         topK: safeLimit,
+      //         preferRecent: true,
+      //         preferClearSalary: true,
+      //         preferCompleteCompanyProfile: true,
+      //         maxReasons: 3,
+      //         maxMatchedSignals: 4,
+      //         diversifyDomains: true,
+      //       },
+      //     },
+      //     null,
+      //     2,
+      //   ),
+      // };
+      //
+      // const raw = await this.openrouter.chat([system, userMsg]);
+      // const validated = this.parseAiOutput(raw);
+      // const hydrated = await this.hydrateRecommendations(
+      //   validated.recommendations,
+      //   true,
+      // );
+      //
+      // // Tăng TTL để giảm tần suất gọi embeddings/LLM (tuỳ bạn, 10p thường đủ)
+      // await this.cacheSet(cacheKey, hydrated, 10 * 60 * 1000);
+      // return hydrated;
+      // ========= LLM ranking như cũ =========
+
+      // 1) CHỈ CHỌN ÍT CANDIDATES ĐỂ GỬI LLM
+      const llmCandidateLimit = Math.min(40, prefilteredByEmbedding.length);
+      const candidateJobsCompact: CompactJobForLLM[] = prefilteredByEmbedding
+        .slice(0, llmCandidateLimit)
+        .map((p) => this.compactJobForLLM(p));
+
       const userMsg = {
         role: 'user' as const,
         content: JSON.stringify(
           {
-            candidateJobs: prefilteredByEmbedding,
+            candidateJobs: candidateJobsCompact, // <-- COMPACT + LIMITED
             constraints: {
               topK: safeLimit,
               preferRecent: true,
@@ -1571,14 +1534,58 @@ export class RecommendationAIService {
         ),
       };
 
-      const raw = await this.openrouter.chat([system, userMsg]);
-      const validated = this.parseAiOutput(raw);
+      // 2) BỌC OPENROUTER BẰNG FALLBACK HEURISTIC
+      let validated: AiJobRecommendationOutput;
+
+      try {
+        const raw = await this.openrouter.chat([system, userMsg]);
+        validated = this.parseAiOutput(raw);
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        this.logger.warn(
+          `bestJobsGlobal: LLM unavailable, fallback ranking. ${msg}`,
+        );
+
+        // Fallback: score ưu tiên embeddingScore + freshness
+        const scored = prefilteredByEmbedding
+          .slice()
+          .sort((a, b) => {
+            // embeddingScore [0,1]
+            const sA = a.embeddingScore ?? 0.5;
+            const sB = b.embeddingScore ?? 0.5;
+
+            // freshness: postedDate càng mới càng tốt
+            const tA = a.postedDate?.getTime?.() ?? 0;
+            const tB = b.postedDate?.getTime?.() ?? 0;
+
+            // trọng số: 0.8 embedding + 0.2 freshness
+            const scoreA = sA * 0.8 + (tA / 1e13) * 0.2;
+            const scoreB = sB * 0.8 + (tB / 1e13) * 0.2;
+
+            return scoreB - scoreA;
+          })
+          .slice(0, safeLimit);
+
+        validated = {
+          recommendations: scored.map((x) => ({
+            jobPostId: x.id,
+            score: Math.max(0, Math.min(1, x.embeddingScore ?? 0.5)),
+            reasons: [
+              'High content quality prior',
+              'Recently posted',
+              'Still open',
+            ],
+            matchedSignals: ['global', 'recent', 'embedding_prior'],
+          })),
+        };
+      }
+
       const hydrated = await this.hydrateRecommendations(
         validated.recommendations,
         true,
       );
 
-      // Tăng TTL để giảm tần suất gọi embeddings/LLM (tuỳ bạn, 10p thường đủ)
+      // TTL như bạn đang set
       await this.cacheSet(cacheKey, hydrated, 10 * 60 * 1000);
       return hydrated;
     })().finally(() => {
@@ -2560,21 +2567,6 @@ export class RecommendationAIService {
     }
   }
 
-  // parse riêng cho market daily (reuse extract/repair)
-  // private parseAiMarketDailyOutput(raw: string) {
-  //   const extracted = this.extractFirstJsonObject(raw);
-  //   const repaired = this.repairCommonJsonIssues(extracted);
-  //
-  //   let parsed: unknown;
-  //   try {
-  //     parsed = JSON.parse(repaired);
-  //   } catch {
-  //     throw new InternalServerErrorException(
-  //       `AI returned invalid JSON (marketDaily). Head: ${raw.slice(0, 500)}`,
-  //     );
-  //   }
-  //   return aiMarketDailyOutputSchema.parse(parsed);
-  // }
   private parseAiMarketDailyOutput(raw: string) {
     const extracted = this.extractFirstJsonObject(raw);
     const repaired = this.repairCommonJsonIssues(extracted);
@@ -2698,180 +2690,6 @@ export class RecommendationAIService {
 }
 
 /** ====== helpers (pure TS, no libs) ====== */
-// type RollupKey = 'industry' | 'domain' | 'major' | 'typeJob' | 'locationKey';
-//
-// function rollupCount(
-//   arr: CandidatePost[],
-//   keyFn: (x: CandidatePost) => string | null | undefined,
-//   outKey: RollupKey,
-// ) {
-//   const map = new Map<string, number>();
-//
-//   for (const x of arr) {
-//     const k = keyFn(x)?.trim();
-//     if (!k) continue;
-//     map.set(k, (map.get(k) ?? 0) + 1);
-//   }
-//
-//   return [...map.entries()]
-//     .sort((a, b) => b[1] - a[1])
-//     .slice(0, 12)
-//     .map(([k, jobsOpen]) => ({
-//       [outKey]: k,
-//       jobsOpen,
-//       growth7d: 0,
-//       growth30d: 0,
-//     })) as Array<
-//     { jobsOpen: number; growth7d: number; growth30d: number } & Record<
-//       RollupKey,
-//       string
-//     >
-//   >;
-// }
-//
-// function isRecord(x: unknown): x is Record<string, unknown> {
-//   return typeof x === 'object' && x !== null;
-// }
-// function isStringArray(x: unknown): x is string[] {
-//   return Array.isArray(x) && x.every((v) => typeof v === 'string');
-// }
-// function isNumber(x: unknown): x is number {
-//   return typeof x === 'number' && Number.isFinite(x);
-// }
-//
-// type LocationJson = {
-//   city?: unknown;
-//   province?: unknown;
-//   country?: unknown;
-// };
-//
-// function normalizeLocationKey(loc: unknown): string | null {
-//   if (!loc) return null;
-//   if (typeof loc === 'string') return loc.trim() || null;
-//
-//   if (isRecord(loc)) {
-//     const lj = loc as LocationJson;
-//     for (const c of [lj.city, lj.province, lj.country]) {
-//       if (typeof c === 'string' && c.trim()) return c.trim();
-//     }
-//   }
-//   return null;
-// }
-//
-// function extractSkills(posts: CandidatePost[]): string[] {
-//   const out: string[] = [];
-//
-//   for (const p of posts) {
-//     const skills = p.jobDescription?.job?.skills;
-//     if (!skills) continue;
-//
-//     if (isStringArray(skills)) {
-//       for (const s of skills) {
-//         const t = s.trim();
-//         if (t) out.push(t);
-//       }
-//       continue;
-//     }
-//
-//     if (typeof skills === 'string') {
-//       out.push(
-//         ...skills
-//           .split(',')
-//           .map((x) => x.trim())
-//           .filter(Boolean),
-//       );
-//       continue;
-//     }
-//
-//     if (isRecord(skills)) {
-//       for (const v of Object.values(skills)) {
-//         if (isStringArray(v)) {
-//           for (const s of v) {
-//             const t = s.trim();
-//             if (t) out.push(t);
-//           }
-//         }
-//       }
-//     }
-//   }
-//
-//   return out;
-// }
-//
-// function topKWithGrowth(tokens: string[], _start7d: Date) {
-//   const map = new Map<string, number>();
-//   for (const t of tokens) map.set(t, (map.get(t) ?? 0) + 1);
-//
-//   return [...map.entries()]
-//     .sort((a, b) => b[1] - a[1])
-//     .slice(0, 15)
-//     .map(([skill, jobsMentioned]) => ({
-//       skill,
-//       jobsMentioned,
-//       growth7d: 0,
-//     }));
-// }
-//
-// function makeSalaryBands(vals: number[]) {
-//   const bands = [
-//     { band: '<10m', min: 0, max: 10_000_000 },
-//     { band: '10–20m', min: 10_000_000, max: 20_000_000 },
-//     { band: '20–40m', min: 20_000_000, max: 40_000_000 },
-//     { band: '40m+', min: 40_000_000, max: Infinity },
-//   ];
-//
-//   const out = bands.map((b) => ({ band: b.band, jobsCount: 0 }));
-//
-//   for (const v of vals) {
-//     const i = bands.findIndex((b) => v >= b.min && v < b.max);
-//     if (i >= 0) out[i].jobsCount++;
-//   }
-//   return out;
-// }
-//
-// function medianBy(
-//   posts: CandidatePost[],
-//   keyFn: (p: CandidatePost) => string | null | undefined,
-//   outKey: 'industry' | 'domain',
-// ) {
-//   const map = new Map<string, number[]>();
-//
-//   for (const p of posts) {
-//     const k = keyFn(p)?.trim();
-//     if (!k) continue;
-//
-//     const j = p.jobDescription?.job;
-//     const sal = j?.salaryFrom ?? j?.salaryTo;
-//     if (!isNumber(sal)) continue;
-//
-//     const arr = map.get(k) ?? [];
-//     arr.push(sal);
-//     map.set(k, arr);
-//   }
-//
-//   const res: Array<{ key: string; medianSalary: number }> = [];
-//   for (const [k, arr] of map.entries()) {
-//     arr.sort((a, b) => a - b);
-//     const mid = Math.floor(arr.length / 2);
-//     const median = arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
-//     res.push({ key: k, medianSalary: median });
-//   }
-//
-//   return res
-//     .sort((a, b) => b.medianSalary - a.medianSalary)
-//     .slice(0, 10)
-//     .map((x) => ({
-//       [outKey]: x.key,
-//       medianSalary: x.medianSalary,
-//       currency: 'VND' as const,
-//     })) as Array<
-//     Record<'industry' | 'domain', string> & {
-//       medianSalary: number;
-//       currency: 'VND';
-//     }
-//   >;
-// }
-
 type JsonValue = Prisma.JsonValue;
 type CompanyPartnerRow = { isFeatured: boolean | null };
 

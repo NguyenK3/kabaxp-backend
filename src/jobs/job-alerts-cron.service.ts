@@ -262,7 +262,7 @@ export class JobAlertsCronService {
     private readonly jobEmbeddings: JobPostEmbeddingService,
   ) {}
 
-  @Cron('*/1 * * * *', { timeZone: 'Asia/Ho_Chi_Minh' })
+  @Cron('0 8 * * *', { timeZone: 'Asia/Ho_Chi_Minh' })
   async handleCron() {
     const summary = await this.run();
     this.logger.log(

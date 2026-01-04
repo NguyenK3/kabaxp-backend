@@ -36,8 +36,35 @@ export class OpenRouterClient {
     }
   }
 
+  private errToString(e: unknown): string {
+    if (e instanceof Error) return e.message;
+    if (typeof e === 'string') return e;
+    try {
+      return JSON.stringify(e);
+    } catch {
+      return 'Unknown error';
+    }
+  }
+
+  private getRetryAfterMs(res: Response): number | null {
+    const v = res.headers.get('retry-after');
+    if (!v) return null;
+    const seconds = Number(v);
+    if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);
+    const date = Date.parse(v);
+    if (!Number.isNaN(date)) return Math.max(0, date - Date.now());
+    return null;
+  }
+
+  private backoffMs(attempt: number, base = 700, jitterMax = 250): number {
+    return base * Math.pow(2, attempt) + Math.floor(Math.random() * jitterMax);
+  }
+
   private safeJsonParse(text: string): unknown {
-    const cleaned = text.replace(/```json|```/g, '').trim();
+    const cleaned = text
+      .replace(/^\s*```(?:json)?\s*/i, '')
+      .replace(/\s*```\s*$/i, '')
+      .trim();
     return JSON.parse(cleaned);
   }
 
@@ -65,17 +92,14 @@ export class OpenRouterClient {
     let lastErr: unknown;
 
     for (const model of models) {
-      // retry cho từng model (nhưng có backoff + fail-fast)
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
           const body = {
             model,
             messages,
-            temperature: 0, // was 0.2
+            temperature: 0,
             top_p: 0.9,
-            max_tokens: 1400, // was 700
-            // response_format: { type: 'json_object' },
-            // stop: ['```'], // optional, helps avoid codefence tail
+            max_tokens: 1400,
           };
 
           const res = await this.fetchWithTimeout(
@@ -86,71 +110,94 @@ export class OpenRouterClient {
 
           const rawText = await res.text();
 
-          // ===== handle 429 riêng =====
+          // 1) body rỗng / quá ngắn -> lỗi transient -> retry
+          if (!rawText || rawText.trim().length < 5) {
+            lastErr = new ServiceUnavailableException(
+              `OpenRouter empty body on model ${model} (status ${res.status})`,
+            );
+            await this.sleep(this.backoffMs(attempt, 700));
+            continue;
+          }
+
+          // 2) 429 -> retry theo Retry-After (nếu có) + backoff
           if (res.status === 429) {
             lastErr = new BadRequestException(
               `OpenRouter rate-limited on model ${model}. ${rawText}`,
             );
-
-            // exponential backoff: 0.8s, 1.6s, 3.2s
-            const backoff = 800 * Math.pow(2, attempt);
-            await this.sleep(backoff);
-            continue; // retry same model
+            const ra = this.getRetryAfterMs(res);
+            await this.sleep(ra ?? this.backoffMs(attempt, 900));
+            continue;
           }
 
-          // ===== handle 5xx (provider/gateway) =====
+          // 3) 5xx -> upstream -> retry
           if (res.status >= 500) {
             lastErr = new ServiceUnavailableException(
               `OpenRouter upstream error ${res.status} on model ${model}: ${rawText}`,
             );
-            const backoff = 500 * Math.pow(2, attempt);
-            await this.sleep(backoff);
+            const ra = this.getRetryAfterMs(res);
+            await this.sleep(ra ?? this.backoffMs(attempt, 700));
             continue;
           }
 
+          // 4) 4xx khác -> không retry nhiều, chuyển model luôn (hoặc throw)
           if (!res.ok) {
-            throw new InternalServerErrorException(
+            // thường là input/model invalid => retry ít ý nghĩa
+            lastErr = new InternalServerErrorException(
               `OpenRouter error ${res.status} on model ${model}: ${rawText}`,
             );
+            break; // sang model fallback
           }
 
+          // 5) parse JSON lỗi (truncate/non-json) -> coi như transient -> retry
           let rawJson: unknown;
           try {
             rawJson = this.safeJsonParse(rawText);
           } catch {
-            // JSON không chuẩn -> fail fast, đổi model luôn (không retry thêm)
-            lastErr = new InternalServerErrorException(
+            lastErr = new ServiceUnavailableException(
               `OpenRouter returned non-JSON/truncated JSON on model ${model}. Raw head: ${rawText.slice(0, 300)}`,
             );
-            break;
+            await this.sleep(this.backoffMs(attempt, 700));
+            continue;
           }
 
-          const json: OpenRouterResponse =
-            openRouterResponseSchema.parse(rawJson);
-
-          const content = json.choices[0]?.message.content;
-          if (!content) {
-            lastErr = new InternalServerErrorException(
-              `OpenRouter empty response on model ${model}`,
+          // 6) schema validate lỗi -> retry (nhiều khi upstream trả format khác)
+          let json: OpenRouterResponse;
+          try {
+            json = openRouterResponseSchema.parse(rawJson);
+          } catch {
+            lastErr = new ServiceUnavailableException(
+              `OpenRouter response schema mismatch on model ${model}. Raw head: ${rawText.slice(0, 300)}`,
             );
-            break;
+            await this.sleep(this.backoffMs(attempt, 700));
+            continue;
+          }
+
+          // 7) content rỗng -> retry (đây chính là lỗi bạn đang gặp)
+          const content = json.choices[0]?.message.content;
+          if (!content || !content.trim()) {
+            lastErr = new ServiceUnavailableException(
+              `OpenRouter empty message.content on model ${model}`,
+            );
+            await this.sleep(this.backoffMs(attempt, 700));
+            continue;
           }
 
           return content;
         } catch (e) {
+          // timeout/abort/network cũng là transient -> retry
           lastErr = e;
+          await this.sleep(this.backoffMs(attempt, 700));
         }
       }
-      // nếu model này fail -> thử model fallback tiếp theo
+      // model này fail hết attempt -> thử model tiếp theo
     }
 
-    // nếu toàn bộ model đều 429 => trả đúng 429 ra ngoài
+    // nếu toàn bộ đều 429 => trả đúng 429
     if (lastErr instanceof BadRequestException) throw lastErr;
 
-    throw new InternalServerErrorException(
-      `OpenRouter failed after retries & fallbacks: ${
-        lastErr instanceof Error ? lastErr.message : String(lastErr)
-      }`,
+    // upstream fail => 503 phù hợp hơn 500
+    throw new ServiceUnavailableException(
+      `OpenRouter failed after retries & fallbacks: ${this.errToString(lastErr)}`,
     );
   }
 }
