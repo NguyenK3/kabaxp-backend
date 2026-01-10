@@ -133,6 +133,97 @@ export class ApplicationsService {
    * - Trả về ApplicationSummary
    */
 
+  // async apply(userId: number, input: ApplyBody): Promise<ApplicationSummary> {
+  //   const jobPost = await this.prisma.jobPost.findUnique({
+  //     where: { id: input.jobPostId },
+  //     select: { id: true, status: true, validUntil: true },
+  //   });
+  //   if (!jobPost) throw new NotFoundException('JobPost not found');
+  //   if (jobPost.status && jobPost.status.toLowerCase() !== 'open') {
+  //     throw new ConflictException('Job is not open for applications');
+  //   }
+  //   if (jobPost.validUntil && jobPost.validUntil < new Date()) {
+  //     throw new ConflictException('JobPost is expired');
+  //   }
+  //
+  //   await this.assertCvReachable(input.resume.linkCV);
+  //
+  //   // Đã nộp trước đó? -> Idempotent: trả summary
+  //   const alreadyApplied = await this.prisma.candidateStage.findFirst({
+  //     where: { userId, jobPostId: input.jobPostId, stage: 'applied' },
+  //     select: { userId: true },
+  //   });
+  //   if (alreadyApplied) {
+  //     return this.buildSummary(userId, input.jobPostId);
+  //   }
+  //
+  //   // Tạo mới
+  //   const countSameStage = await this.prisma.candidateStage.count({
+  //     where: { userId, jobPostId: input.jobPostId, stage: 'applied' },
+  //   });
+  //   const nextSequence = countSameStage + 1;
+  //
+  //   const now = new Date();
+  //   await this.prisma.$transaction(async (tx) => {
+  //     // Upsert ResumePersonal
+  //     const existingResume = await tx.resumePersonal.findFirst({
+  //       where: { userId, jobPostId: input.jobPostId, deletedDate: null },
+  //       select: { id: true },
+  //     });
+  //     if (existingResume) {
+  //       await tx.resumePersonal.update({
+  //         where: { id: existingResume.id },
+  //         data: { linkCV: input.resume.linkCV, addedDate: now },
+  //       });
+  //     } else {
+  //       await tx.resumePersonal.create({
+  //         data: {
+  //           userId,
+  //           jobPostId: input.jobPostId,
+  //           linkCV: input.resume.linkCV,
+  //           addedDate: now,
+  //         },
+  //       });
+  //     }
+  //
+  //     // CandidateSource (nếu có)
+  //     if (input.source?.sourceType) {
+  //       await tx.candidateSource.create({
+  //         data: {
+  //           userId,
+  //           jobPostId: input.jobPostId,
+  //           sourceType: input.source.sourceType,
+  //           addedAt: now,
+  //         },
+  //       });
+  //     }
+  //
+  //     // EEO (nếu có)
+  //     if (input.eeo && Object.keys(input.eeo).length > 0) {
+  //       await tx.eEOData.create({
+  //         data: {
+  //           userId,
+  //           jobPostId: input.jobPostId,
+  //           collectedAt: now,
+  //           ...input.eeo,
+  //         },
+  //       });
+  //     }
+  //
+  //     // Stage 'applied'
+  //     await tx.candidateStage.create({
+  //       data: {
+  //         userId,
+  //         jobPostId: input.jobPostId,
+  //         stage: 'applied',
+  //         enteredAt: now,
+  //         sequence: nextSequence,
+  //       },
+  //     });
+  //   });
+  //
+  //   return this.buildSummary(userId, input.jobPostId);
+  // }
   async apply(userId: number, input: ApplyBody): Promise<ApplicationSummary> {
     const jobPost = await this.prisma.jobPost.findUnique({
       where: { id: input.jobPostId },
@@ -148,28 +239,15 @@ export class ApplicationsService {
 
     await this.assertCvReachable(input.resume.linkCV);
 
-    // Đã nộp trước đó? -> Idempotent: trả summary
-    const alreadyApplied = await this.prisma.candidateStage.findFirst({
-      where: { userId, jobPostId: input.jobPostId, stage: 'applied' },
-      select: { userId: true },
-    });
-    if (alreadyApplied) {
-      return this.buildSummary(userId, input.jobPostId);
-    }
-
-    // Tạo mới
-    const countSameStage = await this.prisma.candidateStage.count({
-      where: { userId, jobPostId: input.jobPostId, stage: 'applied' },
-    });
-    const nextSequence = countSameStage + 1;
-
     const now = new Date();
     await this.prisma.$transaction(async (tx) => {
-      // Upsert ResumePersonal
+      // 1) Upsert ResumePersonal (LUÔN cập nhật linkCV dù đã applied)
       const existingResume = await tx.resumePersonal.findFirst({
         where: { userId, jobPostId: input.jobPostId, deletedDate: null },
+        orderBy: { addedDate: 'desc' },
         select: { id: true },
       });
+
       if (existingResume) {
         await tx.resumePersonal.update({
           where: { id: existingResume.id },
@@ -186,48 +264,116 @@ export class ApplicationsService {
         });
       }
 
-      // CandidateSource (nếu có)
-      if (input.source?.sourceType) {
-        await tx.candidateSource.create({
-          data: {
-            userId,
-            jobPostId: input.jobPostId,
-            sourceType: input.source.sourceType,
-            addedAt: now,
-          },
-        });
-      }
-
-      // EEO (nếu có)
-      if (input.eeo && Object.keys(input.eeo).length > 0) {
-        await tx.eEOData.create({
-          data: {
-            userId,
-            jobPostId: input.jobPostId,
-            collectedAt: now,
-            ...input.eeo,
-          },
-        });
-      }
-
-      // Stage 'applied'
-      await tx.candidateStage.create({
-        data: {
-          userId,
-          jobPostId: input.jobPostId,
-          stage: 'applied',
-          enteredAt: now,
-          sequence: nextSequence,
-        },
+      // 2) Nếu chưa từng applied thì mới tạo CandidateSource/EEO + Stage applied
+      const hasApplied = await tx.candidateStage.findFirst({
+        where: { userId, jobPostId: input.jobPostId, stage: 'applied' },
+        select: { stage: true },
       });
+
+      if (!hasApplied) {
+        // CandidateSource (nếu có)
+        if (input.source?.sourceType) {
+          await tx.candidateSource.create({
+            data: {
+              userId,
+              jobPostId: input.jobPostId,
+              sourceType: input.source.sourceType,
+              addedAt: now,
+            },
+          });
+        }
+
+        // EEO (nếu có)
+        if (input.eeo && Object.keys(input.eeo).length > 0) {
+          await tx.eEOData.create({
+            data: {
+              userId,
+              jobPostId: input.jobPostId,
+              collectedAt: now,
+              ...input.eeo,
+            },
+          });
+        }
+
+        // Stage 'applied' (sequence tính trong transaction để giảm race)
+        const cntApplied = await tx.candidateStage.count({
+          where: { userId, jobPostId: input.jobPostId, stage: 'applied' },
+        });
+
+        await tx.candidateStage.create({
+          data: {
+            userId,
+            jobPostId: input.jobPostId,
+            stage: 'applied',
+            enteredAt: now,
+            sequence: cntApplied + 1,
+          },
+        });
+      }
     });
 
     return this.buildSummary(userId, input.jobPostId);
   }
 
+  // async applyWithFile(userId: number, jobPostId: number, cvUrl: string) {
+  //   // if (!file) throw new BadRequestException('Missing file');
+  //   Logger.log('[applyWithFile] cvUrl=', cvUrl);
+  //   const jobPost = await this.prisma.jobPost.findUnique({
+  //     where: { id: jobPostId },
+  //     select: { id: true, status: true, validUntil: true },
+  //   });
+  //   if (!jobPost) throw new NotFoundException('JobPost not found');
+  //   if (jobPost.status && jobPost.status.toLowerCase() !== 'open') {
+  //     throw new ConflictException('Job is not open for applications');
+  //   }
+  //   if (jobPost.validUntil && jobPost.validUntil < new Date()) {
+  //     throw new ConflictException('JobPost is expired');
+  //   }
+  //
+  //   const alreadyApplied = await this.prisma.candidateStage.findFirst({
+  //     where: { userId, jobPostId, stage: 'applied' },
+  //     select: { userId: true },
+  //   });
+  //   if (alreadyApplied) return this.buildSummary(userId, jobPostId);
+  //
+  //   const now = new Date();
+  //   // const storagePath = `uploads/cv/${file.filename}`;
+  //
+  //   await this.prisma.$transaction(async (tx) => {
+  //     const existingResume = await tx.resumePersonal.findFirst({
+  //       where: { userId, jobPostId, deletedDate: null },
+  //       select: { id: true },
+  //     });
+  //     if (existingResume) {
+  //       await tx.resumePersonal.update({
+  //         where: { id: existingResume.id },
+  //         data: { linkCV: cvUrl, addedDate: now },
+  //       });
+  //     } else {
+  //       await tx.resumePersonal.create({
+  //         data: { userId, jobPostId, linkCV: cvUrl, addedDate: now },
+  //       });
+  //     }
+  //     // THAY thế chỗ sequence: 1 bằng:
+  //     const cntApplied = await tx.candidateStage.count({
+  //       where: { userId, jobPostId, stage: 'applied' },
+  //     });
+  //     await tx.candidateStage.create({
+  //       data: {
+  //         userId,
+  //         jobPostId,
+  //         stage: 'applied',
+  //         enteredAt: now,
+  //         sequence: cntApplied + 1,
+  //       },
+  //     });
+  //   });
+  //
+  //   return this.buildSummary(userId, jobPostId);
+  // }
   async applyWithFile(userId: number, jobPostId: number, cvUrl: string) {
-    // if (!file) throw new BadRequestException('Missing file');
     Logger.log('[applyWithFile] cvUrl=', cvUrl);
+
     const jobPost = await this.prisma.jobPost.findUnique({
       where: { id: jobPostId },
       select: { id: true, status: true, validUntil: true },
@@ -240,20 +386,16 @@ export class ApplicationsService {
       throw new ConflictException('JobPost is expired');
     }
 
-    const alreadyApplied = await this.prisma.candidateStage.findFirst({
-      where: { userId, jobPostId, stage: 'applied' },
-      select: { userId: true },
-    });
-    if (alreadyApplied) return this.buildSummary(userId, jobPostId);
-
     const now = new Date();
-    // const storagePath = `uploads/cv/${file.filename}`;
 
     await this.prisma.$transaction(async (tx) => {
+      // 1) Upsert ResumePersonal (LUÔN cập nhật linkCV dù đã applied)
       const existingResume = await tx.resumePersonal.findFirst({
         where: { userId, jobPostId, deletedDate: null },
+        orderBy: { addedDate: 'desc' },
         select: { id: true },
       });
+
       if (existingResume) {
         await tx.resumePersonal.update({
           where: { id: existingResume.id },
@@ -264,74 +406,32 @@ export class ApplicationsService {
           data: { userId, jobPostId, linkCV: cvUrl, addedDate: now },
         });
       }
-      // THAY thế chỗ sequence: 1 bằng:
-      const cntApplied = await tx.candidateStage.count({
+
+      // 2) Stage 'applied' chỉ tạo nếu chưa có
+      const hasApplied = await tx.candidateStage.findFirst({
         where: { userId, jobPostId, stage: 'applied' },
+        select: { stage: true },
       });
-      await tx.candidateStage.create({
-        data: {
-          userId,
-          jobPostId,
-          stage: 'applied',
-          enteredAt: now,
-          sequence: cntApplied + 1,
-        },
-      });
+
+      if (!hasApplied) {
+        const cntApplied = await tx.candidateStage.count({
+          where: { userId, jobPostId, stage: 'applied' },
+        });
+
+        await tx.candidateStage.create({
+          data: {
+            userId,
+            jobPostId,
+            stage: 'applied',
+            enteredAt: now,
+            sequence: cntApplied + 1,
+          },
+        });
+      }
     });
 
     return this.buildSummary(userId, jobPostId);
   }
-
-  // --- THÊM MỚI TRONG CLASS ApplicationsService
-  // applications.service.ts
-
-  // async setStageForCandidate(
-  //   userId: number,
-  //   jobPostId: number,
-  //   next: Stage,
-  //   note?: string,
-  // ) {
-  //   ensureStage(next);
-  //
-  //   const latest = await this.prisma.candidateStage.findFirst({
-  //     where: { userId, jobPostId },
-  //     orderBy: [{ enteredAt: 'desc' }, { sequence: 'desc' }],
-  //     select: { stage: true },
-  //   });
-  //
-  //   const from = (latest?.stage as Stage) ?? null;
-  //   if (!canTransition(from, next)) {
-  //     throw new ConflictException(
-  //       `Cannot move from ${from ?? 'N/A'} → ${next}`,
-  //     );
-  //   }
-  //
-  //   // ⬇️ GHI NOTE VỀ RESUME PERSONAL (nếu có)
-  //   if (note && note.trim()) {
-  //     await this.prisma.resumePersonal.updateMany({
-  //       where: { userId, jobPostId, deletedDate: null },
-  //       data: { note },
-  //     });
-  //   }
-  //
-  //   const seq = await this.prisma.candidateStage.count({
-  //     where: { userId, jobPostId, stage: next },
-  //   });
-  //
-  //   // ⬇️ KHÔNG ghi note vào CandidateStage
-  //   await this.prisma.candidateStage.create({
-  //     data: {
-  //       userId,
-  //       jobPostId,
-  //       stage: next,
-  //       enteredAt: new Date(),
-  //       sequence: seq + 1,
-  //     },
-  //   });
-  //
-  //   // ⬇️ KHÔNG truyền note vào buildSummary
-  //   return this.buildSummary(userId, jobPostId);
-  // }
 
   private async getApplicationId(
     userId: number,
@@ -340,6 +440,7 @@ export class ApplicationsService {
     const rp = await this.prisma.resumePersonal.findFirst({
       where: { userId, jobPostId, deletedDate: null },
       select: { id: true },
+      orderBy: { addedDate: 'desc' },
     });
     if (!rp) {
       // Nếu chưa có ResumePersonal thì coi như chưa nộp đơn hợp lệ
@@ -470,6 +571,7 @@ export class ApplicationsService {
         const rp = await this.prisma.resumePersonal.findFirst({
           where: { userId, jobPostId, deletedDate: null },
           select: { id: true },
+          orderBy: { addedDate: 'desc' },
         });
         if (!rp) {
           throw new NotFoundException(
@@ -545,6 +647,7 @@ export class ApplicationsService {
       this.prisma.resumePersonal.findFirst({
         where: { userId, jobPostId, deletedDate: null },
         select: { linkCV: true, addedDate: true },
+        orderBy: { addedDate: 'desc' },
       }),
       this.prisma.jobPost.findUnique({
         where: { id: jobPostId },
@@ -730,6 +833,7 @@ export class ApplicationsService {
       this.prisma.resumePersonal.findFirst({
         where: { userId, jobPostId, deletedDate: null },
         select: { linkCV: true, addedDate: true },
+        orderBy: { addedDate: 'desc' },
       }),
       this.prisma.jobPost.findUnique({
         where: { id: jobPostId },
@@ -838,6 +942,7 @@ export class ApplicationsService {
     const app = await this.prisma.resumePersonal.findFirst({
       where: { userId, jobPostId, deletedDate: null },
       select: { id: true },
+      orderBy: { addedDate: 'desc' },
     });
     if (!app) {
       throw new NotFoundException(
@@ -1083,6 +1188,7 @@ export class ApplicationsService {
     const app = await this.prisma.resumePersonal.findFirst({
       where: { userId, jobPostId, deletedDate: null },
       select: { id: true },
+      orderBy: { addedDate: 'desc' },
     });
     if (!app) return null;
 
