@@ -410,6 +410,7 @@ export const ModelName = {
   CompanyRatingAgg: 'CompanyRatingAgg',
   JDReview: 'JDReview',
   ResumePersonal: 'ResumePersonal',
+  ResumeUpload: 'ResumeUpload',
   Role: 'Role',
   RoleHierarchy: 'RoleHierarchy',
   UserRole: 'UserRole',
@@ -470,7 +471,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userCredential" | "oAuthAccount" | "refreshToken" | "emailVerificationToken" | "passwordResetToken" | "loginAttempt" | "plan" | "companySubscription" | "payment" | "company" | "companyReview" | "employeeCompany" | "partner" | "companyPartner" | "job" | "benefitGroup" | "benefit" | "jobBenefit" | "jobDescription" | "jobPost" | "jobPostView" | "jobPostSave" | "companyRatingAgg" | "jDReview" | "resumePersonal" | "role" | "roleHierarchy" | "userRole" | "permission" | "rolePermission" | "accessPolicy" | "auditLog" | "interview" | "interviewerAssignment" | "interviewFeedback" | "interviewNote" | "questionBank" | "question" | "rubricTemplate" | "rubricCriterionTemplate" | "applicationTest" | "interviewTemplate" | "stageTemplate" | "interviewQuestionUsage" | "candidatePortalToken" | "interviewRecording" | "interviewReminder" | "aICount" | "cVTemplate" | "generatedCV" | "resumeParsing" | "jobRecommendation" | "generatedRecommendation" | "recommendationFeedback" | "candidateStage" | "candidateSource" | "approvalStage" | "eEOData" | "backgroundCheck" | "jobOffer" | "assessmentTest" | "candidateTestResult" | "proctorLog" | "schedulerNotification" | "employeeReferral" | "learningResource" | "recommendationLog" | "jobPostEmbedding" | "emailNotificationLog" | "userSearchEvent"
+    modelProps: "user" | "userCredential" | "oAuthAccount" | "refreshToken" | "emailVerificationToken" | "passwordResetToken" | "loginAttempt" | "plan" | "companySubscription" | "payment" | "company" | "companyReview" | "employeeCompany" | "partner" | "companyPartner" | "job" | "benefitGroup" | "benefit" | "jobBenefit" | "jobDescription" | "jobPost" | "jobPostView" | "jobPostSave" | "companyRatingAgg" | "jDReview" | "resumePersonal" | "resumeUpload" | "role" | "roleHierarchy" | "userRole" | "permission" | "rolePermission" | "accessPolicy" | "auditLog" | "interview" | "interviewerAssignment" | "interviewFeedback" | "interviewNote" | "questionBank" | "question" | "rubricTemplate" | "rubricCriterionTemplate" | "applicationTest" | "interviewTemplate" | "stageTemplate" | "interviewQuestionUsage" | "candidatePortalToken" | "interviewRecording" | "interviewReminder" | "aICount" | "cVTemplate" | "generatedCV" | "resumeParsing" | "jobRecommendation" | "generatedRecommendation" | "recommendationFeedback" | "candidateStage" | "candidateSource" | "approvalStage" | "eEOData" | "backgroundCheck" | "jobOffer" | "assessmentTest" | "candidateTestResult" | "proctorLog" | "schedulerNotification" | "employeeReferral" | "learningResource" | "recommendationLog" | "jobPostEmbedding" | "emailNotificationLog" | "userSearchEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2395,6 +2396,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ResumePersonalCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ResumePersonalCountAggregateOutputType> | number
+        }
+      }
+    }
+    ResumeUpload: {
+      payload: Prisma.$ResumeUploadPayload<ExtArgs>
+      fields: Prisma.ResumeUploadFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResumeUploadFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResumeUploadFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload>
+        }
+        findFirst: {
+          args: Prisma.ResumeUploadFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResumeUploadFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload>
+        }
+        findMany: {
+          args: Prisma.ResumeUploadFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload>[]
+        }
+        create: {
+          args: Prisma.ResumeUploadCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload>
+        }
+        createMany: {
+          args: Prisma.ResumeUploadCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResumeUploadCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload>[]
+        }
+        delete: {
+          args: Prisma.ResumeUploadDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload>
+        }
+        update: {
+          args: Prisma.ResumeUploadUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResumeUploadDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResumeUploadUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResumeUploadUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResumeUploadUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResumeUploadPayload>
+        }
+        aggregate: {
+          args: Prisma.ResumeUploadAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResumeUpload>
+        }
+        groupBy: {
+          args: Prisma.ResumeUploadGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResumeUploadGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResumeUploadCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResumeUploadCountAggregateOutputType> | number
         }
       }
     }
@@ -6126,6 +6201,23 @@ export const ResumePersonalScalarFieldEnum = {
 export type ResumePersonalScalarFieldEnum = (typeof ResumePersonalScalarFieldEnum)[keyof typeof ResumePersonalScalarFieldEnum]
 
 
+export const ResumeUploadScalarFieldEnum = {
+  id: 'id',
+  jobPostId: 'jobPostId',
+  userId: 'userId',
+  url: 'url',
+  downloadUrl: 'downloadUrl',
+  pathname: 'pathname',
+  filename: 'filename',
+  contentType: 'contentType',
+  size: 'size',
+  createdAt: 'createdAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ResumeUploadScalarFieldEnum = (typeof ResumeUploadScalarFieldEnum)[keyof typeof ResumeUploadScalarFieldEnum]
+
+
 export const RoleScalarFieldEnum = {
   id: 'id',
   name: 'name'
@@ -7221,6 +7313,7 @@ export type GlobalOmitConfig = {
   companyRatingAgg?: Prisma.CompanyRatingAggOmit
   jDReview?: Prisma.JDReviewOmit
   resumePersonal?: Prisma.ResumePersonalOmit
+  resumeUpload?: Prisma.ResumeUploadOmit
   role?: Prisma.RoleOmit
   roleHierarchy?: Prisma.RoleHierarchyOmit
   userRole?: Prisma.UserRoleOmit

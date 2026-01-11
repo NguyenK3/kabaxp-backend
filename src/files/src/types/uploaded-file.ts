@@ -18,3 +18,13 @@ export type UploadedCvFile = {
   /** buffer nếu dùng memoryStorage (không dùng trong diskStorage, để optional) */
   buffer?: Buffer;
 };
+
+/** Object trả về từ Vercel Blob sau khi upload */
+export type UploadedCvBlob = {
+  url: string;
+  downloadUrl?: string;
+  pathname: string;
+  contentType: string;
+  size: number;
+  filename: string;
+};

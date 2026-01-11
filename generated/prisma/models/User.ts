@@ -318,6 +318,7 @@ export type UserWhereInput = {
   jobPostsAsHiringManager?: Prisma.JobPostListRelationFilter
   JDReview?: Prisma.JDReviewListRelationFilter
   ResumePersonal?: Prisma.ResumePersonalListRelationFilter
+  ResumeUpload?: Prisma.ResumeUploadListRelationFilter
   UserRole?: Prisma.UserRoleListRelationFilter
   AuditLog?: Prisma.AuditLogListRelationFilter
   Interview?: Prisma.InterviewListRelationFilter
@@ -383,6 +384,7 @@ export type UserOrderByWithRelationInput = {
   jobPostsAsHiringManager?: Prisma.JobPostOrderByRelationAggregateInput
   JDReview?: Prisma.JDReviewOrderByRelationAggregateInput
   ResumePersonal?: Prisma.ResumePersonalOrderByRelationAggregateInput
+  ResumeUpload?: Prisma.ResumeUploadOrderByRelationAggregateInput
   UserRole?: Prisma.UserRoleOrderByRelationAggregateInput
   AuditLog?: Prisma.AuditLogOrderByRelationAggregateInput
   Interview?: Prisma.InterviewOrderByRelationAggregateInput
@@ -451,6 +453,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   jobPostsAsHiringManager?: Prisma.JobPostListRelationFilter
   JDReview?: Prisma.JDReviewListRelationFilter
   ResumePersonal?: Prisma.ResumePersonalListRelationFilter
+  ResumeUpload?: Prisma.ResumeUploadListRelationFilter
   UserRole?: Prisma.UserRoleListRelationFilter
   AuditLog?: Prisma.AuditLogListRelationFilter
   Interview?: Prisma.InterviewListRelationFilter
@@ -560,6 +563,7 @@ export type UserCreateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -625,6 +629,7 @@ export type UserUncheckedCreateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -687,6 +692,7 @@ export type UserUpdateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -752,6 +758,7 @@ export type UserUncheckedUpdateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -1303,6 +1310,20 @@ export type UserUpdateOneRequiredWithoutResumePersonalNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutResumePersonalInput, Prisma.UserUpdateWithoutResumePersonalInput>, Prisma.UserUncheckedUpdateWithoutResumePersonalInput>
 }
 
+export type UserCreateNestedOneWithoutResumeUploadInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResumeUploadInput, Prisma.UserUncheckedCreateWithoutResumeUploadInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResumeUploadInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutResumeUploadNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResumeUploadInput, Prisma.UserUncheckedCreateWithoutResumeUploadInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResumeUploadInput
+  upsert?: Prisma.UserUpsertWithoutResumeUploadInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutResumeUploadInput, Prisma.UserUpdateWithoutResumeUploadInput>, Prisma.UserUncheckedUpdateWithoutResumeUploadInput>
+}
+
 export type UserCreateNestedOneWithoutUserRoleInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutUserRoleInput, Prisma.UserUncheckedCreateWithoutUserRoleInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserRoleInput
@@ -1671,6 +1692,7 @@ export type UserCreateWithoutCredentialsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -1735,6 +1757,7 @@ export type UserUncheckedCreateWithoutCredentialsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -1802,6 +1825,7 @@ export type UserCreateWithoutUserCredentialInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -1865,6 +1889,7 @@ export type UserUncheckedCreateWithoutUserCredentialInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -1947,6 +1972,7 @@ export type UserUpdateWithoutCredentialsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -2011,6 +2037,7 @@ export type UserUncheckedUpdateWithoutCredentialsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -2110,6 +2137,7 @@ export type UserCreateWithoutOauthAccountsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -2174,6 +2202,7 @@ export type UserUncheckedCreateWithoutOauthAccountsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -2241,6 +2270,7 @@ export type UserCreateWithoutOAuthAccountInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -2305,6 +2335,7 @@ export type UserUncheckedCreateWithoutOAuthAccountInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -2381,6 +2412,7 @@ export type UserUpdateWithoutOauthAccountsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -2445,6 +2477,7 @@ export type UserUncheckedUpdateWithoutOauthAccountsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -2518,6 +2551,7 @@ export type UserUpdateWithoutOAuthAccountInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -2582,6 +2616,7 @@ export type UserUncheckedUpdateWithoutOAuthAccountInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -2642,6 +2677,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -2706,6 +2742,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -2773,6 +2810,7 @@ export type UserCreateWithoutRefreshTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -2837,6 +2875,7 @@ export type UserUncheckedCreateWithoutRefreshTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -2913,6 +2952,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -2977,6 +3017,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -3050,6 +3091,7 @@ export type UserUpdateWithoutRefreshTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -3114,6 +3156,7 @@ export type UserUncheckedUpdateWithoutRefreshTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -3174,6 +3217,7 @@ export type UserCreateWithoutEmailTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -3238,6 +3282,7 @@ export type UserUncheckedCreateWithoutEmailTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -3305,6 +3350,7 @@ export type UserCreateWithoutEmailVerificationTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -3369,6 +3415,7 @@ export type UserUncheckedCreateWithoutEmailVerificationTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -3445,6 +3492,7 @@ export type UserUpdateWithoutEmailTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -3509,6 +3557,7 @@ export type UserUncheckedUpdateWithoutEmailTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -3582,6 +3631,7 @@ export type UserUpdateWithoutEmailVerificationTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -3646,6 +3696,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -3706,6 +3757,7 @@ export type UserCreateWithoutResetTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -3770,6 +3822,7 @@ export type UserUncheckedCreateWithoutResetTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -3837,6 +3890,7 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -3901,6 +3955,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -3977,6 +4032,7 @@ export type UserUpdateWithoutResetTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -4041,6 +4097,7 @@ export type UserUncheckedUpdateWithoutResetTokensInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -4114,6 +4171,7 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -4178,6 +4236,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -4238,6 +4297,7 @@ export type UserCreateWithoutLoginAttemptsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -4302,6 +4362,7 @@ export type UserUncheckedCreateWithoutLoginAttemptsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -4379,6 +4440,7 @@ export type UserUpdateWithoutLoginAttemptsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -4443,6 +4505,7 @@ export type UserUncheckedUpdateWithoutLoginAttemptsInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -4505,6 +4568,7 @@ export type UserCreateWithoutCompanySubscriptionInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -4569,6 +4633,7 @@ export type UserUncheckedCreateWithoutCompanySubscriptionInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -4646,6 +4711,7 @@ export type UserUpdateWithoutCompanySubscriptionInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -4710,6 +4776,7 @@ export type UserUncheckedUpdateWithoutCompanySubscriptionInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -4770,6 +4837,7 @@ export type UserCreateWithoutCompanyReviewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -4834,6 +4902,7 @@ export type UserUncheckedCreateWithoutCompanyReviewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -4911,6 +4980,7 @@ export type UserUpdateWithoutCompanyReviewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -4975,6 +5045,7 @@ export type UserUncheckedUpdateWithoutCompanyReviewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -5036,6 +5107,7 @@ export type UserCreateWithoutEmployeeCompanyInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -5100,6 +5172,7 @@ export type UserUncheckedCreateWithoutEmployeeCompanyInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -5177,6 +5250,7 @@ export type UserUpdateWithoutEmployeeCompanyInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -5241,6 +5315,7 @@ export type UserUncheckedUpdateWithoutEmployeeCompanyInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -5302,6 +5377,7 @@ export type UserCreateWithoutJobDescriptionInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -5366,6 +5442,7 @@ export type UserUncheckedCreateWithoutJobDescriptionInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -5443,6 +5520,7 @@ export type UserUpdateWithoutJobDescriptionInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -5507,6 +5585,7 @@ export type UserUncheckedUpdateWithoutJobDescriptionInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -5568,6 +5647,7 @@ export type UserCreateWithoutJobPostsAsRecruiterInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -5632,6 +5712,7 @@ export type UserUncheckedCreateWithoutJobPostsAsRecruiterInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -5698,6 +5779,7 @@ export type UserCreateWithoutJobPostsAsHiringManagerInput = {
   jobPostsAsRecruiter?: Prisma.JobPostCreateNestedManyWithoutRecruiterInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -5762,6 +5844,7 @@ export type UserUncheckedCreateWithoutJobPostsAsHiringManagerInput = {
   jobPostsAsRecruiter?: Prisma.JobPostUncheckedCreateNestedManyWithoutRecruiterInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -5828,6 +5911,7 @@ export type UserCreateWithoutJobPostInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -5892,6 +5976,7 @@ export type UserUncheckedCreateWithoutJobPostInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -5969,6 +6054,7 @@ export type UserUpdateWithoutJobPostsAsRecruiterInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -6033,6 +6119,7 @@ export type UserUncheckedUpdateWithoutJobPostsAsRecruiterInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -6105,6 +6192,7 @@ export type UserUpdateWithoutJobPostsAsHiringManagerInput = {
   jobPostsAsRecruiter?: Prisma.JobPostUpdateManyWithoutRecruiterNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -6169,6 +6257,7 @@ export type UserUncheckedUpdateWithoutJobPostsAsHiringManagerInput = {
   jobPostsAsRecruiter?: Prisma.JobPostUncheckedUpdateManyWithoutRecruiterNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -6241,6 +6330,7 @@ export type UserUpdateWithoutJobPostInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -6305,6 +6395,7 @@ export type UserUncheckedUpdateWithoutJobPostInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -6367,6 +6458,7 @@ export type UserCreateWithoutJobPostViewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -6431,6 +6523,7 @@ export type UserUncheckedCreateWithoutJobPostViewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -6508,6 +6601,7 @@ export type UserUpdateWithoutJobPostViewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -6572,6 +6666,7 @@ export type UserUncheckedUpdateWithoutJobPostViewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -6633,6 +6728,7 @@ export type UserCreateWithoutJobPostSaveInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -6697,6 +6793,7 @@ export type UserUncheckedCreateWithoutJobPostSaveInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -6774,6 +6871,7 @@ export type UserUpdateWithoutJobPostSaveInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -6838,6 +6936,7 @@ export type UserUncheckedUpdateWithoutJobPostSaveInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -6898,6 +6997,7 @@ export type UserCreateWithoutJDReviewInput = {
   jobPostsAsRecruiter?: Prisma.JobPostCreateNestedManyWithoutRecruiterInput
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -6962,6 +7062,7 @@ export type UserUncheckedCreateWithoutJDReviewInput = {
   jobPostsAsRecruiter?: Prisma.JobPostUncheckedCreateNestedManyWithoutRecruiterInput
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -7039,6 +7140,7 @@ export type UserUpdateWithoutJDReviewInput = {
   jobPostsAsRecruiter?: Prisma.JobPostUpdateManyWithoutRecruiterNestedInput
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -7103,6 +7205,7 @@ export type UserUncheckedUpdateWithoutJDReviewInput = {
   jobPostsAsRecruiter?: Prisma.JobPostUncheckedUpdateManyWithoutRecruiterNestedInput
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -7164,6 +7267,7 @@ export type UserCreateWithoutResumePersonalInput = {
   jobPostsAsRecruiter?: Prisma.JobPostCreateNestedManyWithoutRecruiterInput
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -7228,6 +7332,7 @@ export type UserUncheckedCreateWithoutResumePersonalInput = {
   jobPostsAsRecruiter?: Prisma.JobPostUncheckedCreateNestedManyWithoutRecruiterInput
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -7305,6 +7410,7 @@ export type UserUpdateWithoutResumePersonalInput = {
   jobPostsAsRecruiter?: Prisma.JobPostUpdateManyWithoutRecruiterNestedInput
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -7369,6 +7475,277 @@ export type UserUncheckedUpdateWithoutResumePersonalInput = {
   jobPostsAsRecruiter?: Prisma.JobPostUncheckedUpdateManyWithoutRecruiterNestedInput
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
+  UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
+  InterviewFeedback?: Prisma.InterviewFeedbackUncheckedUpdateManyWithoutUserNestedInput
+  AICount?: Prisma.AICountUncheckedUpdateManyWithoutUserNestedInput
+  CVTemplate?: Prisma.CVTemplateUncheckedUpdateManyWithoutAuthorNestedInput
+  GeneratedCV?: Prisma.GeneratedCVUncheckedUpdateManyWithoutAuthorNestedInput
+  ResumeParsing?: Prisma.ResumeParsingUncheckedUpdateManyWithoutUserNestedInput
+  JobRecommendation?: Prisma.JobRecommendationUncheckedUpdateManyWithoutUserNestedInput
+  GeneratedRecommendation?: Prisma.GeneratedRecommendationUncheckedUpdateManyWithoutCreatorNestedInput
+  CandidateStage?: Prisma.CandidateStageUncheckedUpdateManyWithoutUserNestedInput
+  CandidateSource?: Prisma.CandidateSourceUncheckedUpdateManyWithoutUserNestedInput
+  approvalStagesAsCandidate?: Prisma.ApprovalStageUncheckedUpdateManyWithoutCandidateNestedInput
+  approvalStagesAsApprover?: Prisma.ApprovalStageUncheckedUpdateManyWithoutApproverNestedInput
+  EEOData?: Prisma.EEODataUncheckedUpdateManyWithoutUserNestedInput
+  BackgroundCheck?: Prisma.BackgroundCheckUncheckedUpdateManyWithoutUserNestedInput
+  JobOffer?: Prisma.JobOfferUncheckedUpdateManyWithoutUserNestedInput
+  AssessmentTest?: Prisma.AssessmentTestUncheckedUpdateManyWithoutCreatorNestedInput
+  CandidateTestResult?: Prisma.CandidateTestResultUncheckedUpdateManyWithoutCandidateNestedInput
+  employeeReferralsAsReferrer?: Prisma.EmployeeReferralUncheckedUpdateManyWithoutReferrerNestedInput
+  employeeReferralsAsCandidate?: Prisma.EmployeeReferralUncheckedUpdateManyWithoutCandidateNestedInput
+  LearningResource?: Prisma.LearningResourceUncheckedUpdateManyWithoutCreatorNestedInput
+  OAuthAccount?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
+  RefreshToken?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  EmailVerificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  PasswordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  JobPostView?: Prisma.JobPostViewUncheckedUpdateManyWithoutUserNestedInput
+  JobPostSave?: Prisma.JobPostSaveUncheckedUpdateManyWithoutUserNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutResumeUploadInput = {
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  firstName?: string | null
+  lastName?: string | null
+  displayName?: string | null
+  email: string
+  phoneNumber?: string | null
+  imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionPersonal?: string | null
+  summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  credentials?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  oauthAccounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  CompanyReview?: Prisma.CompanyReviewCreateNestedManyWithoutReviewerInput
+  EmployeeCompany?: Prisma.EmployeeCompanyCreateNestedManyWithoutUserInput
+  JobDescription?: Prisma.JobDescriptionCreateNestedManyWithoutAuthorInput
+  JobPost?: Prisma.JobPostCreateNestedManyWithoutUserInput
+  jobPostsAsRecruiter?: Prisma.JobPostCreateNestedManyWithoutRecruiterInput
+  jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
+  JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
+  ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
+  InterviewFeedback?: Prisma.InterviewFeedbackCreateNestedManyWithoutUserInput
+  AICount?: Prisma.AICountCreateNestedManyWithoutUserInput
+  CVTemplate?: Prisma.CVTemplateCreateNestedManyWithoutAuthorInput
+  GeneratedCV?: Prisma.GeneratedCVCreateNestedManyWithoutAuthorInput
+  ResumeParsing?: Prisma.ResumeParsingCreateNestedManyWithoutUserInput
+  JobRecommendation?: Prisma.JobRecommendationCreateNestedManyWithoutUserInput
+  GeneratedRecommendation?: Prisma.GeneratedRecommendationCreateNestedManyWithoutCreatorInput
+  CandidateStage?: Prisma.CandidateStageCreateNestedManyWithoutUserInput
+  CandidateSource?: Prisma.CandidateSourceCreateNestedManyWithoutUserInput
+  approvalStagesAsCandidate?: Prisma.ApprovalStageCreateNestedManyWithoutCandidateInput
+  approvalStagesAsApprover?: Prisma.ApprovalStageCreateNestedManyWithoutApproverInput
+  EEOData?: Prisma.EEODataCreateNestedManyWithoutUserInput
+  BackgroundCheck?: Prisma.BackgroundCheckCreateNestedManyWithoutUserInput
+  JobOffer?: Prisma.JobOfferCreateNestedManyWithoutUserInput
+  AssessmentTest?: Prisma.AssessmentTestCreateNestedManyWithoutCreatorInput
+  CandidateTestResult?: Prisma.CandidateTestResultCreateNestedManyWithoutCandidateInput
+  employeeReferralsAsReferrer?: Prisma.EmployeeReferralCreateNestedManyWithoutReferrerInput
+  employeeReferralsAsCandidate?: Prisma.EmployeeReferralCreateNestedManyWithoutCandidateInput
+  LearningResource?: Prisma.LearningResourceCreateNestedManyWithoutCreatorInput
+  UserCredential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  OAuthAccount?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
+  RefreshToken?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  EmailVerificationToken?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  PasswordResetToken?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  CompanySubscription?: Prisma.CompanySubscriptionCreateNestedManyWithoutUserInput
+  JobPostView?: Prisma.JobPostViewCreateNestedManyWithoutUserInput
+  JobPostSave?: Prisma.JobPostSaveCreateNestedManyWithoutUserInput
+  RecommendationLog?: Prisma.RecommendationLogCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutResumeUploadInput = {
+  id?: number
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  firstName?: string | null
+  lastName?: string | null
+  displayName?: string | null
+  email: string
+  phoneNumber?: string | null
+  imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionPersonal?: string | null
+  summaryPersonal?: string | null
+  jobAlertsEnabled?: boolean
+  addedDate?: Date | string
+  updatedDate?: Date | string
+  deletedDate?: Date | string | null
+  userCredentialId?: number | null
+  credentials?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  oauthAccounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  CompanyReview?: Prisma.CompanyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedCreateNestedManyWithoutUserInput
+  JobDescription?: Prisma.JobDescriptionUncheckedCreateNestedManyWithoutAuthorInput
+  JobPost?: Prisma.JobPostUncheckedCreateNestedManyWithoutUserInput
+  jobPostsAsRecruiter?: Prisma.JobPostUncheckedCreateNestedManyWithoutRecruiterInput
+  jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
+  JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
+  ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
+  InterviewFeedback?: Prisma.InterviewFeedbackUncheckedCreateNestedManyWithoutUserInput
+  AICount?: Prisma.AICountUncheckedCreateNestedManyWithoutUserInput
+  CVTemplate?: Prisma.CVTemplateUncheckedCreateNestedManyWithoutAuthorInput
+  GeneratedCV?: Prisma.GeneratedCVUncheckedCreateNestedManyWithoutAuthorInput
+  ResumeParsing?: Prisma.ResumeParsingUncheckedCreateNestedManyWithoutUserInput
+  JobRecommendation?: Prisma.JobRecommendationUncheckedCreateNestedManyWithoutUserInput
+  GeneratedRecommendation?: Prisma.GeneratedRecommendationUncheckedCreateNestedManyWithoutCreatorInput
+  CandidateStage?: Prisma.CandidateStageUncheckedCreateNestedManyWithoutUserInput
+  CandidateSource?: Prisma.CandidateSourceUncheckedCreateNestedManyWithoutUserInput
+  approvalStagesAsCandidate?: Prisma.ApprovalStageUncheckedCreateNestedManyWithoutCandidateInput
+  approvalStagesAsApprover?: Prisma.ApprovalStageUncheckedCreateNestedManyWithoutApproverInput
+  EEOData?: Prisma.EEODataUncheckedCreateNestedManyWithoutUserInput
+  BackgroundCheck?: Prisma.BackgroundCheckUncheckedCreateNestedManyWithoutUserInput
+  JobOffer?: Prisma.JobOfferUncheckedCreateNestedManyWithoutUserInput
+  AssessmentTest?: Prisma.AssessmentTestUncheckedCreateNestedManyWithoutCreatorInput
+  CandidateTestResult?: Prisma.CandidateTestResultUncheckedCreateNestedManyWithoutCandidateInput
+  employeeReferralsAsReferrer?: Prisma.EmployeeReferralUncheckedCreateNestedManyWithoutReferrerInput
+  employeeReferralsAsCandidate?: Prisma.EmployeeReferralUncheckedCreateNestedManyWithoutCandidateInput
+  LearningResource?: Prisma.LearningResourceUncheckedCreateNestedManyWithoutCreatorInput
+  OAuthAccount?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
+  RefreshToken?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  EmailVerificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  PasswordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  CompanySubscription?: Prisma.CompanySubscriptionUncheckedCreateNestedManyWithoutUserInput
+  JobPostView?: Prisma.JobPostViewUncheckedCreateNestedManyWithoutUserInput
+  JobPostSave?: Prisma.JobPostSaveUncheckedCreateNestedManyWithoutUserInput
+  RecommendationLog?: Prisma.RecommendationLogUncheckedCreateNestedManyWithoutUserInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutResumeUploadInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutResumeUploadInput, Prisma.UserUncheckedCreateWithoutResumeUploadInput>
+}
+
+export type UserUpsertWithoutResumeUploadInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutResumeUploadInput, Prisma.UserUncheckedUpdateWithoutResumeUploadInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutResumeUploadInput, Prisma.UserUncheckedCreateWithoutResumeUploadInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutResumeUploadInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutResumeUploadInput, Prisma.UserUncheckedUpdateWithoutResumeUploadInput>
+}
+
+export type UserUpdateWithoutResumeUploadInput = {
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  credentials?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  oauthAccounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  CompanyReview?: Prisma.CompanyReviewUpdateManyWithoutReviewerNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUpdateManyWithoutUserNestedInput
+  JobDescription?: Prisma.JobDescriptionUpdateManyWithoutAuthorNestedInput
+  JobPost?: Prisma.JobPostUpdateManyWithoutUserNestedInput
+  jobPostsAsRecruiter?: Prisma.JobPostUpdateManyWithoutRecruiterNestedInput
+  jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
+  JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
+  ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
+  InterviewFeedback?: Prisma.InterviewFeedbackUpdateManyWithoutUserNestedInput
+  AICount?: Prisma.AICountUpdateManyWithoutUserNestedInput
+  CVTemplate?: Prisma.CVTemplateUpdateManyWithoutAuthorNestedInput
+  GeneratedCV?: Prisma.GeneratedCVUpdateManyWithoutAuthorNestedInput
+  ResumeParsing?: Prisma.ResumeParsingUpdateManyWithoutUserNestedInput
+  JobRecommendation?: Prisma.JobRecommendationUpdateManyWithoutUserNestedInput
+  GeneratedRecommendation?: Prisma.GeneratedRecommendationUpdateManyWithoutCreatorNestedInput
+  CandidateStage?: Prisma.CandidateStageUpdateManyWithoutUserNestedInput
+  CandidateSource?: Prisma.CandidateSourceUpdateManyWithoutUserNestedInput
+  approvalStagesAsCandidate?: Prisma.ApprovalStageUpdateManyWithoutCandidateNestedInput
+  approvalStagesAsApprover?: Prisma.ApprovalStageUpdateManyWithoutApproverNestedInput
+  EEOData?: Prisma.EEODataUpdateManyWithoutUserNestedInput
+  BackgroundCheck?: Prisma.BackgroundCheckUpdateManyWithoutUserNestedInput
+  JobOffer?: Prisma.JobOfferUpdateManyWithoutUserNestedInput
+  AssessmentTest?: Prisma.AssessmentTestUpdateManyWithoutCreatorNestedInput
+  CandidateTestResult?: Prisma.CandidateTestResultUpdateManyWithoutCandidateNestedInput
+  employeeReferralsAsReferrer?: Prisma.EmployeeReferralUpdateManyWithoutReferrerNestedInput
+  employeeReferralsAsCandidate?: Prisma.EmployeeReferralUpdateManyWithoutCandidateNestedInput
+  LearningResource?: Prisma.LearningResourceUpdateManyWithoutCreatorNestedInput
+  UserCredential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  OAuthAccount?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
+  RefreshToken?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  EmailVerificationToken?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  PasswordResetToken?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  CompanySubscription?: Prisma.CompanySubscriptionUpdateManyWithoutUserNestedInput
+  JobPostView?: Prisma.JobPostViewUpdateManyWithoutUserNestedInput
+  JobPostSave?: Prisma.JobPostSaveUpdateManyWithoutUserNestedInput
+  RecommendationLog?: Prisma.RecommendationLogUpdateManyWithoutUserNestedInput
+  EmailNotificationLog?: Prisma.EmailNotificationLogUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutResumeUploadInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePersonal?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  descriptionPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryPersonal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userCredentialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  credentials?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  oauthAccounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  CompanyReview?: Prisma.CompanyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  EmployeeCompany?: Prisma.EmployeeCompanyUncheckedUpdateManyWithoutUserNestedInput
+  JobDescription?: Prisma.JobDescriptionUncheckedUpdateManyWithoutAuthorNestedInput
+  JobPost?: Prisma.JobPostUncheckedUpdateManyWithoutUserNestedInput
+  jobPostsAsRecruiter?: Prisma.JobPostUncheckedUpdateManyWithoutRecruiterNestedInput
+  jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
+  JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -7431,6 +7808,7 @@ export type UserCreateWithoutUserRoleInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
   InterviewFeedback?: Prisma.InterviewFeedbackCreateNestedManyWithoutUserInput
@@ -7495,6 +7873,7 @@ export type UserUncheckedCreateWithoutUserRoleInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
   InterviewFeedback?: Prisma.InterviewFeedbackUncheckedCreateNestedManyWithoutUserInput
@@ -7572,6 +7951,7 @@ export type UserUpdateWithoutUserRoleInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
   InterviewFeedback?: Prisma.InterviewFeedbackUpdateManyWithoutUserNestedInput
@@ -7636,6 +8016,7 @@ export type UserUncheckedUpdateWithoutUserRoleInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
   InterviewFeedback?: Prisma.InterviewFeedbackUncheckedUpdateManyWithoutUserNestedInput
@@ -7697,6 +8078,7 @@ export type UserCreateWithoutAuditLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
   InterviewFeedback?: Prisma.InterviewFeedbackCreateNestedManyWithoutUserInput
@@ -7761,6 +8143,7 @@ export type UserUncheckedCreateWithoutAuditLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
   InterviewFeedback?: Prisma.InterviewFeedbackUncheckedCreateNestedManyWithoutUserInput
@@ -7838,6 +8221,7 @@ export type UserUpdateWithoutAuditLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
   InterviewFeedback?: Prisma.InterviewFeedbackUpdateManyWithoutUserNestedInput
@@ -7902,6 +8286,7 @@ export type UserUncheckedUpdateWithoutAuditLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
   InterviewFeedback?: Prisma.InterviewFeedbackUncheckedUpdateManyWithoutUserNestedInput
@@ -7963,6 +8348,7 @@ export type UserCreateWithoutInterviewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   InterviewFeedback?: Prisma.InterviewFeedbackCreateNestedManyWithoutUserInput
@@ -8027,6 +8413,7 @@ export type UserUncheckedCreateWithoutInterviewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   InterviewFeedback?: Prisma.InterviewFeedbackUncheckedCreateNestedManyWithoutUserInput
@@ -8104,6 +8491,7 @@ export type UserUpdateWithoutInterviewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   InterviewFeedback?: Prisma.InterviewFeedbackUpdateManyWithoutUserNestedInput
@@ -8168,6 +8556,7 @@ export type UserUncheckedUpdateWithoutInterviewInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   InterviewFeedback?: Prisma.InterviewFeedbackUncheckedUpdateManyWithoutUserNestedInput
@@ -8229,6 +8618,7 @@ export type UserCreateWithoutInterviewFeedbackInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -8293,6 +8683,7 @@ export type UserUncheckedCreateWithoutInterviewFeedbackInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -8370,6 +8761,7 @@ export type UserUpdateWithoutInterviewFeedbackInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -8434,6 +8826,7 @@ export type UserUncheckedUpdateWithoutInterviewFeedbackInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -8495,6 +8888,7 @@ export type UserCreateWithoutAICountInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -8559,6 +8953,7 @@ export type UserUncheckedCreateWithoutAICountInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -8636,6 +9031,7 @@ export type UserUpdateWithoutAICountInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -8700,6 +9096,7 @@ export type UserUncheckedUpdateWithoutAICountInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -8761,6 +9158,7 @@ export type UserCreateWithoutCVTemplateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -8825,6 +9223,7 @@ export type UserUncheckedCreateWithoutCVTemplateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -8902,6 +9301,7 @@ export type UserUpdateWithoutCVTemplateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -8966,6 +9366,7 @@ export type UserUncheckedUpdateWithoutCVTemplateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -9027,6 +9428,7 @@ export type UserCreateWithoutGeneratedCVInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -9091,6 +9493,7 @@ export type UserUncheckedCreateWithoutGeneratedCVInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -9168,6 +9571,7 @@ export type UserUpdateWithoutGeneratedCVInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -9232,6 +9636,7 @@ export type UserUncheckedUpdateWithoutGeneratedCVInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -9293,6 +9698,7 @@ export type UserCreateWithoutResumeParsingInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -9357,6 +9763,7 @@ export type UserUncheckedCreateWithoutResumeParsingInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -9434,6 +9841,7 @@ export type UserUpdateWithoutResumeParsingInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -9498,6 +9906,7 @@ export type UserUncheckedUpdateWithoutResumeParsingInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -9559,6 +9968,7 @@ export type UserCreateWithoutJobRecommendationInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -9623,6 +10033,7 @@ export type UserUncheckedCreateWithoutJobRecommendationInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -9700,6 +10111,7 @@ export type UserUpdateWithoutJobRecommendationInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -9764,6 +10176,7 @@ export type UserUncheckedUpdateWithoutJobRecommendationInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -9825,6 +10238,7 @@ export type UserCreateWithoutGeneratedRecommendationInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -9889,6 +10303,7 @@ export type UserUncheckedCreateWithoutGeneratedRecommendationInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -9966,6 +10381,7 @@ export type UserUpdateWithoutGeneratedRecommendationInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -10030,6 +10446,7 @@ export type UserUncheckedUpdateWithoutGeneratedRecommendationInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -10091,6 +10508,7 @@ export type UserCreateWithoutCandidateStageInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -10155,6 +10573,7 @@ export type UserUncheckedCreateWithoutCandidateStageInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -10232,6 +10651,7 @@ export type UserUpdateWithoutCandidateStageInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -10296,6 +10716,7 @@ export type UserUncheckedUpdateWithoutCandidateStageInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -10357,6 +10778,7 @@ export type UserCreateWithoutCandidateSourceInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -10421,6 +10843,7 @@ export type UserUncheckedCreateWithoutCandidateSourceInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -10498,6 +10921,7 @@ export type UserUpdateWithoutCandidateSourceInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -10562,6 +10986,7 @@ export type UserUncheckedUpdateWithoutCandidateSourceInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -10623,6 +11048,7 @@ export type UserCreateWithoutApprovalStagesAsCandidateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -10687,6 +11113,7 @@ export type UserUncheckedCreateWithoutApprovalStagesAsCandidateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -10753,6 +11180,7 @@ export type UserCreateWithoutApprovalStagesAsApproverInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -10817,6 +11245,7 @@ export type UserUncheckedCreateWithoutApprovalStagesAsApproverInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -10894,6 +11323,7 @@ export type UserUpdateWithoutApprovalStagesAsCandidateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -10958,6 +11388,7 @@ export type UserUncheckedUpdateWithoutApprovalStagesAsCandidateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -11030,6 +11461,7 @@ export type UserUpdateWithoutApprovalStagesAsApproverInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -11094,6 +11526,7 @@ export type UserUncheckedUpdateWithoutApprovalStagesAsApproverInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -11155,6 +11588,7 @@ export type UserCreateWithoutEEODataInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -11219,6 +11653,7 @@ export type UserUncheckedCreateWithoutEEODataInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -11296,6 +11731,7 @@ export type UserUpdateWithoutEEODataInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -11360,6 +11796,7 @@ export type UserUncheckedUpdateWithoutEEODataInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -11421,6 +11858,7 @@ export type UserCreateWithoutBackgroundCheckInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -11485,6 +11923,7 @@ export type UserUncheckedCreateWithoutBackgroundCheckInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -11562,6 +12001,7 @@ export type UserUpdateWithoutBackgroundCheckInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -11626,6 +12066,7 @@ export type UserUncheckedUpdateWithoutBackgroundCheckInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -11687,6 +12128,7 @@ export type UserCreateWithoutJobOfferInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -11751,6 +12193,7 @@ export type UserUncheckedCreateWithoutJobOfferInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -11828,6 +12271,7 @@ export type UserUpdateWithoutJobOfferInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -11892,6 +12336,7 @@ export type UserUncheckedUpdateWithoutJobOfferInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -11953,6 +12398,7 @@ export type UserCreateWithoutAssessmentTestInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -12017,6 +12463,7 @@ export type UserUncheckedCreateWithoutAssessmentTestInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -12094,6 +12541,7 @@ export type UserUpdateWithoutAssessmentTestInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -12158,6 +12606,7 @@ export type UserUncheckedUpdateWithoutAssessmentTestInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -12219,6 +12668,7 @@ export type UserCreateWithoutCandidateTestResultInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -12283,6 +12733,7 @@ export type UserUncheckedCreateWithoutCandidateTestResultInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -12360,6 +12811,7 @@ export type UserUpdateWithoutCandidateTestResultInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -12424,6 +12876,7 @@ export type UserUncheckedUpdateWithoutCandidateTestResultInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -12485,6 +12938,7 @@ export type UserCreateWithoutEmployeeReferralsAsReferrerInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -12549,6 +13003,7 @@ export type UserUncheckedCreateWithoutEmployeeReferralsAsReferrerInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -12615,6 +13070,7 @@ export type UserCreateWithoutEmployeeReferralsAsCandidateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -12679,6 +13135,7 @@ export type UserUncheckedCreateWithoutEmployeeReferralsAsCandidateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -12756,6 +13213,7 @@ export type UserUpdateWithoutEmployeeReferralsAsReferrerInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -12820,6 +13278,7 @@ export type UserUncheckedUpdateWithoutEmployeeReferralsAsReferrerInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -12892,6 +13351,7 @@ export type UserUpdateWithoutEmployeeReferralsAsCandidateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -12956,6 +13416,7 @@ export type UserUncheckedUpdateWithoutEmployeeReferralsAsCandidateInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -13017,6 +13478,7 @@ export type UserCreateWithoutLearningResourceInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -13081,6 +13543,7 @@ export type UserUncheckedCreateWithoutLearningResourceInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -13158,6 +13621,7 @@ export type UserUpdateWithoutLearningResourceInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -13222,6 +13686,7 @@ export type UserUncheckedUpdateWithoutLearningResourceInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -13283,6 +13748,7 @@ export type UserCreateWithoutRecommendationLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -13347,6 +13813,7 @@ export type UserUncheckedCreateWithoutRecommendationLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -13424,6 +13891,7 @@ export type UserUpdateWithoutRecommendationLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -13488,6 +13956,7 @@ export type UserUncheckedUpdateWithoutRecommendationLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -13549,6 +14018,7 @@ export type UserCreateWithoutEmailNotificationLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewCreateNestedManyWithoutUserInput
@@ -13613,6 +14083,7 @@ export type UserUncheckedCreateWithoutEmailNotificationLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedCreateNestedManyWithoutHiringManagerInput
   JDReview?: Prisma.JDReviewUncheckedCreateNestedManyWithoutReviewerInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedCreateNestedManyWithoutUserInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedCreateNestedManyWithoutUserInput
   UserRole?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   AuditLog?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   Interview?: Prisma.InterviewUncheckedCreateNestedManyWithoutUserInput
@@ -13690,6 +14161,7 @@ export type UserUpdateWithoutEmailNotificationLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -13754,6 +14226,7 @@ export type UserUncheckedUpdateWithoutEmailNotificationLogInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -13833,6 +14306,7 @@ export type UserUpdateWithoutUserCredentialInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUpdateManyWithoutUserNestedInput
@@ -13896,6 +14370,7 @@ export type UserUncheckedUpdateWithoutUserCredentialInput = {
   jobPostsAsHiringManager?: Prisma.JobPostUncheckedUpdateManyWithoutHiringManagerNestedInput
   JDReview?: Prisma.JDReviewUncheckedUpdateManyWithoutReviewerNestedInput
   ResumePersonal?: Prisma.ResumePersonalUncheckedUpdateManyWithoutUserNestedInput
+  ResumeUpload?: Prisma.ResumeUploadUncheckedUpdateManyWithoutUserNestedInput
   UserRole?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   AuditLog?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   Interview?: Prisma.InterviewUncheckedUpdateManyWithoutUserNestedInput
@@ -13966,6 +14441,7 @@ export type UserCountOutputType = {
   jobPostsAsHiringManager: number
   JDReview: number
   ResumePersonal: number
+  ResumeUpload: number
   UserRole: number
   AuditLog: number
   Interview: number
@@ -14013,6 +14489,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   jobPostsAsHiringManager?: boolean | UserCountOutputTypeCountJobPostsAsHiringManagerArgs
   JDReview?: boolean | UserCountOutputTypeCountJDReviewArgs
   ResumePersonal?: boolean | UserCountOutputTypeCountResumePersonalArgs
+  ResumeUpload?: boolean | UserCountOutputTypeCountResumeUploadArgs
   UserRole?: boolean | UserCountOutputTypeCountUserRoleArgs
   AuditLog?: boolean | UserCountOutputTypeCountAuditLogArgs
   Interview?: boolean | UserCountOutputTypeCountInterviewArgs
@@ -14145,6 +14622,13 @@ export type UserCountOutputTypeCountJDReviewArgs<ExtArgs extends runtime.Types.E
  */
 export type UserCountOutputTypeCountResumePersonalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ResumePersonalWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountResumeUploadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResumeUploadWhereInput
 }
 
 /**
@@ -14396,6 +14880,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   jobPostsAsHiringManager?: boolean | Prisma.User$jobPostsAsHiringManagerArgs<ExtArgs>
   JDReview?: boolean | Prisma.User$JDReviewArgs<ExtArgs>
   ResumePersonal?: boolean | Prisma.User$ResumePersonalArgs<ExtArgs>
+  ResumeUpload?: boolean | Prisma.User$ResumeUploadArgs<ExtArgs>
   UserRole?: boolean | Prisma.User$UserRoleArgs<ExtArgs>
   AuditLog?: boolean | Prisma.User$AuditLogArgs<ExtArgs>
   Interview?: boolean | Prisma.User$InterviewArgs<ExtArgs>
@@ -14506,6 +14991,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   jobPostsAsHiringManager?: boolean | Prisma.User$jobPostsAsHiringManagerArgs<ExtArgs>
   JDReview?: boolean | Prisma.User$JDReviewArgs<ExtArgs>
   ResumePersonal?: boolean | Prisma.User$ResumePersonalArgs<ExtArgs>
+  ResumeUpload?: boolean | Prisma.User$ResumeUploadArgs<ExtArgs>
   UserRole?: boolean | Prisma.User$UserRoleArgs<ExtArgs>
   AuditLog?: boolean | Prisma.User$AuditLogArgs<ExtArgs>
   Interview?: boolean | Prisma.User$InterviewArgs<ExtArgs>
@@ -14564,6 +15050,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     jobPostsAsHiringManager: Prisma.$JobPostPayload<ExtArgs>[]
     JDReview: Prisma.$JDReviewPayload<ExtArgs>[]
     ResumePersonal: Prisma.$ResumePersonalPayload<ExtArgs>[]
+    ResumeUpload: Prisma.$ResumeUploadPayload<ExtArgs>[]
     UserRole: Prisma.$UserRolePayload<ExtArgs>[]
     AuditLog: Prisma.$AuditLogPayload<ExtArgs>[]
     Interview: Prisma.$InterviewPayload<ExtArgs>[]
@@ -15022,6 +15509,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   jobPostsAsHiringManager<T extends Prisma.User$jobPostsAsHiringManagerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$jobPostsAsHiringManagerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   JDReview<T extends Prisma.User$JDReviewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$JDReviewArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JDReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ResumePersonal<T extends Prisma.User$ResumePersonalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ResumePersonalArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResumePersonalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ResumeUpload<T extends Prisma.User$ResumeUploadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ResumeUploadArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResumeUploadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   UserRole<T extends Prisma.User$UserRoleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$UserRoleArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   AuditLog<T extends Prisma.User$AuditLogArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$AuditLogArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Interview<T extends Prisma.User$InterviewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$InterviewArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -15823,6 +16311,30 @@ export type User$ResumePersonalArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ResumePersonalScalarFieldEnum | Prisma.ResumePersonalScalarFieldEnum[]
+}
+
+/**
+ * User.ResumeUpload
+ */
+export type User$ResumeUploadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResumeUpload
+   */
+  select?: Prisma.ResumeUploadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResumeUpload
+   */
+  omit?: Prisma.ResumeUploadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResumeUploadInclude<ExtArgs> | null
+  where?: Prisma.ResumeUploadWhereInput
+  orderBy?: Prisma.ResumeUploadOrderByWithRelationInput | Prisma.ResumeUploadOrderByWithRelationInput[]
+  cursor?: Prisma.ResumeUploadWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResumeUploadScalarFieldEnum | Prisma.ResumeUploadScalarFieldEnum[]
 }
 
 /**

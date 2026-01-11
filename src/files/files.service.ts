@@ -7,6 +7,7 @@ import {
 import { put, list } from '@vercel/blob';
 import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 import { Readable } from 'node:stream';
+import { UploadedCvBlob } from './src/types/uploaded-file';
 
 @Injectable()
 export class FilesService {
@@ -37,7 +38,7 @@ export class FilesService {
    * Lưu ý: Nếu bạn muốn chống trùng tên tốt hơn, có thể:
    * - addRandomSuffix: true, và lưu blob.url/blob.pathname vào DB
    */
-  async uploadCvToBlob(file: Express.Multer.File) {
+  async uploadCvToBlob(file: Express.Multer.File): Promise<UploadedCvBlob> {
     const safeName = this.sanitizeFilename(file.originalname);
     const pathname = `${this.CV_PREFIX}${safeName}`;
 
@@ -46,11 +47,7 @@ export class FilesService {
       contentType: file.mimetype,
       addRandomSuffix: true,
     });
-    this.logger.log(
-      `[uploadCvToBlob] uploaded: originalname=${file.originalname} safeName=${safeName} blob.pathname=${blob.pathname}`,
-    );
 
-    // blob.downloadUrl dùng để "always force download" theo docs :contentReference[oaicite:2]{index=2}
     return {
       url: blob.url,
       downloadUrl: blob.downloadUrl,

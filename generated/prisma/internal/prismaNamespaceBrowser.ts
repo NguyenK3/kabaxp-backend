@@ -77,6 +77,7 @@ export const ModelName = {
   CompanyRatingAgg: 'CompanyRatingAgg',
   JDReview: 'JDReview',
   ResumePersonal: 'ResumePersonal',
+  ResumeUpload: 'ResumeUpload',
   Role: 'Role',
   RoleHierarchy: 'RoleHierarchy',
   UserRole: 'UserRole',
@@ -513,6 +514,23 @@ export const ResumePersonalScalarFieldEnum = {
 } as const
 
 export type ResumePersonalScalarFieldEnum = (typeof ResumePersonalScalarFieldEnum)[keyof typeof ResumePersonalScalarFieldEnum]
+
+
+export const ResumeUploadScalarFieldEnum = {
+  id: 'id',
+  jobPostId: 'jobPostId',
+  userId: 'userId',
+  url: 'url',
+  downloadUrl: 'downloadUrl',
+  pathname: 'pathname',
+  filename: 'filename',
+  contentType: 'contentType',
+  size: 'size',
+  createdAt: 'createdAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ResumeUploadScalarFieldEnum = (typeof ResumeUploadScalarFieldEnum)[keyof typeof ResumeUploadScalarFieldEnum]
 
 
 export const RoleScalarFieldEnum = {

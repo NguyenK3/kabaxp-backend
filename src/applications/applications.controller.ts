@@ -136,11 +136,7 @@ export class ApplicationsController {
     if (!file) throw new BadRequestException('Missing file');
 
     const blob = await this.filesService.uploadCvToBlob(file);
-    return this.applicationsService.applyWithFile(
-      userId,
-      q.jobPostId,
-      blob.url,
-    );
+    return this.applicationsService.applyWithFile(userId, q.jobPostId, blob);
   }
 
   @Patch(':jobPostId/stage')

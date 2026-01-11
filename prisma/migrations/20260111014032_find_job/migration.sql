@@ -437,6 +437,23 @@ CREATE TABLE "ResumePersonal" (
 );
 
 -- CreateTable
+CREATE TABLE "ResumeUpload" (
+    "id" SERIAL NOT NULL,
+    "jobPostId" INTEGER NOT NULL,
+    "userId" INTEGER NOT NULL,
+    "url" TEXT NOT NULL,
+    "downloadUrl" TEXT,
+    "pathname" TEXT,
+    "filename" TEXT,
+    "contentType" TEXT,
+    "size" INTEGER,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "deletedAt" TIMESTAMP(3),
+
+    CONSTRAINT "ResumeUpload_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "Roles" (
     "id" SERIAL NOT NULL,
     "name" VARCHAR(50),
@@ -1082,6 +1099,15 @@ CREATE INDEX "ResumePersonal_jobPostId_idx" ON "ResumePersonal"("jobPostId");
 CREATE INDEX "ResumePersonal_userId_idx" ON "ResumePersonal"("userId");
 
 -- CreateIndex
+CREATE INDEX "ResumeUpload_jobPostId_idx" ON "ResumeUpload"("jobPostId");
+
+-- CreateIndex
+CREATE INDEX "ResumeUpload_userId_idx" ON "ResumeUpload"("userId");
+
+-- CreateIndex
+CREATE INDEX "ResumeUpload_jobPostId_userId_createdAt_idx" ON "ResumeUpload"("jobPostId", "userId", "createdAt");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "Roles_name_key" ON "Roles"("name");
 
 -- CreateIndex
@@ -1401,6 +1427,12 @@ ALTER TABLE "ResumePersonal" ADD CONSTRAINT "ResumePersonal_jobPostId_fkey" FORE
 
 -- AddForeignKey
 ALTER TABLE "ResumePersonal" ADD CONSTRAINT "ResumePersonal_userId_fkey" FOREIGN KEY ("userId") REFERENCES "Users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ResumeUpload" ADD CONSTRAINT "ResumeUpload_jobPostId_fkey" FOREIGN KEY ("jobPostId") REFERENCES "JobPosts"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ResumeUpload" ADD CONSTRAINT "ResumeUpload_userId_fkey" FOREIGN KEY ("userId") REFERENCES "Users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "RoleHierarchy" ADD CONSTRAINT "RoleHierarchy_parentRoleId_fkey" FOREIGN KEY ("parentRoleId") REFERENCES "Roles"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

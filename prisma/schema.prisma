@@ -51,6 +51,7 @@ model User {
   jobPostsAsHiringManager      JobPost[]                 @relation("JobPostHiringManager")
   JDReview                     JDReview[]
   ResumePersonal               ResumePersonal[]
+  ResumeUpload                 ResumeUpload[]
   UserRole                     UserRole[]
   AuditLog                     AuditLog[]
   Interview                    Interview[]
@@ -498,6 +499,7 @@ model JobPost {
   JobPostSave         JobPostSave[]
   RecommendationLog   RecommendationLog[]
   JobPostEmbedding    JobPostEmbedding?
+  ResumeUpload        ResumeUpload[]
 
   @@index([companyId])
   @@index([recruiterId])
@@ -589,6 +591,31 @@ model ResumePersonal {
   @@index([jobPostId])
   @@index([userId])
   @@map("ResumePersonal")
+}
+
+model ResumeUpload {
+  id        Int @id @default(autoincrement())
+  jobPostId Int
+  userId    Int
+
+  url         String
+  downloadUrl String?
+  pathname    String?
+  filename    String?
+  contentType String?
+  size        Int?
+
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  // Quan hệ
+  jobPost JobPost @relation(fields: [jobPostId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@index([jobPostId])
+  @@index([userId])
+  @@index([jobPostId, userId, createdAt])
+  @@map("ResumeUpload")
 }
 
 model Role {

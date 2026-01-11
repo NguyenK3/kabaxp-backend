@@ -168,6 +168,11 @@ export type JDReview = Prisma.JDReviewModel
  */
 export type ResumePersonal = Prisma.ResumePersonalModel
 /**
+ * Model ResumeUpload
+ * 
+ */
+export type ResumeUpload = Prisma.ResumeUploadModel
+/**
  * Model Role
  * 
  */
