@@ -2,7 +2,7 @@ import { z } from 'zod/v4';
 
 const openRouterConfigSchema = z.object({
   OPENROUTER_API_KEY: z.string().min(20),
-  OPENROUTER_MODEL: z.string().default('openai/gpt-4o-mini'),
+  OPENROUTER_MODEL: z.string().default('openai/gpt-oss-120b:free'),
   OPENROUTER_FALLBACK_MODELS: z
     .string()
     .optional()

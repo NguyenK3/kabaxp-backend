@@ -3117,6 +3117,10 @@ import { z } from 'zod';
 import { Prisma } from '../../generated/prisma/client';
 import { EmbeddingsClient } from '../common-ai/embeddings.client';
 
+type AiJobRecommendationOutputStrict = z.infer<
+  typeof aiJobRecommendationOutputSchema
+>;
+
 type FeedbackRow = {
   userFeedback: string | null;
   recommendation: {
@@ -3319,68 +3323,6 @@ export class RecommendationAIService {
     return n;
   }
 
-  private clamp01(n: number): number {
-    if (!Number.isFinite(n)) return 0;
-    if (n < 0) return 0;
-    if (n > 1) return 1;
-    return n;
-  }
-
-  /**
-   * Rescale value from [inMin,inMax] to [outMin,outMax] (defaults chosen so UI
-   * doesn't collapse to a single ~50% line when we are in fallback mode).
-   */
-  private rescaleToRange(
-    value: number,
-    inMin: number,
-    inMax: number,
-    outMin = 0.35,
-    outMax = 0.85,
-  ): number {
-    if (!Number.isFinite(value)) return (outMin + outMax) / 2;
-    if (!Number.isFinite(inMin) || !Number.isFinite(inMax) || inMax <= inMin) {
-      // no spread -> keep mid in the chosen range
-      return (outMin + outMax) / 2;
-    }
-    const t = (value - inMin) / (inMax - inMin);
-    return this.clamp01(outMin + t * (outMax - outMin));
-  }
-
-  /** Blend model score with a prior signal (e.g., embeddingScore). */
-  private blendWithPrior(score: number, prior: number, priorWeight = 0.3) {
-    const w = Math.max(0, Math.min(1, priorWeight));
-    return this.clamp01(
-      (1 - w) * this.clamp01(score) + w * this.clamp01(prior),
-    );
-  }
-
-  /**
-   * If scores are almost identical, spread them by rank (without re-ordering),
-   * so FE will not show a constant ~50%.
-   */
-  private ensureScoreSpread<T extends { score: number }>(
-    recs: T[],
-    minSpread = 0.02,
-    floor = 0.35,
-    ceil = 0.95,
-  ): T[] {
-    if (recs.length <= 1) return recs;
-
-    const scores = recs.map((r) => this.clamp01(r.score));
-    const min = Math.min(...scores);
-    const max = Math.max(...scores);
-
-    if (max - min >= minSpread) return recs;
-
-    const n = recs.length;
-    return recs.map((r, i) => {
-      // rank 0 -> ceil, last -> floor
-      const t = n === 1 ? 0 : i / (n - 1);
-      const nextScore = this.clamp01(ceil - t * (ceil - floor));
-      return { ...r, score: nextScore };
-    });
-  }
-
   private isRecord(x: unknown): x is Record<string, unknown> {
     return typeof x === 'object' && x !== null;
   }
@@ -3494,7 +3436,7 @@ export class RecommendationAIService {
   }
 
   /** Parse AI output (Jobs) */
-  private parseAiOutput(raw: string): AiJobRecommendationOutput {
+  private parseAiOutput(raw: string): AiJobRecommendationOutputStrict {
     let parsedJson: unknown;
 
     const extracted = this.extractFirstJsonObject(raw);
@@ -3623,7 +3565,7 @@ export class RecommendationAIService {
 
   /** Hydrate jobPost data for FE */
   private async hydrateRecommendations(
-    recs: AiJobRecommendationOutput['recommendations'],
+    recs: AiJobRecommendationOutputStrict['recommendations'],
     selectLocationAndSkills = false,
   ) {
     const topIds = this.uniqInOrder(recs.map((r) => r.jobPostId));
@@ -3978,6 +3920,224 @@ export class RecommendationAIService {
     return dot / (Math.sqrt(na) * Math.sqrt(nb)); // [-1,1]
   }
 
+  private clamp01(x: number): number {
+    if (!Number.isFinite(x)) return 0;
+    return Math.max(0, Math.min(1, x));
+  }
+
+  /** Simple deterministic 32-bit hash (FNV-1a). */
+  private hash32(input: string): number {
+    let h = 2166136261;
+    for (let i = 0; i < input.length; i++) {
+      h ^= input.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  /**
+   * De-quantize / de-flat scores:
+   * - blend with a prior (embeddingScore) to add continuous variation
+   * - add tiny deterministic jitter (stable by jobId) to avoid "2% stepping"
+   * - if still too flat, stretch around the mean (keeping order)
+   */
+  private countSkills(skillsText: string): number {
+    const s = (skillsText ?? '').replace(/[[\]"]/g, ' ').trim();
+    if (!s) return 0;
+    return s
+      .split(/[,;|]/g)
+      .map((x) => x.trim())
+      .filter(Boolean).length;
+  }
+
+  private buildGlobalFallbackReco(
+    p: BestJobGlobalCandidateWithEmbedding,
+    now: Date,
+  ): { score: number; reasons: string[]; matchedSignals: string[] } {
+    const job = p.jobDescription?.job;
+    const company = p.company;
+
+    const embedding = this.clamp01(p.embeddingScore ?? 0.5);
+    const fresh = this.freshness01(p.postedDate, now, 14);
+
+    const salaryFrom = job?.salaryFrom ?? null;
+    const salaryTo = job?.salaryTo ?? null;
+    const hasSalaryRange = salaryFrom !== null && salaryTo !== null;
+    const hasAnySalary = salaryFrom !== null || salaryTo !== null;
+    const salaryClarity = hasSalaryRange ? 1 : hasAnySalary ? 0.6 : 0;
+
+    const summaryLen = (job?.summaryJob ?? '').trim().length;
+    const detail = summaryLen >= 120 ? 1 : summaryLen >= 60 ? 0.6 : 0.3;
+
+    const skillsText = this.jsonToText(job?.skills);
+    const skillsCount = this.countSkills(skillsText);
+    const skillsSignal = skillsCount >= 8 ? 1 : skillsCount >= 5 ? 0.6 : 0.2;
+
+    const companyFields = [
+      company?.name,
+      company?.industryCompany,
+      company?.typeCompany,
+      this.jsonToText(company?.location),
+      company?.summaryCompany,
+    ].map((x) => (x ?? '').toString().trim());
+    const companyCompleteness =
+      companyFields.filter((x) => x && x !== 'null' && x !== '[]').length / 5;
+
+    // Composite (đa dạng hơn embedding-only)
+    const score = this.clamp01(
+      0.45 * embedding +
+        0.25 * fresh +
+        0.15 * salaryClarity +
+        0.1 * detail +
+        0.05 * Math.min(1, 0.6 * skillsSignal + 0.4 * companyCompleteness),
+    );
+
+    const reasons: string[] = [];
+    const signals: string[] = ['global'];
+
+    if (embedding >= 0.7) {
+      reasons.push('Strong job content quality signals');
+      signals.push('EmbeddingPrior');
+    }
+    if (fresh >= 0.65) {
+      reasons.push('Recently posted');
+      signals.push('Freshness');
+    }
+    if (salaryClarity >= 0.6) {
+      reasons.push(
+        hasSalaryRange
+          ? `Clear salary range (${salaryFrom}-${salaryTo})`
+          : 'Salary information provided',
+      );
+      signals.push('SalaryClarity');
+    }
+    if (detail >= 0.6 || skillsCount >= 5) {
+      reasons.push('Clear role scope and skill requirements');
+      signals.push('JobQuality');
+    }
+    if (companyCompleteness >= 0.6) {
+      reasons.push('Relatively complete company profile');
+      signals.push('CompanyProfile');
+    }
+
+    // đảm bảo reasons không rỗng và max 3
+    const dedupReasons = Array.from(new Set(reasons));
+    const finalReasons =
+      dedupReasons.length > 0 ? dedupReasons.slice(0, 3) : ['Still open'];
+
+    // max 4 tags
+    const finalSignals = Array.from(new Set(signals)).slice(0, 4);
+
+    return { score, reasons: finalReasons, matchedSignals: finalSignals };
+  }
+
+  private freshness01(
+    postedDate: Date | undefined,
+    now: Date,
+    halfLifeDays = 21,
+  ) {
+    if (!postedDate) return 0.5;
+    const ageMs = now.getTime() - postedDate.getTime();
+    const ageDays = Math.max(0, ageMs / (1000 * 60 * 60 * 24));
+    const lambda = Math.log(2) / halfLifeDays; // half-life
+    return this.clamp01(Math.exp(-lambda * ageDays)); // 1 -> 0
+  }
+
+  private postProcessScoresGlobal<
+    T extends { score: number; jobPostId: number },
+  >(
+    recs: T[],
+    priorById: Map<number, number>,
+    postedById: Map<number, Date>,
+    now: Date,
+    opts?: {
+      targetSpread?: number; // ví dụ 0.12 = 12%
+      jitterAmp?: number; // ví dụ 0.01..0.02
+    },
+  ): T[] {
+    if (recs.length <= 1) return recs;
+
+    const targetSpread = opts?.targetSpread ?? 0.12;
+    const jitterAmp = opts?.jitterAmp ?? 0.012;
+
+    // 1) composite score = LLM + embedding prior + freshness
+    const composite = recs.map((r, idx) => {
+      const llm = this.clamp01(r.score);
+      const prior = this.clamp01(priorById.get(r.jobPostId) ?? 0.5);
+      const fresh = this.freshness01(postedById.get(r.jobPostId), now);
+
+      const base = this.clamp01(0.6 * llm + 0.25 * prior + 0.15 * fresh);
+
+      const u = (this.hash32(String(r.jobPostId)) % 10000) / 10000;
+      const j = (u - 0.5) * 2; // [-1,1)
+      const withJitter = this.clamp01(base + j * jitterAmp);
+
+      return { idx, r, base: withJitter };
+    });
+
+    // 2) ép trải theo rank (giữ nguyên thứ tự đã rank)
+    const bases = composite.map((x) => x.base);
+    const curMin = Math.min(...bases);
+    const curMax = Math.max(...bases);
+
+    // nếu đã trải đủ thì trả luôn
+    if (curMax - curMin >= targetSpread) {
+      return composite
+        .sort((a, b) => a.idx - b.idx)
+        .map((x) => ({ ...x.r, score: x.base }));
+    }
+
+    const n = composite.length;
+    const top = this.clamp01(Math.min(0.97, curMax + 0.03));
+    const bottom = this.clamp01(Math.max(0.15, top - targetSpread));
+    const step = n > 1 ? (top - bottom) / (n - 1) : 0;
+
+    return composite
+      .sort((a, b) => a.idx - b.idx)
+      .map((x, i) => {
+        const rankTarget = this.clamp01(top - step * i);
+        // blend nhẹ để không “fake”, vẫn dựa vào base
+        const finalScore = this.clamp01(0.7 * x.base + 0.3 * rankTarget);
+        return { ...x.r, score: finalScore };
+      });
+  }
+
+  private postProcessScores<T extends { score: number; jobPostId: number }>(
+    recs: T[],
+    priorById: Map<number, number>,
+    priorWeight = 0.25,
+    jitterAmp = 0.008,
+    minSpread = 0.03,
+  ): T[] {
+    if (recs.length <= 1) return recs;
+
+    const withBlend = recs.map((r) => {
+      const prior = this.clamp01(priorById.get(r.jobPostId) ?? 0.5);
+      const base = this.clamp01(
+        (1 - priorWeight) * this.clamp01(r.score) + priorWeight * prior,
+      );
+
+      const u = (this.hash32(String(r.jobPostId)) % 10000) / 10000; // [0,1)
+      const j = (u - 0.5) * 2; // [-1,1)
+      const next = this.clamp01(base + j * jitterAmp + (prior - 0.5) * 0.04);
+      return { ...r, score: next };
+    });
+
+    const scores = withBlend.map((r) => this.clamp01(r.score));
+    const min = Math.min(...scores);
+    const max = Math.max(...scores);
+    if (max - min >= minSpread) return withBlend;
+
+    const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
+    const spread = Math.max(1e-6, max - min);
+    const scale = Math.min(6, minSpread / spread);
+
+    return withBlend.map((r) => ({
+      ...r,
+      score: this.clamp01(mean + (this.clamp01(r.score) - mean) * scale),
+    }));
+  }
+
   // ============================================================
   // Jobs APIs (with cache)
   // ============================================================
@@ -4235,24 +4395,11 @@ export class RecommendationAIService {
       );
 
       const jobTexts = prefiltered.map((p) => this.buildJobText(p));
-      // Default fallback: nếu embeddings fail thì dùng heuristic (không để tất cả = 0.5)
-      const heuristicById = new Map<number, number>(
-        scoredCandidates.map((x) => [x.p.id, x.s]),
-      );
-      const heuristicVals = prefiltered.map(
-        (p) => heuristicById.get(p.id) ?? 0,
-      );
-      const hMin = heuristicVals.length ? Math.min(...heuristicVals) : 0;
-      const hMax = heuristicVals.length ? Math.max(...heuristicVals) : 1;
 
+      // Default fallback: embeddings fail -> vẫn chạy LLM với embeddingScore trung tính
       let prefilteredByEmbedding = prefiltered.map((p) => ({
         ...p,
-        // map heuristic -> [0.35,0.85] để UI có độ phân tán hợp lý khi fallback
-        embeddingScore: this.rescaleToRange(
-          heuristicById.get(p.id) ?? 0,
-          hMin,
-          hMax,
-        ),
+        embeddingScore: 0.5,
       }));
 
       let embeddingScoreById = new Map<number, number>(
@@ -4266,7 +4413,7 @@ export class RecommendationAIService {
         prefilteredByEmbedding = prefiltered.map((p, idx) => {
           const v = jobVecs[idx] ?? [];
           const rawSim = this.cosineSimilarity(userVec ?? [], v); // [-1,1]
-          const sim01 = (rawSim + 1) / 2; // [0,1]
+          const sim01 = this.clamp01(rawSim); // [0,1] (cosine is typically ~0..1 for text embeddings)
           return { ...p, embeddingScore: sim01 };
         });
 
@@ -4359,20 +4506,20 @@ export class RecommendationAIService {
       const raw = await this.openrouter.chat([system, userMsg]);
       const validated = this.parseAiOutput(raw);
 
-      // Blend score với prior (embeddingScore). Nếu LLM trả điểm "phẳng" (thường 0.5),
-      // thì prior sẽ tạo độ phân tán; sau đó ensureScoreSpread để tránh UI luôn ~50%.
-      const blended = validated.recommendations.map((r) => ({
-        ...r,
-        score: this.blendWithPrior(
-          r.score,
-          embeddingScoreById.get(r.jobPostId) ?? 0.5,
-          0.3,
-        ),
-      }));
-      const adjustedRecommendations = this.ensureScoreSpread(blended);
+      // Post-process scores to avoid LLM rounded/stepping values; blend with embedding prior.
+      const priorById = new Map<number, number>();
+      for (const [id, s] of embeddingScoreById.entries()) {
+        priorById.set(id, s ?? 0.5);
+      }
+
+      // Post-process scores to avoid LLM rounded/stepping values; blend with embedding prior.
+      const postProcessedRecs = this.postProcessScores(
+        validated.recommendations,
+        priorById,
+      );
 
       const hydrated = await this.hydrateRecommendations(
-        adjustedRecommendations,
+        postProcessedRecs,
         false,
       );
 
@@ -4469,24 +4616,21 @@ export class RecommendationAIService {
 
       company: {
         id: company?.id ?? null,
-        name: this.truncate(company?.name, 80),
-        industryCompany: this.truncate(company?.industryCompany, 80),
-        typeCompany: this.truncate(company?.typeCompany, 60),
+        name: this.truncate(company?.name, 60),
+        industryCompany: this.truncate(company?.industryCompany, 60),
+        typeCompany: this.truncate(company?.typeCompany, 40),
         sizeCompany: company?.sizeCompany ?? null,
-        // Company.location là Json? theo schema -> stringify rồi truncate
-        location: this.truncate(this.jsonToText(company?.location), 120),
+        location: this.truncate(this.jsonToText(company?.location), 80),
       },
 
       job: {
-        nameJob: this.truncate(job?.nameJob, 90),
-        typeJob: this.truncate(job?.typeJob, 40),
-        domain: this.truncate(job?.domain, 60),
-        major: this.truncate(job?.major, 60),
+        nameJob: this.truncate(job?.nameJob, 70),
+        typeJob: this.truncate(job?.typeJob, 30),
+        domain: this.truncate(job?.domain, 40),
+        major: this.truncate(job?.major, 40),
 
-        summaryJob: this.truncate(job?.summaryJob, 320),
-
-        // Job.skills là Json? theo schema -> stringify rồi truncate
-        skills: this.truncate(this.jsonToText(job?.skills), 260),
+        summaryJob: this.truncate(job?.summaryJob, 160),
+        skills: this.truncate(this.jsonToText(job?.skills), 140),
 
         experienceYearsMin: job?.experienceYearsMin ?? null,
         experienceYearsMax: job?.experienceYearsMax ?? null,
@@ -4504,7 +4648,7 @@ export class RecommendationAIService {
 
     const cacheKey = this.key([
       'ai',
-      'bestJobsGlobal',
+      'bestJobsGlobal:v2',
       safeLimit,
       safeCandidateLimit,
     ]);
@@ -4576,39 +4720,10 @@ export class RecommendationAIService {
       // ========= Embedding layer (có fallback) =========
       const anchorText =
         'A globally attractive, high-quality job post: clear responsibilities, strong and modern tech stack, competitive salary, reputable and stable company, clear location and requirements.';
-      // Default: nếu embeddings fail thì dùng heuristic (chất lượng + độ mới) thay vì 0.5 cố định
-      const heuristicScores = candidates.map((p) => {
-        const j = p.jobDescription?.job;
-        const c = p.company;
 
-        let s = 0;
-        if (j?.summaryJob && String(j.summaryJob).trim().length > 30) s += 2;
-        if (j?.skills) s += 1;
-        if (j?.salaryFrom != null || j?.salaryTo != null) s += 1;
-        if (c?.summaryCompany && String(c.summaryCompany).trim().length > 20)
-          s += 1;
-
-        const ageDays =
-          (Date.now() - new Date(p.postedDate).getTime()) /
-          (1000 * 60 * 60 * 24);
-        // ưu tiên job mới hơn (0..~2 điểm)
-        if (Number.isFinite(ageDays)) s += Math.max(0, 2 - ageDays / 15);
-
-        return s;
-      });
-
-      const hsMin = heuristicScores.length ? Math.min(...heuristicScores) : 0;
-      const hsMax = heuristicScores.length ? Math.max(...heuristicScores) : 1;
-
+      // Default: embeddingScore neutral để LLM vẫn chạy được
       let prefilteredByEmbedding: BestJobGlobalCandidateWithEmbedding[] =
-        candidates.map((p, idx) => ({
-          ...p,
-          embeddingScore: this.rescaleToRange(
-            heuristicScores[idx] ?? 0,
-            hsMin,
-            hsMax,
-          ),
-        }));
+        candidates.map((p) => ({ ...p, embeddingScore: 0.5 }));
 
       try {
         const [anchorVec] = await this.embeddings.embed([anchorText]);
@@ -4618,7 +4733,7 @@ export class RecommendationAIService {
         const candidatesWithEmbedding = candidates.map((p, idx) => {
           const v = jobVecs[idx] ?? [];
           const rawSim = this.cosineSimilarity(anchorVec, v); // [-1, 1]
-          const sim01 = (rawSim + 1) / 2; // [0, 1]
+          const sim01 = this.clamp01(rawSim); // [0,1] (cosine is typically ~0..1 for text embeddings)
           return { ...p, embeddingScore: sim01 };
         });
 
@@ -4668,6 +4783,7 @@ export class RecommendationAIService {
           '- matchedSignals: max 4 tags, only GLOBAL tags.',
           '- DO NOT invent jobPostId. Use only from candidateJobs.',
           '- Return ONLY a single valid JSON object. No markdown, no extra text.',
+          '- Ensure returned scores have meaningful separation; max(score) - min(score) across topK should be at least 0.12; avoid rounding.',
           '',
           'JSON schema:',
           JSON.stringify({
@@ -4682,38 +4798,6 @@ export class RecommendationAIService {
           }),
         ].join('\n'),
       };
-
-      // const userMsg = {
-      //   role: 'user' as const,
-      //   content: JSON.stringify(
-      //     {
-      //       candidateJobs: prefilteredByEmbedding,
-      //       constraints: {
-      //         topK: safeLimit,
-      //         preferRecent: true,
-      //         preferClearSalary: true,
-      //         preferCompleteCompanyProfile: true,
-      //         maxReasons: 3,
-      //         maxMatchedSignals: 4,
-      //         diversifyDomains: true,
-      //       },
-      //     },
-      //     null,
-      //     2,
-      //   ),
-      // };
-      //
-      // const raw = await this.openrouter.chat([system, userMsg]);
-      // const validated = this.parseAiOutput(raw);
-      // const hydrated = await this.hydrateRecommendations(
-      //   validated.recommendations,
-      //   true,
-      // );
-      //
-      // // Tăng TTL để giảm tần suất gọi embeddings/LLM (tuỳ bạn, 10p thường đủ)
-      // await this.cacheSet(cacheKey, hydrated, 10 * 60 * 1000);
-      // return hydrated;
-      // ========= LLM ranking như cũ =========
 
       // 1) CHỈ CHỌN ÍT CANDIDATES ĐỂ GỬI LLM
       const llmCandidateLimit = Math.min(40, prefilteredByEmbedding.length);
@@ -4742,7 +4826,7 @@ export class RecommendationAIService {
       };
 
       // 2) BỌC OPENROUTER BẰNG FALLBACK HEURISTIC
-      let validated: AiJobRecommendationOutput;
+      let validated: AiJobRecommendationOutputStrict;
 
       try {
         const raw = await this.openrouter.chat([system, userMsg]);
@@ -4750,59 +4834,49 @@ export class RecommendationAIService {
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);
         this.logger.warn(
-          `bestJobsGlobal: LLM unavailable, fallback ranking. ${msg}`,
+          `bestJobsGlobal: LLM unavailable, fallback ranking using priors. ${msg}`,
         );
 
-        // Fallback: score ưu tiên embeddingScore + freshness
+        // xếp hạng fallback bằng composite score (không chỉ embedding)
         const scored = prefilteredByEmbedding
           .slice()
-          .sort((a, b) => {
-            // embeddingScore [0,1]
-            const sA = a.embeddingScore ?? 0.5;
-            const sB = b.embeddingScore ?? 0.5;
-
-            // freshness: postedDate càng mới càng tốt
-            const tA = a.postedDate?.getTime?.() ?? 0;
-            const tB = b.postedDate?.getTime?.() ?? 0;
-
-            // trọng số: 0.8 embedding + 0.2 freshness
-            const scoreA = sA * 0.8 + (tA / 1e13) * 0.2;
-            const scoreB = sB * 0.8 + (tB / 1e13) * 0.2;
-
-            return scoreB - scoreA;
+          .map((p) => {
+            const fallback = this.buildGlobalFallbackReco(p, now);
+            return { p, fallback };
           })
+          .sort((a, b) => b.fallback.score - a.fallback.score)
           .slice(0, safeLimit);
 
         validated = {
-          recommendations: scored.map((x) => ({
-            jobPostId: x.id,
-            score: Math.max(0, Math.min(1, x.embeddingScore ?? 0.5)),
-            reasons: [
-              'High content quality prior',
-              'Recently posted',
-              'Still open',
-            ],
-            matchedSignals: ['global', 'recent', 'embedding_prior'],
+          recommendations: scored.map(({ p, fallback }) => ({
+            jobPostId: p.id,
+            score: fallback.score,
+            reasons: fallback.reasons,
+            matchedSignals: fallback.matchedSignals,
           })),
         };
       }
 
+      // Post-process scores to avoid LLM "rounded/stepping" outputs (e.g. 92%, 90%, 88%...)
+      // and to inject continuous variation from embeddingScore.
       const priorById = new Map<number, number>(
-        prefilteredByEmbedding.map((p) => [p.id, p.embeddingScore]),
+        prefilteredByEmbedding.map((p) => [p.id, p.embeddingScore ?? 0.5]),
       );
 
-      const blended = validated.recommendations.map((r) => ({
-        ...r,
-        score: this.blendWithPrior(
-          r.score,
-          priorById.get(r.jobPostId) ?? 0.5,
-          0.3,
-        ),
-      }));
-      const adjustedRecommendations = this.ensureScoreSpread(blended);
+      const postedById = new Map<number, Date>(
+        prefilteredByEmbedding.map((p) => [p.id, p.postedDate]),
+      );
+
+      const postProcessedRecs = this.postProcessScoresGlobal(
+        validated.recommendations,
+        priorById,
+        postedById,
+        now,
+        { targetSpread: 0.12, jitterAmp: 0.012 },
+      );
 
       const hydrated = await this.hydrateRecommendations(
-        adjustedRecommendations,
+        postProcessedRecs,
         true,
       );
 
@@ -4920,36 +4994,11 @@ export class RecommendationAIService {
       // ========= NEW: Embedding layer cho featured companies =========
       const anchorText =
         'A highly featured, hot employer on a job platform: strong engagement, many active job openings, reputable brand, attractive benefits, and a clear, complete company profile.';
-      // Default fallback: nếu embeddings lỗi/timeout -> heuristic từ signals (không để tất cả = 0.5)
-      const heuristicScores = prefiltered.map((c) => {
-        const s = c.signals;
-        const hot =
-          Math.log1p(s.views) +
-          1.5 * Math.log1p(s.saves) +
-          2 * Math.log1p(s.applies) +
-          0.5 * Math.log1p(s.openJobs);
 
-        const rep =
-          s.avgRating != null
-            ? (s.avgRating / 5) * Math.log1p(s.reviewCount)
-            : 0;
-
-        const comp = 2 * s.completenessScore;
-        const feat = s.featuredPartner ? 0.5 : 0;
-
-        return hot + rep + comp + feat;
-      });
-
-      const hsMin = heuristicScores.length ? Math.min(...heuristicScores) : 0;
-      const hsMax = heuristicScores.length ? Math.max(...heuristicScores) : 1;
-
-      let prefilteredWithEmbedding = prefiltered.map((c, idx) => ({
+      // Default fallback: nếu embeddings bị lỗi/timeout thì vẫn trả kết quả ổn định
+      let prefilteredWithEmbedding = prefiltered.map((c) => ({
         ...c,
-        embeddingScore: this.rescaleToRange(
-          heuristicScores[idx] ?? 0,
-          hsMin,
-          hsMax,
-        ),
+        embeddingScore: 0.5,
       }));
 
       try {
@@ -4961,7 +5010,7 @@ export class RecommendationAIService {
         prefilteredWithEmbedding = prefiltered.map((c, idx) => {
           const v = companyVecs[idx] ?? [];
           const rawSim = this.cosineSimilarity(anchorVec ?? [], v); // [-1, 1]
-          const sim01 = (rawSim + 1) / 2; // [0, 1]
+          const sim01 = this.clamp01(rawSim); // [0,1] (cosine is typically ~0..1 for text embeddings)
           return { ...c, embeddingScore: sim01 };
         });
       } catch (err: unknown) {
@@ -5014,22 +5063,7 @@ export class RecommendationAIService {
 
       const raw = await this.openrouter.chat([system, userMsg]);
       const validated = this.parseAiCompaniesOutput(raw);
-
-      const priorById = new Map<number, number>(
-        prefilteredWithEmbedding.map((c) => [c.id, c.embeddingScore]),
-      );
-
-      const blended = validated.recommendations.map((r) => ({
-        ...r,
-        score: this.blendWithPrior(
-          r.score,
-          priorById.get(r.companyId) ?? 0.5,
-          0.3,
-        ),
-      }));
-      const adjustedRecommendations = this.ensureScoreSpread(blended);
-
-      const hydrated = await this.hydrateCompanies(adjustedRecommendations);
+      const hydrated = await this.hydrateCompanies(validated.recommendations);
 
       await this.cacheSet(cacheKey, hydrated, 5 * 60 * 1000);
       return hydrated;
@@ -5076,36 +5110,11 @@ export class RecommendationAIService {
         .slice(0, 10);
       const anchorText =
         'A highly reputable, trustworthy long-term employer: strong employee reviews, positive workplace culture, stable operations, transparent policies, and a complete company profile.';
-      // Default fallback: nếu embeddings lỗi/timeout -> heuristic từ signals (không để tất cả = 0.5)
-      const heuristicScores = prefiltered.map((c) => {
-        const s = c.signals;
-        const hot =
-          Math.log1p(s.views) +
-          1.5 * Math.log1p(s.saves) +
-          2 * Math.log1p(s.applies) +
-          0.5 * Math.log1p(s.openJobs);
 
-        const rep =
-          s.avgRating != null
-            ? (s.avgRating / 5) * Math.log1p(s.reviewCount)
-            : 0;
-
-        const comp = 2 * s.completenessScore;
-        const feat = s.featuredPartner ? 0.5 : 0;
-
-        return hot + rep + comp + feat;
-      });
-
-      const hsMin = heuristicScores.length ? Math.min(...heuristicScores) : 0;
-      const hsMax = heuristicScores.length ? Math.max(...heuristicScores) : 1;
-
-      let prefilteredWithEmbedding = prefiltered.map((c, idx) => ({
+      // Default fallback: nếu embeddings bị lỗi/timeout thì vẫn trả kết quả ổn định
+      let prefilteredWithEmbedding = prefiltered.map((c) => ({
         ...c,
-        embeddingScore: this.rescaleToRange(
-          heuristicScores[idx] ?? 0,
-          hsMin,
-          hsMax,
-        ),
+        embeddingScore: 0.5,
       }));
 
       try {
@@ -5117,7 +5126,7 @@ export class RecommendationAIService {
         prefilteredWithEmbedding = prefiltered.map((c, idx) => {
           const v = companyVecs[idx] ?? [];
           const rawSim = this.cosineSimilarity(anchorVec ?? [], v); // [-1, 1]
-          const sim01 = (rawSim + 1) / 2; // [0, 1]
+          const sim01 = this.clamp01(rawSim); // [0,1] (cosine is typically ~0..1 for text embeddings)
           return { ...c, embeddingScore: sim01 };
         });
       } catch (err: unknown) {
@@ -5170,22 +5179,7 @@ export class RecommendationAIService {
 
       const raw = await this.openrouter.chat([system, userMsg]);
       const validated = this.parseAiCompaniesOutput(raw);
-
-      const priorById = new Map<number, number>(
-        prefilteredWithEmbedding.map((c) => [c.id, c.embeddingScore]),
-      );
-
-      const blended = validated.recommendations.map((r) => ({
-        ...r,
-        score: this.blendWithPrior(
-          r.score,
-          priorById.get(r.companyId) ?? 0.5,
-          0.3,
-        ),
-      }));
-      const adjustedRecommendations = this.ensureScoreSpread(blended);
-
-      const hydrated = await this.hydrateCompanies(adjustedRecommendations);
+      const hydrated = await this.hydrateCompanies(validated.recommendations);
 
       await this.cacheSet(cacheKey, hydrated, 10 * 60 * 1000);
       return hydrated;
@@ -5791,29 +5785,8 @@ export class RecommendationAIService {
 
       const marketText = this.buildMarketSnapshotText(validated);
 
-      // mặc định: heuristic từ snapshot (để tránh score phẳng khi embeddings/LLM lỗi)
-      let marketHealthEmbeddingScore = (() => {
-        const q = validated.quality;
-        const d = validated.demand;
-
-        // 0..~6 (thô)
-        let s = 0;
-        s += q.pctJobsWithSalary + q.pctJobsWithSkills + q.pctJobsWithSummary;
-        s += q.pctCompaniesCompleteHigh;
-
-        if (q.avgCompanyRating != null) s += q.avgCompanyRating / 5;
-
-        // balance: target candidatesPerJob ~ 5
-        const target = 5;
-        const c = d.candidatesPerJob;
-        if (Number.isFinite(c) && c >= 0) {
-          const dist = Math.abs(c - target) / (target + 10);
-          s += Math.max(0, 1 - dist);
-        }
-
-        // cap
-        return this.rescaleToRange(s, 0, 6.5, 0.35, 0.85);
-      })();
+      // mặc định trung tính (0.5) và chỉ dùng embeddings như soft prior
+      let marketHealthEmbeddingScore = 0.5;
 
       if (marketText.trim().length > 0) {
         try {
@@ -5826,7 +5799,7 @@ export class RecommendationAIService {
             anchorVec ?? [],
             marketVec ?? [],
           ); // [-1,1]
-          marketHealthEmbeddingScore = (rawSim + 1) / 2; // [0,1]
+          marketHealthEmbeddingScore = this.clamp01(rawSim); // [0,1]
         } catch (err: unknown) {
           const msg = err instanceof Error ? err.message : String(err);
           this.logger.warn(
