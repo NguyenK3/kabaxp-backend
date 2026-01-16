@@ -40,13 +40,11 @@ export class EmbeddingsClient {
   private readonly maxRetries = Number(process.env.EMBEDDING_MAX_RETRIES ?? 3);
 
   /** Base timeout for attempt #1 (ms). In serverless, you usually want 25-45s. */
-  private readonly timeoutMs = Number(
-    process.env.EMBEDDING_TIMEOUT_MS ?? 15000,
-  );
+  private readonly timeoutMs = Number(process.env.EMBEDDING_TIMEOUT_MS ?? 1000);
 
   /** Hard cap for per-attempt timeout escalation. */
   private readonly maxTimeoutMs = Number(
-    process.env.EMBEDDING_MAX_TIMEOUT_MS ?? 45000,
+    process.env.EMBEDDING_MAX_TIMEOUT_MS ?? 25000,
   );
 
   /** Chunk size for texts[] to reduce payload size and variance. */

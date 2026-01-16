@@ -14,8 +14,6 @@ import { CompanyService } from './company.service';
 import { ZodValidationPipe } from '../common/zod-validation.pipe';
 import {
   addEmployeeSchema,
-  aiCompanyDashboardAskInputSchema,
-  aiCompanyJobIndexRequestSchema,
   companyIdParamSchema,
   createCompanyPartnerSchema,
   createCompanySchema,
@@ -35,12 +33,6 @@ import { ZodBody, ZodParam, ZodQuery } from '../common/zod-scoped.pipe';
 import { JwtAccessGuard } from '../auth/guards/jwt.guard';
 import * as authUserDecorator from '../auth/auth-user.decorator';
 import { Prisma } from '../../generated/prisma/client';
-import { z } from 'zod';
-import {
-  AiCompanyDashboardAskOutput,
-  AiCompanyJobIndexRequest,
-  AiCompanyJobIndexResponse,
-} from './schema/company.schema';
 
 @Controller('companies')
 export class CompanyController {
@@ -337,50 +329,13 @@ export class CompanyController {
     return this.companyService.listJobPosts(params.id);
   }
 
-  @Get(':id/ai-dashboard')
+  // ---- Company Dashboard (non-AI, giữ format cũ) ----
+  @Get(':id/dashboard')
   @UseGuards(JwtAccessGuard)
-  async getAiDashboard(
+  async getDashboard(
     @Param(new ZodValidationPipe(companyIdParamSchema))
     params: companySchema.TCompanyIdParam,
-    @authUserDecorator.AuthUser() user: authUserDecorator.AuthUserPayload,
   ): Promise<companySchema.AiCompanyDashboardOutput> {
-    // params.id lúc này là number đã được Zod convert & validate
-    return this.companyService.getAiDashboardForCompany(params.id);
-  }
-
-  /**
-   * AI Q&A: trả lời câu hỏi theo ngữ cảnh dashboard.
-   * - Nếu câu hỏi mơ hồ, AI trả `status=needs_clarification` + followUpQuestions.
-   */
-  // ---- AI Dashboard Q&A ----
-  @Post(':id/ai-dashboard/ask')
-  @UseGuards(JwtAccessGuard)
-  @UsePipes(
-    ZodParam(companyIdParamSchema),
-    ZodBody(aiCompanyDashboardAskInputSchema),
-  )
-  async askAiDashboard(
-    @Param(new ZodValidationPipe(companyIdParamSchema))
-    params: companySchema.TCompanyIdParam,
-    @Body(new ZodValidationPipe(aiCompanyDashboardAskInputSchema))
-    body: companySchema.AiCompanyDashboardAskInput,
-  ): Promise<AiCompanyDashboardAskOutput> {
-    return this.companyService.askAiDashboardQuestion(params.id, body);
-  }
-
-  // ---- AI Job Index (RAG) ----
-  @Post(':id/ai-index/jobs')
-  @UseGuards(JwtAccessGuard)
-  @UsePipes(
-    ZodParam(companyIdParamSchema),
-    ZodBody(aiCompanyJobIndexRequestSchema),
-  )
-  async indexCompanyJobs(
-    @Param(new ZodValidationPipe(companyIdParamSchema))
-    params: companySchema.TCompanyIdParam,
-    @Body(new ZodValidationPipe(aiCompanyJobIndexRequestSchema))
-    body: companySchema.AiCompanyJobIndexRequest,
-  ): Promise<AiCompanyJobIndexResponse> {
-    return this.companyService.indexCompanyJobsForAi(params.id, body);
+    return this.companyService.getDashboardForCompany(params.id);
   }
 }
