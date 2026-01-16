@@ -4,6 +4,7 @@ import {
   JobDetailParamsSchema,
   JobDetailQuerySchema,
   JobFilterSchema,
+  RecommendCandidatesNoAiBodySchema,
   SearchJobsSchema,
   UpdateFullJobSchema,
   VectorSearchBodySchema,
@@ -48,3 +49,6 @@ export type JobDetailQuery = z.infer<typeof JobDetailQuerySchema>;
 export type CreateFullJobInput = z.infer<typeof CreateFullJobSchema>;
 export type UpdateFullJobInput = z.infer<typeof UpdateFullJobSchema>;
 export type VectorSearchBody = z.infer<typeof VectorSearchBodySchema>;
+export type RecommendNoAiBody = z.infer<
+  typeof RecommendCandidatesNoAiBodySchema
+>;

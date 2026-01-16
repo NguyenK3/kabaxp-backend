@@ -95,6 +95,7 @@ import {
   CreateFullJobSchema,
   JobDetailParamsSchema,
   JobDetailQuerySchema,
+  RecommendCandidatesNoAiBodySchema,
   UpdateFullJobSchema,
 } from '../shared/zod';
 import { JwtAccessGuard } from '../auth/guards/jwt.guard';
@@ -102,10 +103,15 @@ import { CurrentUserId } from '../common/current-user.decorator';
 import { CurrentUser } from '../common/decorators/current-user';
 import { OptionalJwtAccessGuard } from '../auth/guards/optional-jwt.guard';
 import { ZodQuery } from '../common/zod-scoped.pipe';
+import { CandidateRecommendationNoAIService } from './candidate-recommendation-noai.service';
+import { RecommendNoAiBody } from './schemas/job.schema';
 
 @Controller('jobs')
 export class JobsController {
-  constructor(private readonly jobsService: JobsService) {}
+  constructor(
+    private readonly jobsService: JobsService,
+    private readonly candidateRecNoAI: CandidateRecommendationNoAIService,
+  ) {}
 
   @Post()
   async create(
@@ -211,5 +217,16 @@ export class JobsController {
   @UseGuards(JwtAccessGuard)
   getSavedJobs(@CurrentUserId() userId: number) {
     return this.jobsService.listSavedJobs(userId);
+  }
+
+  @Post(':id/recommend-candidates/no-ai')
+  @UseGuards(JwtAccessGuard)
+  recommendCandidatesNoAI(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: unknown,
+  ) {
+    const filters: RecommendNoAiBody =
+      RecommendCandidatesNoAiBodySchema.parse(body);
+    return this.candidateRecNoAI.recommendCandidatesNoAI(id, filters);
   }
 }

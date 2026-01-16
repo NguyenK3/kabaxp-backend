@@ -10,6 +10,7 @@ import { EmbeddingsClient } from '../common-ai/embeddings.client';
 import { AdminEmbeddingsController } from './admin-embeddings.controller';
 import { JobAlertsCronService } from './job-alerts-cron.service';
 import { AdminJobAlertsController } from './admin-job-alerts.controller';
+import { CandidateRecommendationNoAIService } from './candidate-recommendation-noai.service';
 
 @Module({
   controllers: [
@@ -26,6 +27,7 @@ import { AdminJobAlertsController } from './admin-job-alerts.controller';
     SubscriptionsService,
     JwtService,
     TokenService,
+    CandidateRecommendationNoAIService,
   ],
   exports: [JobsService, PrismaService],
 })

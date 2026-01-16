@@ -2139,3 +2139,27 @@ export const aiCompanyJobIndexResponseSchema = z
     updatedAt: z.string(),
   })
   .passthrough();
+
+export const RecommendCandidatesNoAiBodySchema = z
+  .object({
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+
+    // nếu false: exclude user đã có stage trong jobPost (đang/đã apply)
+    includeApplied: z.coerce.boolean().optional().default(false),
+
+    // filter theo latest stage (nếu muốn)
+    stages: z.array(StageEnum).optional(),
+
+    // ngưỡng tối thiểu skill coverage (0..1)
+    minSkillCoverage: z.coerce.number().min(0).max(1).optional(),
+
+    // loại trừ thủ công
+    excludeUserIds: z
+      .array(z.coerce.number().int().positive())
+      .optional()
+      .default([]),
+
+    // bắt buộc có ResumeParsing
+    requireResumeParsing: z.coerce.boolean().optional().default(true),
+  })
+  .strict();
