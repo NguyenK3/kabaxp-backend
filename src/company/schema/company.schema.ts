@@ -1,19 +1,12 @@
-// import {
-//   CompaniesQuerySchema,
-//   CompanyCreateSchema,
-//   CompanySuggestQuerySchema,
-//   CompanyUpdateSchema,
-// } from '../../shared/zod';
 import { z } from 'zod';
-//
-// export type TCompanyCreate = z.infer<typeof CompanyCreateSchema>;
-// export type TCompanyUpdate = z.infer<typeof CompanyUpdateSchema>;
-// export type TCompaniesQuery = z.infer<typeof CompaniesQuerySchema>;
-// export const SuggestQuerySchema = CompanySuggestQuerySchema;
 
 import {
   addEmployeeSchema,
+  aiCompanyDashboardAskInputSchema,
+  aiCompanyDashboardAskOutputSchema,
   aiCompanyDashboardOutputSchema,
+  aiCompanyJobIndexRequestSchema,
+  aiCompanyJobIndexResponseSchema,
   createCompanyPartnerSchema,
   createCompanySchema,
   createReviewSchema,
@@ -44,4 +37,18 @@ export type TUpsertPartner = z.infer<typeof updateCompanyPartnerSchema>;
 export type TCompanyIdParam = { id: number }; // từ companyIdParamSchema
 export type AiCompanyDashboardOutput = z.infer<
   typeof aiCompanyDashboardOutputSchema
+>;
+export type AiCompanyDashboardAskInput = z.infer<
+  typeof aiCompanyDashboardAskInputSchema
+>;
+
+export type AiCompanyDashboardAskOutput = z.infer<
+  typeof aiCompanyDashboardAskOutputSchema
+>;
+
+export type AiCompanyJobIndexRequest = z.infer<
+  typeof aiCompanyJobIndexRequestSchema
+>;
+export type AiCompanyJobIndexResponse = z.infer<
+  typeof aiCompanyJobIndexResponseSchema
 >;

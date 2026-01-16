@@ -2064,3 +2064,78 @@ export const PatchJobAlertsSchema = z
     enabled: z.boolean(),
   })
   .strict();
+
+/** =========================
+ * AI Q&A for Company Dashboard
+ * ========================= */
+
+export const aiCompanyDashboardAskInputSchema = z
+  .object({
+    question: z.string().trim().min(1).max(2000),
+    context: z
+      .object({
+        metricKey: z.string().trim().min(1).max(128).optional(),
+        jobPostId: z.number().int().positive().optional(),
+      })
+      .optional(),
+  })
+  .strict();
+
+const aiCompanyDashboardEvidenceSchema = z
+  .object({
+    metricKey: z.string().trim().min(1).max(128).optional(),
+    value: z.union([z.string(), z.number(), z.null()]).optional(),
+    source: z.string().trim().min(1).max(128).optional(),
+    relatedJobPostIds: z.array(z.number().int().positive()).optional(),
+  })
+  .passthrough();
+
+export const aiCompanyDashboardAskOutputSchema = z.discriminatedUnion(
+  'status',
+  [
+    z
+      .object({
+        status: z.literal('needs_clarification'),
+        followUpQuestions: z.array(z.string().trim().min(1)).min(1).max(5),
+
+        answer: z.string().nullable().optional(),
+        evidence: z
+          .array(aiCompanyDashboardEvidenceSchema)
+          .nullable()
+          .optional(),
+        assumptions: z.array(z.string()).optional(),
+        nextActions: z.array(z.string()).optional(),
+      })
+      .passthrough(),
+
+    z
+      .object({
+        status: z.literal('answered'),
+        answer: z.string().trim().min(1),
+        evidence: z.array(aiCompanyDashboardEvidenceSchema).default([]),
+        assumptions: z.array(z.string()).optional(),
+        nextActions: z.array(z.string()).optional(),
+        followUpQuestions: z.array(z.string()).optional(),
+      })
+      .passthrough(),
+  ],
+);
+
+// ===================== AI: COMPANY JOB INDEX =====================
+
+export const aiCompanyJobIndexRequestSchema = z
+  .object({
+    rebuild: z.boolean().optional(),
+    limit: z.number().int().positive().max(5000).optional(),
+  })
+  .strict();
+
+export const aiCompanyJobIndexResponseSchema = z
+  .object({
+    companyId: z.number().int().positive(),
+    totalJobPosts: z.number().int().nonnegative(),
+    indexed: z.number().int().nonnegative(),
+    skipped: z.number().int().nonnegative(),
+    updatedAt: z.string(),
+  })
+  .passthrough();
