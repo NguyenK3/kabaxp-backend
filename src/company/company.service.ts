@@ -96,7 +96,7 @@ export class CompanyService {
             ? { addedDate: 'asc' as const }
             : { addedDate: 'desc' as const };
 
-    const [total, items] = await this.prisma.$transaction([
+    const [total, items] = await Promise.all([
       this.prisma.company.count({ where }),
       this.prisma.company.findMany({
         where,

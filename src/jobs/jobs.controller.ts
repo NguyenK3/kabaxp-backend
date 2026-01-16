@@ -103,8 +103,8 @@ import { CurrentUserId } from '../common/current-user.decorator';
 import { CurrentUser } from '../common/decorators/current-user';
 import { OptionalJwtAccessGuard } from '../auth/guards/optional-jwt.guard';
 import { ZodQuery } from '../common/zod-scoped.pipe';
-import { CandidateRecommendationNoAIService } from './candidate-recommendation-noai.service';
 import { RecommendNoAiBody } from './schemas/job.schema';
+import { CandidateRecommendationNoAIService } from './candidate-recommendation-noai.service';
 
 @Controller('jobs')
 export class JobsController {
