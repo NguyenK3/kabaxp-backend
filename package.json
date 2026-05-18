@@ -140,5 +140,8 @@
   },
   "scarfSettings": {
     "enabled": false
+  },
+    "engines": {
+    "node": "22.x"
   }
 }
