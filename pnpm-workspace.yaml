@@ -1,0 +1,17 @@
+allowBuilds:
+  '@compodoc/compodoc': true
+  '@nestjs/core': true
+  '@prisma/engines': true
+  '@scarf/scarf': true
+  '@tree-sitter-grammars/tree-sitter-yaml': true
+  argon2: true
+  core-js: true
+  core-js-pure: true
+  es5-ext: true
+  msgpackr-extract: true
+  prisma: true
+  react-ace: true
+  swagger-editor: true
+  tree-sitter: true
+  tree-sitter-json: true
+  unrs-resolver: true
