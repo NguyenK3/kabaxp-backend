@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { EmbeddingsClient } from '../../common-ai/embeddings.client';
 import { buildJobEmbeddingText } from '../job-embedding.util';
-import { PrismaClient } from '../../../generated/prisma/client';
+import { PrismaClient } from '@prisma/client';
 
 function sleep(ms: number) {
   return new Promise<void>((r) => setTimeout(r, ms));
