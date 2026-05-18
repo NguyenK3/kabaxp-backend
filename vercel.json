@@ -1,7 +1,7 @@
 {
   "functions": {
     "src/main.ts": {
-      "runtime": "nodejs22.x"
+      "runtime": "@vercel/node@5.3.24"
     }
   },
   "routes": [
