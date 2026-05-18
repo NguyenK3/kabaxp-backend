@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/index.ts": {
+    "src/main.ts": {
       "runtime": "@vercel/node@5.3.24"
     }
   },
@@ -12,7 +12,7 @@
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "api/index.ts",
+      "dest": "src/main.ts",
       "headers": {
         "Access-Control-Allow-Origin": "https://kabaxp.vercel.app",
         "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
