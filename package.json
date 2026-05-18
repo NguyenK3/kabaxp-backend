@@ -139,5 +139,9 @@
   },
   "scarfSettings": {
     "enabled": false
-  }
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "postinstall": "prisma generate"
 }
