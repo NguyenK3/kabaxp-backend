@@ -1,7 +1,9 @@
 import 'dotenv/config';
 import { EmbeddingsClient } from '../../common-ai/embeddings.client';
 import { buildJobEmbeddingText } from '../job-embedding.util';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../../../generated/prisma/client';
+import 'dotenv/config'
+import { PrismaPg } from '@prisma/adapter-pg';
 
 function sleep(ms: number) {
   return new Promise<void>((r) => setTimeout(r, ms));
@@ -98,7 +100,8 @@ async function upsertEmbeddingForJobPost(params: {
 }
 
 async function main() {
-  const prisma = new PrismaClient();
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+const prisma = new PrismaClient({ adapter });
   const embeddings = new EmbeddingsClient();
 
   // bge-m3 = 1024; nếu bạn dùng model khác thì đổi cho khớp vector(N)
