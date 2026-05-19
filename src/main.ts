@@ -109,15 +109,12 @@ async function bootstrap() {
   );
 
   app.use(
-    // helmet({
-    //   crossOriginResourcePolicy: { policy: 'cross-origin' },
-    // }),
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          imgSrc: ["'self'", 'data:', 'https:', 'http:'], // ← cho phép load ảnh từ mọi HTTPS
+          imgSrc: ["'self'", 'data:', 'https:', 'http:'],
           scriptSrc: ["'self'"],
           styleSrc: ["'self'", "'unsafe-inline'"],
         },
