@@ -74,7 +74,7 @@ async function bootstrap() {
       res.header(
         'Access-Control-Allow-Headers',
         (req.headers['access-control-request-headers'] as string) ??
-          'Content-Type,Authorization,Range,Origin',
+        'Content-Type,Authorization,Range,Origin',
       );
       return res.sendStatus(204);
     }
@@ -93,7 +93,7 @@ async function bootstrap() {
       res.header(
         'Access-Control-Allow-Headers',
         (req.headers['access-control-request-headers'] as string) ??
-          'Content-Type,Authorization,Range,Origin',
+        'Content-Type,Authorization,Range,Origin',
       );
     }
 
@@ -109,8 +109,19 @@ async function bootstrap() {
   );
 
   app.use(
+    // helmet({
+    //   crossOriginResourcePolicy: { policy: 'cross-origin' },
+    // }),
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          imgSrc: ["'self'", 'data:', 'https:', 'http:'], // ← cho phép load ảnh từ mọi HTTPS
+          scriptSrc: ["'self'"],
+          styleSrc: ["'self'", "'unsafe-inline'"],
+        },
+      },
     }),
   );
   app.use(cookieParser());
